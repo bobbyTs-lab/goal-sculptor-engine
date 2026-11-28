@@ -13,6 +13,14 @@
   user-select: none;
 }
 
+/* Pixelify Sans maps its "fi" ligature to a wrong glyph ("firing" shows as
+   "Aring"), so ligatures are off for everything inside the game. */
+.cx-root,
+.cx-root * {
+  font-variant-ligatures: none;
+  font-feature-settings: 'liga' 0, 'clig' 0;
+}
+
 .cx-canvas {
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -1378,6 +1386,17 @@ button.cx-ev:focus-visible {
 
 .cx-arch-doc .cx-feedback {
   font-size: 14px;
+  color: #2a2018;
+}
+
+.cx-arch-doc .cx-feedback.right {
+  background: rgba(60, 140, 80, 0.16);
+  border-left-color: #3a8a50;
+}
+
+.cx-arch-doc .cx-feedback.wrong {
+  background: rgba(170, 50, 70, 0.12);
+  border-left-color: #a83a4a;
 }
 
 @keyframes cx-slide-in {

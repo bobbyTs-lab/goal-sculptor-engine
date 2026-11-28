@@ -63,6 +63,95 @@ export const age11: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd11-amritsar',
+      challenge: {
+        type: 'perspective',
+        title: 'Four accounts of Amritsar',
+        prompt: 'On 13 April 1919, at the Jallianwala Bagh in Amritsar, troops under Brigadier-General Reginald Dyer fired on a crowd gathered in defiance of a ban on meetings. Hear each account, then judge them point by point.',
+        event: 'The Jallianwala Bagh, Amritsar · 13 April 1919',
+        witnesses: [
+          {
+            name: 'Reginald Dyer',
+            role: 'The brigadier-general who gave the order: his report to his superiors (August 1919) and his evidence to the official inquiry (November 1919)',
+            look: { skin: '#f0c8a0', robe: '#8a7a50', trim: '#c8a040', hair: '#c8c4c0', hat: 'cap', prop: 'none', elder: true },
+            account: 'I entered the Bagh with some fifty riflemen and opened fire at once, without warning. About 1,650 rounds were fired. It was no longer a question of merely dispersing the crowd, but of producing a sufficient "moral effect" throughout the Punjab.',
+            isParaphrase: true,
+          },
+          {
+            name: 'Survivors in the crowd',
+            role: 'A composite of the statements gathered in 1919–20 by the Indian National Congress\'s own inquiry, which published hundreds of them',
+            account: 'There was no warning. The soldiers took up position and began to fire. People ran for the few narrow ways out and tried to climb the walls; some jumped into the well. The firing went on while the crowd was fleeing.',
+            isParaphrase: true,
+          },
+          {
+            name: 'The Hunter Committee',
+            role: 'The government\'s Disorders Inquiry Committee, 1919–20: five British and three Indian members, who split into majority and minority reports',
+            look: { skin: '#e0b48f', robe: '#2a2a3a', trim: '#e8e0d0', hair: '#4a3020', hat: 'none', prop: 'book' },
+            account: 'The official figure is 379 dead, with many more wounded. The crowd was unarmed. General Dyer fired without warning, and went on firing after the crowd had begun to disperse; both acts are open to criticism.',
+            isParaphrase: true,
+          },
+          {
+            name: 'Ratan Devi',
+            role: 'A widow of Amritsar whose husband died in the Bagh: her statement to the Congress inquiry',
+            look: { skin: '#a87050', robe: '#e8e0d0', trim: '#d8c8a8', hair: '#1a1418', hat: 'veil', prop: 'none' },
+            account: 'When I heard the firing I went to the Bagh to look for my husband. I found him among the dead. No one came to help. I stayed by his body all night, keeping the dogs away with a bamboo stick. It is hard to describe what happened to me that night in the Bagh.',
+            isParaphrase: true,
+          },
+        ],
+        points: [
+          {
+            question: 'Was the crowd warned before the troops fired?',
+            answer: 'agree',
+            why: 'They corroborate. Dyer, who had every reason to claim he gave a warning, admits he did not, and the survivors say the same. When witnesses with opposite interests agree, the point is secure.',
+            miss: 'Look at what more than one witness says here, and at which of them had a reason to say otherwise.',
+          },
+          {
+            question: 'How many people died?',
+            answer: 'unknown',
+            why: 'No one counted that night. The official 379 is widely thought too low; the Congress inquiry judged that 1,000 was "by no means an exaggerated calculation". The sources fix a range, not a number.',
+            miss: 'Is any of these a full count made at the time? An official figure is still a source, made by someone, in some way.',
+          },
+          {
+            question: 'What did Dyer mean the firing to achieve?',
+            answer: 0,
+            why: 'Dyer. A person\'s own statement is the best evidence of the purpose they avowed: he wrote of a "moral effect" across the Punjab, not mere dispersal, and his actions, firing for about ten minutes, fit his words.',
+            miss: 'Intentions are inward. Who alone could tell us what the order was meant to do, and do his actions match his words?',
+          },
+          {
+            question: 'What was the night after like for the families of the dead?',
+            answer: 3,
+            why: 'Ratan Devi. She was there through that night, and her testimony keeps what reports and counts leave out: grief, fear, and the dead left lying in the Bagh.',
+            miss: 'Which of these voices was in the Bagh after the soldiers had gone?',
+          },
+        ],
+        reconstructions: [
+          {
+            text: 'Troops fired without warning on an unarmed crowd to make an example across the Punjab. Hundreds died, perhaps more than a thousand, and the dead lay in the Bagh overnight.',
+            correct: true,
+            feedback: 'Yes. It rests on Dyer\'s own admissions, the survivors\' agreement with them, a death toll given honestly as a range, and Ratan Devi\'s account of the night.',
+          },
+          {
+            text: 'The official inquiry heard the commander himself and fixed the toll at 379. As the government\'s own finding, made after hearing every side, that figure settles the matter.',
+            feedback: 'An official figure is still a source. No one counted that night, 379 is widely thought too low, and the Congress inquiry judged a thousand no exaggeration.',
+          },
+          {
+            text: 'Dyer\'s account must be set aside, since a perpetrator cannot be trusted. The survivors and Ratan Devi alone can tell us what happened in the Bagh, and how many died there.',
+            feedback: 'No. Dyer\'s admissions against his own interest, that he gave no warning and what he meant to achieve, are among the strongest evidence we have.',
+          },
+          {
+            text: 'A nervous officer, fearing a rising, fired in a moment of panic. The terrible toll was an accident of the crowded, walled ground, not something anyone had intended.',
+            feedback: 'Dyer\'s own words rule this out: he fired for about ten minutes, without warning, to produce a "moral effect" across the Punjab. That was a decision, not panic.',
+          },
+        ],
+        explanation: 'Perspective is not relativism. Witnesses are placed to know different things: the commander his purpose, the crowd the firing, the bereaved the night. Weigh each account on the point where it is strong.',
+        skill: 'perspective',
+      },
+      evidence: [
+        { id: 'e11-dyer', title: 'Dyer\'s admissions', kind: 'testimony', origin: 'Before the Hunter Committee · November 1919', text: 'Dyer told the official inquiry that he fired on the crowd in the Jallianwala Bagh without warning, and wrote that his aim was a "moral effect" across the Punjab, not merely to disperse it.', caveat: 'A perpetrator explaining himself: strong on what he admits and intended, but neither a count of the dead nor a view from the crowd.' },
+      ],
+    },
+    {
       kind: 'source',
       id: 'd11-wannsee',
       source: {

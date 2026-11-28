@@ -272,6 +272,154 @@ export const age10: Age = {
     },
     {
       kind: 'challenge',
+      id: 'd10-ledger',
+      challenge: {
+        type: 'archive',
+        title: 'Who was paid for freedom?',
+        prompt: 'Britain\'s Abolition Act of 1833 ended slavery in most of its colonies from 1 August 1834, though most of the formerly enslaved were bound as unpaid "apprentices" until 1838. Parliament voted £20 million in compensation. Find out from the records who received it.',
+        question: 'Who received the £20 million paid when Britain abolished colonial slavery?',
+        archive: 'An imagined reading room and catalogue, modelled on how the real records are kept. The Compensation Commission\'s papers survive at The National Archives, Kew, in series T 71.',
+        slips: 4,
+        need: 2,
+        fonds: [
+          {
+            name: 'Colonial Office',
+            creator: 'The ministry in London that dealt with colonial governors. It kept their dispatches, its own replies, and the petitions sent to it.',
+            series: [
+              {
+                name: 'Governors\' dispatches',
+                scope: 'Letters from colonial governors reporting on the state of their colonies.',
+                items: [
+                  {
+                    title: 'Dispatch from the Governor of Jamaica on the apprenticeship',
+                    dates: '1835',
+                    reveals: 'The governor reports planters\' complaints and the hardships of the "apprentices": formerly enslaved people still bound to work unpaid for their former owners for much of the week.',
+                    useful: false,
+                    why: 'Valuable on what freedom meant on the estates, but governors did not pay the compensation, so this will not tell you who was paid.',
+                  },
+                ],
+              },
+              {
+                name: 'Petitions and memorials',
+                scope: 'Petitions received from interested parties.',
+                items: [
+                  {
+                    title: 'Memorial of the West India planters and merchants',
+                    dates: '1833',
+                    reveals: 'Planters and merchants warn that emancipation without compensation would ruin them and their creditors, and ask Parliament for relief.',
+                    useful: false,
+                    why: 'This is the lobbying before the Act. A request for money is not a record of who received it.',
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            name: 'Slave Compensation Commission',
+            creator: 'Set up under the 1833 Act to value the enslaved people held by each owner, hear claims for them and award the money. Payment was made through the National Debt Office in London.',
+            series: [
+              {
+                name: 'Minutes and administration',
+                scope: 'The commissioners\' minutes on staff, offices and procedure.',
+                items: [
+                  {
+                    title: 'Minutes of the commissioners\' meetings',
+                    dates: '1833–42',
+                    reveals: 'Decisions on clerks, rooms, forms and the order in which colonies\' claims would be heard.',
+                    useful: false,
+                    why: 'Right body, wrong series: these record how the Commission worked, not whom it paid. Read the scope note as well as the fonds.',
+                  },
+                ],
+              },
+              {
+                name: 'Registers of claims',
+                scope: 'Claims colony by colony, each giving the estate, the claimant and the number of enslaved people claimed for.',
+                items: [
+                  {
+                    title: 'Register of claims: Jamaica',
+                    dates: '1834–36',
+                    reveals: 'Page after page of claims, each giving an estate, a claimant\'s name and the number of enslaved people claimed for, valued by the work they were made to do.',
+                    useful: true,
+                    why: 'The body that paid recorded who claimed. Historians call these records a near-complete census of slave-ownership in the British Empire in 1833.',
+                  },
+                ],
+              },
+              {
+                name: 'Counterclaims and contested claims',
+                scope: 'Papers on claims disputed by two or more parties, such as an owner and a creditor.',
+                items: [
+                  {
+                    title: 'Counterclaim on a mortgaged estate',
+                    dates: '1835–37',
+                    reveals: 'A merchant house that had lent money on an estate claims the award ahead of the owner. The Commission rules on which of them will be paid.',
+                    useful: true,
+                    why: 'The money went to creditors as well as owners, many of them merchants and bankers in Britain. Contested claims show where it flowed.',
+                  },
+                ],
+              },
+              {
+                name: 'Lists of awards',
+                scope: 'Final awards, with the name of each awardee and the sum.',
+                items: [
+                  {
+                    title: 'Awards: British Guiana',
+                    dates: '1835–38',
+                    reveals: 'Each entry names an awardee and the sum in pounds. Many awards were collected in London by agents, who charged a commission.',
+                    useful: true,
+                    why: 'The answer in its plainest form: names and sums. Historians found that about half the money went to people living in Britain.',
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            name: 'A missionary society',
+            creator: 'Missionaries in the Caribbean wrote regularly to their society\'s headquarters in London about their chapels and congregations.',
+            series: [
+              {
+                name: 'Letters from Jamaica',
+                scope: 'Correspondence from missionaries in the field.',
+                items: [
+                  {
+                    title: 'Letters of a Baptist missionary',
+                    dates: '1834–38',
+                    reveals: 'Crowded chapels, punishments ordered by magistrates during the apprenticeship, and the celebrations when full freedom came on 1 August 1838.',
+                    useful: false,
+                    why: 'Rich on the lives of the formerly enslaved, but the society paid no compensation. Records sit with whoever made them.',
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            name: 'Papers of a landed family',
+            creator: 'A family with a Caribbean estate kept its letters and accounts at its house in England; the papers were later given to a county record office.',
+            series: [
+              {
+                name: 'Estate correspondence',
+                scope: 'Letters from the estate\'s attorney and the family\'s London agent.',
+                items: [
+                  {
+                    title: 'Letters from the estate\'s attorney',
+                    dates: '1834–35',
+                    reveals: 'The attorney reports that the family\'s claim has been lodged, and asks whether their London agent will collect the award.',
+                    useful: false,
+                    why: 'One family\'s claim, not the whole picture. Once the Commission\'s records have given you the names, papers like these show what the money meant.',
+                  },
+                ],
+              },
+            ],
+          },
+        ],
+        explanation: 'Archives are arranged by provenance: by the body that made the records, not by subject. To learn who was paid, go to the body that paid. The Commission named every claimant; historians at UCL built the Legacies of British Slavery database from its records. The enslaved received nothing.',
+        skill: 'sourcing',
+      },
+      evidence: [
+        { id: 'e10-compensation', title: 'The compensation records', kind: 'data', origin: 'Slave Compensation Commission, London · 1833–42', text: 'Under the 1833 Act, £20 million was paid to slave-owners and their creditors for the loss of their human "property". The enslaved received nothing, and most were bound as unpaid apprentices until 1838.', caveat: 'Claims were made to get money from the state, so what they say of the people claimed for may differ greatly from life on the estates.' },
+      ],
+    },
+    {
+      kind: 'challenge',
       id: 'd10-crossexam',
       challenge: {
         type: 'crossexam',
