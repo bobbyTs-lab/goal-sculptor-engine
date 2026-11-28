@@ -6,6 +6,8 @@ import { roman } from '../Game';
 import { SCENES } from '../world/scenes';
 import { audio } from '../engine/audio';
 import { Panel, QuestionCard, Steps } from './Shell';
+import { DuelView, EssayStep } from './Casebook';
+import { AskPanel } from './Ask';
 import { useKeys, shuffled } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -111,6 +113,9 @@ export function SourceOverlay({ game, age, station, done }: { game: Game; age: A
           <div className="cx-attr">
             <div className="k">What a historian needs to know</div>
             <div className="v">{s.context}</div>
+          </div>
+          <div style={{ marginTop: 10 }}>
+            <AskPanel compact context={`Age ${age.num} (${age.title}), reading the primary source "${s.title}" by ${s.creator}, ${s.date}, ${s.origin}. Excerpt: ${s.excerpt}`} starters={['What can this source not tell us?', 'Who else wrote about this, and do they agree?', 'How have historians used this source?']} />
           </div>
         </>
       )}
@@ -487,16 +492,20 @@ function Myth({ c, solved, onCheck }: { c: Extract<Challenge, { type: 'myth' }>;
 /* ------------------------------ Historian's Gate ---------------------------- */
 
 export function DebateOverlay({ game, age, station, done }: { game: Game; age: Age; station: DebateStation; done: Done }) {
-  const [step, setStep] = useState<'brief' | 'scholars' | number | 'synth'>('brief');
+  type Step = 'brief' | 'scholars' | 'duel' | number | 'essay' | 'synth';
+  const hasDuel = !!station.duel?.length;
+  const [step, setStep] = useState<Step>('brief');
   const scholars = [...station.scholars].sort((a, b) => a.year - b.year);
-  const total = 3 + station.questions.length;
-  const idx = step === 'brief' ? 0 : step === 'scholars' ? 1 : step === 'synth' ? total - 1 : 2 + step;
-  useKeys({ Enter: () => (step === 'brief' ? setStep('scholars') : step === 'scholars' ? setStep(0) : undefined) }, [step]);
+  const order: Step[] = ['brief', 'scholars', ...(hasDuel ? (['duel'] as Step[]) : []), ...station.questions.map((_, i) => i), 'essay', 'synth'];
+  const idx = order.indexOf(step);
+  const afterScholars: Step = hasDuel ? 'duel' : 0;
+  useKeys({ Enter: () => (step === 'brief' ? setStep('scholars') : step === 'scholars' ? setStep(afterScholars) : undefined) }, [step]);
   return (
     <Panel
+      wide={step === 'duel'}
       accent={accentOf(age)}
       kicker={`The Historian's Gate · Age ${roman(age.num)}`}
-      title={station.title}
+      title={step === 'duel' ? `${station.title} · The duel` : step === 'essay' ? `${station.title} · Your position` : station.title}
       onClose={() => done(false)}
       closeLabel="Step back"
       foot={
@@ -505,8 +514,8 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
             Meet the historians →
           </button>
         ) : step === 'scholars' ? (
-          <button className="cx-btn primary" onClick={() => setStep(0)} autoFocus>
-            Face the questions →
+          <button className="cx-btn primary" onClick={() => setStep(afterScholars)} autoFocus>
+            {hasDuel ? 'Enter the duel →' : 'Face the questions →'}
           </button>
         ) : step === 'synth' ? (
           <button className="cx-btn primary" onClick={() => done(true)} autoFocus>
@@ -515,7 +524,7 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
         ) : undefined
       }
     >
-      <Steps n={total} i={idx} />
+      <Steps n={order.length} i={idx} />
       {step === 'brief' && (
         <>
           <p className="cx-prompt" style={{ fontSize: 23 }}>{station.question}</p>
@@ -546,9 +555,11 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
           ))}
         </>
       )}
+      {step === 'duel' && <DuelView game={game} age={age} station={station} onWon={() => setStep(station.questions.length ? 0 : 'essay')} />}
       {typeof step === 'number' && (
-        <QuestionCard q={station.questions[step]} game={game} onSolved={() => (step + 1 < station.questions.length ? setStep(step + 1) : (audio.sfx('discover'), setStep('synth')))} />
+        <QuestionCard q={station.questions[step]} game={game} onSolved={() => (step + 1 < station.questions.length ? setStep(step + 1) : (audio.sfx('discover'), setStep('essay')))} />
       )}
+      {step === 'essay' && <EssayStep game={game} station={station} onDone={() => setStep('synth')} />}
       {step === 'synth' && (
         <>
           <div className="cx-kicker" style={{ marginBottom: 6 }}>
@@ -559,6 +570,7 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
               {p}
             </p>
           ))}
+          <AskPanel compact context={`At the Historian's Gate of Age ${age.num} (${age.title}): the debate "${station.title}" — ${station.question}`} starters={['What would a critic of this synthesis say?', 'Which primary sources matter most here?', 'What is the newest research on this?']} />
         </>
       )}
     </Panel>

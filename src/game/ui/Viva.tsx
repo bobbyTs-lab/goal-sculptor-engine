@@ -1,9 +1,11 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AGES, VIVA } from '../content';
 import type { Question, DissertationTopic } from '../content/types';
 import type { Game } from '../Game';
 import { audio } from '../engine/audio';
 import { Panel, QuestionCard, Steps } from './Shell';
+import { aiError, useSample, SampleFn } from './ai';
+import { burst } from './juice';
 import { shuffled } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -20,7 +22,9 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
     const fromAges = shuffled(debates, seed + 'd').slice(0, 6);
     return shuffled([...own, ...fromAges], seed + 'm');
   }, [viva, seed]);
-  const [phase, setPhase] = useState<'intro' | 'exam' | 'pick' | 'thesis' | 'evidence' | 'counter' | 'result'>('intro');
+  const [phase, setPhase] = useState<'intro' | 'exam' | 'pick' | 'thesis' | 'evidence' | 'counter' | 'oral' | 'result'>('intro');
+  const [oralPct, setOralPct] = useState<number | null>(null);
+  const sample = useSample();
   const [qi, setQi] = useState(0);
   const [right, setRight] = useState(0);
   const [topic, setTopic] = useState<DissertationTopic | null>(null);
@@ -41,18 +45,22 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
   const strongPicked = topic ? [...evidence].filter((i) => topic.evidence[i].strong).length : 0;
   const strongTotal = topic ? Math.min(3, topic.evidence.filter((e) => e.strong).length) : 3;
   const dissPct = topic ? ((thesis !== null && topic.theses[thesis].correct ? 1 : 0) + strongPicked / strongTotal + (counter !== null && topic.counter[counter].correct ? 1 : 0)) / 3 : 0;
-  const total = Math.round((examPct * 0.7 + dissPct * 0.3) * 100);
+  const totalWith = (oral: number | null) => Math.round((oral === null ? examPct * 0.7 + dissPct * 0.3 : examPct * 0.55 + dissPct * 0.25 + oral * 0.2) * 100);
+  const total = totalWith(oralPct);
 
-  const finish = () => {
+  const finish = (oral: number | null = oralPct) => {
+    const total = totalWith(oral);
+    setOralPct(oral);
     const passed = total >= PASS;
     const prev = game.save.viva;
     game.save.viva = { passed: passed || !!prev?.passed, score: Math.max(total, prev?.score || 0), at: Date.now() };
     game.persist();
     audio.sfx(passed ? 'unlock' : 'wrong');
+    if (passed) burst();
     setPhase('result');
   };
 
-  const steps = ['intro', 'exam', 'pick', 'thesis', 'evidence', 'counter', 'result'];
+  const steps = ['intro', 'exam', 'pick', 'thesis', 'evidence', 'counter', ...(sample ? ['oral'] : []), 'result'];
 
   return (
     <Panel
@@ -194,12 +202,19 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
           {counter !== null && (
             <>
               <div className="cx-lesson">{topic.explanation}</div>
-              <button className="cx-btn primary" style={{ marginTop: 12 }} onClick={finish} autoFocus>
+              <button className="cx-btn primary" style={{ marginTop: 12 }} onClick={() => (sample ? setPhase('oral') : finish(null))} autoFocus>
                 Await the verdict
               </button>
             </>
           )}
         </div>
+      )}
+      {phase === 'oral' && topic && sample && (
+        <OralExam
+          sample={sample}
+          brief={`Dissertation question: ${topic.question}\nCandidate's thesis: ${thesis !== null ? topic.theses[thesis].text : '(none)'}\nEvidence chosen: ${[...evidence].map((i) => topic.evidence[i].text).join(' | ')}\nResponse to the main objection: ${counter !== null ? topic.counter[counter].text : '(none)'}`}
+          onDone={(pct) => finish(pct)}
+        />
       )}
       {phase === 'result' && (
         <div className="cx-prose" style={{ textAlign: 'center' }}>
@@ -207,7 +222,7 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
             {total}%
           </div>
           <p>
-            Examination {Math.round(examPct * 100)}% · Dissertation {Math.round(dissPct * 100)}%
+            Examination {Math.round(examPct * 100)}% · Dissertation {Math.round(dissPct * 100)}%{oralPct !== null && ` · Oral defence ${Math.round(oralPct * 100)}%`}
           </p>
           {total >= PASS ? (
             <p>The committee is satisfied. {viva.outro[0]?.text}</p>
@@ -262,5 +277,97 @@ export function DiplomaOverlay({ game, done }: { game: Game; done: Done }) {
         </p>
       </div>
     </Panel>
+  );
+}
+
+/** The oral defence: two follow-up questions from the third examiner, each answered in writing and scored. */
+function OralExam({ sample, brief, onDone }: { sample: SampleFn; brief: string; onDone: (pct: number | null) => void }) {
+  const [round, setRound] = useState(0);
+  const [q, setQ] = useState('');
+  const [answer, setAnswer] = useState('');
+  const [log, setLog] = useState<{ q: string; a: string; score: number; feedback: string }[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+  const asked = useRef(-1);
+
+  useEffect(() => {
+    if (asked.current === round || round >= 2) return;
+    asked.current = round;
+    setBusy(true);
+    setNote('');
+    const prior = log.map((l, i) => `Q${i + 1}: ${l.q}\nA${i + 1}: ${l.a}`).join('\n');
+    sample(
+      `You are the third examiner at a history PhD viva. The candidate has just defended this argument:\n${brief}\n${prior ? `Earlier in the oral:\n${prior}\n` : ''}Ask ONE probing follow-up question, one or two sentences long, that tests whether the candidate understands the strongest counter-evidence, the limits of their sources, or the wider historiography. Do not repeat an earlier question. Reply with only the question.`,
+      { cache: false },
+    )
+      .then(({ text }) => setQ(text.trim()))
+      .catch((e) => setNote(aiError(e)))
+      .finally(() => setBusy(false));
+  }, [round, brief, log, sample]);
+
+  const submit = async () => {
+    setBusy(true);
+    setNote('');
+    try {
+      const g = await sample.json<{ score: number; feedback: string }>(
+        `You are an examiner at a history PhD viva. Score the candidate's answer to your question from 0 to 3 for historical reasoning: accuracy, use of evidence, and engagement with counter-arguments or historiography. Be fair and specific. Do not invent sources.\n\nContext:\n${brief}\n\nQuestion: ${q}\nAnswer: """${answer.slice(0, 3000)}"""\n\nReply with only JSON: {"score":0,"feedback":"one or two sentences addressed to the candidate"}`,
+      );
+      const score = Math.max(0, Math.min(3, Math.round(Number(g.score) || 0)));
+      setLog([...log, { q, a: answer, score, feedback: String(g.feedback || '') }]);
+      audio.sfx(score >= 2 ? 'correct' : 'confirm');
+      setAnswer('');
+      setQ('');
+      setRound(round + 1);
+    } catch (e) {
+      setNote(aiError(e));
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const pct = log.length ? log.reduce((n, l) => n + l.score, 0) / (log.length * 3) : 0;
+
+  return (
+    <div>
+      <div className="cx-kicker">The oral defence · question {Math.min(round + 1, 2)} of 2</div>
+      <p className="cx-muted" style={{ marginTop: 2 }}>
+        The third examiner leans forward. Answer in a few sentences, as you would aloud. Questions and scores are written by Claude acting as an examiner.
+      </p>
+      {log.map((l, i) => (
+        <div key={i} className="cx-grade" style={{ marginTop: 8 }}>
+          <div><b className="cx-gold">Q{i + 1}.</b> {l.q}</div>
+          <div className="cx-muted" style={{ fontSize: 15, margin: '4px 0' }}>Your answer: {l.a}</div>
+          <div><b className="cx-gold">{l.score}/3.</b> {l.feedback}</div>
+        </div>
+      ))}
+      {round < 2 ? (
+        <>
+          <div className="cx-bubble" style={{ marginTop: 10 }}>{q ? `“${q}”` : busy ? 'The examiner considers…' : '…'}</div>
+          <textarea
+            id="cx-oral"
+            className="cx-input cx-essay"
+            rows={5}
+            value={answer}
+            onChange={(e) => setAnswer(e.target.value)}
+            placeholder="Your answer…"
+            disabled={busy || !q}
+            aria-label="Your answer to the examiner"
+          />
+          <div style={{ display: 'flex', gap: 10, marginTop: 8, flexWrap: 'wrap' }}>
+            <button className="cx-btn" onClick={() => onDone(log.length ? pct : null)} style={{ marginLeft: 'auto' }}>
+              {log.length ? 'End the oral here' : 'Skip the oral'}
+            </button>
+            <button className="cx-btn primary" onClick={submit} disabled={busy || !q || answer.trim().split(/\s+/).length < 8}>
+              {busy && q ? 'The committee confers…' : 'Answer'}
+            </button>
+          </div>
+        </>
+      ) : (
+        <button className="cx-btn primary" style={{ marginTop: 12 }} onClick={() => onDone(pct)} autoFocus>
+          Await the verdict
+        </button>
+      )}
+      {note && <div className="cx-feedback wrong" style={{ marginLeft: 0 }}>{note}</div>}
+    </div>
   );
 }

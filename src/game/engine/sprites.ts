@@ -136,8 +136,8 @@ class Rig {
 export const APPRENTICE = {
   cloak: hex('#2f6e78'),
   trim: hex('#e2b25c'),
-  scarf: hex('#c9483b'),
-  skin: hex('#e6b08a'),
+  scarf: hex('#b23a44'),
+  skin: hex('#f2c8a0'),
   hair: hex('#3b2418'),
   trousers: hex('#3b3554'),
   boots: hex('#6a4430'),
@@ -203,8 +203,6 @@ export function paintApprentice(frame: number, flutter: number, moving: boolean)
   r.set(hair, Math.round(hx + 0.4), Math.round(hy - 0.6));
   // hood rim overhang
   for (let x = Math.round(hx); x <= Math.round(hx + 3.8); x++) r.set(cloak, x, Math.round(hy - 2.6));
-  // nose
-  r.set(skin, Math.round(hx + 4.6), Math.round(hy + 0.9));
   // eye
   r.set(eye, Math.round(hx + 2.7), Math.round(hy + 0.1));
 
@@ -386,7 +384,8 @@ function propOn(r: Rig, prop: PropKind, x: number, y: number, bob: number) {
   }
 }
 
-export function paintNpc(look: Look, frame: number): PixBuf {
+/** frame: 0/1 breathing, 2 blink, 3 speaking gesture. gaze: -1 left, 0 ahead, 1 right. */
+export function paintNpc(look: Look, frame: number, gaze = 0): PixBuf {
   const r = new Rig(20, 30);
   const robe = hex(look.robe);
   const trimC = hex(look.trim);
@@ -419,11 +418,18 @@ export function paintNpc(look: Look, frame: number): PixBuf {
     if (r.has(robeP, x, top + 14 + bob)) r.set(trimP, x, top + 14 + bob);
   }
   r.line(trimP, cx, top + 9 + bob, cx, top + 13 + bob);
-  // sleeves + hands
+  // sleeves + hands (frame 3 raises the near hand, as if speaking)
+  const speak = frame === 3;
   r.line(robeP, cx - 4, top + 10 + bob, cx - 5, top + 15 + bob, 2);
-  r.line(robeP, cx + 3, top + 10 + bob, cx + 4, top + 15 + bob, 2);
   r.rect(skin, cx - 5, top + 16 + bob, 2, 1);
-  r.rect(skin, cx + 4, top + 16 + bob, 2, 1);
+  if (speak && gaze !== 0) {
+    const sx = gaze > 0 ? 1 : -1;
+    r.line(robeP, cx + 3 * sx, top + 10, cx + 6 * sx, top + 8, 2);
+    r.rect(skin, cx + (sx > 0 ? 7 : -8), top + 6, 2, 2);
+  } else {
+    r.line(robeP, cx + 3, top + 10 + bob, cx + 4, top + 15 + bob, 2);
+    r.rect(skin, cx + 4, top + 16 + bob, 2, 1);
+  }
   // neck
   r.rect(skin, cx - 1, top + 8 + bob, 2, 1);
   // head
@@ -446,8 +452,14 @@ export function paintNpc(look: Look, frame: number): PixBuf {
   hatOn(r, look.hat || 'none', look, hx, hy, hair, robe, trimC);
   // eyes (blink on frame 2)
   if (frame !== 2) {
-    r.set(eye, Math.round(hx - 2), Math.round(hy));
-    r.set(eye, Math.round(hx + 1), Math.round(hy));
+    const g = gaze > 0 ? 1 : 0;
+    const gl = gaze < 0 ? -1 : 0;
+    r.set(eye, Math.round(hx - 2) + g + gl, Math.round(hy));
+    r.set(eye, Math.round(hx + 1) + g + gl, Math.round(hy));
+  }
+  if (speak) {
+    const mouth = r.part(shade(skinC, -2));
+    r.set(mouth, Math.round(hx - 1) + (gaze > 0 ? 1 : gaze < 0 ? -1 : 0), Math.round(hy + 2));
   }
   propOn(r, look.prop || 'none', cx + 6, top + 15, bob);
   return r.render({ flat: new Set([eye.id]) });

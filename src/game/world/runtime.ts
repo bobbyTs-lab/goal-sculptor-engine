@@ -41,6 +41,7 @@ export class SceneRuntime {
   lastCam = 0;
   calm = 0;
   smokePuffs: P[] = [];
+  walkers: { x: number; v: number; ph: number }[] = [];
 
   constructor(b: BuiltScene) {
     this.b = b;
@@ -48,6 +49,12 @@ export class SceneRuntime {
     this.capCtx = this.cap.getContext('2d')!;
     for (const md of b.def.mists || []) this.mists.push({ canvas: this.mistTexture(md.h, md.color), def: md });
     for (const pd of b.def.particles) for (let i = 0; i < pd.count; i++) this.ps.push(this.spawn(pd.kind, pd.color, true));
+    const wk = b.def.walkers;
+    if (wk && b.ranges[wk.range]) {
+      const w = b.ranges[wk.range].canvas.width;
+      const p = b.ranges[wk.range].p;
+      for (let i = 0; i < wk.count; i++) this.walkers.push({ x: R.range(0, w), v: (R.chance(0.5) ? 1 : -1) * R.range(2, 5) * Math.max(0.4, p * 1.6), ph: R.range(0, 6.3) });
+    }
     this.prepSprites();
   }
 
@@ -204,6 +211,15 @@ export class SceneRuntime {
     this.t += sdt;
     const dcam = cam - this.lastCam;
     this.lastCam = cam;
+    const wk = this.b.def.walkers;
+    if (wk && this.b.ranges[wk.range]) {
+      const w = this.b.ranges[wk.range].canvas.width;
+      for (const m of this.walkers) {
+        m.x += m.v * sdt;
+        if (m.x < 2) m.x += w - 4;
+        if (m.x > w - 2) m.x -= w - 4;
+      }
+    }
     for (let i = 0; i < this.ps.length; i++) {
       const p = this.ps[i];
       p.life += sdt;
@@ -366,6 +382,7 @@ export class SceneRuntime {
         }
       }
       this.smokeFor(ctx, cam, L.p);
+      if (def.walkers?.range === i) this.drawWalkers(ctx, cam, i);
       for (const m of this.mists) {
         if (m.def.p >= L.p && (i === b.ranges.length - 1 || m.def.p < b.ranges[i + 1].p)) this.mist(ctx, m, cam);
       }
@@ -727,6 +744,30 @@ export class SceneRuntime {
     c = pb.toCanvas();
     this.sprites.set(key, c);
     return c;
+  }
+
+  private drawWalkers(ctx: CanvasRenderingContext2D, cam: number, ri: number) {
+    const L = this.b.ranges[ri];
+    const tops = this.b.tops[ri];
+    const rd = this.b.def.ranges[ri];
+    const big = L.p >= 0.35;
+    ctx.fillStyle = css(mix(hex(rd.color), [10, 8, 20], 0.45));
+    for (const m of this.walkers) {
+      const lx = Math.round(m.x);
+      const sx = lx - Math.round(cam * L.p);
+      if (sx < -4 || sx > W + 4) continue;
+      const feet = (tops[lx] ?? rd.top) + 1;
+      const step = Math.floor(this.t * 4 + m.ph) % 2;
+      if (big) {
+        ctx.fillRect(sx, feet - 6, 1, 1); // head
+        ctx.fillRect(sx - (m.v < 0 ? 1 : 0), feet - 5, 2, 3); // body
+        ctx.fillRect(sx - (step ? 1 : 0), feet - 2, 1, 2);
+        ctx.fillRect(sx + (step ? 1 : 0), feet - 2, 1, 2);
+      } else {
+        ctx.fillRect(sx, feet - 3, 1, 2);
+        ctx.fillRect(sx + (step ? 1 : 0), feet - 1, 1, 1);
+      }
+    }
   }
 
   private smokeFor(ctx: CanvasRenderingContext2D, cam: number, p: number) {

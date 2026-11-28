@@ -177,8 +177,8 @@ export function ReviewOverlay({ game, mode, age, done }: { game: Game; mode: 'ga
 
 /* ----------------------------------- Codex ---------------------------------- */
 
-export function CodexOverlay({ game, done, initialTab }: { game: Game; done: Done; initialTab?: 'codex' | 'readings' }) {
-  const [tab, setTab] = useState<'codex' | 'readings'>(initialTab || 'codex');
+export function CodexOverlay({ game, done, initialTab }: { game: Game; done: Done; initialTab?: 'codex' | 'readings' | 'curios' }) {
+  const [tab, setTab] = useState<'codex' | 'readings' | 'curios'>(initialTab || 'codex');
   const firstUnlocked = AGES.flatMap((a) => a.codex).find((c) => game.save.codex[c.id]);
   const [sel, setSel] = useState<string | null>(firstUnlocked?.id ?? null);
   const entry = AGES.flatMap((a) => a.codex.map((c) => ({ ...c, age: a }))).find((c) => c.id === sel);
@@ -196,6 +196,9 @@ export function CodexOverlay({ game, done, initialTab }: { game: Game; done: Don
           </button>
           <button className={`cx-btn small ${tab === 'readings' ? 'primary' : ''}`} onClick={() => setTab('readings')}>
             Reading list
+          </button>
+          <button className={`cx-btn small ${tab === 'curios' ? 'primary' : ''}`} onClick={() => setTab('curios')}>
+            Curiosities
           </button>
         </span>
       }
@@ -238,10 +241,44 @@ export function CodexOverlay({ game, done, initialTab }: { game: Game; done: Don
             )}
           </div>
         </div>
-      ) : (
+      ) : tab === 'readings' ? (
         <Readings />
+      ) : (
+        <Curios game={game} />
       )}
     </Panel>
+  );
+}
+
+function Curios({ game }: { game: Game }) {
+  const all = AGES.flatMap((a) => (a.curiosities || []).map((q) => ({ ...q, age: a })));
+  const found = all.filter((q) => game.save.curios[q.id]).length;
+  return (
+    <div className="cx-prose">
+      <p className="cx-muted">
+        {found} of {all.length} found. Each Age hides three curiosities between its stations: watch the ground for a glint.
+      </p>
+      {AGES.map((a) =>
+        (a.curiosities || []).length ? (
+          <div key={a.id} style={{ marginBottom: 12 }}>
+            <div className="cx-kicker" style={{ color: SCENES[a.scene].ui }}>
+              Age {roman(a.num)} · {a.title}
+            </div>
+            {(a.curiosities || []).map((q) =>
+              game.save.curios[q.id] ? (
+                <p key={q.id} style={{ margin: '6px 0 6px 10px' }}>
+                  <b className="cx-gold">{q.title}.</b> {q.text}
+                </p>
+              ) : (
+                <p key={q.id} className="cx-muted" style={{ margin: '6px 0 6px 10px' }}>
+                  — still hidden —
+                </p>
+              ),
+            )}
+          </div>
+        ) : null,
+      )}
+    </div>
   );
 }
 
@@ -386,12 +423,14 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
 
 /* ----------------------------------- Menu ----------------------------------- */
 
-export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review') => void }) {
+export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review' | 'casebook' | 'ask') => void }) {
   const inWorld = game.mode === 'world';
   const due = game.dueCount();
   const items: [string, () => void][] = [
     ['Resume', () => done(true)],
     [`Review the Archive${due ? ` (${due} due)` : ''}`, () => open('review')],
+    ['Casebook of evidence', () => open('casebook')],
+    ['Ask Minerva', () => open('ask')],
     ['Codex', () => open('codex')],
     ['Reading list', () => open('readings')],
     ["Historian's Toolkit", () => open('toolkit')],

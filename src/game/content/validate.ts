@@ -59,6 +59,19 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
     if (!age.lesson?.lines?.length) errs.push(`${A}: missing skill lesson`);
 
     const codexIds = new Set(age.codex.map((c) => c.id));
+    const evidenceIds = new Set<string>();
+    for (const st of age.stations)
+      for (const e of st.evidence || []) {
+        claim(e.id, `${A} evidence`);
+        evidenceIds.add(e.id);
+        if (!e.title || !e.text || !e.caveat || !e.origin) errs.push(`${A}/${e.id}: evidence needs title, origin, text and caveat`);
+        if (e.text.length > 260) errs.push(`${A}/${e.id}: evidence text is ${e.text.length} chars (max 260)`);
+      }
+    (age.curiosities || []).forEach((q) => {
+      claim(q.id, `${A} curiosity`);
+      if (!q.title || !q.text) errs.push(`${A}/${q.id}: curiosity needs title and text`);
+    });
+    if ((age.curiosities || []).length > 5) errs.push(`${A}: at most 5 curiosities`);
     age.codex.forEach((c) => claim(c.id, `${A} codex`));
     age.cards.forEach((c) => claim(c.id, `${A} card`));
 
@@ -86,6 +99,13 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
         });
       } else if (st.kind === 'debate') {
         if (st.scholars.length < 2) errs.push(`${W}: debate needs ≥2 scholars`);
+        (st.duel || []).forEach((r, i) => {
+          if (!r.accept.length) errs.push(`${W}: duel round ${i} accepts no evidence`);
+          r.accept.forEach((id) => {
+            if (!evidenceIds.has(id)) errs.push(`${W}: duel round ${i} accepts unknown evidence "${id}"`);
+          });
+          if (!r.claim || !r.win || !r.miss) errs.push(`${W}: duel round ${i} needs claim, win and miss`);
+        });
         if (!st.questions.length) errs.push(`${W}: debate without questions`);
         st.questions.forEach((q) => {
           claim(q.id, W);

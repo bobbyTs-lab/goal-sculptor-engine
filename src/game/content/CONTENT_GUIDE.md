@@ -96,3 +96,26 @@ tones appropriate to the region.
 ## Useful "Myth or History?" material (verify before use)
 
 "Dark Ages" (Petrarch's pejorative); medieval flat Earth (19th-c. myth; Russell 1991); Columbus vs. the size, not shape, of the Earth; Norse at L'Anse aux Meadows, wood cut 1021 CE (Kuitems et al., Nature 2021); horned Viking helmets (Doepler's 1876 Wagner costumes); pyramids built by paid/rotating labour, not slaves; Library of Alexandria's gradual decline; Aztecs believing Cortés was Quetzalcoatl (post-conquest story — Restall, Townsend); "pristine" pre-1492 Americas (Denevan 1992); Great Zimbabwe built by ancestors of the Shona (Rhodesian suppression); Ming "closing" after 1433; witch-hunts as early modern, c. 40–60,000 executions; Napoleon's height; "let them eat cake"; Nero fiddling; the 300 at Thermopylae; Rome "falling" in 476; Easter Island ecocide (**contested**).
+
+## Evidence, duels and curiosities (v2)
+
+See `ages/age01-deep-past.ts` for the reference implementation of all three.
+
+**Evidence cards** (`evidence` on every non-debate station, 1–2 each, about 8–10 per Age).
+When the station is completed, its cards go into the player's Casebook.
+- A card summarises evidence the station *already presents*: its source, its NPC's attested facts, its codex unlocks or its challenge items. **Never introduce a fact that is not already in the Age file.** Cards are re-packaging, not new research.
+- Fields: `id` (`e{n}-slug`), `title` (≤ 40 chars), `kind` (`artefact` | `text` | `data` | `testimony` | `scholarship` | `site`), `origin` ("Place · date"), `text` (≤ 220 chars: what it shows), `caveat` (≤ 160 chars: the limit of this evidence — the sourcing habit).
+- Make cards *distinct*: each should be the best answer to a different kind of claim.
+
+**Duel** (`duel` on the debate station, 4 rounds).
+Before the Gate's questions, scholars make claims, and the player presents a Casebook card that rebuts (`mode: 'rebut'`) or supports (`mode: 'support'`) each one.
+- `scholar` must be one of that debate's `scholars[].name`, or "A sceptic".
+- A `claim` is a fair one-sentence paraphrase of that scholar's position (≤ 200 chars). **No invented quotations.**
+- `accept` lists **every** card id in this Age that genuinely answers the claim, and no others. If a card arguably answers it, include it; never leave a defensible card out.
+- `win` (≤ 230 chars) explains why the evidence answers the claim. `miss` (≤ 160 chars) is a hint that does not give the answer away.
+- Mix modes: at least one `support` round. Cover different cards across rounds.
+
+**Curiosities** (`curiosities` on the Age, exactly 3).
+Hidden discoveries placed in the scene between stations; finding one is the reward for exploring.
+- `id` `q{n}-slug`, `title` (≤ 40 chars), `text` (≤ 260 chars).
+- Delightful, concrete and **well established**: widely documented in standard scholarship. Hedge anything uncertain ("probably", "c."). Choose facts not already covered by the Age, from regions the Age underserves where possible.

@@ -1,4 +1,4 @@
-export type Action = 'left' | 'right' | 'up' | 'down' | 'confirm' | 'cancel' | 'menu' | 'codex' | 'review' | 'mute';
+export type Action = 'left' | 'right' | 'up' | 'down' | 'confirm' | 'cancel' | 'menu' | 'codex' | 'review' | 'mute' | 'casebook' | 'ask';
 
 const KEYMAP: Record<string, Action> = {
   ArrowLeft: 'left',
@@ -20,6 +20,8 @@ const KEYMAP: Record<string, Action> = {
   KeyC: 'codex',
   KeyR: 'review',
   KeyM: 'mute',
+  KeyB: 'casebook',
+  KeyQ: 'ask',
 };
 
 export class Input {

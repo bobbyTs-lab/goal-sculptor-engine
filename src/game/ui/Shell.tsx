@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useKeys, shuffled } from './hooks';
+import { burst, centreOf } from './juice';
 import type { Question } from '../content/types';
 import type { Game } from '../Game';
 import { audio } from '../engine/audio';
@@ -60,7 +61,7 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
 
   const finish = solved || (exam && picks.length > 0) || (exam && checked);
 
-  const pick = (oi: number) => {
+  const pick = (oi: number, el?: Element | null) => {
     if (finish) return;
     if (q.multi) {
       const s = new Set(multiSel);
@@ -80,7 +81,11 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
     } else game.recordAnswer(q.id, ok, q.skill);
     setPicks([...picks, oi]);
     audio.sfx(ok ? 'correct' : 'wrong');
-    if (ok) setSolved(true);
+    if (ok) {
+      setSolved(true);
+      const [x, y] = centreOf(el);
+      burst(x, y);
+    }
   };
 
   const checkMulti = () => {
@@ -124,7 +129,7 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
         const showFb = (q.multi ? checked && (picked || o.correct) : picked) || showAll;
         return (
           <div key={oi}>
-            <button className={`cx-btn cx-option ${cls} ${picked ? 'picked' : ''}`} onClick={() => pick(oi)} aria-pressed={picked}>
+            <button className={`cx-btn cx-option ${cls} ${picked ? 'picked' : ''}`} onClick={(e) => pick(oi, e.currentTarget)} aria-pressed={picked}>
               <span className="cx-key">{q.multi ? (picked ? '■' : '□') : k + 1}</span>
               <span>{o.text}</span>
             </button>

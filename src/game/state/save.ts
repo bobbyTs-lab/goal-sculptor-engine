@@ -33,6 +33,12 @@ export interface SaveData {
   codex: Record<string, boolean>;
   answers: Record<string, AnswerRecord>;
   srs: Record<string, CardState>;
+  /** Evidence cards collected into the Casebook. */
+  cards: Record<string, boolean>;
+  /** Curiosities discovered. */
+  curios: Record<string, boolean>;
+  /** Written Gate arguments and their feedback. */
+  essays: Record<string, { text: string; score: number; feedback: string; at: number }>;
   insight: number;
   viva?: { passed: boolean; score: number; at: number };
   settings: Settings;
@@ -61,6 +67,9 @@ export function freshSave(): SaveData {
     codex: {},
     answers: {},
     srs: {},
+    cards: {},
+    curios: {},
+    essays: {},
     insight: 0,
     settings: { ...DEFAULT_SETTINGS },
     days: [],

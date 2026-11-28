@@ -57,6 +57,10 @@ export const age01: Age = {
         skill: 'evidence',
       },
       unlocks: ['c-origins'],
+      evidence: [
+        { id: 'e1-ochre-kit', title: 'Ochre-processing kit', kind: 'artefact', origin: 'Blombos Cave, South Africa · c. 100,000 BP', text: 'Two abalone shells used as containers, with ground ochre, crushed bone and charcoal, plus grinding stones: a planned, multi-step recipe.', caveat: 'Shows planning and pigment use, not what the pigment meant to its makers.' },
+        { id: 'e1-beads', title: 'Pierced shell beads', kind: 'artefact', origin: 'Blombos Cave, South Africa · c. 75,000 BP', text: 'Dozens of pierced Nassarius shells, worn smooth where they rubbed on a string: personal ornaments.', caveat: 'Ornaments imply shared social meanings, but their exact meaning is unknowable.' },
+      ],
     },
     {
       kind: 'source',
@@ -114,6 +118,9 @@ export const age01: Age = {
         },
       ],
       unlocks: ['c-dating'],
+      evidence: [
+        { id: 'e1-drawing', title: 'Cross-hatched drawing', kind: 'artefact', origin: 'Blombos Cave, South Africa · c. 73,000 BP', text: 'A pattern drawn with an ochre crayon on a stone flake — the oldest drawing yet found.', caveat: 'Dated by the layer it lay in (OSL), not directly; its meaning is unknown.' },
+      ],
     },
     {
       kind: 'npc',
@@ -142,6 +149,9 @@ export const age01: Age = {
         skill: 'evidence',
       },
       unlocks: ['c-other-humans'],
+      evidence: [
+        { id: 'e1-admixture', title: 'Neanderthal DNA in living people', kind: 'data', origin: 'Ancient-genome studies · from 2010', text: 'People living outside Africa today carry roughly 2% Neanderthal ancestry; many Oceanians also carry Denisovan ancestry.', caveat: 'Shows interbreeding happened, not how often, where, or on what terms.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -163,6 +173,9 @@ export const age01: Age = {
         skill: 'chronology',
       },
       unlocks: ['c-peopling'],
+      evidence: [
+        { id: 'e1-irhoud', title: 'Jebel Irhoud fossils', kind: 'site', origin: 'Jebel Irhoud, Morocco · c. 315,000 BP', text: 'The oldest fossils currently assigned to Homo sapiens, far from East Africa — pointing to an origin spread across Africa.', caveat: 'Their facial form is modern but the braincase is older in shape; classification is debated at the margins.' },
+      ],
     },
     {
       kind: 'npc',
@@ -190,6 +203,9 @@ export const age01: Age = {
         skill: 'chronology',
       },
       unlocks: ['c-ice'],
+      evidence: [
+        { id: 'e1-sahul', title: 'Seafaring to Sahul', kind: 'site', origin: 'Madjedbebe and other Australian sites · by at least 50,000 BP', text: 'Reaching Australia–New Guinea required a chain of open-sea crossings — planning, boats and cooperation.', caveat: 'The earliest date (c. 65,000 BP) is contested; c. 50,000 BP is widely accepted.' },
+      ],
     },
     {
       kind: 'source',
@@ -233,6 +249,9 @@ export const age01: Age = {
           explanation: 'Always ask how the evidence base was assembled. Who looked, where, with what tools — and what assumptions did they bring?',
           skill: 'evidence',
         },
+      ],
+      evidence: [
+        { id: 'e1-karampuang', title: 'Narrative painting in Sulawesi', kind: 'artefact', origin: 'Leang Karampuang, Indonesia · at least 51,200 BP', text: 'Human-like figures and a pig painted in red: the oldest dated figurative scene, older than any European cave art.', caveat: 'A minimum age from calcite over the paint; the painting itself could be older.' },
       ],
     },
     {
@@ -288,6 +307,40 @@ export const age01: Age = {
           ],
           explanation: 'Historiography is the history of how we know — and it is a tool for knowing better.',
           skill: 'historiography',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'Paul Mellars & Chris Stringer (eds.)',
+          claim: 'Europe\'s Ice Age caves hold the world\'s first true art. That is where the human revolution shows itself.',
+          mode: 'rebut',
+          accept: ['e1-karampuang'],
+          win: 'A narrative scene in Sulawesi is at least 51,200 years old, older than any dated European cave art. "First art in Europe" was a map of where people had looked.',
+          miss: 'You need art that is older than Europe\'s caves, and somewhere else.',
+        },
+        {
+          scholar: 'Richard G. Klein (with Blake Edgar)',
+          claim: 'Before about 50,000 years ago our ancestors left no convincing sign of symbolic thought.',
+          mode: 'rebut',
+          accept: ['e1-beads', 'e1-drawing', 'e1-ochre-kit'],
+          win: 'Blombos holds beads, a drawing and a pigment workshop tens of thousands of years older than 50,000 BP. The prediction fails on well-dated African evidence.',
+          miss: 'Find a well-dated symbolic object from long before 50,000 years ago.',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'When modern humans left Africa they simply replaced every other human population they met.',
+          mode: 'rebut',
+          accept: ['e1-admixture'],
+          win: 'Living people carry Neanderthal and Denisovan ancestry. Our species met other humans and had children with them, so "simple replacement" cannot be the whole story.',
+          miss: 'Which evidence shows that the encounters left a mark in us?',
+        },
+        {
+          scholar: 'Sally McBrearty & Alison S. Brooks',
+          claim: 'Our species is old and its story is African, spread across the continent long before any "revolution".',
+          mode: 'support',
+          accept: ['e1-irhoud'],
+          win: 'Fossils at Jebel Irhoud in Morocco, c. 315,000 years old, push Homo sapiens back far earlier, and far from a single East African cradle.',
+          miss: 'Support the claim with evidence for an early, pan-African origin.',
         },
       ],
       synthesis: [
@@ -383,6 +436,12 @@ export const age01: Age = {
     { id: 'd1-k10', q: 'What was Sahul?', a: 'The Ice Age continent joining Australia, New Guinea and Tasmania, reached only by sea crossings.' },
     { id: 'd1-k11', q: 'Why do the White Sands footprints matter?', a: 'Dated c. 23,000–21,000 BP, they suggest people were in the Americas during the Ice Age, long before "Clovis".' },
     { id: 'd1-k12', q: 'State the law of superposition.', a: 'In undisturbed deposits, lower layers are older than the layers above them.' },
+  ],
+
+  curiosities: [
+    { id: 'q1-eggshells', title: 'Ostrich-egg canteens', text: 'At Diepkloof Rock Shelter in South Africa, people around 60,000 years ago engraved ostrich eggshells with repeated geometric patterns. The shells were probably water containers: decorated, everyday kit.' },
+    { id: 'q1-lion-man', title: 'The Lion-Man', text: 'Carved from mammoth ivory about 40,000 years ago and found in the Hohlenstein-Stadel cave in Germany, a figure with a lion\'s head and a human body is one of the oldest known images of something that never existed.' },
+    { id: 'q1-toba', title: 'The eruption that did not end us', text: 'The Toba super-eruption in Sumatra, about 74,000 years ago, was once blamed for nearly wiping out humanity. Evidence from Pinnacle Point in South Africa and Jwalapuram in India suggests people carried on through it.' },
   ],
 
   readings: [

@@ -189,3 +189,53 @@ In that build, `src/game/state/cloud.ts` mirrors each signed-in player's
 save to their private `data/users/<id>/chronicle` document through the
 `db` and `user` capabilities, so progress follows them across devices.
 Everywhere else, `localStorage` remains the save.
+
+## Version 2: from interactive textbook to game
+
+An honest self-review rated version 1 as follows:
+
+| Fun | Goal adherence | Design | Graphics | Ambition |
+| --- | --- | --- | --- | --- |
+| 4 | 3 | 6 | 6 | 8 |
+
+Version 2 targets the weaknesses that review found.
+
+- **Evidence Casebook.** Every station adds evidence cards. Each card
+  gives what the evidence shows and its limits.
+  - Cards only restate evidence the Age already presents.
+  - The validator checks every reference to a card.
+- **Evidence duels at every Historian's Gate.** Real scholars' positions,
+  fairly paraphrased, are put to you as claims. You present the card that
+  rebuts or supports each one, with three marks of credibility at stake.
+  - This trains claim–evidence reasoning as play, not multiple choice.
+  - A hint costs 20 insight.
+- **Written arguments with examiner feedback** (inside the claude.ai
+  viewer, via the `sample` capability).
+  - At each Gate you write your own position.
+  - Claude, acting as a qualifying-exam examiner, scores four criteria:
+    thesis, evidence, historiography and nuance.
+  - It gives one revision to make and an example of a stronger thesis.
+- **The Viva's oral defence.** The third examiner asks two follow-up
+  questions tailored to your dissertation argument. Your typed answers are
+  scored and count for 20% of the result.
+- **Ask Minerva.** Ask free questions anywhere (Q, the menu, sources,
+  Gates) and get answers that keep established facts, consensus and live
+  debate apart. Every AI answer is labelled, with a reminder to check it
+  against the readings.
+- **Curiosities.** Three hidden discoveries per Age glint between
+  stations; they reward exploring.
+- **Stars and streaks.** Each Age awards three stars:
+  1. completing the Age;
+  2. finding all its curiosities;
+  3. a flawless duel, or a written argument scoring 8/12 or more.
+
+  First-try streaks are rewarded too.
+- **Presentation**:
+  - a letterboxed title card opens each Age;
+  - NPCs' eyes follow you, and they gesture while speaking;
+  - the Apprentice steps to a polite distance to talk;
+  - tiny distant figures walk the far hills, banks and quays;
+  - correct answers burst into confetti, and the duel uses stamps.
+
+Every feature that uses Claude degrades cleanly. Outside the viewer, or if
+the viewer declines, the game hides it and keeps its built-in assessments.

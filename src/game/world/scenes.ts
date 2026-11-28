@@ -140,6 +140,8 @@ export interface SceneDef {
   grade?: { color: string; alpha: number; mode: 'soft-light' | 'multiply' | 'screen' | 'overlay' };
   /** Interior scenes draw a wall instead of sky. */
   interior?: boolean;
+  /** Tiny distant figures walking along a range's silhouette. */
+  walkers?: { range: number; count: number };
   /** UI accent for this Age. */
   ui: string;
   music: { root: number; mode: number[]; tempo: number; voice: 'harp' | 'flute' | 'bell' | 'pluck' | 'reed' | 'piano'; pad: 'warm' | 'glass' | 'choir' | 'drone'; prog: number[]; perc?: 'hand' | 'none' | 'soft' };
@@ -203,6 +205,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'neolithic-hills',
     name: 'Hills of Anatolia, morning',
     seed: 22,
+    walkers: { range: 3, count: 5 },
     sky: ['#4a86c4', '#6aa2d4', '#8ebce0', '#b6d4e4', '#dce6dc', '#f2ead0', '#f8e2b0'],
     skyEnd: 110,
     haze: '#d8dcc8',
@@ -247,6 +250,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'nile-sunset',
     name: 'The Nile at Giza, sunset',
     seed: 33,
+    walkers: { range: 1, count: 6 },
     sky: ['#1a2050', '#2e2a68', '#5a3070', '#9a3a5a', '#d4524a', '#f0803a', '#f8b048', '#fad884'],
     skyEnd: 108,
     haze: '#e08a5a',
@@ -298,6 +302,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'misty-mountains',
     name: 'Mountains of the Warring States',
     seed: 44,
+    walkers: { range: 3, count: 3 },
     sky: ['#6a9a9a', '#8ab4aa', '#aac8b8', '#c8dac4', '#e2e6cc', '#f0ecd4'],
     skyEnd: 150,
     haze: '#dce4cc',
@@ -341,6 +346,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'mediterranean',
     name: 'The Middle Sea, golden hour',
     seed: 55,
+    walkers: { range: 1, count: 4 },
     sky: ['#3a6ab4', '#5a8ac4', '#80a8d0', '#a8c0d4', '#d4d4c4', '#f0d8a8', '#f8c882'],
     skyEnd: 100,
     haze: '#e8cca0',
@@ -383,6 +389,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'desert-night',
     name: 'Caravan road under the stars',
     seed: 66,
+    walkers: { range: 2, count: 3 },
     sky: ['#070a1e', '#0c1230', '#141c44', '#1c2a58', '#26406a', '#30587a', '#3e6a84'],
     skyEnd: 128,
     haze: '#2a4a6a',
@@ -426,6 +433,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'steppe-storm',
     name: 'The steppe before the storm',
     seed: 77,
+    walkers: { range: 2, count: 5 },
     sky: ['#1e2430', '#2a3040', '#3a3a4e', '#4e4458', '#6a5260', '#a87458', '#e8b060', '#f8dc90'],
     skyEnd: 112,
     haze: '#8a7a70',
@@ -470,6 +478,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'lake-city',
     name: 'Lake Texcoco at dawn',
     seed: 88,
+    walkers: { range: 2, count: 6 },
     sky: ['#2a2a5e', '#4a3a78', '#7a4a88', '#b06a90', '#e0908e', '#f4b49a', '#f8d4ae'],
     skyEnd: 106,
     haze: '#e4a8a0',
@@ -519,6 +528,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'harbor',
     name: 'A harbour where oceans meet',
     seed: 99,
+    walkers: { range: 1, count: 7 },
     sky: ['#1e4a6a', '#3a6a82', '#6a8a8e', '#b09a86', '#e8a874', '#f8c070', '#fad890'],
     skyEnd: 104,
     haze: '#e0a880',
@@ -618,6 +628,7 @@ export const SCENES: Record<SceneId, SceneDef> = {
     id: 'winter-ruins',
     name: 'A ruined city, winter',
     seed: 122,
+    walkers: { range: 2, count: 4 },
     sky: ['#1a2234', '#26324a', '#3a465e', '#566070', '#7a7c86', '#a89a9e', '#c8b0aa'],
     skyEnd: 120,
     haze: '#8a8890',

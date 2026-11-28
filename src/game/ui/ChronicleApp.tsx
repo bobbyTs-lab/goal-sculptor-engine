@@ -5,6 +5,8 @@ import type { Action } from '../engine/input';
 import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay } from './Learning';
 import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay } from './Library';
 import { VivaOverlay, DiplomaOverlay } from './Viva';
+import { CasebookOverlay } from './Casebook';
+import { AskOverlay } from './Ask';
 import { connectCloudSave } from '../state/cloud';
 import { isStandalone } from './env';
 import './chronicle.css';
@@ -107,12 +109,18 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <VivaOverlay game={game} done={close} onPass={() => switchTo({ kind: 'diploma' })} />;
     case 'diploma':
       return <DiplomaOverlay game={game} done={close} />;
+    case 'casebook':
+      return <CasebookOverlay game={game} done={close} />;
+    case 'ask':
+      return <AskOverlay context={req.context} done={close} />;
     case 'menu':
       return (
         <MenuOverlay
           game={game}
           done={close}
-          open={(k) => switchTo(k === 'review' ? { kind: 'review', mode: 'archive' } : ({ kind: k } as OverlayReq))}
+          open={(k) =>
+            switchTo(k === 'review' ? { kind: 'review', mode: 'archive' } : k === 'ask' ? { kind: 'ask', context: game.askContext() } : ({ kind: k } as OverlayReq))
+          }
         />
       );
   }

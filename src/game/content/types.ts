@@ -193,10 +193,49 @@ export type Challenge =
   | AnachronismChallenge
   | MythChallenge;
 
+/** A piece of evidence the player collects into the Casebook. */
+export interface EvidenceCard {
+  /** e{n}-slug */
+  id: string;
+  title: string;
+  kind: 'artefact' | 'text' | 'data' | 'testimony' | 'scholarship' | 'site';
+  /** Where/who/when, e.g. "Blombos Cave, South Africa · c. 100,000 BP". */
+  origin: string;
+  /** What it shows (≤ 220 chars). */
+  text: string;
+  /** The limits of this evidence (≤ 160 chars) — the sourcing habit. */
+  caveat: string;
+}
+
+/** One exchange in a Historian's Gate duel: a scholar claims, the player answers with evidence. */
+export interface DuelRound {
+  /** The speaker: a scholar named in the debate, or "A sceptic". */
+  scholar: string;
+  claim: string;
+  /** rebut: present evidence that undermines the claim. support: evidence that backs it. */
+  mode: 'rebut' | 'support';
+  /** Evidence ids (from this Age) that answer the claim. */
+  accept: string[];
+  /** Why the accepted evidence answers it. */
+  win: string;
+  /** A hint shown when the player presents something else. */
+  miss: string;
+}
+
+/** An optional hidden discovery in a scene. */
+export interface Curiosity {
+  /** q{n}-slug */
+  id: string;
+  title: string;
+  text: string;
+}
+
 interface StationBase {
   id: string;
   /** Codex entry ids unlocked on completion. */
   unlocks?: string[];
+  /** Evidence cards added to the Casebook on completion. */
+  evidence?: EvidenceCard[];
 }
 
 export interface NpcStation extends StationBase {
@@ -229,6 +268,8 @@ export interface DebateStation extends StationBase {
   scholars: Scholar[];
   questions: Question[];
   synthesis: string[];
+  /** The evidence duel fought before the questions. */
+  duel?: DuelRound[];
 }
 
 export type Station = NpcStation | SourceStation | ChallengeStation | DebateStation;
@@ -269,6 +310,8 @@ export interface Age {
   codex: CodexEntry[];
   cards: Card[];
   readings: Reading[];
+  /** Hidden discoveries placed between stations. */
+  curiosities?: Curiosity[];
 }
 
 /* ---------- The final examination ---------- */

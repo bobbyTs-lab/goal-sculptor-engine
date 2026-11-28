@@ -28,12 +28,14 @@ export type OverlayReq =
   | { kind: 'settings' }
   | { kind: 'viva' }
   | { kind: 'diploma' }
-  | { kind: 'about' };
+  | { kind: 'about' }
+  | { kind: 'casebook' }
+  | { kind: 'ask'; context?: string };
 
 type Mode = 'title' | 'map' | 'world';
 
 interface Dialogue {
-  lines: { who: string; role?: string; text: string; look?: Look | 'owl'; imagined?: boolean }[];
+  lines: { who: string; role?: string; text: string; look?: Look | 'owl'; imagined?: boolean; speaker?: string }[];
   i: number;
   page: number;
   chars: number;
@@ -88,10 +90,14 @@ export class Game {
   pendingInteract: number | null = null;
   owl = { x: 40, y: 128 };
   dlg: Dialogue | null = null;
+  /** Where the Apprentice steps to while in conversation. */
+  standX: number | null = null;
   sprites = new Map<string, HTMLCanvasElement>();
   toasts: { text: string; t: number; color: string }[] = [];
   iris: { t: number; dir: 1 | -1; then?: () => void } | null = null;
+  titleCard: { t: number; dur: number; age: Age; then?: () => void } | null = null;
   started = false;
+  streak = 0;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -217,6 +223,11 @@ export class Game {
     if (!prev) {
       this.save.answers[qid] = { attempts: 1, firstCorrect: correct, correct, skill };
       if (correct) this.save.insight += 10;
+      this.streak = correct ? this.streak + 1 : 0;
+      if (correct && (this.streak === 3 || this.streak === 5 || this.streak % 10 === 0)) {
+        this.save.insight += this.streak * 2;
+        this.toast(`First-try streak ×${this.streak} · +${this.streak * 2} insight`, '#a8f0b8');
+      }
     } else {
       prev.attempts++;
       prev.correct = prev.correct || correct;
@@ -244,6 +255,22 @@ export class Game {
     return countDue(this.save.srs, ALL_CARDS.map((c) => c.id), Date.now());
   }
 
+  /** Three stars per Age: completed · every curiosity found · a flawless duel or a strong written argument. */
+  ageStars(age: Age): number {
+    if (!this.save.ageDone[age.id]) return 0;
+    let n = 1;
+    const qs = age.curiosities || [];
+    if (qs.length && qs.every((q) => this.save.curios[q.id])) n++;
+    const gate = age.stations.find((s) => s.kind === 'debate');
+    if (gate && gate.kind === 'debate') {
+      const rounds = gate.duel || [];
+      const flawless = rounds.length > 0 && rounds.every((_, i) => this.save.answers[`${gate.id}-duel-${i}`]?.firstCorrect);
+      const essay = (this.save.essays[gate.id]?.score ?? 0) >= 8;
+      if (flawless || essay) n++;
+    }
+    return n;
+  }
+
   stationDone(id: string) {
     return !!this.save.stationsDone[id];
   }
@@ -258,6 +285,12 @@ export class Game {
           this.save.codex[u] = true;
           const e = age.codex.find((c) => c.id === u);
           if (e) this.toast(`Codex unlocked · ${e.title}`, '#a8d8ff');
+        }
+      }
+      for (const e of st.evidence || []) {
+        if (!this.save.cards[e.id]) {
+          this.save.cards[e.id] = true;
+          this.toast(`Evidence · ${e.title}`, '#ffd8a0');
         }
       }
       audio.sfx('discover');
@@ -291,19 +324,20 @@ export class Game {
     const go = () =>
       this.iriswipe(() => {
         this.loadAge(age);
-        if (!this.save.introSeen[age.id]) {
-          this.say(age.intro.map((l) => this.lineFor(l)), () => {
-            this.say(
-              age.lesson.lines.map((l) => ({ ...this.lineFor(l), role: `Lesson · ${age.lesson.title}` })),
-              () => {
-                this.save.introSeen[age.id] = true;
-                this.persist();
-                this.toast(`New skill · ${SKILLS[age.skill].name}`, '#ffe08a');
-                audio.sfx('unlock');
-              },
-            );
-          });
-        }
+        const first = !this.save.introSeen[age.id];
+        this.titleCard = { t: 0, dur: first ? 4.2 : 2.6, age, then: first ? () => intro() : undefined };
+      });
+    const intro = () =>
+      this.say(age.intro.map((l) => this.lineFor(l)), () => {
+        this.say(
+          age.lesson.lines.map((l) => ({ ...this.lineFor(l), role: `Lesson · ${age.lesson.title}` })),
+          () => {
+            this.save.introSeen[age.id] = true;
+            this.persist();
+            this.toast(`New skill · ${SKILLS[age.skill].name}`, '#ffe08a');
+            audio.sfx('unlock');
+          },
+        );
       });
     if (age.num > 1 && prevAgesWithCards && !this.save.gateSeen[age.id]) {
       this.afterOverlay = () => {
@@ -343,7 +377,7 @@ export class Game {
 
   private lineFor(l: Line, st?: NpcStation): Dialogue['lines'][number] {
     if (l.who === 'Minerva') return { who: 'Minerva', role: 'Owl of the Archive', text: l.text, look: 'owl' };
-    if (st) return { who: l.who || st.name, role: st.role, text: l.text, look: st.look, imagined: st.imagined };
+    if (st) return { who: l.who || st.name, role: st.role, text: l.text, look: st.look, imagined: st.imagined, speaker: st.id };
     return { who: l.who || 'Minerva', text: l.text, look: 'owl' };
   }
 
@@ -365,11 +399,47 @@ export class Game {
     return FIRST_X + i * STATION_GAP;
   }
 
+  /** Curiosities sit between stations 0–1, 2–3 and 4–5, slightly off-centre. */
+  curioX(k: number) {
+    return FIRST_X + (2 * k) * STATION_GAP + STATION_GAP / 2 + (k % 2 ? 18 : -14);
+  }
+
+  private nearestCurio(): number {
+    const qs = this.age?.curiosities || [];
+    let best = -1;
+    let bd = 13;
+    qs.forEach((q, k) => {
+      if (this.save.curios[q.id]) return;
+      const d = Math.abs(this.curioX(k) - this.px);
+      if (d < bd) {
+        bd = d;
+        best = k;
+      }
+    });
+    return best;
+  }
+
+  private findCurio(k: number) {
+    const q = this.age!.curiosities![k];
+    audio.sfx('discover');
+    this.say([{ who: 'Minerva', role: 'A curiosity, half-buried', look: 'owl', text: `${q.title}. ${q.text}` }], () => {
+      if (!this.save.curios[q.id]) {
+        this.save.curios[q.id] = true;
+        this.save.insight += 15;
+        this.toast(`Curiosity found · ${q.title}`, '#c8f0ff');
+        this.persist();
+      }
+    });
+  }
+
   private interact(i: number) {
     const age = this.age!;
     const st = age.stations[i];
     audio.sfx('confirm');
     if (st.kind === 'npc') {
+      const side = this.px <= this.stationX(i) ? -1 : 1;
+      this.standX = this.stationX(i) + side * 15;
+      this.facing = side < 0 ? 1 : -1;
       this.say(st.lines.map((l) => this.lineFor(l, st)), () => {
         if (st.question) {
           this.afterOverlay = (ok) => ok && this.completeStation(age, st);
@@ -431,6 +501,17 @@ export class Game {
       this.rt?.update(dt, this.cam, 1);
       return;
     }
+    if (this.titleCard && this.mode === 'world') {
+      this.titleCard.t += dt;
+      const skip = this.titleCard.t > 0.8 && (this.input.hit('confirm') || this.input.pointer.clicked);
+      if (this.titleCard.t >= this.titleCard.dur || skip) {
+        const then = this.titleCard.then;
+        this.titleCard = null;
+        then?.();
+      }
+      this.rt?.update(dt, this.cam, 0);
+      return;
+    }
     if (this.mode === 'title') this.updateTitle();
     else if (this.mode === 'map') this.updateMap(dt);
     else this.updateWorld(dt);
@@ -479,6 +560,8 @@ export class Game {
     if (this.input.hit('confirm')) this.tryEnter();
     if (this.input.hit('review')) this.openOverlay({ kind: 'review', mode: 'archive' });
     if (this.input.hit('codex')) this.openOverlay({ kind: 'codex' });
+    if (this.input.hit('casebook')) this.openOverlay({ kind: 'casebook' });
+    if (this.input.hit('ask')) this.openOverlay({ kind: 'ask', context: this.askContext() });
     if (this.input.hit('menu') || this.input.hit('cancel')) this.openOverlay({ kind: 'menu' });
   }
 
@@ -510,6 +593,15 @@ export class Game {
       if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) return h.id;
     }
     return null;
+  }
+
+  askContext(): string {
+    if (this.mode !== 'world' || !this.age) return 'The player is on the globe, choosing an Age.';
+    const a = this.age;
+    const i = this.nearest();
+    const st = i >= 0 ? a.stations[i] : null;
+    const here = st ? (st.kind === 'npc' ? `speaking with ${st.name} (${st.role})` : st.kind === 'source' ? `examining the source "${st.source.title}" (${st.source.creator}, ${st.source.date})` : st.kind === 'challenge' ? `at the challenge "${st.challenge.title}"` : `at the Historian's Gate: ${st.question}`) : 'walking through the scene';
+    return `Age ${a.num}: ${a.title} (${a.span}) — ${a.subtitle}. The player is ${here}.`;
   }
 
   private nearest(): number {
@@ -544,6 +636,14 @@ export class Game {
     }
     if (this.input.hit('review')) {
       this.openOverlay({ kind: 'review', mode: 'archive' });
+      return;
+    }
+    if (this.input.hit('casebook')) {
+      this.openOverlay({ kind: 'casebook' });
+      return;
+    }
+    if (this.input.hit('ask')) {
+      this.openOverlay({ kind: 'ask', context: this.askContext() });
       return;
     }
     let vx = 0;
@@ -602,13 +702,24 @@ export class Game {
     this.owl.y += (oy - this.owl.y) * Math.min(1, dt * 3);
     if (this.input.hit('confirm')) {
       const i = this.nearest();
-      if (i >= 0) this.interact(i);
+      const k = this.nearestCurio();
+      if (k >= 0 && (i < 0 || Math.abs(this.curioX(k) - this.px) < Math.abs(this.stationX(i) - this.px))) this.findCurio(k);
+      else if (i >= 0) this.interact(i);
     }
     rt.update(dt, this.cam, 0);
   }
 
   private updateDialogue(dt: number) {
     const d = this.dlg!;
+    if (this.standX !== null) {
+      const dx = this.standX - this.px;
+      if (Math.abs(dx) < 0.5) this.standX = null;
+      else {
+        const step = Math.sign(dx) * Math.min(Math.abs(dx), 60 * dt);
+        this.px += step;
+        this.walkDist += Math.abs(step);
+      }
+    }
     const page = d.pages[d.i][d.page];
     const total = cellCount(page.replace(/\n/g, ''));
     const speed = this.save.settings.textSpeed;
@@ -704,7 +815,10 @@ export class Game {
       const locked = age.num > this.save.unlocked;
       const done = !!this.save.ageDone[age.id];
       drawText(ctx, `AGE ${roman(age.num)}`, px + 8, py + 5, accent, { shadow: '#0a0814' });
-      if (done) drawText(ctx, '* COMPLETE', px + pw - 8, py + 5, '#ffe08a', { shadow: '#0a0814', align: 'right' });
+      if (done) {
+        const stars = this.ageStars(age);
+        for (let k = 0; k < 3; k++) this.star(ctx, px + pw - 30 + k * 8, py + 8, k < stars);
+      }
       let y = py + 17;
       for (const l of wrap(age.title, pw - 16)) {
         drawText(ctx, l, px + 8, y, '#fff8e8', { shadow: '#0a0814' });
@@ -778,6 +892,17 @@ export class Game {
     }
   }
 
+  private star(ctx: CanvasRenderingContext2D, x: number, y: number, on: boolean) {
+    const c = on ? '#ffe08a' : '#3a3460';
+    ctx.fillStyle = '#0a0814';
+    ctx.fillRect(x - 1, y - 3, 3, 7);
+    ctx.fillRect(x - 3, y - 1, 7, 3);
+    ctx.fillStyle = c;
+    ctx.fillRect(x, y - 2, 1, 5);
+    ctx.fillRect(x - 2, y, 5, 1);
+    ctx.fillRect(x - 1, y - 1, 3, 3);
+  }
+
   private sprite(key: string, make: () => HTMLCanvasElement) {
     let s = this.sprites.get(key);
     if (!s) {
@@ -809,8 +934,11 @@ export class Game {
       ctx.fillRect(x - 5, FEET, 10, 1);
       if (st.kind === 'npc') {
         const blink = Math.sin(this.t * 0.7 + i * 2.1) > 0.985;
-        const f = blink ? 2 : Math.floor(this.t * 1.4 + i) % 2;
-        const spr = this.sprite(`${st.id}:${f}`, () => paintNpc(st.look, f).toCanvas());
+        const dist = this.px - this.stationX(i);
+        const gaze = Math.abs(dist) < 70 ? Math.sign(dist) : 0;
+        const speaking = this.dlg?.lines[this.dlg.i]?.speaker === st.id && Math.floor(this.t * 3) % 2 === 0;
+        const f = speaking ? 3 : blink ? 2 : Math.floor(this.t * 1.4 + i) % 2;
+        const spr = this.sprite(`${st.id}:${f}:${gaze}`, () => paintNpc(st.look, f, gaze).toCanvas());
         ctx.drawImage(spr, x - 10, FEET - spr.height + 1);
       } else if (st.kind === 'source' || st.kind === 'challenge') {
         const pl = this.sprite(`plinth`, () => paintPlinth(stone).toCanvas());
@@ -850,9 +978,32 @@ export class Game {
         ctx.fillRect(sx, sy, 3, 3);
       }
     });
+    // curiosities: faint glints that brighten as you approach
+    (age.curiosities || []).forEach((q, k) => {
+      if (this.save.curios[q.id]) return;
+      const x = Math.round(this.curioX(k) - cam);
+      if (x < -10 || x > W + 10) return;
+      const d = Math.abs(this.curioX(k) - this.px);
+      const near = Math.max(0, 1 - d / 90);
+      const tw = 0.5 + 0.5 * Math.sin(this.t * 4 + k * 2);
+      const a = 0.25 + 0.75 * near * tw;
+      const y = FEET - 3;
+      ctx.globalCompositeOperation = 'lighter';
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 7 + near * 5);
+      g.addColorStop(0, `rgba(200,240,255,${(0.5 * a).toFixed(2)})`);
+      g.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = g;
+      ctx.fillRect(x - 12, y - 12, 24, 24);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = `rgba(235,250,255,${a.toFixed(2)})`;
+      const s = tw > 0.7 ? 2 : 1;
+      ctx.fillRect(x, y - s, 1, s * 2 + 1);
+      ctx.fillRect(x - s, y, s * 2 + 1, 1);
+    });
     // player
-    const moving = this.input.held('left') || this.input.held('right') || this.targetX !== null;
-    const frameIdx = moving && !this.dlg ? Math.floor(this.walkDist / 7) % 4 : 0;
+    const stepping = this.standX !== null && !!this.dlg;
+    const moving = this.input.held('left') || this.input.held('right') || this.targetX !== null || stepping;
+    const frameIdx = moving && (!this.dlg || stepping) ? Math.floor(this.walkDist / 7) % 4 : 0;
     const flutter = Math.floor(this.t * 8) % 8;
     const pl = this.sprite(`pl:${frameIdx}:${flutter}:${moving}`, () => paintApprentice(frameIdx, flutter * 0.8, moving).toCanvas());
     ctx.fillStyle = 'rgba(10,6,20,0.32)';
@@ -885,6 +1036,16 @@ export class Game {
       const shown = ellipsize(label, w - 20);
       drawText(ctx, shown, bx + 16, by + 2, '#fff4c8', { shadow: '#0a0814' });
     }
+    const kq = this.dlg || this.overlayOpen ? -1 : this.nearestCurio();
+    if (kq >= 0 && (near < 0 || Math.abs(this.curioX(kq) - this.px) < Math.abs(this.stationX(near) - this.px))) {
+      const x = this.curioX(kq) - cam;
+      const label = 'Investigate · something glints';
+      const w = measure(label) + 22;
+      const bx = Math.round(Math.max(4, Math.min(W - w - 4, x - w / 2)));
+      frame(ctx, bx, 120, w, 15, '#c8f0ff');
+      keycap(ctx, 'Z', bx + 4, 123);
+      drawText(ctx, label, bx + 16, 122, '#e8faff', { shadow: '#0a0814' });
+    }
     // HUD
     const pips = age.stations.length;
     const pw = pips * 7 + 6;
@@ -900,6 +1061,41 @@ export class Game {
     button(ctx, this.hits, 'globe', 'MAP', W - 56, 4, { w: 26, hot: this.hot === 'globe', accent });
     button(ctx, this.hits, 'menu', 'ESC', W - 28, 4, { w: 24, hot: this.hot === 'menu', accent });
     if (this.dlg) this.drawDialogue();
+    if (this.titleCard) this.drawTitleCard();
+  }
+
+  /** A cinematic title card when an Age begins. */
+  private drawTitleCard() {
+    const ctx = this.ctx;
+    const tc = this.titleCard!;
+    const a = tc.t < 0.6 ? tc.t / 0.6 : tc.t > tc.dur - 0.7 ? Math.max(0, (tc.dur - tc.t) / 0.7) : 1;
+    const ease = a * a * (3 - 2 * a);
+    const accent = SCENES[tc.age.scene].ui;
+    // letterbox bars slide in
+    const bar = Math.round(26 * ease);
+    ctx.fillStyle = '#05040e';
+    ctx.fillRect(0, 0, W, bar);
+    ctx.fillRect(0, H - bar, W, bar);
+    // a soft band behind the text
+    const g = ctx.createLinearGradient(0, 52, 0, 128);
+    g.addColorStop(0, 'rgba(5,4,14,0)');
+    g.addColorStop(0.5, `rgba(5,4,14,${(0.62 * ease).toFixed(2)})`);
+    g.addColorStop(1, 'rgba(5,4,14,0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 52, W, 76);
+    ctx.globalAlpha = ease;
+    const rise = Math.round((1 - ease) * 6);
+    drawText(ctx, `AGE ${roman(tc.age.num)}`, W / 2, 62 + rise, accent, { shadow: '#0a0814', align: 'center' });
+    const words = tc.age.title.toUpperCase();
+    const scale = measure(words) * 2 <= W - 20 ? 2 : 1;
+    if (scale === 2) drawTitle(ctx, words, W / 2, 76 + rise, 2, ['#fff8e8', '#ffe8b0', '#f0c070'], '#1a0e18', '#0a0814');
+    else drawText(ctx, words, W / 2, 80 + rise, '#fff8e8', { shadow: '#0a0814', align: 'center' });
+    ctx.fillStyle = accent;
+    const lw = Math.round(60 * ease);
+    ctx.fillRect(W / 2 - lw, 96 + rise, lw * 2, 1);
+    drawText(ctx, tc.age.span, W / 2, 100 + rise, '#d8d0f0', { shadow: '#0a0814', align: 'center' });
+    drawText(ctx, ellipsize(tc.age.subtitle, W - 30), W / 2, 112 + rise, '#a8a0c8', { shadow: '#0a0814', align: 'center' });
+    ctx.globalAlpha = 1;
   }
 
   private drawDialogue() {
