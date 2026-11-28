@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { Pause, Play, RotateCcw, Settings2, Star, Volume2, VolumeX, X } from "lucide-react";
 import { ClayGame, guessQuality } from "@/game/clay/game";
 import {
+  CADENCE_FPS,
   CADENCE_LABEL,
   formatTime,
   loadSave,
@@ -286,7 +287,10 @@ export default function ClayGamePage() {
 
       {/* HUD */}
       {(phase === "playing" || phase === "paused") && (
-        <div className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4">
+        <div
+          className="pointer-events-none absolute inset-x-0 top-0 flex items-start justify-between gap-3 p-3 sm:p-4"
+          style={{ paddingTop: "max(0.75rem, env(safe-area-inset-top))" }}
+        >
           <div className="flex flex-col gap-1.5 rounded-2xl bg-black/35 px-3 py-2 backdrop-blur-sm">
             <div className="flex items-center gap-0.5" aria-label={`${stars} of ${total} stars`}>
               {Array.from({ length: total }, (_, i) => (
@@ -297,7 +301,7 @@ export default function ClayGamePage() {
               <span>{formatTime(elapsed)}</span>
               <span className="flex items-center gap-1">
                 <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-red-500" />
-                {settings.cadence === "smooth" ? "smooth" : `${settings.cadence} · ${{ threes: 8, twos: 12, ones: 24 }[settings.cadence]} fps`}
+                {settings.cadence === "smooth" ? "smooth" : `${settings.cadence} · ${CADENCE_FPS[settings.cadence]} fps`}
               </span>
               {settings.showFps && fps !== null && <span>{fps} Hz</span>}
             </div>
@@ -323,7 +327,7 @@ export default function ClayGamePage() {
       )}
 
       {phase === "playing" && showHint && (
-        <div className="pointer-events-none absolute inset-x-0 bottom-6 flex justify-center px-4">
+        <div className={`pointer-events-none absolute inset-x-0 flex justify-center px-4 ${isTouch ? "top-24" : "bottom-6"}`}>
           <p className="rounded-full bg-black/45 px-4 py-2 text-center text-xs text-white/80 backdrop-blur-sm sm:text-sm">
             Find all 10 clay stars · {isTouch ? "Squish + Jump" : "hold C, then Space"} for a spring jump
           </p>
@@ -437,7 +441,11 @@ export default function ClayGamePage() {
                 <p className="mt-1 text-sm text-white/60">
                   {result.record ? "New best time." : best !== null ? `Best: ${formatTime(best)}` : ""}
                 </p>
-                <p className="mt-1 text-xs text-white/40">≈ {Math.round((result.time / 1000) * 12).toLocaleString()} poses at 12 per second</p>
+                {settings.cadence !== "smooth" && (
+                  <p className="mt-1 text-xs text-white/40">
+                    ≈ {Math.round((result.time / 1000) * CADENCE_FPS[settings.cadence]).toLocaleString()} poses at {CADENCE_FPS[settings.cadence]} per second
+                  </p>
+                )}
                 <div className="mt-6 flex flex-wrap justify-center gap-3">
                   <button type="button" onClick={restart} autoFocus className="flex items-center gap-1.5 rounded-full bg-[#f2b33d] px-6 py-3 text-sm font-semibold text-stone-900 hover:bg-[#f6c662]">
                     <RotateCcw className="h-4 w-4" /> Another take
