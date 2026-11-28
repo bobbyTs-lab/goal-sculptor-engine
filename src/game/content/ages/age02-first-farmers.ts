@@ -106,8 +106,8 @@ export const age02: Age = {
           id: 'd2-gobekli-q3',
           prompt: 'Genetic studies of wild einkorn place domestic einkorn\'s closest wild relatives in the Karacadağ hills, in the same region as Göbekli Tepe. What is the most careful use of this?',
           options: [
-            { text: 'It puts the site near where einkorn was domesticated: a link is possible but not proven.', correct: true, feedback: 'Yes. Proximity invites a hypothesis; it does not establish one.' },
-            { text: 'It establishes that the builders of Göbekli Tepe were the very people who first domesticated einkorn wheat.', feedback: 'Plant genetics points to a region, not to particular people or a particular site.' },
+            { text: 'It puts the site near einkorn\'s likely homeland: a link is possible but not proven.', correct: true, feedback: 'Yes. Proximity invites a hypothesis; it does not establish one.' },
+            { text: 'It establishes that the builders of Göbekli Tepe were the first people to domesticate einkorn.', feedback: 'Plant genetics points to a region, not to particular people or a particular site.' },
             { text: 'It shows that the region\'s wheat and barley were each domesticated at Göbekli Tepe itself.', feedback: 'Too precise. Emmer, barley and other crops have their own, often multiple, regions of origin.' },
             { text: 'It is largely irrelevant: the genes of living plants tell us little about the ancient past.', feedback: 'Genetics of living plants can locate likely areas of origin. Its limits are of resolution, not relevance.' },
           ],
@@ -197,7 +197,7 @@ export const age02: Age = {
         id: 'd2-bioarch-q',
         prompt: 'Many early farmers were less healthy than their foraging neighbours, yet farming spread. How can both be true?',
         options: [
-          { text: 'Farmers had more babies, so their numbers grew even when individual farmers fared worse than foragers.', correct: true, feedback: 'Yes. Health and numbers are different measures. A way of life can spread by demographic weight, not because it makes people well.' },
+          { text: 'Farmers bore more children, so their numbers grew even when individual farmers fared worse than foragers.', correct: true, feedback: 'Yes. Health and numbers are different measures. A way of life can spread by demographic weight, not because it makes people well.' },
           { text: 'Early kings and chiefs forced farmers onto the land, whatever the cost in tooth decay and infection.', feedback: 'There were no kings or states yet; they come thousands of years later. Coercion by rulers cannot explain the early spread.' },
           { text: 'The skeletons mislead: cemeteries hold more young people, so the sample is biased towards the sick.', feedback: 'No. More young people relative to adults implies more births, not a biased sample. The health trend appears in many independent studies.' },
           { text: 'Foragers knowingly accepted worse health for their descendants in return for a secure food supply.', feedback: 'No one could foresee effects across many generations. Choices were local and incremental.' },
@@ -233,7 +233,7 @@ export const age02: Age = {
           id: 'd2-catal-q1',
           prompt: 'Most houses are similar in size and no palace has been found. What is the most careful conclusion?',
           options: [
-            { text: 'Differences of wealth and power were probably small or not shown in buildings, and others may leave no trace.', correct: true, feedback: 'Yes. House size measures one kind of difference, not every kind. The claim matches the evidence.' },
+            { text: 'Differences of wealth and power were probably small or not shown in buildings, and other kinds may leave no trace.', correct: true, feedback: 'Yes. House size measures one kind of difference, not every kind. The claim matches the evidence.' },
             { text: 'Çatalhöyük was a fully equal society: no person or household held more wealth or power than any other.', feedback: 'Too strong. Some houses held more burials and decoration, and roles by age or gender need not show in floor plans.' },
             { text: 'A ruling elite lived apart, in a quarter of the town that excavators have not reached; it awaits digging.', feedback: 'There is no evidence for this. An argument from absence should not invent what is missing.' },
             { text: 'Mud-brick houses packed wall to wall record domestic routines, so they cannot tell us about wealth or power.', feedback: 'Too sceptical. Architecture is real evidence of how people organised space; it simply cannot answer every question.' },
@@ -308,7 +308,7 @@ export const age02: Age = {
           options: [
             { text: 'Most terra preta is under 2,500 years old, so for 5000 BCE the case rests on early crops and pottery.', correct: true, feedback: 'Yes. Dark earths are strong evidence against Meggers, but for later periods. Match each piece of evidence to the time it can speak for.' },
             { text: 'It stands: dark earths began with the first farmers, some 10,000 years ago, and spread steadily from then on.', feedback: 'No. Most dark earths are far later, from the last 2,500 years. Early cultivation in this Age is shown by plant microfossils instead.' },
-            { text: 'Dark earths formed after Europeans arrived, from the ash of villages burnt in the conquest, so they postdate Indigenous farming.', feedback: 'No. They formed around Indigenous settlements long before 1492. They are later than this Age, not later than Indigenous history.' },
+            { text: 'Dark earths formed after 1492, from the ash of villages burnt in the conquest, so they postdate Indigenous farming.', feedback: 'No. They formed around Indigenous settlements long before 1492. They are later than this Age, not later than Indigenous history.' },
             { text: 'Fertile dark earths, formed around old settlements, cannot be dated, so any period may be claimed for them.', feedback: 'They can be dated, for example by radiocarbon on charcoal within them, which is how we know most are later than this Age.' },
           ],
           explanation: 'Strong evidence for one period is not evidence for another. Before citing a find, check that its date matches the claim it is asked to support.',

@@ -106,7 +106,7 @@ export const age03: Age = {
           id: 'd3-hammurabi-q3',
           prompt: 'Compare laws 196 and 199. What does the difference reveal?',
           options: [
-            { text: 'Penalties followed status, since law 196 avenges a free man\'s eye and 199 pays the owner.', correct: true, feedback: 'Yes. The compensation goes to the owner. The enslaved person is treated as property whose value has been damaged.' },
+            { text: 'Penalties followed status, since law 196 avenges a free man\'s eye and 199 pays a slave\'s owner.', correct: true, feedback: 'Yes. The compensation goes to the owner. The enslaved person is treated as property whose value has been damaged.' },
             { text: 'Slaves were better protected than free men: their injuries were paid for in silver, not avenged.', feedback: 'The reverse. The slave\'s injury is compensated as a loss to the owner, at half the slave\'s value.' },
             { text: 'The laws treated everyone equally; 196 and 199 set penalties for two different kinds of injury.', feedback: 'Babylonian law openly distinguished free persons, commoners and slaves. Equality before the law was not an ancient assumption.' },
             { text: 'Law 199 was added by a modern translator, to fill a gap where the carving is damaged.', feedback: 'It is on the stele. Translations differ in wording, not in whether the law exists.' },
@@ -306,7 +306,7 @@ export const age03: Age = {
           id: 'd3-seminar-q2',
           prompt: 'Rao and colleagues found Indus sign sequences closer to languages than to their non-linguistic samples. Why did that not settle the question?',
           options: [
-            { text: 'Sproat found such measures could not tell writing from other symbols, and Rao\'s team itself claimed only support.', correct: true, feedback: 'Yes. One statistic can resemble language by accident. Sproat\'s wider comparison, and the authors\' own caution, kept the question open.' },
+            { text: 'Sproat found such measures could not tell writing from other symbol systems, and Rao\'s team claimed only support.', correct: true, feedback: 'Yes. One statistic can resemble language by accident. Sproat\'s wider comparison, and the authors\' own caution, kept the question open.' },
             { text: 'Their test compared the signs with Sanskrit but not Old Tamil, so it could not favour Dravidian over other languages.', feedback: 'No. They compared Sumerian, Old Tamil and English, among others. The objection was to the measure itself, not to a narrow sample.' },
             { text: 'It did: since Rao\'s 2009 paper in Science, all specialists accept the signs as a script for early Tamil.', feedback: 'No. The script is undeciphered. A statistical resemblance says nothing about which language, if any, the signs wrote.' },
             { text: 'The study found the signs closest to DNA and Fortran code, not to Sumerian, which made a linguistic reading harder.', feedback: 'The reverse: they found the signs closer to languages than to DNA or Fortran. The dispute was over whether that result means anything.' },
@@ -412,7 +412,7 @@ export const age03: Age = {
           prompt: 'What weakened Wittfogel\'s hydraulic theory for Mesopotamia?',
           options: [
             { text: 'Regional surveys showing that big canals were dug after cities and states had already formed.', correct: true, feedback: 'Yes. If the effect (states) comes before the supposed cause (great irrigation works), that cause cannot explain the origin.' },
-            { text: 'Proof that Mesopotamian farmers relied on rainfall and dug no irrigation canals before the first cities.', feedback: 'Irrigation was essential there. The issue was its scale and timing, not its existence.' },
+            { text: 'Proof that Mesopotamian farmers relied on rainfall and built no irrigation canals of any kind.', feedback: 'Irrigation was essential there. The issue was its scale and timing, not its existence.' },
             { text: 'The exposure of Wittfogel\'s Cold War anti-communism, which showed his theory to be mere propaganda.', feedback: 'A scholar\'s politics can explain why a theory appealed, but it does not refute it. Evidence does that.' },
             { text: 'The discovery that irrigation began first in Egypt, and spread later to the Tigris and Euphrates.', feedback: 'Where irrigation began is a separate question. The test is whether large works came before states.' },
           ],

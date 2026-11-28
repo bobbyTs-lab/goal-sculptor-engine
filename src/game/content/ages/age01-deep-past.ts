@@ -51,7 +51,7 @@ export const age01: Age = {
           { text: 'Symbolic behaviour had emerged in Africa long before 50,000 years ago, well ahead of Europe\'s caves.', correct: true, feedback: 'Yes. Beads, engraved ochre and pigment kits push symbolic behaviour tens of thousands of years earlier than the European "Upper Palaeolithic".' },
           { text: 'The repeated cross-hatching on the ochre was an early script for writing down speech.', feedback: 'No. Repeated patterns are not writing. Writing encodes spoken language, and nothing here shows that. Writing appears only about 5,200 years ago.' },
           { text: 'Modern human behaviour began suddenly in Europe about 40,000 years ago, in the Upper Palaeolithic.', feedback: 'That was the older "Human Revolution" model. Blombos is one of the sites that undermined it.' },
-          { text: 'The beads and patterns, made long before 50,000 years ago, marked rank among the leaders who wore them.', feedback: 'No. Beads and patterns suggest shared symbols, not what they meant. Rank is one guess among many; the meanings are lost.' },
+          { text: 'The beads and engraved patterns, made long before 50,000 years ago, were badges of rank for leaders.', feedback: 'No. Beads and patterns suggest shared symbols, not what they meant. Rank is one guess among many; the meanings are lost.' },
         ],
         explanation: 'Match the strength of a claim to the strength of the evidence. Blombos supports early symbolic behaviour, not particular meanings.',
         skill: 'evidence',
@@ -96,7 +96,7 @@ export const age01: Age = {
           id: 'd1-drawing-q2',
           prompt: 'The date comes from OSL dating of the layer. What does OSL actually measure?',
           options: [
-            { text: 'How long ago the grains were last exposed to sunlight — that is, when they were buried.', correct: true, feedback: 'Exactly. The date belongs to the layer; the flake is dated by its association with that layer.' },
+            { text: 'How long ago the layer\'s grains were last exposed to sunlight — that is, when they were buried.', correct: true, feedback: 'Exactly. The date belongs to the layer; the flake is dated by its association with that layer.' },
             { text: 'The age of the silcrete itself; radioactive decay has run in the rock ever since it formed.', feedback: 'The rock formed millions of years ago. We want the human moment, so we date when the surrounding sediment was buried.' },
             { text: 'The moment the drawing was made, read directly, by luminescence, from the ochre on the flake.', feedback: 'No method dates these ochre lines directly. OSL dates the burial of the layer, and the flake is dated by lying in it.' },
             { text: 'How much carbon-14 is left in the ochre, compared with a fresh sample of pigment.', feedback: 'Ochre is a mineral pigment with no organic carbon, and 73,000 years is beyond radiocarbon\'s ~50,000-year range anyway.' },
@@ -194,7 +194,7 @@ export const age01: Age = {
         id: 'd1-voyager-q',
         prompt: 'Specialists disagree whether people reached Sahul ~65,000 or ~50,000 years ago. What should a historian do?',
         options: [
-          { text: 'Report the two dates and what each rests on, and argue so that either could be right.', correct: true, feedback: 'Yes. Honest uncertainty is a strength. Build conclusions that survive either answer.' },
+          { text: 'Report the two dates and what each rests on, and make arguments that hold whichever is right.', correct: true, feedback: 'Yes. Honest uncertainty is a strength. Build conclusions that survive either answer.' },
           { text: 'Adopt the older date: the excavators at Madjedbebe dug the site, and know its layers best.', feedback: 'Excavators know a site best, but their dating is an argument others dispute. Weigh what each date rests on, not who proposed it.' },
           { text: 'Adopt the younger date throughout, on the rule that the more cautious figure is the safer one.', feedback: 'Reflexive caution is also a bias. Examine the arguments behind each date.' },
           { text: 'Leave Sahul out of the narrative — specialists disagree, so wait until they reach agreement.', feedback: 'Historians must work with live debates; they cannot wait for perfect consensus.' },
@@ -242,7 +242,7 @@ export const age01: Age = {
           prompt: 'For a century, Ice Age Europe was called the "birthplace of art." What best explains why?',
           options: [
             { text: 'Archaeology began in Europe and people looked there first, so the gap elsewhere reflected research effort.', correct: true, feedback: 'Yes. The map of discoveries was a map of excavations and dating programmes, not of the past itself.' },
-            { text: 'Ice Age Europe really did produce the first figurative art; Sulawesi, dated from 2014, has merely matched it.', feedback: 'No. Sulawesi\'s scene is at least 51,200 years old, older than any figurative art yet dated in Europe.' },
+            { text: 'Ice Age Europe really did produce the first figurative art; Sulawesi, dated since 2014, has merely matched it.', feedback: 'No. Sulawesi\'s scene is at least 51,200 years old, older than any figurative art yet dated in Europe.' },
             { text: 'Outside Europe, a wetter climate destroyed most Ice Age paintings before archaeologists could find them.', feedback: 'Many survive, in Sulawesi and elsewhere. They simply had not been dated until uranium-series work began in 2014.' },
             { text: 'Sulawesi\'s cave paintings were unknown to archaeologists until a Nature paper announced them in 2024.', feedback: 'They were known from the 1950s but assumed young. What was new, from 2014, was the uranium-series dating.' },
           ],
@@ -338,7 +338,7 @@ export const age01: Age = {
           prompt: 'What exactly do the single-grain OSL dates at Madjedbebe measure, and why does that matter to the critics?',
           options: [
             { text: 'When the sand grains last saw daylight, which dates the tools only if they have stayed put since their burial.', correct: true, feedback: 'Yes. OSL dates the burial of the sediment. The whole dispute is whether the artefacts are as old as the sand around them, or have moved down into it.' },
-            { text: 'When the tools themselves were knapped, from quartz grains in the stone, so burial in loose sand cannot alter it.', feedback: 'No. Knapping does not reset a luminescence clock. The method dates when grains of sand were last in sunlight, which is why tool movement matters.' },
+            { text: 'When the tools themselves were knapped, from quartz grains in the stone, so burial in loose sand cannot alter the date.', feedback: 'No. Knapping does not reset a luminescence clock. The method dates when grains of sand were last in sunlight, which is why tool movement matters.' },
             { text: 'When charcoal in the oldest hearths was burnt, by radiocarbon, which always dates human fires directly.', feedback: 'Radiocarbon reaches back only about 50,000 years, so it cannot give a date of 65,000. That is why luminescence was used.' },
             { text: 'When the ochre and grindstones were last heated, by thermoluminescence, which gives a minimum age, so people arrived earlier.', feedback: 'The 2017 dates come from optically stimulated luminescence on sand grains, not from heated ochre or grindstones, and they are not minimum ages.' },
           ],

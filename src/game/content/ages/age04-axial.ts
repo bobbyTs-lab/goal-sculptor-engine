@@ -94,7 +94,7 @@ export const age04: Age = {
           id: 'd4-analects-q2',
           prompt: 'Saying 12.11 — "when the prince is prince … the son is son" — is often called conservative. What does context add?',
           options: [
-            { text: 'With ministerial families gaining on the ruler, telling a prince to be prince also bound the powerful.', correct: true, feedback: 'Yes. The saying binds ruler as well as ruled. Context restores an edge that a modern label can blunt.' },
+            { text: 'With ministerial families gaining ground on the ruler, telling a prince to be prince also bound the powerful.', correct: true, feedback: 'Yes. The saying binds ruler as well as ruled. Context restores an edge that a modern label can blunt.' },
             { text: 'Spoken to a weak duke, it shows that Kongzi wanted ruler and minister to share power on equal terms at court.', feedback: 'No — it assumes hierarchy. The point is that each role carries duties, not that the roles are equal.' },
             { text: 'It states a timeless truth about social order, so its original setting adds little to its meaning.', feedback: 'Claims of timelessness are themselves historical. The saying answered a particular duke in a particular situation.' },
             { text: 'It shows that Chinese political culture was authoritarian from the start, from Kongzi to the present.', feedback: 'One saying cannot carry a civilisation, and Chinese thinkers argued fiercely about hierarchy and resistance.' },
@@ -232,7 +232,7 @@ export const age04: Age = {
           id: 'd4-pericles-q1',
           prompt: 'Pericles says power lies with "the many". Who were "the many" in 431 BCE?',
           options: [
-            { text: 'Adult men of two Athenian parents, while women, foreigners and slaves had no vote.', correct: true, feedback: 'Yes. Athenian democracy was radical for its time and exclusive by ours. Context makes both statements true.' },
+            { text: 'Adult men of two Athenian parents, whatever their wealth, but not women, foreigners or slaves.', correct: true, feedback: 'Yes. Athenian democracy was radical for its time and exclusive by ours. Context makes both statements true.' },
             { text: 'Adult citizens and resident foreigners — men and women — living in Athens, but not the enslaved.', feedback: 'Women and metics (resident foreigners) had no vote, nor did the enslaved. Only adult male citizens with two Athenian parents voted.' },
             { text: 'The wealthy landowning families, who could afford to leave their estates and sit in the Assembly.', feedback: 'Poorer citizens voted, sat on juries and, from Pericles\' time, were paid for jury service. That is what critics of democracy disliked.' },
             { text: 'Every free man in the Athenian empire, since allied cities sent their own voters to the Assembly.', feedback: 'Athens ruled allied cities whose people had no say in Athenian decisions — a point its critics made at the time.' },
