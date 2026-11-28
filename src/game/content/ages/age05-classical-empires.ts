@@ -272,6 +272,59 @@ export const age05: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd5-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining a universal history',
+        prompt: 'An old universal history testifies about the classical empires. Press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'An old universal history (imagined composite of 18th- and 19th-century views)',
+        witnessLook: { skin: '#f0d4b4', robe: '#3a2228', trim: '#d0b060', hair: '#b0b0b0', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'Tacitus preserves the very words that the Caledonian leader Calgacus spoke before his battle with Rome.',
+            contradicts: ['e5-calgacus'],
+            press: 'A claim about a speech. Is there any other witness that Calgacus said these words, or even that he lived?',
+            reveal: 'Calgacus appears in no other source. Tacitus, a Roman senator, composed the speech for an enemy, as ancient historians routinely did: it shows a Roman\'s view of empire, not a Caledonian\'s words.',
+          },
+          {
+            text: 'In 212 CE Caracalla made almost all the free inhabitants of the empire Roman citizens.',
+            press: 'This holds, and it is corroborated: a hostile senator, Cassius Dio, and a papyrus that probably copies the edict agree on what was done. Where they part is why.',
+          },
+          {
+            text: 'He did it purely to raise taxes, and no surviving source gives any other motive.',
+            contradicts: ['e5-giessen'],
+            press: 'Two claims: a motive, and a silence. Is the silence real? Look for another witness to the edict.',
+            reveal: 'A damaged papyrus, probably a copy of the edict, presents the grant as thanks to the gods. That is the emperor\'s claimed motive, not proof of his real one, but the silence is broken, and motives can combine.',
+          },
+          {
+            text: 'Ashoka proclaimed his remorse for Kalinga across his whole empire, even to the conquered Kalingas.',
+            contradicts: ['e5-edict13'],
+            press: 'Corroborate the text against its own copies. Was the same message carved everywhere?',
+            reveal: 'At the two sites inside Kalinga itself, Edict XIII was left out and two Separate Edicts were carved instead. Remorse was proclaimed elsewhere; the conquered were addressed differently.',
+          },
+          {
+            text: 'Chinese records prove that in 166 CE the emperor Marcus Aurelius sent ambassadors to China.',
+            contradicts: ['e5-envoys'],
+            press: 'One tradition records it. Would we expect Roman writers to mention an embassy to so distant a power? And where do the gifts point?',
+            reveal: 'Only the Hou Hanshu, compiled in the 5th century, records the visit. No Roman source mentions it, and ivory, rhinoceros horn and tortoiseshell could be bought in southern seas. Many suspect merchants posing as envoys.',
+          },
+          {
+            text: 'The western empire\'s end was violent: an emperor died in battle at Adrianople, and the Vandals took Carthage.',
+            press: 'This holds: Valens and much of his army were killed by the Goths in 378, and the loss of Carthage in 439 cut the west off from African taxes and grain. An old history can be right about events and still wrong about their meaning.',
+          },
+          {
+            text: 'When Rome fell in 476, the light of civilisation went out across the world.',
+            contradicts: ['e5-east', 'e5-maya'],
+            press: '"Across the world" is a large claim. Which worlds, Roman and otherwise, carried on after 476?',
+            reveal: 'The eastern Roman empire endured until 1453, and Classic Maya kingdoms such as Tikal and Copán kept raising dated monuments until about 900. 476 marks a western change, not a global one.',
+          },
+        ],
+        explanation: 'An old history is one witness among many. Test each claim against others — copies, rival records, silences, archaeology — and where independent witnesses agree, let even an old account stand.',
+        skill: 'corroboration',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd5-gate',
       title: 'Did Rome Fall?',

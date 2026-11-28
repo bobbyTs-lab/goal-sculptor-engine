@@ -22,11 +22,22 @@ export default function ChronicleApp() {
   const [touch] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches);
   const [portrait, setPortrait] = useState(false);
   const [spoken, setSpoken] = useState('');
+  const [sceneUrl, setSceneUrl] = useState('');
 
   useEffect(() => {
     const g = new Game(canvasRef.current!);
     gameRef.current = g;
-    g.onOverlay = (r) => setOverlay(r);
+    g.onOverlay = (r) => {
+      // Carry the live scene into the overlay's header banner.
+      if (r) {
+        try {
+          setSceneUrl(g.canvas.toDataURL());
+        } catch {
+          setSceneUrl('');
+        }
+      }
+      setOverlay(r);
+    };
     g.onChange = () => force();
     g.onSpeak = (t) => setSpoken(t);
     g.start();
@@ -66,7 +77,10 @@ export default function ChronicleApp() {
   });
 
   return (
-    <div className={`cx-root ${settings?.readableFont ? 'cx-readable' : ''} ${settings?.reduceMotion ? 'cx-calm' : ''}`}>
+    <div
+      className={`cx-root ${settings?.readableFont ? 'cx-readable' : ''} ${settings?.reduceMotion ? 'cx-calm' : ''}`}
+      style={sceneUrl ? ({ ['--scene' as string]: `url(${sceneUrl})` } as React.CSSProperties) : undefined}
+    >
       <div className="cx-sr" aria-live="polite">
         {spoken}
       </div>

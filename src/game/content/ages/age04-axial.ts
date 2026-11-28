@@ -272,6 +272,59 @@ export const age04: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd4-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining a popular history',
+        prompt: 'A popular world history testifies about the age of the sages. Press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'A popular world history (imagined composite of 20th-century views)',
+        witnessLook: { skin: '#d8b090', robe: '#2a3448', trim: '#c8b070', hair: '#3a2a20', hat: 'none', prop: 'book' },
+        statements: [
+          {
+            text: 'We can be sure that the Buddha and Kongzi were contemporaries, and that Zarathustra lived in the same age.',
+            contradicts: ['e4-buddha-dates', 'e4-zarathustra'],
+            press: 'A synchronism is only as firm as its dates. How securely is each teacher dated, and by what kind of evidence?',
+            reveal: 'Tradition put the Buddha\'s death in 483 or 486 BCE, but many specialists now prefer about 400 BCE; estimates for Zarathustra run from about 1500 to 500 BCE. "We can be sure" outruns the evidence.',
+          },
+          {
+            text: 'Kongzi grounded order in hierarchy: prince and minister, father and son, each keeping to his role.',
+            press: 'This holds: "when the prince is prince … the son is son". But ask whom the saying binds. Spoken to a duke whose court was overshadowed by ministers, it was a demand on the ruler too.',
+          },
+          {
+            text: 'He was a defender of whoever held power, and passed no judgement on the rulers of his day.',
+            contradicts: ['e4-zhou-ideal', 'e4-analects'],
+            press: 'A label from our politics. Read him in his own context: what did he say about how the rulers of his day governed?',
+            reveal: 'Kongzi held up the early Zhou founders as a model by which to judge the rulers of his fractured day, and ranked virtue and ritual above laws and punishments just as states such as Zheng cast penal laws in bronze.',
+          },
+          {
+            text: 'The Buddha\'s India was a timeless land of forest hermits, untouched by cities, kings or money.',
+            contradicts: ['e4-renouncers', 'e4-coins'],
+            press: '"Timeless" is a warning word. What was changing in the Ganges valley when the renouncers set out?',
+            reveal: 'Renouncers left their households as new walled cities and kingdoms grew and Magadha rose to power, and South Asia had punch-marked silver coins, dated variously from the 6th to the 4th century BCE.',
+          },
+          {
+            text: 'Cyrus of Persia took Babylon in 539 BCE, and his cylinder says that he returned displaced gods and peoples to their homes.',
+            press: 'This holds: Babylonian chronicles record the conquest, and the cylinder does say this. But what a text says is not yet what it means. Ask what kind of text it is.',
+          },
+          {
+            text: 'The Cyrus Cylinder is the world\'s first charter of human rights.',
+            contradicts: ['e4-cyrus'],
+            press: 'A modern label on an ancient object. Read it within its own genre first: who made it, in what style, and to say what?',
+            reveal: 'Written in Akkadian in Babylonian royal style, it says Marduk chose Cyrus to replace the impious Nabonidus: a conqueror\'s propaganda in an old genre. "Human rights" is a modern label, made famous in 1971.',
+          },
+          {
+            text: 'Athens gave power to all who lived there: its democracy was the same as ours.',
+            contradicts: ['e4-citizens', 'e4-pericles'],
+            press: 'Fill the word with its period meaning. Who exactly could vote in Pericles\' Athens?',
+            reveal: 'Only adult male citizens voted, perhaps 30,000–60,000 men; women, resident foreigners and tens of thousands of enslaved people had no vote. Pericles himself tells war widows to be least talked of among men.',
+          },
+        ],
+        explanation: 'Popular histories read the past through their own present: human rights, democracy, timeless sages. Put each claim back into its own world and its own dates, and say plainly where it survives.',
+        skill: 'contextualization',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd4-gate',
       title: 'Was There an Axial Age?',

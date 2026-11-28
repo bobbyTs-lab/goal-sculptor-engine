@@ -273,6 +273,59 @@ export const age02: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd2-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining an old prehistory',
+        prompt: 'An old popular prehistory testifies about the coming of farming. Press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'An old popular prehistory (imagined composite of early 20th-century views)',
+        witnessLook: { skin: '#e6c09a', robe: '#3a4a3a', trim: '#c0a060', hair: '#6a5a4a', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'South-west Asia was one of the first homes of farming: wheat, barley, sheep and goats were domesticated there.',
+            press: 'This holds: wheat, barley, lentils, peas and flax, then sheep, goats, cattle and pigs, were domesticated there. Watch for the step from "one of the first" to "the only".',
+          },
+          {
+            text: 'From there farming spread to every other land; no other people invented it for themselves.',
+            contradicts: ['e2-kuk', 'e2-rice', 'e2-milk'],
+            press: 'A single-origin story. Are there places where people domesticated their own local plants, and how would we detect them?',
+            reveal: 'The New Guinea highlands and the lower Yangzi were independent centres of farming, and in Africa crops such as sorghum and pearl millet were domesticated too. Farming began many times, in many places.',
+          },
+          {
+            text: 'Once people sowed wild cereals, domesticated forms followed within a few generations.',
+            contradicts: ['e2-rachis', 'e2-rice'],
+            press: 'A claim about tempo. Which evidence measures how fast the plants themselves changed?',
+            reveal: 'In south-west Asia non-shattering wheat and barley took a thousand years or more to dominate cultivated fields, and in the lower Yangzi the share of domestic rice rose slowly over centuries.',
+          },
+          {
+            text: 'Hunter-gatherers were always on the move: only farmers could settle in one place or raise monuments.',
+            contradicts: ['e2-pillars', 'e2-cisterns'],
+            press: 'A rule about what foragers could not do. Is there a site where monuments or settled life came before domestic crops?',
+            reveal: 'At Göbekli Tepe, carved pillars up to 5.5 m tall were raised by people whose food remains are wild gazelle, aurochs, boar and mostly wild cereals; cisterns, house-like buildings and grinding tools suggest they lived there.',
+          },
+          {
+            text: 'Farming made people healthier and better fed than the foragers before them.',
+            contradicts: ['e2-skeletons', 'e2-catal-bones'],
+            press: 'A claim about wellbeing. Bodies are archives: what do the skeletons of early farmers show?',
+            reveal: 'Skeletal studies from many regions found farming often brought more tooth decay, enamel defects from childhood stress, infection and anaemia, and Çatalhöyük\'s skeletons show decay and infection too. Widespread, though not universal.',
+          },
+          {
+            text: 'Farming populations grew: early farmers had more children, and in time there were far more people.',
+            press: 'This holds: early farmers\' cemeteries hold more young people relative to adults, implying more births. Note "implying": births are inferred from bones, not counted. And more people does not mean healthier people.',
+          },
+          {
+            text: 'Wherever people farmed, rulers soon rose above them, and farming towns were built around a chief\'s palace.',
+            contradicts: ['e2-catal-houses'],
+            press: '"Wherever" invites a test case. Is there a large farming town with little sign of rank?',
+            reveal: 'Çatalhöyük housed perhaps 3,500–8,000 farmers and herders, yet most houses were of similar size and no building stands out as a palace. One town is one case, but one case is enough to break "wherever".',
+          },
+        ],
+        explanation: 'An old prehistory records the evidence its authors had. Test each claim against a trace that can bear its weight: one well-studied site can break an "only" or a "wherever", while a claim the bones support still stands.',
+        skill: 'evidence',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd2-gate',
       title: 'A Revolution in Slow Motion?',
