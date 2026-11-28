@@ -42,7 +42,7 @@ export const age06: Age = {
         { text: 'Many of us are Christians who think in Syriac. A book often travels from Greek into Syriac, and only then into Arabic.' },
         { who: 'Minerva', text: 'This echo is a composite, but the method is documented. Ḥunayn ibn Isḥāq (809–873), a Christian of the Church of the East, describes in his own letter how he collated manuscripts of Galen.' },
         { who: 'Minerva', text: 'The neat contrast between "word by word" and "sense for sense" comes from a much later writer, al-Ṣafadī, in the fourteenth century. It is a judgement about translators, not a neutral description.' },
-        { who: 'Minerva', text: 'And the famous "House of Wisdom"? Dimitri Gutas (1998) showed that no surviving report of a Greek-to-Arabic translation mentions it. It was most likely a palace library, not a translation academy.' },
+        { who: 'Minerva', text: 'And the famous "House of Wisdom"? Dimitri Gutas (1998) argued that no surviving report of a Greek-to-Arabic translation mentions it. It was most likely a palace library, not a translation academy.' },
       ],
       question: {
         id: 'd6-translator-q',
@@ -64,7 +64,7 @@ export const age06: Age = {
       source: {
         title: 'Risāla: the Rūs on the Volga',
         creator: 'Aḥmad ibn Faḍlān',
-        date: '922 CE (embassy of 921–22)',
+        date: 'Written after 922 CE (embassy of 921–22)',
         origin: 'Lands of the Volga Bulghars; written for the ʿAbbāsid court in Baghdad',
         kind: 'Report (risāla) by a member of a caliphal embassy',
         translation: 'Close paraphrase based on James E. Montgomery, "Ibn Faḍlān and the Rūsiyyah", Journal of Arabic and Islamic Studies 3 (2000), and Paul Lunde & Caroline Stone, Ibn Fadlan and the Land of Darkness (Penguin, 2012)',
@@ -72,7 +72,7 @@ export const age06: Age = {
         excerpt:
           'I saw the Rūs when they came on their trading voyages and camped by the river Itil. I have never seen bodies more perfect than theirs: they are like palm trees, fair and ruddy. Each man carries an axe, a sword and a knife and is never without them. … They are the filthiest of God\'s creatures. They do not clean themselves after relieving themselves, nor wash after intercourse, nor wash their hands after eating. … Each morning a slave girl brings a large basin of water to her master. He washes his face and hair in it, blows his nose and spits into it, and she carries it to the next man, until all have used it.',
         provenance:
-          'The fullest text survives in a single manuscript found in 1923 in the shrine library at Mashhad, Iran, by the scholar Ahmed Zeki Validi Togan. Before that it was known only from extracts quoted by the geographer Yāqūt (d. 1229).',
+          'The fullest text survives in a single manuscript found in 1923 in the shrine library at Mashhad, Iran, by the scholar Ahmed Zeki Validi Togan. Before that it was known mainly from extracts quoted by the geographer Yāqūt (d. 1229).',
         context:
           'In 921 the caliph al-Muqtadir sent an embassy to the king of the Volga Bulghars, who had asked for religious instruction and help to build a fort. Ibn Faḍlān was its religious expert. The Rūs he met were long-distance traders in furs and enslaved people, most likely of Scandinavian origin. He also describes a chieftain\'s funeral at which an enslaved young woman was subjected to sexual violence and killed — one of the most harrowing passages in any medieval source.',
       },
@@ -159,7 +159,7 @@ export const age06: Age = {
           { text: 'and give to Sylvester and his successors our palace of the Lateran, ' },
           { text: 'the city of Rome and all the provinces of Italy and the western regions. ' },
           { text: 'For it is not right that an earthly emperor should rule where the heavenly Emperor has placed the head of the Christian religion; ' },
-          { text: 'therefore we move our empire to the East, to a city to be built in our name in the province of Byzantium.' },
+          { text: 'therefore we move our empire to the East, to a city to be built in our name at Byzantium.' },
         ],
         explanation: 'Words have birth dates. Valla showed that a text\'s vocabulary and internal contradictions can date it better than its own claims. The Donation was probably forged between c. 750 and c. 850.',
         skill: 'close-reading',
@@ -202,7 +202,7 @@ export const age06: Age = {
         title: 'The Book of Routes and Realms: Ghana',
         creator: 'Abū ʿUbayd al-Bakrī',
         date: '1068 CE (460 AH)',
-        origin: 'Córdoba, al-Andalus — describing the kingdom of Ghana in the western Sahel',
+        origin: 'Al-Andalus — describing the kingdom of Ghana in the western Sahel',
         kind: 'Geographical compendium (Kitāb al-masālik wa-l-mamālik)',
         translation: 'Close paraphrase based on J. F. P. Hopkins\'s translation in N. Levtzion & J. F. P. Hopkins (eds.), Corpus of Early Arabic Sources for West African History (Cambridge, 1981)',
         isParaphrase: true,
@@ -328,8 +328,8 @@ export const age06: Age = {
       body: [
         'Muḥammad\'s preaching in Mecca and Medina in the early seventh century gave rise to a new community of believers. After his death in 632, Arab armies took Byzantine Syria and Egypt and the whole Sasanian empire within a generation; within a century, caliphs ruled from Iberia to Central Asia.',
         'The Umayyad caliphs (661–750) ruled from Damascus. In 750 the ʿAbbāsids overthrew them with support from Khurasan in the east, and in 762 al-Manṣūr founded Baghdad, a round city on the Tigris near the old Sasanian capital Ctesiphon. A surviving Umayyad prince founded a separate emirate at Córdoba in 756.',
-        'Conversion was gradual. For generations most subjects of the caliphs were Christians, Jews or Zoroastrians, who paid a poll tax (jizya) and kept their own communities. Richard Bulliet (1979), working from naming patterns, argued that Muslims became a majority in Iran only around the ninth or tenth century.',
-        'Political unity did not last. Rival caliphs ruled from Córdoba (from 929) and from Cairo (the Fāṭimids, founded there in 969), and in 1055 the Seljuk Turks took power in Baghdad, leaving the ʿAbbāsid caliph a figurehead.',
+        'Conversion was gradual. For generations most subjects of the caliphs were Christians, Jews or Zoroastrians, who paid a poll tax (jizya) and kept their own communities. Richard Bulliet (1979), working from naming patterns, argued that Muslims became a majority in Iran only in the ninth century, with conversion continuing into the tenth.',
+        'Political unity did not last. Rival caliphs ruled from Córdoba (from 929) and, from 969, from Cairo (the Fāṭimids, caliphs since 909). In Baghdad Buyid emirs (from 945) and then the Seljuk Turks (from 1055) held real power, leaving the ʿAbbāsid caliph largely a figurehead.',
       ],
     },
     {
@@ -339,7 +339,7 @@ export const age06: Age = {
         'Between the eighth and tenth centuries, scholars in ʿAbbāsid Baghdad translated a large part of the Greek scientific and philosophical writing then available — Aristotle, Galen, Ptolemy, Euclid — together with Persian and Sanskrit works, often by way of Syriac.',
         'Dimitri Gutas\'s Greek Thought, Arabic Culture (1998) argued that the movement was driven by the needs and ideology of the ʿAbbāsid elite — medicine, astrology, administration and a claim to Persian imperial heritage — not by one institution. The "House of Wisdom" was most likely a palace library.',
         'Translators such as Ḥunayn ibn Isḥāq (809–873) compared manuscripts and revised earlier versions; his letter listing the works of Galen translated into Syriac and Arabic is a landmark of medieval scholarship. This was not mere "preservation" for Europe: the translations fed new Arabic science and philosophy.',
-        'Paper, invented in China, was being made in Central Asia by the early eighth century. The story that Chinese prisoners taken at the battle of Talas (751) taught papermaking to the Arabs is a later legend; Jonathan Bloom (2001) showed paper was already used around Samarkand. By the ninth century it was common in Baghdad.',
+        'Paper, invented in China, was known, and probably made, in Central Asia by the early eighth century. The story that Chinese prisoners taken at the battle of Talas (751) taught papermaking to the Arabs is a later legend; Jonathan Bloom (2001) argued that paper was already in use around Samarkand. By the ninth century it was common in Baghdad.',
       ],
     },
     {
@@ -369,7 +369,7 @@ export const age06: Age = {
         'The people we call "Byzantines" called themselves Romans (Rhōmaioi); the label "Byzantine" was popularised by the German scholar Hieronymus Wolf in 1557. Their empire survived the loss of Syria and Egypt in the 630s–640s and Arab sieges of Constantinople, and revived under emperors such as Basil II (r. 976–1025).',
         'In the Latin West, the Frankish king Charlemagne was crowned emperor by Pope Leo III on Christmas Day 800. Papal claims in Italy drew on the forged Donation of Constantine, probably composed between c. 750 and c. 850; Johannes Fried (2007) argued it was written in the Frankish realm, not at Rome. Lorenzo Valla exposed it in 1440.',
         'Scandinavian seafarers raided Lindisfarne in 793, settled from Dublin to Normandy and Iceland, and reached Newfoundland, where wood at L\'Anse aux Meadows was cut in 1021 (Kuitems et al., 2021). Eastward, Rūs traders sailed the rivers to Constantinople and the Caspian, exchanging furs and captives for Islamic silver.',
-        'The Crusades look different from every side. Latin chroniclers wrote of pilgrimage and holy war; Hebrew chronicles mourn the Rhineland Jews massacred in 1096; Anna Komnene\'s Alexiad (c. 1148) saw dangerous allies; Arabic writers spoke of "Franks" (al-Ifranj) amid local rivalries. The noun "crusade" appears only from the thirteenth century, and the Arabic term for "the Crusades" from the mid-nineteenth.',
+        'The Crusades look different from every side. Latin chroniclers wrote of pilgrimage and holy war; Hebrew chronicles mourn the Rhineland Jews massacred in 1096; Anna Komnene\'s Alexiad (c. 1148) saw dangerous allies; Arabic writers spoke of "Franks" (al-Ifranj) amid local rivalries. The noun "crusade" appears only from the thirteenth century, and the Arabic term for "the Crusades" only in the nineteenth.',
       ],
     },
     {
@@ -378,7 +378,7 @@ export const age06: Age = {
       body: [
         'In the Classic period (c. 250–900) the Maya lowlands held dozens of rival kingdoms whose "holy lords" recorded their deeds in a full writing system. Between c. 750 and c. 950 most southern lowland cities lost their kings and much of their population, through drought, war and political failure; northern cities such as Chichén Itzá flourished, and millions of Maya people live in the region today.',
         'In mainland South-east Asia, the Khmer king Jayavarman II was, by tradition, consecrated as universal ruler in 802. Angkor Wat was built under Suryavarman II in the early twelfth century. Airborne lidar surveys since 2012 revealed a vast, low-density urban landscape; Sarah Klassen and colleagues (2021) estimated a thirteenth-century peak of roughly 700,000–900,000 people.',
-        'Near the Mississippi, around 1050, Cahokia was rapidly rebuilt as a planned city of plazas and earthen mounds — a "Big Bang", in Timothy Pauketat\'s phrase. Estimates of its peak population vary widely with the area counted, most falling between about 10,000 and 20,000.',
+        'Near the Mississippi, around 1050, Cahokia was rapidly rebuilt as a planned city of plazas and earthen mounds — a "Big Bang", in Timothy Pauketat\'s phrase. Estimates of its peak population vary widely with the area counted; many fall between about 10,000 and 20,000.',
         'Across the Pacific, radiocarbon dating suggests that voyagers settled the islands of East Polynesia between about 1000 and 1300 CE, reaching Rapa Nui, Hawai\'i and finally Aotearoa New Zealand — some of the longest deliberate voyages of the age.',
       ],
     },
@@ -388,7 +388,7 @@ export const age06: Age = {
       body: [
         'The "feudal pyramid" of textbooks — king, lords, vassals, serfs — was assembled by lawyers and historians long after the period. Medieval Latin had feudum (fief) and vassus (vassal), but those words meant different things in different places and centuries.',
         'Marc Bloch (1939–40) used "feudal society" for a whole social order; F.-L. Ganshof (1944) gave a narrow legal definition. Elizabeth A. R. Brown (1974) and Susan Reynolds (1994) argued that the construct distorted the evidence. Many historians now avoid the word or define it carefully.',
-        'The "Dark Ages" has a similar history. In the fourteenth century Petrarch contrasted the light of classical antiquity with the darkness that followed; Theodor Mommsen traced the idea in a classic article (1942). Most historians now avoid the term for a period that produced Carolingian learning, Byzantine scholarship and the Baghdad translations.',
+        'The "Dark Ages" has a similar history. In the fourteenth century Petrarch contrasted the light of classical antiquity with the darkness that followed; Theodor E. Mommsen traced the idea in a classic article (1942). Most historians now avoid the term for a period that produced Carolingian learning, Byzantine scholarship and the Baghdad translations.',
       ],
     },
   ],

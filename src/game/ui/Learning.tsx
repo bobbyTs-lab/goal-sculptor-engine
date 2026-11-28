@@ -291,7 +291,7 @@ function Causes({ c, id, solved, onCheck }: { c: Extract<Challenge, { type: 'cau
   const [checked, setChecked] = useState(false);
   const check = () => {
     setChecked(true);
-    onCheck(factors.every((f, i) => pick[i] === f.role));
+    onCheck(factors.every((f, i) => pick[i] === f.role || !!f.accept?.includes(pick[i] as typeof f.role)));
   };
   return (
     <div>
@@ -300,7 +300,7 @@ function Causes({ c, id, solved, onCheck }: { c: Extract<Challenge, { type: 'cau
         a popular explanation the evidence does not support.
       </div>
       {factors.map((f, i) => {
-        const ok = pick[i] === f.role;
+        const ok = pick[i] === f.role || !!f.accept?.includes(pick[i] as typeof f.role);
         return (
           <div key={f.text} className={`cx-list-item ${checked || solved ? (ok || solved ? 'ok' : 'bad') : ''}`} style={{ flexDirection: 'column', alignItems: 'stretch', cursor: 'default' }}>
             <div>{f.text}</div>

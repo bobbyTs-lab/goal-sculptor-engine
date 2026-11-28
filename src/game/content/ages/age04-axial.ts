@@ -204,7 +204,7 @@ export const age04: Age = {
         kind: 'Speech within a history',
         translation: 'Richard Crawley (1874)',
         excerpt:
-          'Our constitution does not copy the laws of neighbouring states; we are rather a pattern to others than imitators ourselves. Its administration favours the many instead of the few; this is why it is called a democracy. If we look to the laws, they afford equal justice to all in their private differences … On the other hand if I must say anything on the subject of female excellence to those of you who will now be in widowhood, it will be all comprised in this brief exhortation. Great will be your glory in not falling short of your natural character; and greatest will be hers who is least talked of among the men whether for good or for bad.',
+          'Our constitution does not copy the laws of neighbouring states; we are rather a pattern to others than imitators ourselves. Its administration favours the many instead of the few; this is why it is called a democracy. If we look to the laws, they afford equal justice to all in their private differences … On the other hand, if I must say anything on the subject of female excellence to those of you who will now be in widowhood, it will be all comprised in this brief exhortation. Great will be your glory in not falling short of your natural character; and greatest will be hers who is least talked of among the men whether for good or for bad.',
         provenance:
           'Thucydides\' History of the Peloponnesian War survives in medieval Greek manuscripts. He states that he composed speeches as he thought the occasion demanded, keeping as close as he could to the general sense of what was actually said.',
         context:
@@ -266,7 +266,7 @@ export const age04: Age = {
         { name: 'S. N. Eisenstadt (ed.)', work: 'The Origins and Diversity of Axial Age Civilizations', year: 1986, position: 'Axial civilisations institutionalised a tension between transcendental and mundane orders, carried by autonomous intellectual elites — with diverse outcomes.' },
         { name: 'Robert N. Bellah', work: 'Religion in Human Evolution: From the Paleolithic to the Axial Age', year: 2011, position: 'The Axial Age saw "theoretic" culture — reflection on myth and ritual — emerge in four cases: ancient Israel, Greece, China and India.' },
         { name: 'Nicolas Baumard, Alexandre Hyafil, Ian Morris & Pascal Boyer', work: '"Increased Affluence Explains the Emergence of Ascetic Wisdoms and Moralizing Religions", Current Biology', year: 2015, position: 'Ascetic, moralising doctrines appeared where energy capture per person passed a threshold, as rising affluence shifted human motivations.' },
-        { name: 'Daniel Austin Mullins et al.', work: '"A Systematic Assessment of \'Axial Age\' Proposals Using Global Comparative Historical Evidence", American Sociological Review', year: 2018, position: 'Seshat data show "axial" traits arising at different times, some well before 800 BCE, tracking growing social scale rather than a single age.' },
+        { name: 'Daniel Austin Mullins et al.', work: '"A Systematic Assessment of \'Axial Age\' Proposals Using Global Comparative Historical Evidence", American Sociological Review', year: 2018, position: 'Seshat data show traits claimed as "axial" appearing at different times, some centuries or millennia before 800 BCE; the authors suggest growing social complexity may explain the pattern better than a single age.' },
       ],
       questions: [
         {
@@ -285,7 +285,7 @@ export const age04: Age = {
           id: 'd4-gate-q2',
           prompt: 'Which finding most directly challenges a distinct Axial Age?',
           options: [
-            { text: 'Comparative data showing "axial" traits — such as moralising religion and limits on rulers — appearing earlier, later and elsewhere, in step with social scale.', correct: true, feedback: 'Yes. If the traits track social complexity rather than a period, the "age" may be an artefact of the cases chosen.' },
+            { text: 'Comparative data showing traits claimed as "axial", such as moralising norms, appearing across Afro-Eurasia centuries, sometimes millennia, before 800 BCE.', correct: true, feedback: 'Yes. If the traits appear far outside the supposed age, the "age" may be an artefact of the cases chosen.' },
             { text: 'The fact that the thinkers never met.', feedback: 'Jaspers stressed independent, parallel development, so lack of contact is part of his theory, not a challenge to it.' },
             { text: 'Evidence that Kongzi was a real person.', feedback: 'His historicity is broadly accepted and is not what the debate is about.' },
             { text: 'The popularity of Axial Age books today.', feedback: 'Popularity is not evidence either way.' },
@@ -297,7 +297,7 @@ export const age04: Age = {
           id: 'd4-gate-q3',
           prompt: 'What move do the affluence hypothesis and the Seshat study share?',
           options: [
-            { text: 'Both explain changes in thought through material and social conditions, not a mysterious simultaneous awakening.', correct: true, feedback: 'Yes. Both contextualise ideas in economies and societies — while disagreeing about which conditions mattered.' },
+            { text: 'Both look to material and social conditions, not a mysterious simultaneous awakening, to account for changes in thought.', correct: true, feedback: 'Yes. Baumard\'s team points to affluence; Mullins\'s team suggests social complexity. Both contextualise ideas in economies and societies.' },
             { text: 'Both accept Jaspers\'s dates exactly.', feedback: 'Neither does. The Seshat study in particular finds traits well outside 800–200 BCE.' },
             { text: 'Both rely only on close reading of ancient texts.', feedback: 'Both use large comparative datasets, which raises its own questions about how texts and societies are coded.' },
             { text: 'Both prove that religion has no effect on society.', feedback: 'Neither claims that. They ask which conditions made certain ideas likely to take hold.' },
@@ -381,7 +381,7 @@ export const age04: Age = {
       title: 'The Axial Age Debate',
       body: [
         'Karl Jaspers proposed the Axial Age in Vom Ursprung und Ziel der Geschichte (1949). Nineteenth-century writers had already noticed the synchronism; Jaspers turned it into a theory of world history.',
-        'Eisenstadt and Bellah gave it sociological form. Critics, including the Egyptologist Jan Assmann, objected that it overlooks earlier "axial" features, in Egypt for example, and treats a long process as a single event.',
+        'Eisenstadt and Bellah gave it sociological form. The Egyptologist Jan Assmann called it a "myth": what matters, he argued, is how later traditions remembered and canonised these texts, not a single breakthrough. Other critics objected that it treats a long, uneven process as one event.',
         'Data-driven studies — Baumard and colleagues (2015) on affluence, Mullins and colleagues (2018) on Seshat\'s global sample — moved the argument from philosophy to testing. The concept survives best as a question rather than an answer.',
       ],
     },
@@ -399,7 +399,7 @@ export const age04: Age = {
     { id: 'd4-k9', q: 'Who could vote in Pericles\' Athens?', a: 'Only adult male citizens with two Athenian parents — not women, resident foreigners or enslaved people.' },
     { id: 'd4-k10', q: 'Where and when did coins first appear?', a: 'In Lydia, western Anatolia, in the late 7th century BCE, struck in electrum.' },
     { id: 'd4-k11', q: 'What happened in 221 BCE?', a: 'Qin conquered the last rival states, unifying China under its First Emperor.' },
-    { id: 'd4-k12', q: 'What did Mullins and colleagues (2018) find about the Axial Age?', a: 'Using Seshat data, that "axial" traits appeared over a longer period and wider area, tracking social scale.' },
+    { id: 'd4-k12', q: 'What did Mullins and colleagues (2018) find about the Axial Age?', a: 'Using Seshat data, that traits claimed as "axial" often appeared centuries or millennia before 800 BCE, undercutting a single "age".' },
   ],
 
   readings: [

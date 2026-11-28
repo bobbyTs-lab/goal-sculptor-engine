@@ -310,7 +310,7 @@ export const age01: Age = {
       body: [
         'Archaeologists count the deep past in years BP ("Before Present"), where the present is conventionally 1950 CE — the year radiocarbon laboratories adopted as their reference point. To convert, subtract 1,950: 12,000 BP is about 10,050 BCE.',
         'BCE/CE ("Before the Common Era"/"Common Era") number the same years as BC/AD. The Christian calendar was devised by Dionysius Exiguus in the 6th century; there is no year zero.',
-        'The word "prehistory" (popularised in English by Daniel Wilson in 1851) draws a line at writing. Daniel Lord Smail\'s On Deep History and the Brain (2008) argues that this line is an inheritance of older, biblically framed chronologies and that historians should take the whole human past as their subject.',
+        'The term "prehistoric" (introduced into English by Daniel Wilson in 1851) draws a line at writing. Daniel Lord Smail\'s On Deep History and the Brain (2008) argues that this line is an inheritance of older, biblically framed chronologies and that historians should take the whole human past as their subject.',
       ],
     },
     {
@@ -327,7 +327,7 @@ export const age01: Age = {
       id: 'c-origins',
       title: 'An African Origin',
       body: [
-        'Fossils from Jebel Irhoud in Morocco, re-dated in 2017 to roughly 315,000 years ago, are the oldest currently assigned to Homo sapiens. Others come from Omo Kibish in Ethiopia (at least 230,000 years) and Florisbad in South Africa.',
+        'Fossils from Jebel Irhoud in Morocco, re-dated in 2017 to roughly 315,000 years ago, are the oldest currently assigned to Homo sapiens. Others come from Omo Kibish in Ethiopia (at least 230,000 years) and, more debatably, Florisbad in South Africa.',
         'Their spread across the continent suggests our species did not emerge in a single "cradle" but across a network of African populations that intermittently mixed — a model sometimes called "African multiregionalism".',
         'Genetic evidence points to a major dispersal out of Africa around 70,000–50,000 years ago, though earlier, smaller movements (for example into the Levant) also left traces.',
       ],

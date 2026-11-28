@@ -101,7 +101,7 @@ export const age02: Age = {
         },
         {
           id: 'd2-gobekli-q3',
-          prompt: 'Genetic studies of wild einkorn place domestic einkorn\'s closest wild relatives in the Karacadağ hills, near Göbekli Tepe. What is the most careful use of this?',
+          prompt: 'Genetic studies of wild einkorn place domestic einkorn\'s closest wild relatives in the Karacadağ hills, in the same region as Göbekli Tepe. What is the most careful use of this?',
           options: [
             { text: 'It puts the site in a landscape where domestication happened, making a link possible but not proven.', correct: true, feedback: 'Yes. Proximity invites a hypothesis; it does not establish one.' },
             { text: 'It proves the builders of Göbekli Tepe invented wheat farming.', feedback: 'Plant genetics points to a region, not to particular people or a particular site.' },
@@ -204,7 +204,7 @@ export const age02: Age = {
         kind: 'Object — excavated mud-brick house and burials',
         isDescription: true,
         excerpt:
-          'A single-room mud-brick house, entered by a ladder through the roof. Its walls were replastered again and again; on some, the horns of wild bulls are set in plaster. The dead lie buried beneath the raised platforms where the living sat and slept. Houses are packed wall to wall with no streets between them. Most are similar in size, and no building stands out as a palace.',
+          'A mud-brick house — one main room with small storage rooms off it — entered by a ladder through the roof. Its walls were replastered again and again; on some, the horns of wild bulls are set in plaster. The dead lie buried beneath the raised platforms where the living sat and slept. Houses are packed wall to wall with no streets between them. Most are similar in size, and no building stands out as a palace.',
         provenance:
           'Excavated by James Mellaart in 1961–65, and again from 1993 to 2017 by an international project led by Ian Hodder. A major study of the skeletons, led by Clark Spencer Larsen, was published in 2019.',
         context:
@@ -225,7 +225,7 @@ export const age02: Age = {
         },
         {
           id: 'd2-catal-q2',
-          prompt: 'In 1961 Mellaart found a clay figure of a large seated woman flanked by two big cats, and took it as proof of a Mother Goddess religion. What would a cautious archaeologist say?',
+          prompt: 'In the early 1960s Mellaart found a clay figure of a large seated woman flanked by two big cats, and took it as proof of a Mother Goddess religion. What would a cautious archaeologist say?',
           options: [
             { text: 'One striking figure cannot establish a religion; figurines found since are mostly animals or schematic shapes.', correct: true, feedback: 'Right. Hodder\'s team recovered many figurines, few clearly female. The goddess reading rested on a handful of vivid pieces.' },
             { text: 'The figure proves that women ruled Çatalhöyük.', feedback: 'Images do not map neatly onto power. A powerful female image could coexist with many kinds of social order.' },
@@ -365,7 +365,7 @@ export const age02: Age = {
         'In 1984 Mark Nathan Cohen and George Armelagos gathered studies from many regions showing that the shift to farming was often accompanied by more dental decay, enamel defects, infection and anaemia. The pattern is widespread but not universal.',
         'Fertility rose. Jean-Pierre Bocquet-Appel called this the Neolithic demographic transition: cemeteries of early farmers hold more young people relative to adults, implying more births — and, in time, far more people.',
         'Ancient DNA shows that the earliest farmers of the Levant, Anatolia and the Zagros were genetically distinct populations. Within south-west Asia, farming spread largely as knowledge and practice passed between different peoples.',
-        'Into Europe, by contrast, farming came largely with migrants of Anatolian and Aegean ancestry from about 6500 BCE, who mixed with local hunter-gatherers to varying degrees. In Britain, around 4000 BCE, farming arrived with an almost complete turnover of ancestry.',
+        'Into Europe, by contrast, farming came largely with migrants of Anatolian and Aegean ancestry from about 6500 BCE, who mixed with local hunter-gatherers to varying degrees. In Britain, around 4000 BCE, farming arrived with a large-scale turnover of ancestry.',
       ],
     },
     {

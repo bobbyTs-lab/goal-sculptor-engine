@@ -41,7 +41,7 @@ export const age05: Age = {
         { text: 'Three years ago the emperor Antoninus — Caracalla, people call him — made almost every free person in the empire a citizen. My neighbours from Syria and Egypt are now Romans like me.' },
         { text: 'Many took the emperor\'s family name, Aurelius. The enslaved gained nothing. In this city they are everywhere: in kitchens, workshops, brothels, mines and fields.' },
         { who: 'Minerva', text: 'Enslaved people may have been around one in ten of the empire\'s inhabitants, and more in Roman Italy; estimates vary widely. Many were war captives; others were born into slavery, abandoned as infants or sold.' },
-        { who: 'Minerva', text: 'Why did Caracalla act? The senator Cassius Dio, who loathed him, says it was to raise revenue, since only citizens paid certain taxes. A damaged papyrus copy of the edict speaks instead of thanks to the gods.' },
+        { who: 'Minerva', text: 'Why did Caracalla act? The senator Cassius Dio, who loathed him, says it was to raise revenue, since only citizens paid certain taxes. A damaged papyrus, probably a copy of the edict, speaks instead of thanks to the gods.' },
       ],
       question: {
         id: 'd5-freedwoman-q',
@@ -255,7 +255,7 @@ export const age05: Age = {
       title: 'Did Rome Fall?',
       question: 'Did the western Roman empire "fall" in catastrophe — or transform into something new?',
       briefing: [
-        'Edward Gibbon\'s Decline and Fall (1776–1789) told of "the triumph of barbarism and religion". For Henri Pirenne, writing in the 1930s, the decisive break came later, when the Arab conquests divided the Mediterranean in the 7th century.',
+        'Edward Gibbon\'s Decline and Fall (1776–1788) told of "the triumph of barbarism and religion". For Henri Pirenne, writing in the 1920s and 1930s, the decisive break came later, when the Arab conquests divided the Mediterranean in the 7th century.',
         'From 1971 Peter Brown made "Late Antiquity" a field of its own: an age of religious creativity and transformation, not just decay. Walter Goffart (1980) argued that barbarian groups were accommodated through Roman tax arrangements rather than mass seizures of land.',
         'In 2005 Bryan Ward-Perkins answered with archaeology: pottery, roof tiles, coins — even cattle — became scarcer or smaller in the post-Roman west, a real fall in living standards. Guy Halsall (2007) stressed Roman politics in the making of the barbarian kingdoms.',
         'Kyle Harper (2017) added climate and pathogens: the Antonine and Justinianic plagues, and the cold decades after 536 CE.',
@@ -284,7 +284,7 @@ export const age05: Age = {
           id: 'd5-gate-q2',
           prompt: 'Why did "transformation" language spread in the 1990s, and why did Ward-Perkins push back?',
           options: [
-            { text: 'It reflected a turn to continuity and cultural history — and, Ward-Perkins argued, a reluctance to describe violence and material loss.', correct: true, feedback: 'Yes. He also tied the "transformation" framing to the politics of European integration in the 1990s. Interpretations have contexts.' },
+            { text: 'It reflected a turn to continuity and cultural history — and, Ward-Perkins argued, a reluctance to describe violence and material loss.', correct: true, feedback: 'Yes. He also suggested that the "transformation" framing suited the politics of 1990s European integration. Interpretations have contexts.' },
             { text: 'New documents proved there had been no violence.', feedback: 'No such documents appeared. The change was mainly one of emphasis and framing.' },
             { text: 'Gibbon had been forgotten.', feedback: 'Gibbon remained widely read. The newer framing argued against his narrative.' },
             { text: 'Historians had not yet begun to use archaeology.', feedback: 'They used it, but Ward-Perkins argued its economic implications had been under-weighted.' },

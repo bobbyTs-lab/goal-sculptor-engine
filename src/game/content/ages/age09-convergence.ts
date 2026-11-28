@@ -42,7 +42,7 @@ export const age09: Age = {
         { text: 'At home the emperor\'s officials now want taxes paid in silver. In China silver buys more gold than it does in Europe, so silver flows to us from half the world.' },
         { who: 'Minerva', text: 'Spanish Manila was founded in 1571, and the galleons sailed until 1815. Dennis Flynn and Arturo Giráldez (1995) argued that 1571 marks the birth of truly global trade, with China as the decisive market for silver.' },
         { who: 'Minerva', text: 'Behind the silver lay Potosí, where Indigenous men conscripted under the colonial mita mined and refined ore in lethal conditions. A comparison of markets must include the people who paid.' },
-        { who: 'Minerva', text: 'The merchant is imagined; the fear was real. In 1603 Spanish forces and their allies killed many thousands of Manila\'s Chinese residents — contemporary estimates run as high as 20,000.' },
+        { who: 'Minerva', text: 'The merchant is imagined; the fear was real. In 1603 Spanish forces and their allies killed many thousands of Manila\'s Chinese residents; estimates of the dead vary, many near 20,000.' },
       ],
       question: {
         id: 'd9-sangley-q',
@@ -70,7 +70,7 @@ export const age09: Age = {
         translation: 'Close paraphrase based on the Portuguese text in António Brásio (ed.), Monumenta Missionaria Africana, vol. 1 (Lisbon, 1952), and published English translations',
         isParaphrase: true,
         excerpt:
-          'Sir, Your Highness should know how our kingdom is being lost in many ways. Merchants come every day, bringing goods our people covet, and they spread through the land so that our vassals no longer obey us. And every day they seize our people — free men, sons of our nobles and vassals, even members of our own family — and sell them. So great is this corruption that our land is being emptied of its people. … We ask Your Highness to send us only priests and people to teach in schools, and no more merchandise, for it is our will that in these kingdoms there should be no trade in slaves nor any outlet for them.',
+          'Sir, Your Highness should know how our kingdom is being lost in many ways. Merchants come with goods our people covet, and spread them through the land so that our vassals no longer obey us. And every day they seize our people — free men, sons of our nobles and vassals, even members of our own family — and sell them. So great is this corruption that our land is being emptied of its people. … We ask Your Highness to send us only priests and people to teach in schools, and no more merchandise, for it is our will that in these kingdoms there should be no trade in slaves nor any outlet for them.',
         provenance:
           'Afonso\'s letters survive in Portuguese royal archives and were published by António Brásio from 1952. They were written in Portuguese by royal secretaries, some of them Kongolese educated by missionaries.',
         context:
@@ -258,7 +258,7 @@ export const age09: Age = {
       briefing: [
         'In a lecture of 1955, published in 1956, Michael Roberts argued that between 1560 and 1660 new infantry tactics, drill and much larger armies transformed European states — a "military revolution".',
         'Geoffrey Parker (1988) widened it: gunpowder weapons, the artillery fortress (trace italienne) and armed sailing ships gave Europeans an edge that helped them control about a third of the world\'s land by 1800.',
-        'Critics such as Jeremy Black questioned its timing and scale. Tonio Andrade (2016) showed that China kept pace in gunpowder warfare for centuries and fell behind only in the eighteenth century, during a long peace.',
+        'Critics such as Jeremy Black questioned its timing and scale. Tonio Andrade (2016) argued that China kept pace in gunpowder warfare for centuries and fell behind only in the eighteenth century, during a long peace.',
         'J. C. Sharman (2019) went further: early European expansion succeeded mostly through deference to strong Asian states and through local alliances, not through military superiority.',
       ],
       scholars: [
@@ -327,7 +327,7 @@ export const age09: Age = {
         'Alfred Crosby\'s The Columbian Exchange (1972) traced the movement of plants, animals and microbes after 1492. American crops — maize, potatoes, cassava, chillies — later fed population growth from China to Africa; Eurasian livestock and sugar cane transformed the Americas.',
         'Smallpox, measles, influenza and other diseases, together with conquest, enslavement and displacement, devastated Indigenous peoples. Estimates of the population of the Americas in 1492 range from about 8 million to over 100 million; many scholars now favour roughly 50–60 million, with losses of around 90 per cent by 1600.',
         'Koch and colleagues (2019) argued that forest regrowth on abandoned fields helped lower atmospheric carbon dioxide around 1610, contributing to the cold of the "Little Ice Age". The claim is debated.',
-        'Andrés Reséndez\'s The Other Slavery (2016) showed how the enslavement of Indigenous people — legal and illegal, by Spanish, Portuguese, English and Native slavers — ran alongside African slavery for centuries.',
+        'Andrés Reséndez\'s The Other Slavery (2016) showed how the enslavement of Indigenous people — legal and illegal, by colonists of several empires and by Native slavers — ran alongside African slavery for centuries.',
       ],
     },
     {
@@ -363,8 +363,8 @@ export const age09: Age = {
       title: 'Ming, Qing and Tokugawa',
       body: [
         'Geoffrey Parker\'s Global Crisis (2013) places seventeenth-century East Asia within a worldwide wave of war, revolt and famine, worsened by the cold of the Little Ice Age. In 1644 the rebel Li Zicheng took Beijing, the last Ming emperor took his own life, and the Manchu Qing seized the capital.',
-        'The Qing conquest of China took decades and cost millions of lives. By the mid-eighteenth century the Qing ruled an empire far larger than the Ming, including Taiwan, Mongolia and Xinjiang, with Tibet as a protectorate.',
-        'In Japan, Tokugawa Ieyasu won at Sekigahara in 1600 and became shogun in 1603. In the 1630s the shogunate expelled the Portuguese, banned Christianity and forbade Japanese to go abroad. The term sakoku, "closed country", was coined only in 1801; Japan kept regulated trade through Nagasaki (Dutch and Chinese), Tsushima (Korea), Satsuma (Ryukyu) and Matsumae (the Ainu).',
+        'The Qing conquest of China took decades and cost millions of lives. By about 1760 the Qing ruled an empire far larger than the Ming, including Taiwan, Mongolia and Xinjiang, with Tibet as a protectorate.',
+        'In Japan, Tokugawa Ieyasu won at Sekigahara in 1600 and became shogun in 1603. Having banned Christianity in 1614, in the 1630s the shogunate forbade Japanese to go abroad and expelled the Portuguese. The term sakoku, "closed country", was coined only in 1801; Japan kept regulated trade through Nagasaki (Dutch and Chinese), Tsushima (Korea), Satsuma (Ryukyu) and Matsumae (the Ainu).',
       ],
     },
     {

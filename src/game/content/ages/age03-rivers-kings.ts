@@ -346,7 +346,7 @@ export const age03: Age = {
       title: 'Egypt from Narmer to the Pyramids',
       body: [
         'The Narmer Palette (c. 3100 BCE), found at Hierakonpolis in 1897–98, shows a king wearing the crowns later linked with Upper and Lower Egypt and smiting an enemy. Long read as a record of unification, it is now often seen as a ritual image of kingship; unification was a longer process.',
-        'In the Old Kingdom (c. 2686–2160 BCE) kings poured resources into pyramids. Khufu\'s at Giza (c. 2560 BCE) stood about 146 metres tall. Its builders lived in a nearby settlement with bakeries and breweries; their tombs, found from 1990, lie close to the pyramids.',
+        'In the Old Kingdom (c. 2686–2160 BCE) kings poured resources into pyramids. Khufu\'s at Giza (c. 2560 BCE) stood about 146 metres tall. Its builders lived in a nearby settlement with bakeries; their tombs, found from 1990, lie close to the pyramids.',
         'Labour was organised in crews and divisions: rotating, obligatory service alongside permanent skilled workers. Estimates of the peak workforce run from a few thousand to some 20,000–30,000. Herodotus\' figure of 100,000, written two thousand years later, is not evidence.',
         'Obligatory labour for the state was not freedom: it was owed, enforced and sometimes dangerous. But it was not the chattel slavery of film epics, and the evidence does not support that picture.',
       ],

@@ -150,6 +150,8 @@ export interface CausesChallenge {
   factors: {
     text: string;
     role: 'structural' | 'contingent' | 'trigger' | 'red-herring';
+    /** Other defensible classifications, also marked correct (causal categories are interpretive). */
+    accept?: ('structural' | 'contingent' | 'trigger' | 'red-herring')[];
     note: string;
   }[];
   explanation: string;

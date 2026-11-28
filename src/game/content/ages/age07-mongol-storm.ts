@@ -95,7 +95,7 @@ export const age07: Age = {
           options: [
             { text: 'It explains a Muslim catastrophe as God\'s will, letting him honour the faith, condemn the sins of the old rulers, and still serve the conquerors.', correct: true, feedback: 'Exactly. Providential causation solved a real problem: how to narrate Muslim defeat without turning against his masters.' },
             { text: 'Because he wanted to show that the Mongols were Muslims.', feedback: 'Chinggis was not a Muslim. Juvaynī\'s point is that God can use even unbelievers as His instrument.' },
-            { text: 'Because he personally witnessed the speech.', feedback: 'He was born in 1226, after Bukhara fell. The historian V. V. Barthold judged the speech scene hard to believe.' },
+            { text: 'Because he personally witnessed the speech.', feedback: 'He was born in 1226, after Bukhara fell. Many historians doubt that the speech was ever given in this form.' },
             { text: 'It has no purpose; chroniclers simply record what happened.', feedback: 'Every chronicle selects and frames. Asking why a frame suits its author is basic causation work on sources.' },
           ],
           explanation: 'An actor\'s explanation is evidence of their situation. Ask what a causal story allowed its teller to say — and to avoid saying.',
@@ -155,7 +155,7 @@ export const age07: Age = {
           { text: 'A pastoral economy that made most adult men mounted archers and supplied several horses per rider', role: 'structural', note: 'Long-term ecology and economy made steppe armies mobile and large for their population — but this had existed for some two thousand years without such an empire.' },
           { text: 'A long steppe tradition of imperial confederations, from the Xiongnu to the Türks and Uyghurs', role: 'structural', note: 'Steppe peoples had built empires before and knew how to extract wealth from settled neighbours. These models made Chinggis\'s project thinkable.' },
           { text: 'Temüjin\'s survival of captivity and defeat, and his victories over rival leaders before 1206', role: 'contingent', note: 'His career could have ended many times. Without his coalitions and victories, unification under one khan was far from certain.' },
-          { text: 'Reorganising followers into decimal units under loyal commanders, cutting across clan lines', role: 'contingent', note: 'A deliberate political choice, building on steppe precedent, that turned a confederation of clans into a disciplined, loyal force.' },
+          { text: 'Reorganising followers into decimal units under loyal commanders, cutting across clan lines', role: 'contingent', accept: ['structural'], note: 'A deliberate political choice, building on steppe precedent, that turned a confederation of clans into a disciplined, loyal force. Once created it became a lasting institution, so classing it as structural is also defensible.' },
           { text: 'An unusually wet period of about fifteen years in the early thirteenth century', role: 'contingent', note: 'A short-term environmental condition, not a permanent structure. It raised grassland productivity at a crucial moment (Pederson et al., 2014).' },
           { text: 'Divided neighbours: Jin, Xi Xia and Song in China, and a new, internally divided Khwārazmian empire', role: 'contingent', note: 'The political map of c. 1210–20 offered rich, rival targets. A united China or a secure Khwārazm might have changed the outcome.' },
           { text: 'The massacre of a Mongol-sponsored caravan at Otrar (1218) and the killing of an envoy', role: 'trigger', note: 'This explains why war with Khwārazm began in 1219 — not why the Mongols had the capacity to destroy it.' },
@@ -347,8 +347,8 @@ export const age07: Age = {
       title: 'Mali and Great Zimbabwe',
       body: [
         'Mali emerged in the thirteenth century from Mande chiefdoms on the upper Niger. Its rulers (mansas) controlled gold from Bambuk and Bure and the routes north. The Sunjata epic, written down in the twentieth century, remembers its founding; Arabic writers, including Ibn Khaldūn, supply a list of kings.',
-        'Mansa Musa\'s pilgrimage of 1324–25 dazzled Cairo; al-ʿUmarī reported that the gold spent and given away there lowered its value for years. The Catalan Atlas of 1375, made in Majorca, shows a crowned ruler of Mali holding a disc of gold — African wealth as seen by Mediterranean mapmakers.',
-        'Far to the south-east, Great Zimbabwe, built in dry-stone masonry from about the eleventh to the fifteenth century, was the capital of a state that traded gold and ivory to the Swahili coast; its peak was probably in the fourteenth century. It was built by ancestors of the Shona-speaking peoples.',
+        'Mansa Musa\'s pilgrimage of 1324–25 dazzled Cairo; al-ʿUmarī reported that the gold spent and given away there lowered its value for years. The Catalan Atlas of c. 1375, made in Majorca, shows a crowned ruler of Mali holding a disc of gold — African wealth as seen by Mediterranean mapmakers.',
+        'Far to the south-east, Great Zimbabwe, built in dry-stone masonry between about the twelfth and fifteenth centuries, was the capital of a state that traded gold and ivory to the Swahili coast; its peak was probably in the fourteenth century. It was built by ancestors of the Shona-speaking peoples.',
       ],
     },
     {
