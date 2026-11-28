@@ -29,7 +29,7 @@ Coverage must be **global**: every Age gives real weight to Africa, Asia, the
 Americas, Oceania and Europe as the period allows. NPCs are "echoes" gathered
 in a dream-archive, so a Song merchant and a Swahili trader can share a scene.
 
-## Station pattern (7 stations, in this order)
+## Station pattern (the classic 7 stations, in this order; see v3 below for the variations)
 
 1. `npc` — sets the scene; ends with a `question`
 2. `source` — primary source, 2–3 `questions` (at least one on the Age's skill)
@@ -119,3 +119,63 @@ Before the Gate's questions, scholars make claims, and the player presents a Cas
 Hidden discoveries placed in the scene between stations; finding one is the reward for exploring.
 - `id` `q{n}-slug`, `title` (≤ 40 chars), `text` (≤ 260 chars).
 - Delightful, concrete and **well established**: widely documented in standard scholarship. Hedge anything uncertain ("probably", "c."). Choose facts not already covered by the Age, from regions the Age underserves where possible.
+
+## Signature challenges and seminars (v3)
+
+Ages now vary their shape. Besides the seven-station pattern, an Age may hold
+up to 10 stations, exactly one `debate` (the Gate, always last) and at most
+one `seminar`. The validator enforces these limits; see `validate.ts`.
+
+**Cross-examination** (`type: 'crossexam'`; one per Age, before the Gate). A
+witness testifies in 4–8 statements. At least 2 must be broken by Casebook
+cards from this Age or an earlier one (`contradicts`), and at least 2 should
+hold up: not every claim a biased source makes is false. Every statement needs
+a `press` note; every contradicted one needs a `reveal`. Witnesses are usually
+imagined composites of older histories. Label them as such.
+
+**Excavation** (`type: 'excavation'`). 3–6 layers, youngest first, each with a
+hex `soil` colour, a `find`, a dating `method`, `why` that method fits, and the
+`date` it yields. Model it on how real sites are dated; label it a teaching
+section if it is not one real site. Reference: `d1-dig`.
+
+**Perspective shift** (`type: 'perspective'`). One event, 2–4 witnesses (each
+`account` ≤ 420 characters; set `isParaphrase` unless it is verbatim), and 3–6
+points. Each point's `answer` is the best-placed witness's index, `'agree'`
+(independent accounts with different interests corroborate) or `'unknown'`
+(these sources cannot settle it). Mix at least two kinds of answer. End with
+one correct `reconstruction` among lures written to the rules below.
+Reference: `d11-amritsar`.
+
+**Archive search** (`type: 'archive'`). A research question, a finding aid of
+2–5 `fonds` arranged by **provenance** (the body that created the records),
+at least 6 items, `slips` ≥ `need` and fewer than the items. Useless items
+teach as much as useful ones: give each a `why`. Catalogues are imagined but
+modelled on real practice; say so in `archive`, and name the real series if it
+exists. Reference: `d10-ledger`.
+
+**Seminar** (`kind: 'seminar'`). A second, ungraded historiographical debate
+centred on Asia, Africa, the Americas or Oceania, placed before the
+cross-examination. It has a `region`, a one-sentence `question`, 2–3 `briefing`
+paragraphs, 3–4 real `scholars` (exact titles and first-publication years), 3
+questions, a 2–3 paragraph `synthesis`, 1 evidence card, and 2 entries added
+to the Age's `readings`.
+
+## Writing options that cannot be guessed (v3)
+
+`guessing.test.ts` plays every question with "test-wise" bots that never read
+the history: they pick the longest option, the shortest, the one without
+absolutes, the hedged one, and combinations of these. It fails if any bot
+scores over 45% (chance is about 26%), if the answer is the longest option in
+over half of an Age's questions, or if any answer is over 1.6× its longest
+lure. An independent review found the answer was the longest option in 165 of
+166 questions, so a bot passed the Viva.
+- Make lures as long, specific and tempting as the answer. Aim for a ratio
+  (answer length ÷ longest lure) of about 0.85–1.1. Sometimes make the answer
+  the shortest.
+- Don't let nuance give the answer away. Give some lures hedges ("largely",
+  "partly", "but"), and make some answers plain assertions. Don't load every
+  lure with "only", "never", "always", "entirely" or "proves".
+- Keep sentence form parallel across options. If every lure begins "Because…",
+  so does the answer.
+- Every lure stays clearly wrong on a careful reading. Never make a second
+  defensible answer.
