@@ -459,7 +459,7 @@ export const age04: Age = {
 
   curiosities: [
     { id: 'q4-pazyryk', title: 'A carpet kept by the ice', text: 'In a frozen burial mound at Pazyryk in the Altai mountains of Siberia, excavated by Sergei Rudenko in 1949, lay the oldest known knotted-pile carpet. Proposed dates run from the 5th to the 3rd century BCE, and where it was woven is still debated.' },
-    { id: 'q4-jenne-jeno', title: 'A city on the inland Niger', text: 'Jenné-jeno, on the inland Niger delta in Mali, was settled from c. 250 BCE and grew into one of West Africa\'s oldest known cities. Excavating from 1977, Susan and Roderick McIntosh argued that it grew through local and regional trade, before Arab merchants crossed the Sahara.' },
+    { id: 'q4-jenne-jeno', title: 'A city on the inland Niger', text: 'Jenné-jeno, on the inland Niger delta in Mali, was settled from c. 250 BCE and became one of West Africa\'s oldest known cities. Digging from 1977, Susan and Roderick McIntosh argued that it grew through regional trade, before Arab merchants crossed the Sahara.' },
     { id: 'q4-lapita', title: 'Into the empty ocean', text: 'By c. 850 BCE, seafarers who made finely stamped Lapita pottery had sailed east from island Melanesia across open ocean to Fiji and Tonga, islands no humans had reached. Samoa soon followed, and Polynesian culture took shape among their descendants.' },
   ],
 
