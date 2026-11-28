@@ -210,7 +210,34 @@ export interface CrossExamChallenge {
   skill: SkillId;
 }
 
+/**
+ * Excavation: brush down through a section layer by layer, then order the
+ * finds by the law of superposition and match each to a dating method.
+ */
+export interface ExcavationChallenge {
+  type: 'excavation';
+  title: string;
+  prompt: string;
+  /** Top (youngest) first. */
+  layers: {
+    name: string;
+    /** Hex colour of the sediment. */
+    soil: string;
+    /** What the layer contains, revealed by brushing. */
+    find: string;
+    /** The correct dating method for this find. */
+    method: 'radiocarbon' | 'luminescence' | 'uranium-series' | 'argon-argon' | 'stratigraphy';
+    /** Why that method suits it (and the others do not). */
+    why: string;
+    /** The resulting date, as the record would state it. */
+    date: string;
+  }[];
+  explanation: string;
+  skill: SkillId;
+}
+
 export type Challenge =
+  | ExcavationChallenge
   | CrossExamChallenge
   | TimelineChallenge
   | CausesChallenge

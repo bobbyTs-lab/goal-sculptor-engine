@@ -9,6 +9,7 @@ import { Panel, QuestionCard, Steps } from './Shell';
 import { DuelView, EssayStep } from './Casebook';
 import { AskPanel } from './Ask';
 import { CrossExam } from './CrossExam';
+import { Excavation } from './Excavation';
 import { useKeys, shuffled } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -165,7 +166,7 @@ export function ChallengeOverlay({ game, age, station, done }: { game: Game; age
     audio.sfx(ok ? 'correct' : 'wrong');
     if (ok) setSolved(true);
   };
-  const kicker = { timeline: 'Chronology', causes: 'Causation', match: 'Connections', anachronism: 'Close reading', myth: 'Myth or history?', crossexam: 'Cross-examination' }[c.type];
+  const kicker = { timeline: 'Chronology', causes: 'Causation', match: 'Connections', anachronism: 'Close reading', myth: 'Myth or history?', crossexam: 'Cross-examination', excavation: 'Excavation' }[c.type];
   return (
     <Panel
       accent={accentOf(age)}
@@ -186,7 +187,19 @@ export function ChallengeOverlay({ game, age, station, done }: { game: Game; age
       }
     >
       <p className="cx-prompt">{c.prompt}</p>
-      {c.type === 'crossexam' ? (
+      {c.type === 'excavation' ? (
+        <Excavation
+          game={game}
+          c={c}
+          id={station.id}
+          onSolved={() => {
+            if (!solved) {
+              setSolved(true);
+              audio.sfx('discover');
+            }
+          }}
+        />
+      ) : c.type === 'crossexam' ? (
         <CrossExam
           game={game}
           age={age}

@@ -128,6 +128,11 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
         } else if (c.type === 'anachronism') {
           const flaws = c.segments.filter((s) => s.flaw).length;
           if (flaws < 2) errs.push(`${W}: anachronism needs ≥2 flawed segments`);
+        } else if (c.type === 'excavation') {
+          if (c.layers.length < 3 || c.layers.length > 6) errs.push(`${W}: excavation needs 3–6 layers`);
+          c.layers.forEach((l, i) => {
+            if (!l.find || !l.why || !l.date || !/^#[0-9a-f]{6}$/i.test(l.soil)) errs.push(`${W}: layer ${i} needs find, why, date and a hex soil colour`);
+          });
         } else if (c.type === 'crossexam') {
           if (c.statements.length < 4 || c.statements.length > 8) errs.push(`${W}: cross-examination needs 4–8 statements`);
           const broken = c.statements.filter((s) => s.contradicts?.length);
