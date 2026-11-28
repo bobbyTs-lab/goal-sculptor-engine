@@ -27,7 +27,7 @@ export function CompsOverlay({ game, done }: { game: Game; done: (c: boolean) =>
     () =>
       AGES.filter((a) => game.save.ageDone[a.id]).flatMap((a) =>
         a.stations.flatMap((s) =>
-          s.kind === 'debate' ? s.scholars.map((sc, i) => ({ key: `${a.num}-${i}`, name: sc.name, work: sc.work, year: sc.year, position: sc.position, debate: s.title, age: a.num })) : [],
+          s.kind === 'debate' || s.kind === 'seminar' ? s.scholars.map((sc, i) => ({ key: `${a.num}-${s.kind}-${i}`, name: sc.name, work: sc.work, year: sc.year, position: sc.position, debate: s.title, age: a.num })) : [],
         ),
       ),
     [game],

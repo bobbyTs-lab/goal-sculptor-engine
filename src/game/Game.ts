@@ -1,5 +1,5 @@
 import { AGES, VIVA } from './content';
-import type { Age, Station, Line, Look, SkillId, NpcStation, SourceStation, ChallengeStation, DebateStation } from './content/types';
+import type { Age, Station, Line, Look, SkillId, NpcStation, SourceStation, ChallengeStation, DebateStation, SeminarStation } from './content/types';
 import { SKILLS } from './content/types';
 import { SCENES, W, H } from './world/scenes';
 import { buildScene, BuiltScene } from './world/build';
@@ -21,6 +21,7 @@ export type OverlayReq =
   | { kind: 'source'; age: Age; station: SourceStation }
   | { kind: 'challenge'; age: Age; station: ChallengeStation }
   | { kind: 'debate'; age: Age; station: DebateStation }
+  | { kind: 'seminar'; age: Age; station: SeminarStation }
   | { kind: 'review'; mode: 'gate' | 'archive'; age?: Age }
   | { kind: 'menu' }
   | { kind: 'codex'; focus?: string }
@@ -65,9 +66,9 @@ export interface CardRef {
  */
 export function historiographyCards(a: Age): CardRef[] {
   return a.stations.flatMap((s) =>
-    s.kind === 'debate'
+    s.kind === 'debate' || s.kind === 'seminar'
       ? s.scholars.map((sc, i) => ({
-          id: `h${a.num}-${i}`,
+          id: s.kind === 'debate' ? `h${a.num}-${i}` : `hs${a.num}-${i}`,
           age: a.num,
           ageTitle: a.title,
           q: `In the debate "${s.title}", who argued this? ${sc.position}`,
@@ -493,6 +494,9 @@ export class Game {
     } else if (st.kind === 'challenge') {
       this.afterOverlay = (ok) => ok && this.completeStation(age, st);
       this.openOverlay({ kind: 'challenge', age, station: st });
+    } else if (st.kind === 'seminar') {
+      this.afterOverlay = (ok) => ok && this.completeStation(age, st);
+      this.openOverlay({ kind: 'seminar', age, station: st });
     } else if (st.kind === 'debate') {
       const remaining = age.stations.filter((s) => s.kind !== 'debate' && !this.save.stationsDone[s.id]).length;
       if (remaining > 0) {
@@ -669,7 +673,7 @@ export class Game {
     const a = this.age;
     const i = this.nearest();
     const st = i >= 0 ? a.stations[i] : null;
-    const here = st ? (st.kind === 'npc' ? `speaking with ${st.name} (${st.role})` : st.kind === 'source' ? `examining the source "${st.source.title}" (${st.source.creator}, ${st.source.date})` : st.kind === 'challenge' ? `at the challenge "${st.challenge.title}"` : `at the Historian's Gate: ${st.question}`) : 'walking through the scene';
+    const here = st ? (st.kind === 'npc' ? `speaking with ${st.name} (${st.role})` : st.kind === 'source' ? `examining the source "${st.source.title}" (${st.source.creator}, ${st.source.date})` : st.kind === 'challenge' ? `at the challenge "${st.challenge.title}"` : st.kind === 'seminar' ? `in the seminar "${st.title}" (${st.region}): ${st.question}` : `at the Historian's Gate: ${st.question}`) : 'walking through the scene';
     return `Age ${a.num}: ${a.title} (${a.span}) — ${a.subtitle}. The player is ${here}.`;
   }
 
@@ -1054,7 +1058,7 @@ export class Game {
           drawText(ctx, short, bx + 5, by + 1, '#1a1426');
           ctx.globalAlpha = 1;
         }
-      } else if (st.kind === 'source' || st.kind === 'challenge') {
+      } else if (st.kind === 'source' || st.kind === 'challenge' || st.kind === 'seminar') {
         const pl = this.sprite(`plinth`, () => paintPlinth(stone).toCanvas());
         ctx.drawImage(pl, x - 9, FEET - 13);
         const glowA = done ? 0.18 : 0.35 + 0.15 * Math.sin(this.t * 3 + i);
@@ -1065,7 +1069,7 @@ export class Game {
         ctx.fillStyle = g;
         ctx.fillRect(x - 16, FEET - 38, 32, 32);
         ctx.globalCompositeOperation = 'source-over';
-        const rel = this.sprite(`relic:${st.kind}`, () => paintRelic(st.kind as 'source' | 'challenge').toCanvas());
+        const rel = this.sprite(`relic:${st.kind}`, () => paintRelic(st.kind as 'source' | 'challenge' | 'seminar').toCanvas());
         const bob = Math.round(Math.sin(this.t * 2 + i) * 1.5);
         ctx.drawImage(rel, x - 7, FEET - 30 + bob);
       } else if (st.kind === 'debate') {
@@ -1156,7 +1160,7 @@ export class Game {
     if (near >= 0 && !this.overlayOpen) {
       const st = age.stations[near];
       const x = this.stationX(near) - cam;
-      const verb = st.kind === 'npc' ? 'Talk' : st.kind === 'source' ? 'Examine' : st.kind === 'challenge' ? 'Solve' : allDone ? 'Enter the Gate' : 'Sealed';
+      const verb = st.kind === 'npc' ? 'Talk' : st.kind === 'source' ? 'Examine' : st.kind === 'challenge' ? 'Solve' : st.kind === 'seminar' ? 'Join the seminar' : allDone ? 'Enter the Gate' : 'Sealed';
       const name =
         st.kind === 'npc' ? st.name : st.kind === 'source' ? st.source.title : st.kind === 'challenge' ? st.challenge.title : st.title;
       const label = `${verb} · ${name}`;

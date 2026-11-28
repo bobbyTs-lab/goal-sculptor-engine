@@ -18,7 +18,7 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
   const questions = useMemo<Question[]>(() => {
     if (!viva) return [];
     const own = shuffled(viva.questions, seed).slice(0, 12);
-    const debates = AGES.flatMap((a) => a.stations.flatMap((s) => (s.kind === 'debate' ? s.questions : [])));
+    const debates = AGES.flatMap((a) => a.stations.flatMap((s) => (s.kind === 'debate' || s.kind === 'seminar' ? s.questions : [])));
     const fromAges = shuffled(debates, seed + 'd').slice(0, 6);
     return shuffled([...own, ...fromAges], seed + 'm');
   }, [viva, seed]);

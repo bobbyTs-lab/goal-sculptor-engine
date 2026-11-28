@@ -404,7 +404,24 @@ export interface DebateStation extends StationBase {
   duel?: DuelRound[];
 }
 
-export type Station = NpcStation | SourceStation | ChallengeStation | DebateStation;
+/**
+ * A seminar: a second historiographical debate in the Age, centred on Asia,
+ * Africa, the Americas or Oceania. It opens at once and is not graded; the
+ * Historian's Gate remains the Age's final, graded debate.
+ */
+export interface SeminarStation extends StationBase {
+  kind: 'seminar';
+  title: string;
+  /** e.g. "South Asia", "West Africa", "Andes". */
+  region: string;
+  question: string;
+  briefing: string[];
+  scholars: Scholar[];
+  questions: Question[];
+  synthesis: string[];
+}
+
+export type Station = NpcStation | SourceStation | ChallengeStation | SeminarStation | DebateStation;
 
 export interface CodexEntry {
   id: string;

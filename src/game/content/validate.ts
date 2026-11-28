@@ -53,7 +53,9 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
     const A = `age ${age.num} (${age.id})`;
     for (const st of age.stations) for (const e of st.evidence || []) evidenceSoFar.add(e.id);
     claim(age.id, A);
-    if (age.stations.length < 5 || age.stations.length > 9) errs.push(`${A}: needs 5–9 stations`);
+    if (age.stations.length < 5 || age.stations.length > 10) errs.push(`${A}: needs 5–10 stations`);
+    if (age.stations.filter((s) => s.kind === 'debate').length !== 1) errs.push(`${A}: needs exactly one debate (the Gate)`);
+    if (age.stations.filter((s) => s.kind === 'seminar').length > 1) errs.push(`${A}: at most one seminar`);
     if (age.stations[age.stations.length - 1]?.kind !== 'debate') errs.push(`${A}: last station must be a debate`);
     if (age.codex.length < 3) errs.push(`${A}: needs at least 3 codex entries`);
     if (age.cards.length < 8) errs.push(`${A}: needs at least 8 review cards`);
@@ -109,6 +111,15 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
           if (!r.claim || !r.win || !r.miss) errs.push(`${W}: duel round ${i} needs claim, win and miss`);
         });
         if (!st.questions.length) errs.push(`${W}: debate without questions`);
+        st.questions.forEach((q) => {
+          claim(q.id, W);
+          checkQuestion(q, W, errs);
+        });
+      } else if (st.kind === 'seminar') {
+        if (st.scholars.length < 2 || st.scholars.length > 5) errs.push(`${W}: seminar needs 2–5 scholars`);
+        if (!st.region) errs.push(`${W}: seminar needs a region`);
+        if (st.questions.length < 2 || st.questions.length > 4) errs.push(`${W}: seminar needs 2–4 questions`);
+        if (!st.briefing.length || !st.synthesis.length) errs.push(`${W}: seminar needs briefing and synthesis`);
         st.questions.forEach((q) => {
           claim(q.id, W);
           checkQuestion(q, W, errs);

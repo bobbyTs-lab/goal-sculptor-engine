@@ -720,8 +720,25 @@ export function paintPlinth(stone: RGB): PixBuf {
   return r.render();
 }
 
-export function paintRelic(kind: 'source' | 'challenge'): PixBuf {
+export function paintRelic(kind: 'source' | 'challenge' | 'seminar'): PixBuf {
   const r = new Rig(14, 14);
+  if (kind === 'seminar') {
+    // an open book, with a speech mark rising from each page: two voices
+    const cover = r.part(hex('#7a2f3a'));
+    const page = r.part(hex('#f4e8c8'));
+    const ink = r.part(hex('#6a4a3a'));
+    const voice = r.part(hex('#9ad0f0'));
+    r.poly(cover, [[1, 8], [7, 9], [13, 8], [13, 12], [7, 13], [1, 12]]);
+    r.poly(page, [[2, 7], [6.5, 8], [6.5, 11.5], [2, 10.5]]);
+    r.poly(page, [[7.5, 8], [12, 7], [12, 10.5], [7.5, 11.5]]);
+    r.line(ink, 3, 9, 5, 9.5);
+    r.line(ink, 9, 9.5, 11, 9);
+    r.rect(voice, 2, 2, 3, 2);
+    r.set(voice, 3, 4);
+    r.rect(voice, 9, 1, 3, 2);
+    r.set(voice, 10, 3);
+    return r.render({ flat: new Set([ink.id]) });
+  }
   if (kind === 'source') {
     const paper = r.part(hex('#f0e0b4'));
     const rod = r.part(hex('#a8743a'));

@@ -13,7 +13,7 @@ export function allQuestions(): IndexedQuestion[] {
     age.stations.flatMap((st): IndexedQuestion[] => {
       if (st.kind === 'npc') return st.question ? [{ q: st.question, age, where: st.name }] : [];
       if (st.kind === 'source') return st.questions.map((q) => ({ q, age, where: st.source.title }));
-      if (st.kind === 'debate') return st.questions.map((q) => ({ q, age, where: st.title }));
+      if (st.kind === 'debate' || st.kind === 'seminar') return st.questions.map((q) => ({ q, age, where: st.title }));
       return [];
     }),
   );

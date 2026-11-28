@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import type { Age, NpcStation, SourceStation, ChallengeStation, DebateStation, Challenge } from '../content/types';
+import type { Age, NpcStation, SourceStation, ChallengeStation, DebateStation, SeminarStation, Challenge } from '../content/types';
 import { SKILLS } from '../content/types';
 import type { Game } from '../Game';
 import { roman } from '../Game';
@@ -665,6 +665,97 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
             </p>
           ))}
           <AskPanel compact context={`At the Historian's Gate of Age ${age.num} (${age.title}): the debate "${station.title}" — ${station.question}`} starters={['What would a critic of this synthesis say?', 'Which primary sources matter most here?', 'What is the newest research on this?']} />
+        </>
+      )}
+    </Panel>
+  );
+}
+
+/**
+ * A seminar: a second debate in the Age, centred outside Europe. Brief,
+ * meet the historians, answer the questions, read where the field stands.
+ * Not graded and never sealed: the Gate is the Age's examined debate.
+ */
+export function SeminarOverlay({ game, age, station, done }: { game: Game; age: Age; station: SeminarStation; done: Done }) {
+  type Step = 'brief' | 'scholars' | number | 'synth';
+  const [step, setStep] = useState<Step>('brief');
+  const scholars = [...station.scholars].sort((a, b) => a.year - b.year);
+  const order: Step[] = ['brief', 'scholars', ...station.questions.map((_, i) => i), 'synth'];
+  useKeys({ Enter: () => (step === 'brief' ? setStep('scholars') : step === 'scholars' ? setStep(0) : undefined) }, [step]);
+  return (
+    <Panel
+      accent={accentOf(age)}
+      kicker={`Seminar · ${station.region} · Age ${roman(age.num)}`}
+      title={station.title}
+      onClose={() => done(false)}
+      closeLabel="Leave"
+      foot={
+        step === 'brief' ? (
+          <button className="cx-btn primary" onClick={() => setStep('scholars')} autoFocus>
+            Meet the historians →
+          </button>
+        ) : step === 'scholars' ? (
+          <button className="cx-btn primary" onClick={() => setStep(0)} autoFocus>
+            Take part →
+          </button>
+        ) : step === 'synth' ? (
+          <button className="cx-btn primary" onClick={() => done(true)} autoFocus>
+            Close the seminar
+          </button>
+        ) : undefined
+      }
+    >
+      <Steps n={order.length} i={order.indexOf(step)} />
+      {step === 'brief' && (
+        <>
+          <p className="cx-prompt" style={{ fontSize: 23 }}>{station.question}</p>
+          {station.briefing.map((p, i) => (
+            <p key={i} className="cx-prose">
+              {p}
+            </p>
+          ))}
+        </>
+      )}
+      {step === 'scholars' && (
+        <>
+          <p className="cx-muted">Who argued what, and when. Each is a real work you can read.</p>
+          {scholars.map((s) => (
+            <div className="cx-scholar" key={s.name + s.year}>
+              <div className="yr">{s.year}</div>
+              <div>
+                <div className="nm">{s.name}</div>
+                <div className="wk">{s.work}</div>
+                <div className="cx-prose" style={{ fontSize: 17 }}>
+                  {s.position}
+                </div>
+              </div>
+            </div>
+          ))}
+        </>
+      )}
+      {typeof step === 'number' && (
+        <QuestionCard
+          key={station.questions[step].id}
+          q={station.questions[step]}
+          game={game}
+          onSolved={() => (step + 1 < station.questions.length ? setStep(step + 1) : (audio.sfx('discover'), setStep('synth')))}
+        />
+      )}
+      {step === 'synth' && (
+        <>
+          <div className="cx-kicker" style={{ marginBottom: 6 }}>
+            Where the field stands
+          </div>
+          {station.synthesis.map((p, i) => (
+            <p key={i} className="cx-prose">
+              {p}
+            </p>
+          ))}
+          <AskPanel
+            compact
+            context={`In a seminar in Age ${age.num} (${age.title}) on "${station.title}" (${station.region}): ${station.question}`}
+            starters={['Which side has the stronger evidence now?', 'What would a critic of this synthesis say?', 'What should I read first?']}
+          />
         </>
       )}
     </Panel>

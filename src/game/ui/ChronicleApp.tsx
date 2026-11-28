@@ -2,7 +2,7 @@ import { useEffect, useReducer, useRef, useState } from 'react';
 import { Game, OverlayReq } from '../Game';
 import { W, H } from '../world/scenes';
 import type { Action } from '../engine/input';
-import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay } from './Learning';
+import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay, SeminarOverlay } from './Learning';
 import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay, ArchiveHub } from './Library';
 import { VivaOverlay, DiplomaOverlay } from './Viva';
 import { CasebookOverlay } from './Casebook';
@@ -114,6 +114,8 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <ChallengeOverlay game={game} age={req.age} station={req.station} done={close} />;
     case 'debate':
       return <DebateOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'seminar':
+      return <SeminarOverlay game={game} age={req.age} station={req.station} done={close} />;
     case 'review':
       return <ReviewOverlay game={game} mode={req.mode} age={req.age} done={close} />;
     case 'codex':
