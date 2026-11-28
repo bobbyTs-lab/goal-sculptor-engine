@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { hash, rng } from '../engine/rng';
 
 export function useKeys(map: Record<string, (e: KeyboardEvent) => void>, deps: unknown[]) {
@@ -30,3 +30,23 @@ export function shuffled<T>(arr: T[], seed: string): T[] {
   return a;
 }
 
+
+/**
+ * Props that make a non-button element operable by keyboard as well as by
+ * pointer: focusable, announced as a button, activated by Enter or Space.
+ */
+export function pressable(fn: () => void, pressed?: boolean) {
+  return {
+    role: 'button' as const,
+    tabIndex: 0,
+    'aria-pressed': pressed,
+    onClick: fn,
+    onKeyDown: (e: ReactKeyboardEvent) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        e.stopPropagation();
+        fn();
+      }
+    },
+  };
+}

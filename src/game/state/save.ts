@@ -47,6 +47,8 @@ export interface SaveData {
   gateScores: Record<string, number>;
   insight: number;
   viva?: { passed: boolean; score: number; at: number };
+  /** The dissertation topic of the last failed Viva; it is rested for the next attempt. */
+  vivaLastTopic?: string;
   settings: Settings;
   lastAge?: string;
   days: string[]; // ISO dates the player studied
@@ -118,6 +120,9 @@ export const RANKS = [
   { min: 6, title: 'Master of the Archive' },
   { min: 9, title: 'Doctoral Candidate' },
 ];
+
+/** After a failed Viva the committee reconvenes after this long. */
+export const VIVA_COOLDOWN_MS = 30 * 60_000;
 
 export const GATE_PASS = 0.55;
 

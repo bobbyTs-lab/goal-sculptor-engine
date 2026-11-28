@@ -121,7 +121,8 @@ export function CrossExam({ game, age, c, onSolved }: { game: Game; age: Age; c:
       {stamp && <div className="cx-stamp win">OBJECTION!</div>}
       {missing.length > 0 && !done && (
         <div className="cx-feedback neutral" style={{ marginLeft: 0 }}>
-          Some evidence you need is still out in the world: {missing.join(', ')}. You can explore and come back.
+          {missing.length === 1 ? 'One piece of evidence you need is' : `${missing.length} pieces of evidence you need are`} still out in the world, in this Age or an earlier
+          one. Explore, then come back.
         </div>
       )}
       {msg && (

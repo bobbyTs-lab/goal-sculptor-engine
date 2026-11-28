@@ -54,6 +54,7 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
     const passed = total >= PASS;
     const prev = game.save.viva;
     game.save.viva = { passed: passed || !!prev?.passed, score: Math.max(total, prev?.score || 0), at: Date.now() };
+    if (passed) game.save.vivaLastTopic = undefined;
     game.persist();
     audio.sfx(passed ? 'unlock' : 'wrong');
     if (passed) burst();
@@ -108,6 +109,7 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
           q={questions[qi]}
           game={game}
           exam
+          seed={seed}
           onExamAnswer={(ok) => ok && setRight((r) => r + 1)}
           onSolved={() => (qi + 1 < questions.length ? setQi(qi + 1) : setPhase('pick'))}
         />
@@ -117,8 +119,18 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
           <p>
             Examination portion: <b className="cx-gold">{Math.round(examPct * 100)}%</b>. Now the committee asks you to defend an argument. Choose your dissertation question.
           </p>
-          {viva.dissertations.map((d) => (
-            <button key={d.id} className="cx-btn cx-option" onClick={() => (setTopic(d), setPhase('thesis'), audio.sfx('confirm'))}>
+          {viva.dissertations.filter((d) => d.id !== game.save.vivaLastTopic || game.save.viva?.passed).map((d) => (
+            <button
+              key={d.id}
+              className="cx-btn cx-option"
+              onClick={() => {
+                setTopic(d);
+                game.save.vivaLastTopic = d.id;
+                game.persist();
+                setPhase('thesis');
+                audio.sfx('confirm');
+              }}
+            >
               {d.question}
             </button>
           ))}
@@ -128,18 +140,18 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
         <div>
           <div className="cx-kicker">1 · Choose your thesis</div>
           <p className="cx-muted">A good thesis is specific, contestable and defensible with evidence.</p>
-          {shuffled(topic.theses.map((_, i) => i), topic.id).map((i) => {
+          {shuffled(topic.theses.map((_, i) => i), topic.id + seed).map((i) => {
             const t = topic.theses[i];
             const picked = thesis === i;
             return (
               <div key={i}>
-                <button className={`cx-btn cx-option ${picked ? (t.correct ? 'right' : 'wrong') : ''}`} onClick={() => thesis === null && (setThesis(i), audio.sfx(t.correct ? 'correct' : 'wrong'))}>
+                <button className={`cx-btn cx-option ${picked ? 'picked' : ''}`} onClick={() => thesis === null && (setThesis(i), audio.sfx('select'))}>
                   {t.text}
                 </button>
-                {thesis !== null && (picked || t.correct) && <div className={`cx-feedback ${t.correct ? 'right' : 'wrong'}`}>{t.feedback}</div>}
               </div>
             );
           })}
+          {thesis !== null && <div className="cx-lesson">Thesis recorded. The committee will judge the whole argument at the end.</div>}
           {thesis !== null && (
             <button className="cx-btn primary" onClick={() => setPhase('evidence')} autoFocus>
               Marshal your evidence →
@@ -151,12 +163,13 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
         <div>
           <div className="cx-kicker">2 · Select exactly three pieces of evidence</div>
           <p className="cx-muted">Choose the evidence that best supports the strongest thesis.</p>
-          {topic.evidence.map((e, i) => {
+          {shuffled(topic.evidence.map((_, i) => i), topic.id + seed + 'ev').map((i) => {
+            const e = topic.evidence[i];
             const on = evidence.has(i);
             return (
               <div key={i}>
                 <button
-                  className={`cx-btn cx-option ${evChecked ? (e.strong ? (on ? 'right' : '') : on ? 'wrong' : '') : ''} ${on ? 'picked' : ''}`}
+                  className={`cx-btn cx-option ${on ? 'picked' : ''}`}
                   onClick={() => {
                     if (evChecked) return;
                     const s = new Set(evidence);
@@ -169,7 +182,7 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
                   <span className="cx-key">{on ? '■' : '□'}</span>
                   {e.text}
                 </button>
-                {evChecked && (on || e.strong) && <div className={`cx-feedback ${e.strong ? 'right' : 'wrong'}`}>{e.note}</div>}
+
               </div>
             );
           })}
@@ -178,30 +191,32 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
               Submit evidence
             </button>
           ) : (
-            <button className="cx-btn primary" onClick={() => setPhase('counter')} autoFocus>
-              Face the objection →
-            </button>
+            <>
+              <div className="cx-lesson">Evidence recorded.</div>
+              <button className="cx-btn primary" onClick={() => setPhase('counter')} autoFocus>
+                Face the objection →
+              </button>
+            </>
           )}
         </div>
       )}
       {phase === 'counter' && topic && (
         <div>
           <div className="cx-kicker">3 · The examiner objects. How do you respond?</div>
-          {shuffled(topic.counter.map((_, i) => i), topic.id + 'c').map((i) => {
+          {shuffled(topic.counter.map((_, i) => i), topic.id + seed + 'c').map((i) => {
             const c = topic.counter[i];
             const picked = counter === i;
             return (
               <div key={i}>
-                <button className={`cx-btn cx-option ${picked ? (c.correct ? 'right' : 'wrong') : ''}`} onClick={() => counter === null && (setCounter(i), audio.sfx(c.correct ? 'correct' : 'wrong'))}>
+                <button className={`cx-btn cx-option ${picked ? 'picked' : ''}`} onClick={() => counter === null && (setCounter(i), audio.sfx('select'))}>
                   {c.text}
                 </button>
-                {counter !== null && (picked || c.correct) && <div className={`cx-feedback ${c.correct ? 'right' : 'wrong'}`}>{c.feedback}</div>}
               </div>
             );
           })}
           {counter !== null && (
             <>
-              <div className="cx-lesson">{topic.explanation}</div>
+              <div className="cx-lesson">Response recorded.</div>
               <button className="cx-btn primary" style={{ marginTop: 12 }} onClick={() => (sample ? setPhase('oral') : finish(null))} autoFocus>
                 Await the verdict
               </button>

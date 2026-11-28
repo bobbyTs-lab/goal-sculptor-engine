@@ -40,10 +40,26 @@ export function Panel(props: {
 
 /**
  * One multiple-choice item with elaborated feedback on every option.
- * `exam` mode: a single attempt, no retries (used in the Viva).
+ * `exam` mode (the Viva): one attempt, and nothing is revealed (no colours,
+ * sounds, feedback or explanation), so retakes cannot harvest answers.
+ * `seed` reshuffles the options, e.g. per exam attempt.
  */
-export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Question; game: Game; onSolved: () => void; exam?: boolean; onExamAnswer?: (ok: boolean) => void }) {
-  const order = useMemo(() => shuffled(q.options.map((_, i) => i), q.id), [q]);
+export function QuestionCard({
+  q,
+  game,
+  onSolved,
+  exam,
+  onExamAnswer,
+  seed = '',
+}: {
+  q: Question;
+  game: Game;
+  onSolved: () => void;
+  exam?: boolean;
+  onExamAnswer?: (ok: boolean) => void;
+  seed?: string;
+}) {
+  const order = useMemo(() => shuffled(q.options.map((_, i) => i), q.id + seed), [q, seed]);
   const [picks, setPicks] = useState<number[]>([]);
   const [multiSel, setMultiSel] = useState<Set<number>>(new Set());
   const [checked, setChecked] = useState(false);
@@ -86,6 +102,10 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
       onExamAnswer?.(ok);
     } else game.recordAnswer(q.id, ok, q.skill);
     setPicks([...picks, oi]);
+    if (exam) {
+      audio.sfx('select');
+      return;
+    }
     audio.sfx(ok ? 'correct' : 'wrong');
     if (ok) {
       setSolved(true);
@@ -102,8 +122,8 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
       onExamAnswer?.(ok);
     }
     setChecked(true);
-    audio.sfx(ok ? 'correct' : 'wrong');
-    if (ok) setSolved(true);
+    audio.sfx(exam ? 'select' : ok ? 'correct' : 'wrong');
+    if (ok && !exam) setSolved(true);
   };
 
   useKeys(
@@ -143,9 +163,9 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
       {order.map((oi, k) => {
         const o = q.options[oi];
         const picked = q.multi ? multiSel.has(oi) : picks.includes(oi);
-        const reveal = q.multi ? checked : picked;
+        const reveal = !exam && (q.multi ? checked : picked);
         const cls = reveal ? (o.correct ? (q.multi && !picked ? 'wrong' : 'right') : picked ? 'wrong' : '') : '';
-        const showFb = (q.multi ? checked && (picked || o.correct) : picked) || showAll;
+        const showFb = !exam && ((q.multi ? checked && (picked || o.correct) : picked) || showAll);
         return (
           <div key={oi}>
             <button className={`cx-btn cx-option ${cls} ${picked ? 'picked' : ''}`} onClick={(e) => pick(oi, e.currentTarget)} aria-pressed={picked}>
@@ -161,7 +181,12 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
           Check
         </button>
       )}
-      {(finish || (!exam && picks.length > 0 && !solved)) && (
+      {exam && finish && (
+        <div className="cx-lesson" aria-live="polite">
+          Answer recorded. The committee gives no sign either way.
+        </div>
+      )}
+      {!exam && (finish || (picks.length > 0 && !solved)) && (
         <div className="cx-lesson" aria-live="polite">
           {finish ? (
             <>
@@ -175,7 +200,7 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
       )}
       {finish && (
         <div style={{ display: 'flex', gap: 10, marginTop: 12, flexWrap: 'wrap' }}>
-          {!showAll && (
+          {!showAll && !exam && (
             <button className="cx-btn small" onClick={() => setShowAll(true)}>
               Why the other options fail
             </button>

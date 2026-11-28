@@ -3,7 +3,7 @@ import type { Age, Station, Line, Look, SkillId, NpcStation, SourceStation, Chal
 import { SKILLS } from './content/types';
 import { SCENES, W, H } from './world/scenes';
 import { buildScene, BuiltScene } from './world/build';
-import { SceneRuntime } from './world/runtime';
+import { SceneRuntime, motion } from './world/runtime';
 import { drawGlobe } from './world/globe';
 import { lightSprite, sceneLight, type SceneLight } from './engine/lighting';
 import { paintApprentice, paintNpc, paintPortrait, paintOwl, paintOwlPortrait, paintGate, paintRelic, paintPlinth } from './engine/sprites';
@@ -13,7 +13,7 @@ import { hex, shade, mix, css } from './engine/color';
 import { Input } from './engine/input';
 import { audio } from './engine/audio';
 import { rng } from './engine/rng';
-import { loadSave, writeSave, SaveData, rankOf, gradeOf, GATE_PASS } from './state/save';
+import { loadSave, writeSave, SaveData, rankOf, gradeOf, GATE_PASS, VIVA_COOLDOWN_MS } from './state/save';
 import { review as srsReview, Grade, countDue } from './state/srs';
 
 export type OverlayReq =
@@ -364,7 +364,7 @@ export class Game {
         this.loadAge(age);
         const first = !this.save.introSeen[age.id];
         this.titleCard = { t: 0, dur: first ? 4.2 : 2.6, age, then: first ? () => (age.num === 1 ? (this.tutorial = { t: 0, then: intro }) : intro()) : undefined };
-        this.cam = this.panSpan();
+        this.cam = this.save.settings.reduceMotion ? 0 : this.panSpan();
       });
     const intro = () =>
       this.say(age.intro.map((l) => this.lineFor(l)), () => {
@@ -397,6 +397,7 @@ export class Game {
     this.built = buildScene(def, worldW);
     this.rt = new SceneRuntime(this.built);
     this.light = sceneLight(def);
+    motion.reduced = !!this.save.settings.reduceMotion;
     this.px = 70;
     this.cam = 0;
     this.facing = 1;
@@ -439,6 +440,15 @@ export class Game {
 
   toast(text: string, color = '#ffe08a') {
     this.toasts.push({ text, t: 0, color });
+    this.announce(text);
+  }
+
+  private lastSpoken = '';
+  /** Send text to the screen-reader live region, once per change. */
+  announce(text: string) {
+    if (text === this.lastSpoken) return;
+    this.lastSpoken = text;
+    this.onSpeak(text);
   }
 
   stationX(i: number) {
@@ -532,6 +542,7 @@ export class Game {
   /* ------------------------------ update ------------------------------- */
 
   update(dt: number) {
+    motion.reduced = !!this.save.settings.reduceMotion;
     this.t += dt;
     this.toasts.forEach((tt) => (tt.t += dt));
     this.toasts = this.toasts.filter((tt) => tt.t < 3.6);
@@ -571,7 +582,7 @@ export class Game {
     if (this.titleCard && this.mode === 'world') {
       this.titleCard.t += dt;
       // A slow establishing pan across the Age's landscape, ending where play begins.
-      const k = Math.min(1, this.titleCard.t / this.titleCard.dur);
+      const k = this.save.settings.reduceMotion ? 1 : Math.min(1, this.titleCard.t / this.titleCard.dur);
       this.cam = Math.round(this.panSpan() * (1 - k * k * (3 - 2 * k)));
       const skip = this.titleCard.t > 0.8 && (this.input.hit('confirm') || this.input.pointer.clicked);
       if (this.titleCard.t >= this.titleCard.dur || skip) {
@@ -649,6 +660,13 @@ export class Game {
       if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id] && weak.length) {
         audio.sfx('cancel');
         this.toast(`The committee wants a C or better at every Gate: Age ${weak.map((a) => roman(a.num)).join(', ')}`, '#f0a8b8');
+        return;
+      }
+      const v = this.save.viva;
+      const wait = v && !v.passed ? v.at + VIVA_COOLDOWN_MS - Date.now() : 0;
+      if (wait > 0) {
+        audio.sfx('cancel');
+        this.toast(`The committee reconvenes in ${Math.ceil(wait / 60_000)} min. Review your cards and mend your mistakes.`, '#c8c0e0');
         return;
       }
       if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id]) {
@@ -886,6 +904,13 @@ export class Game {
     this.starfield(ctx);
     const age = AGES[this.sel];
     const isViva = this.sel === AGES.length;
+    this.announce(
+      isViva
+        ? 'The Viva, the doctoral examination.'
+        : age
+          ? `Age ${roman(age.num)}, ${age.title}, ${age.span}. ${this.sel < this.save.unlocked ? 'Press Enter to travel.' : 'Locked.'}`
+          : '',
+    );
     const modern = age ? age.num >= 10 : true;
     const trail = AGES.filter((a) => this.save.ageDone[a.id]).map((a) => a.focus);
     drawGlobe(ctx, 88, 86, 58, this.globeLon, this.globeLat, this.t, age ? { lon: age.focus.lon, lat: age.focus.lat, color: SCENES[age.scene].ui } : null, modern, trail);
@@ -1084,7 +1109,7 @@ export class Game {
         ctx.fillRect(x - 16, FEET - 38, 32, 32);
         ctx.globalCompositeOperation = 'source-over';
         const rel = this.sprite(`relic:${st.kind}`, () => paintRelic(st.kind as 'source' | 'challenge' | 'seminar').toCanvas());
-        const bob = Math.round(Math.sin(this.t * 2 + i) * 1.5);
+        const bob = this.save.settings.reduceMotion ? 0 : Math.round(Math.sin(this.t * 2 + i) * 1.5);
         ctx.drawImage(rel, x - 7, FEET - 30 + bob);
       } else if (st.kind === 'debate') {
         const open = allDone;
@@ -1178,6 +1203,7 @@ export class Game {
       const name =
         st.kind === 'npc' ? st.name : st.kind === 'source' ? st.source.title : st.kind === 'challenge' ? st.challenge.title : st.title;
       const label = `${verb} · ${name}`;
+      this.announce(`${label}. Press Z.`);
       const w = Math.min(220, measure(label) + 22);
       const bx = Math.round(Math.max(4, Math.min(W - w - 4, x - w / 2)));
       const by = st.kind === 'debate' ? 88 : 112;
@@ -1224,7 +1250,8 @@ export class Game {
     ctx.globalAlpha = a;
     const x = 40;
     const y = 30;
-    frame(ctx, x, y, W - 80, 118, '#ffe08a');
+    const tip = wrap('Speak with every echo, examine every relic, then pass the Historian\'s Gate. Watch the ground for glints.', W - 104);
+    frame(ctx, x, y, W - 80, 88 + tip.length * LINE_H + 14, '#ffe08a');
     drawText(ctx, 'HOW TO PLAY', W / 2, y + 6, '#ffe08a', { shadow: '#0a0814', align: 'center' });
     const rows: [string, string, string, string][] = [
       ['<  >', 'Walk or tap', 'Z', 'Talk · examine'],
@@ -1238,9 +1265,8 @@ export class Game {
       keycap(ctx, k2, x + 134, ry + 1);
       drawText(ctx, t2, x + 150, ry, '#f4f0ff', { shadow: '#0a0814' });
     });
-    for (const [i, l] of wrap('Speak with every echo, examine every relic, then pass the Historian\'s Gate. Watch the ground for glints.', W - 104).entries())
-      drawText(ctx, l, W / 2, y + 76 + i * LINE_H, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
-    if (Math.floor(this.t * 2) % 2 === 0) drawText(ctx, 'PRESS ANY KEY', W / 2, y + 104, '#fff4c8', { shadow: '#0a0814', align: 'center' });
+    for (const [i, l] of tip.entries()) drawText(ctx, l, W / 2, y + 76 + i * LINE_H, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
+    if (Math.floor(this.t * 2) % 2 === 0) drawText(ctx, 'PRESS ANY KEY', W / 2, y + 80 + tip.length * LINE_H, '#fff4c8', { shadow: '#0a0814', align: 'center' });
     ctx.globalAlpha = 1;
   }
 

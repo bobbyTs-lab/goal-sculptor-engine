@@ -1496,3 +1496,21 @@ button.cx-ev:focus-visible {
     animation: none;
   }
 }
+
+/* Short landscape screens (phones): keep the touch pad below the walking line. */
+@media (max-height: 430px) {
+  .cx-touch {
+    bottom: max(4px, env(safe-area-inset-bottom));
+    padding: 0 8px;
+  }
+  .cx-touch > div {
+    gap: 6px;
+  }
+  .cx-touch button {
+    width: 48px;
+    height: 48px;
+    font-size: 18px;
+    background: rgba(30, 26, 64, 0.35);
+    border-color: rgba(216, 208, 232, 0.45);
+  }
+}

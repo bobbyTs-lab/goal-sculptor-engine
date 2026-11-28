@@ -13,7 +13,7 @@ import { Excavation } from './Excavation';
 import { Perspective } from './Perspective';
 import { Archive } from './Archive';
 import { paintSourceArt } from '../engine/sourceArt';
-import { useKeys, shuffled } from './hooks';
+import { useKeys, shuffled, pressable } from './hooks';
 import { gradeOf, GATE_PASS } from '../state/save';
 
 type Done = (completed: boolean) => void;
@@ -324,7 +324,7 @@ function Timeline({ c, id, solved, onCheck }: { c: Extract<Challenge, { type: 't
         <div
           key={e.label}
           className={`cx-list-item ${sel === i ? 'sel' : ''} ${marks && !solved ? (marks[i] ? 'ok' : 'bad') : solved ? 'ok' : ''}`}
-          onClick={() => click(i)}
+          {...pressable(() => click(i), sel === i)}
         >
           <span className="cx-key">{i + 1}</span>
           <span style={{ flex: 1 }}>{e.label}</span>
@@ -422,7 +422,7 @@ function Match({ c, id, solved, onCheck }: { c: Extract<Challenge, { type: 'matc
             <div
               key={p.left}
               className={`cx-list-item ${sel === i ? 'sel' : ''} ${checked || solved ? (ok || solved ? 'ok' : 'bad') : ''}`}
-              onClick={() => !solved && (setSel(i), audio.sfx('select'))}
+              {...pressable(() => !solved && (setSel(i), audio.sfx('select')), sel === i)}
               style={{ flexDirection: 'column', alignItems: 'stretch' }}
             >
               <div>{p.left}</div>
@@ -437,7 +437,7 @@ function Match({ c, id, solved, onCheck }: { c: Extract<Challenge, { type: 'matc
           <div
             key={r}
             className={`cx-list-item ${Object.values(assign).includes(r) ? 'sel' : ''}`}
-            onClick={() => {
+            {...pressable(() => {
               if (sel === null || solved) return;
               const a = { ...assign };
               for (const k of Object.keys(a)) if (a[+k] === r) delete a[+k];
@@ -446,7 +446,7 @@ function Match({ c, id, solved, onCheck }: { c: Extract<Challenge, { type: 'matc
               setSel(null);
               setChecked(false);
               audio.sfx('select');
-            }}
+            })}
           >
             {r}
           </div>
@@ -490,7 +490,7 @@ function Anachronism({ c, solved, onCheck }: { c: Extract<Challenge, { type: 'an
             else if (!s.flaw && sel.has(i)) cls = 'false';
           }
           return (
-            <span key={i} className={`cx-seg ${cls}`} onClick={() => toggle(i)}>
+            <span key={i} className={`cx-seg ${cls}`} {...pressable(() => toggle(i), sel.has(i))}>
               {s.text}
             </span>
           );

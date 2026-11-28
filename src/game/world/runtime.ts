@@ -5,6 +5,9 @@ import { rng, noise2D } from '../engine/rng';
 import { PixBuf } from '../engine/pixbuf';
 import { paintLandmark } from './landmarks';
 
+/** Set from the player's Reduce motion setting: no lightning flashes. */
+export const motion = { reduced: false };
+
 interface P {
   kind: string;
   x: number;
@@ -297,7 +300,7 @@ export class SceneRuntime {
     }
     this.smokePuffs = this.smokePuffs.filter((s) => s.life < s.max);
     // lightning
-    if (this.b.def.props?.some((q) => q.kind === 'lightning')) {
+    if (!motion.reduced && this.b.def.props?.some((q) => q.kind === 'lightning')) {
       this.nextBolt -= sdt;
       if (this.nextBolt <= 0) {
         this.flash = 1;

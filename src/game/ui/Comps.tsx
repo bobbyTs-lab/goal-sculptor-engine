@@ -4,7 +4,7 @@ import type { Game } from '../Game';
 import { roman } from '../Game';
 import { audio } from '../engine/audio';
 import { Panel } from './Shell';
-import { shuffled } from './hooks';
+import { shuffled, pressable } from './hooks';
 import { burst } from './juice';
 
 interface Entry {
@@ -104,7 +104,7 @@ export function CompsOverlay({ game, done }: { game: Game; done: (c: boolean) =>
                 key={e.key}
                 className={`cx-list-item ${sel === i ? 'sel' : ''} ${checked ? (ok ? 'ok' : 'bad') : ''}`}
                 style={{ flexDirection: 'column', alignItems: 'stretch' }}
-                onClick={() => !checked && (setSel(i), audio.sfx('select'))}
+                {...pressable(() => !checked && (setSel(i), audio.sfx('select')), sel === i)}
               >
                 <div className="cx-muted" style={{ fontSize: 13 }}>
                   Age {roman(e.age)} · {e.debate}
@@ -125,7 +125,7 @@ export function CompsOverlay({ game, done }: { game: Game; done: (c: boolean) =>
             <div
               key={n}
               className={`cx-list-item ${Object.values(assign).includes(n) ? 'sel' : ''}`}
-              onClick={() => {
+              {...pressable(() => {
                 if (sel === null || checked) return;
                 const a = { ...assign };
                 for (const k of Object.keys(a)) if (a[+k] === n) delete a[+k];
@@ -133,7 +133,7 @@ export function CompsOverlay({ game, done }: { game: Game; done: (c: boolean) =>
                 setAssign(a);
                 setSel(null);
                 audio.sfx('select');
-              }}
+              })}
             >
               {n}
             </div>
