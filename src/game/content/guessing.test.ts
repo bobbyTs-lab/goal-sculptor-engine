@@ -8,7 +8,7 @@ import { BOTS, expected, heldOutClassifier, items, type Item } from './guessing'
  * bots that never read the history, and fail if any of them does well.
  */
 
-const CLASSIFIER_MAX = 0.4;
+const CLASSIFIER_MAX = 0.32;
 
 describe('guessing guard', () => {
   const all = items();
@@ -30,13 +30,12 @@ describe('guessing guard', () => {
     for (const [name, bot] of Object.entries(BOTS))
       report.push(`  Viva only, ${name}: ${((100 * viva.reduce((sum, it) => sum + expected(it, bot(it.options, it)), 0)) / viva.length).toFixed(0)}%`);
     console.log(`items ${all.length}, chance ${(100 * chance).toFixed(0)}%\n` + report.join('\n'));
-    // Chance is about 26%; the Viva pass mark is 70%. Measured after the
-    // 2026 rebalance: longest 16%, shortest 16%, eliminate-the-longest 29%,
-    // avoid-absolutes 36%, no-absolutes-plus-hedge 41% (the residual cue in
-    // the Age questions). On the Viva alone no strategy exceeds 37%.
-    for (const [name, s] of Object.entries(scores)) expect(s, `${name} bot`).toBeLessThanOrEqual(0.45);
-    expect(scores.longest).toBeLessThanOrEqual(0.4);
-    expect(scores.shortest).toBeLessThanOrEqual(0.4);
+    // Chance is about 26%; the Viva pass mark is 70%. After the style rewrite
+    // (v3) no bot exceeds 29% and the held-out classifier scores 22% overall,
+    // 23% on the Viva (it was 58% and 73%). Thresholds lock that in.
+    for (const [name, s] of Object.entries(scores)) expect(s, `${name} bot`).toBeLessThanOrEqual(0.36);
+    expect(scores.longest).toBeLessThanOrEqual(0.3);
+    expect(scores.shortest).toBeLessThanOrEqual(0.3);
   });
 
   it('the correct option is the longest in at most half of each Age\'s questions', () => {

@@ -162,13 +162,18 @@ to the Age's `readings`.
 
 ## Writing options that cannot be guessed (v3)
 
-`guessing.test.ts` plays every question with "test-wise" bots that never read
-the history: they pick the longest option, the shortest, the one without
-absolutes, the hedged one, and combinations of these. It fails if any bot
-scores over 45% (chance is about 26%), if the answer is the longest option in
-over half of an Age's questions, or if any answer is over 1.6× its longest
-lure. An independent review found the answer was the longest option in 165 of
-166 questions, so a bot passed the Viva.
+`guessing.ts` plays every question with "test-wise" bots that never read the
+history. They pick the longest or shortest option, the most or least
+punctuated, the one without absolutes, the hedged one, the one in a scholarly
+register, the one that echoes the station's text, the one most or least like
+the others, and combinations of these. A style classifier, trained on every
+other Age and tested on the held-out one, combines all of these cues.
+`guessing.test.ts` fails if any bot scores over 36% (chance is about 26%), if
+the classifier scores over 32% (37% on the Viva), if the answer is the longest
+option in over half of an Age's questions, or if any answer is over 1.6× its
+longest lure. Two independent reviews found bots passing the Viva, first by
+length, then by punctuation and register. For per-item diagnostics, run the
+cue report (see `cues()` in `guessing.ts`).
 - Make lures as long, specific and tempting as the answer. Aim for a ratio
   (answer length ÷ longest lure) of about 0.85–1.1. Sometimes make the answer
   the shortest.
@@ -177,5 +182,8 @@ lure. An independent review found the answer was the longest option in 165 of
   lure with "only", "never", "always", "entirely" or "proves".
 - Keep sentence form parallel across options. If every lure begins "Because…",
   so does the answer.
+- Match clause punctuation (commas, semicolons, colons, dashes) across options.
+  Let lures speak in the station's own words and in historians' register too:
+  the best lure is a plausible misreading of the text just read.
 - Every lure stays clearly wrong on a careful reading. Never make a second
   defensible answer.
