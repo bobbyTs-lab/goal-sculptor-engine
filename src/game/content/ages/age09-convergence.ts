@@ -273,6 +273,59 @@ export const age09: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd9-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining a "rise of the West" history',
+        prompt: 'An old history of "the rise of the West" testifies about the age when the oceans joined. Its statements touch conquest and slavery: press each one with care, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'A "rise of the West" history (imagined composite of 19th- and 20th-century views)',
+        witnessLook: { skin: '#f0d4b6', robe: '#1e2a3a', trim: '#c0a060', hair: '#8a8a8a', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'From 1571 Spanish galleons carried American silver across the Pacific to Manila, where it met the junks of Fujian.',
+            press: 'True: Manila linked Acapulco and Fujian from 1571. The question is not whether the trade ran, but who and what drove it.',
+          },
+          {
+            text: 'That trade was Europe\'s doing: European enterprise pushed the silver east, and Chinese demand counted for little.',
+            contradicts: ['e9-silver', 'e9-solutions'],
+            press: 'A comparison of markets told as the story of one actor. Where was silver worth more, and why did China want it?',
+            reveal: 'Silver was worth more in China than in Europe, and the Ming "Single Whip" folded taxes into payments in silver. Flynn and Giráldez saw Chinese demand as the motor; Europeans were intermediaries in an Asian-centred trade.',
+          },
+          {
+            text: 'Japan, meanwhile, shut its doors on the world and traded with no one.',
+            contradicts: ['e9-japan'],
+            press: 'A famous label, "closed country". When was it coined, and did Japan really trade with no one?',
+            reveal: 'The shogunate banned Christianity and expelled the Portuguese, but kept regulated trade: Dutch and Chinese at Nagasaki, Korea via Tsushima, Ryukyu via Satsuma. "Sakoku" was coined only in 1801.',
+          },
+          {
+            text: 'At Panipat in 1526 Babur won Hindustan with cannon and matchlocks.',
+            press: 'True: Babur\'s own memoirs tell it, and the method was learned from the Ottomans. But one battle does not explain an empire: the Mughals also needed a land survey and ranks to pay and bind their officers.',
+          },
+          {
+            text: 'Among the Turks, as the envoy Busbecq reported, birth counted for nothing: shepherds\' sons rose freely, on merit alone, to the highest offices.',
+            contradicts: ['e9-busbecq', 'e9-solutions'],
+            press: 'A contemporary\'s comparison taken at face value. Why was a Habsburg envoy praising Ottoman merit, and how did many of those officials begin their careers?',
+            reveal: 'Busbecq praised Ottoman merit to shame Christian Europe. Many high officials rose through the devşirme, a forced levy of Christian boys made the sultan\'s slaves, and birth and patronage counted too. Not "freely".',
+          },
+          {
+            text: 'In Africa, kings sold their own people freely; European traders merely bought what they were offered.',
+            contradicts: ['e9-afonso'],
+            press: 'A claim that moves responsibility from buyers to sellers. African rulers and merchants did sell captives, often taken in war; but whose demand drove the trade, and what did one African king write to Lisbon?',
+            reveal: 'In 1526 Afonso I of Kongo protested that uncontrolled Portuguese merchants were seizing and selling free people, nobles and his own kin among them, and undermining his authority. He sought to regulate the trade, not to end slavery.',
+          },
+          {
+            text: 'In the Americas, slavery meant Africans: the Indigenous peoples were never enslaved.',
+            contradicts: ['e9-other-slavery', 'e9-great-dying'],
+            press: 'A sweeping "never". Set the two slaveries side by side: what do the estimates for Indigenous people show?',
+            reveal: 'Reséndez estimated that between 2.5 and 5 million Indigenous people were enslaved in the Americas between 1492 and 1900, by colonists of several empires and by Native slavers. Enslavement also compounded the epidemics of the Great Dying.',
+          },
+        ],
+        explanation: 'Grand comparisons can hide rankings and missing actors. Ask the same question of each society, check who set the terms and who paid, and keep only the claims that survive the evidence.',
+        skill: 'comparison',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd9-gate',
       title: 'The Military Revolution',

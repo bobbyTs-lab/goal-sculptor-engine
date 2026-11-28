@@ -276,6 +276,59 @@ export const age07: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd7-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining a single-cause history',
+        prompt: 'An old schoolroom history explains conquest and catastrophe one confident cause at a time. Press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'An old schoolroom history (imagined composite of 19th- and 20th-century views)',
+        witnessLook: { skin: '#e4c4a0', robe: '#3a2a22', trim: '#a88a4a', hair: '#8a8a8a', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'Drought withered the Mongols\' pastures and drove them out of their homeland to conquer.',
+            contradicts: ['e7-tree-rings'],
+            press: 'One environmental cause, pushing from behind. What does the climate record of central Mongolia actually show for these years?',
+            reveal: 'Tree rings record the reverse: an unusually wet spell of about fifteen years during the Mongol rise, wetter than anything else in over a millennium of record. Even so, the scientists called it a contributing factor, not the cause.',
+          },
+          {
+            text: 'Their victories were the work of vast, undisciplined hordes that swamped every enemy by sheer numbers.',
+            contradicts: ['e7-armies', 'e7-decimal'],
+            press: 'The destruction from Bukhara to Merv was immense, and numbers are the easiest cause to imagine. Were Mongol armies larger than their enemies\', and how were they organised?',
+            reveal: 'Mongol field armies were often smaller than their opponents\'. Temüjin had broken the clans into units of tens, hundreds and thousands under commanders loyal to him; mobility, discipline, intelligence and conquered engineers gave the edge.',
+          },
+          {
+            text: 'The war with Khwārazm began after the governor of Otrar killed the merchants of a caravan from the Khan\'s lands, in 1218.',
+            press: 'True: Juvaynī tells it so, and it explains why war began in 1219. But a trigger answers "why then", not "why at all". Ask what gave the Mongols the power to destroy an empire.',
+          },
+          {
+            text: 'We know Chinggis\'s very words at Bukhara, where he called himself the punishment of God: a chronicler who heard him wrote them down.',
+            contradicts: ['e7-juvayni'],
+            press: 'A claim about how we know. Who recorded the speech, when, and while serving whom?',
+            reveal: 'The speech comes from Juvaynī, an official in Mongol service born six years after Bukhara fell, writing decades later. Many historians doubt it was given in this form; its providential cause suited its teller.',
+          },
+          {
+            text: 'Mali\'s greatness began with Mansa Musa\'s pilgrimage of 1324: the journey made the kingdom rich.',
+            contradicts: ['e7-musa-gold', 'e7-sunjata'],
+            press: 'A famous event taken for a cause. Did the wealth come before the journey or after it? Check the order.',
+            reveal: 'Musa reached Cairo in 1324 with so much gold that al-ʿUmarī reported its value fell for years: the wealth came first. The Sunjata epic sets Mali\'s founding at Kirina, a battle usually placed, by reconstruction, around 1235.',
+          },
+          {
+            text: 'With so many workers dead of the pestilence, England\'s surviving labourers could ask for more, and over the next century their wages rose.',
+            press: 'True: the king\'s own council complained of servants demanding "excessive wages", and real wages rose as rents fell. Scarcity was a real pressure. Ask whether it worked alone.',
+          },
+          {
+            text: 'So the plague alone decided the outcome: no lord and no law stood in the labourers\' way.',
+            contradicts: ['e7-ordinance'],
+            press: 'A shock turned into an automatic result. Did those who employed labour simply accept the new terms?',
+            reveal: 'In June 1349 the king and council ordered the able-bodied to serve at the wages customary before the plague, and many were prosecuted. Wages rose anyway, but the outcome was fought over, not automatic.',
+          },
+        ],
+        explanation: 'Single causes tempt because they are simple. Sort each claim — condition, choice or trigger — and test it against the evidence; a cause that survives the test may still be one among several.',
+        skill: 'causation',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd7-gate',
       title: 'The Brenner Debate',

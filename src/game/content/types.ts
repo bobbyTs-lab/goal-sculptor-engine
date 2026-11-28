@@ -236,7 +236,87 @@ export interface ExcavationChallenge {
   skill: SkillId;
 }
 
+/**
+ * Perspective shift: one event told by several witnesses. For each point in
+ * question the player judges whose account is best placed to know, whether
+ * independent accounts corroborate one another, or whether the point cannot
+ * be settled from these sources. Then they choose the best reconstruction.
+ */
+export interface PerspectiveChallenge {
+  type: 'perspective';
+  title: string;
+  prompt: string;
+  /** e.g. "Tenochtitlan · 8 November 1519" */
+  event: string;
+  witnesses: {
+    name: string;
+    /** Who they were, when they wrote, and why. */
+    role: string;
+    look?: Look;
+    /** Their account of the event (≤ 420 chars). */
+    account: string;
+    /** The account is paraphrased rather than quoted verbatim. */
+    isParaphrase?: boolean;
+  }[];
+  points: {
+    question: string;
+    /** A witness index, 'agree' (independent accounts corroborate) or 'unknown' (cannot be settled from these). */
+    answer: number | 'agree' | 'unknown';
+    /** Why that is the right judgement. */
+    why: string;
+    /** A hint after a wrong judgement. */
+    miss: string;
+  }[];
+  /** Candidate reconstructions of the event: exactly one is best. */
+  reconstructions: Option[];
+  explanation: string;
+  skill: SkillId;
+}
+
+/**
+ * Archive search: a research question, a finding aid arranged by provenance
+ * (records sit with the body that created them, not by subject), and a
+ * limited number of call slips.
+ */
+export interface ArchiveChallenge {
+  type: 'archive';
+  title: string;
+  prompt: string;
+  /** The research question the player must answer. */
+  question: string;
+  /** The reading room, e.g. "An imagined catalogue, modelled on ..." */
+  archive: string;
+  /** Call slips per visit. */
+  slips: number;
+  /** Useful items that must be found. */
+  need: number;
+  fonds: {
+    /** The creating body, e.g. "Slave Compensation Commission". */
+    name: string;
+    /** What that body did, and so what it recorded. */
+    creator: string;
+    series: {
+      name: string;
+      /** The catalogue's scope note. */
+      scope: string;
+      items: {
+        title: string;
+        dates: string;
+        /** What the document turns out to contain when delivered. */
+        reveals: string;
+        useful: boolean;
+        /** Why it does or does not answer the question. */
+        why: string;
+      }[];
+    }[];
+  }[];
+  explanation: string;
+  skill: SkillId;
+}
+
 export type Challenge =
+  | PerspectiveChallenge
+  | ArchiveChallenge
   | ExcavationChallenge
   | CrossExamChallenge
   | TimelineChallenge

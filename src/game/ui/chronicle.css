@@ -1160,3 +1160,237 @@ button.cx-ev:focus-visible {
 .cx-head .cx-kicker {
   text-shadow: 2px 2px 0 #0a0814;
 }
+
+/* ------------------------------ perspective shift ------------------------------ */
+
+.cx-persp-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 6px 0 8px;
+}
+
+.cx-persp-tab {
+  font: inherit;
+  font-size: 15px;
+  color: #f4f0ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px 4px 4px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 2px solid rgba(216, 208, 232, 0.35);
+  outline: 2px solid #0a0814;
+  cursor: pointer;
+  position: relative;
+}
+
+.cx-persp-tab img {
+  width: 40px;
+  height: 40px;
+  image-rendering: pixelated;
+  border: 2px solid #0a0814;
+  background: #2a2650;
+}
+
+.cx-persp-tab.on {
+  border-color: #f2d27a;
+  background: rgba(242, 210, 122, 0.14);
+}
+
+.cx-persp-tab:focus-visible {
+  outline-color: #f2d27a;
+}
+
+.cx-persp-new {
+  position: absolute;
+  top: -8px;
+  right: -6px;
+  font-size: 11px;
+  padding: 0 4px;
+  color: #1a1408;
+  background: #f2d27a;
+}
+
+.cx-persp-account {
+  margin-bottom: 10px;
+}
+
+.cx-persp-progress {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 6px;
+}
+
+.cx-persp-progress span {
+  width: 14px;
+  height: 6px;
+  background: rgba(216, 208, 232, 0.2);
+}
+
+.cx-persp-progress span.on {
+  background: #f2d27a;
+}
+
+.cx-persp-progress span.done {
+  background: #8ae0a0;
+}
+
+.cx-persp-judge {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 6px;
+}
+
+.cx-persp-judge .cx-option {
+  margin: 0;
+}
+
+/* ------------------------------ archive search ------------------------------ */
+
+.cx-arch-desk {
+  padding: 10px 12px;
+  background: linear-gradient(180deg, rgba(90, 62, 36, 0.35), rgba(40, 28, 18, 0.35));
+  border: 2px solid #8a6a3a;
+  outline: 2px solid #0a0814;
+  margin-bottom: 10px;
+}
+
+.cx-arch-slips {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.cx-arch-slips span:not(.cx-muted) {
+  width: 14px;
+  height: 18px;
+  background: rgba(240, 230, 204, 0.18);
+  border: 1px solid rgba(240, 230, 204, 0.3);
+}
+
+.cx-arch-slips span.on {
+  background: #f0e6cc;
+  border-color: #fff8e8;
+  box-shadow: inset 0 -4px 0 #c8b890;
+}
+
+.cx-arch-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+@media (max-width: 680px) {
+  .cx-arch-cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cx-arch-aid {
+  max-height: 52vh;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.cx-arch-node {
+  font: inherit;
+  font-size: 16px;
+  color: #f4f0ff;
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+
+.cx-arch-node:hover,
+.cx-arch-node:focus-visible {
+  color: #f2d27a;
+  outline: none;
+}
+
+.cx-arch-caret {
+  display: inline-block;
+  width: 1em;
+  color: #f2d27a;
+}
+
+.cx-arch-inner {
+  margin-left: 14px;
+  padding-left: 8px;
+  border-left: 2px dotted rgba(216, 208, 232, 0.25);
+}
+
+.cx-arch-note {
+  font-size: 13px;
+  line-height: 1.35;
+  color: #cfc8e8;
+  margin: 2px 0 6px;
+  font-style: italic;
+}
+
+.cx-arch-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px;
+  font-size: 15px;
+  border-bottom: 1px solid rgba(216, 208, 232, 0.12);
+}
+
+.cx-arch-item .cx-btn {
+  font-size: 13px;
+  padding: 2px 8px;
+  flex: none;
+}
+
+.cx-arch-item.useful {
+  background: rgba(138, 224, 160, 0.12);
+}
+
+.cx-arch-item.dud {
+  opacity: 0.6;
+}
+
+.cx-arch-doc {
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  color: #2a2018;
+  background: #efe4c8;
+  border: 2px solid #b8a070;
+  outline: 2px solid #0a0814;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.cx-arch-doc .cx-muted {
+  color: #6a5a48;
+}
+
+.cx-arch-doc.new {
+  animation: cx-slide-in 0.25s ease-out;
+}
+
+.cx-arch-doc .cx-feedback {
+  font-size: 14px;
+}
+
+@keyframes cx-slide-in {
+  from {
+    transform: translateY(-8px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+.cx-calm .cx-arch-doc.new {
+  animation: none;
+}

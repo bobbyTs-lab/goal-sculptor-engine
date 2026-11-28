@@ -144,6 +144,34 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
               if (!evidenceSoFar.has(id)) errs.push(`${W}: statement ${i} cites unknown evidence "${id}"`);
             });
           });
+        } else if (c.type === 'perspective') {
+          const n = c.witnesses.length;
+          if (n < 2 || n > 4) errs.push(`${W}: perspective needs 2–4 witnesses`);
+          if (c.points.length < 3 || c.points.length > 6) errs.push(`${W}: perspective needs 3–6 points`);
+          c.witnesses.forEach((w, i) => {
+            if (!w.name || !w.role || !w.account) errs.push(`${W}: witness ${i} needs name, role and account`);
+            if (w.account.length > 420) errs.push(`${W}: witness ${i} account is over 420 characters`);
+          });
+          const kinds = new Set(c.points.map((p) => (typeof p.answer === 'number' ? 'witness' : p.answer)));
+          if (kinds.size < 2) errs.push(`${W}: perspective points should mix judgements (a witness, agree, unknown)`);
+          c.points.forEach((p, i) => {
+            if (typeof p.answer === 'number' && (p.answer < 0 || p.answer >= n)) errs.push(`${W}: point ${i} names a missing witness`);
+            if (!p.why || !p.miss) errs.push(`${W}: point ${i} needs why and miss`);
+          });
+          if (c.reconstructions.filter((o) => o.correct).length !== 1) errs.push(`${W}: perspective needs exactly one best reconstruction`);
+          c.reconstructions.forEach((o, i) => {
+            if (!o.feedback) errs.push(`${W}: reconstruction ${i} needs feedback`);
+          });
+        } else if (c.type === 'archive') {
+          const items = c.fonds.flatMap((f) => f.series.flatMap((s) => s.items));
+          const useful = items.filter((it) => it.useful).length;
+          if (c.fonds.length < 2 || c.fonds.length > 5) errs.push(`${W}: archive needs 2–5 fonds`);
+          if (items.length < 6) errs.push(`${W}: archive needs ≥6 catalogue items`);
+          if (c.need < 1 || c.need > useful) errs.push(`${W}: archive needs ${c.need} useful items but has ${useful}`);
+          if (c.slips < c.need || c.slips >= items.length) errs.push(`${W}: archive slips must be ≥ need and fewer than the items`);
+          items.forEach((it, i) => {
+            if (!it.title || !it.dates || !it.reveals || !it.why) errs.push(`${W}: item ${i} needs title, dates, reveals and why`);
+          });
         } else if (c.type === 'myth') {
           if (c.claims.length < 4 || c.claims.length > 9) errs.push(`${W}: myth needs 4–9 claims`);
         }

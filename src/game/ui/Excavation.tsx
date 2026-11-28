@@ -131,7 +131,6 @@ export function Excavation({ game, c, id, onSolved }: { game: Game; c: Excavatio
         )}
         {finished && (
           <>
-            <div className="cx-lesson">{c.explanation}</div>
             <button className="cx-btn primary" style={{ marginTop: 10 }} onClick={onSolved} autoFocus>
               Record the section
             </button>

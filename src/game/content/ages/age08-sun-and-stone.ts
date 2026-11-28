@@ -263,6 +263,59 @@ export const age08: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd8-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining a conqueror\'s history',
+        prompt: 'An old history of the conquest testifies, leaning on Cortés\'s letters as such histories long did. Read it against Nahua and Tlaxcalan evidence: press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'An old history of the conquest (imagined composite of 16th- to 19th-century views)',
+        witnessLook: { skin: '#ecccaa', robe: '#2a1e1a', trim: '#b8903a', hair: '#7a7a7a', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'Motecuhzoma ruled his empire as a European monarch rules his provinces, with his own governors set over every conquered town.',
+            contradicts: ['e8-tribute'],
+            press: 'A European category laid over a Mesoamerican state. How did the Triple Alliance actually hold the towns it conquered?',
+            reveal: 'The Codex Mendoza\'s tribute lists show that conquered altepetl kept their own rulers and sent goods — cotton cloaks, cacao, feathers, warriors\' suits — to the Alliance. It was a tributary empire.',
+          },
+          {
+            text: 'At the great temple the Mexica sacrificed captives, and on a great scale.',
+            press: 'True: the Huei Tzompantli has yielded hundreds of skulls, including those of women and children, and Nahua and Spanish texts agree. Totals such as 80,400 in 1487 are contested. Ask, too, what a conqueror\'s history wants the fact to prove.',
+          },
+          {
+            text: 'Cortés told Charles V that Motecuhzoma had accepted the king as the Mexica\'s natural lord and promised obedience.',
+            press: 'True: the Second Letter says exactly this. But a true report of what a source says is not proof of what happened. Ask why a rebel who needed royal approval would write it.',
+          },
+          {
+            text: 'And Cortés gives us Motecuhzoma\'s speech word for word, just as it was spoken.',
+            contradicts: ['e8-cortes'],
+            press: 'Count the links between the speaker and the page. What language did Motecuhzoma speak, who carried his words, and when were they written down?',
+            reveal: 'Cortés spoke no Nahuatl. The speech passed through two interpreters, Malintzin and Jerónimo de Aguilar, and he wrote it down a year later. We read his Castilian rendering, shaped for the king.',
+          },
+          {
+            text: 'Motecuhzoma then lived among the Spaniards as an honoured guest, and his people were content.',
+            contradicts: ['e8-book12'],
+            press: 'A peaceful picture of what followed the welcome. What do the Tlatelolcan elders remember happening to their ruler, and to the people?',
+            reveal: 'Book 12 remembers the welcome — and then Motecuhzoma seized and held, and the people afraid. He was Cortés\'s captive from November 1519. The elders, recording decades later, also blamed his weakness.',
+          },
+          {
+            text: 'So Mexico passed to the Crown by its ruler\'s free gift, not by war.',
+            contradicts: ['e8-allies', 'e8-lienzo', 'e8-book12'],
+            press: 'The claim Cortés\'s letter needed the king to accept. Do not only doubt the letter: what does other evidence show about how Tenochtitlan fell?',
+            reveal: 'Its ruler was seized, and in 1521 Tenochtitlan fell to a siege that was largely an Indigenous war: tens of thousands of allies, Tlaxcalans above all, fought the Mexica. Tlaxcala remembered itself as their conqueror.',
+          },
+          {
+            text: 'In Peru, too, a few bold Spaniards struck down a mighty, united empire at a single blow.',
+            contradicts: ['e8-cajamarca'],
+            press: 'Daring is a story told about the conquerors. Name the state as its people did, Tawantinsuyu: what condition was it in when Pizarro reached Cajamarca?',
+            reveal: 'When Pizarro\'s small force seized Atahualpa in 1532, civil war between Atahualpa and Huascar, and probably epidemics that had spread ahead of the Spaniards, had already shaken the state. It was not united.',
+          },
+        ],
+        explanation: 'A conqueror\'s account can be accurate about what it says and wrong about what happened. Read it beside the invaded and their allies, ask whose "we" it speaks for, and say plainly where it holds.',
+        skill: 'perspective',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd8-gate',
       title: 'The Fall of Tenochtitlan',

@@ -10,6 +10,8 @@ import { DuelView, EssayStep } from './Casebook';
 import { AskPanel } from './Ask';
 import { CrossExam } from './CrossExam';
 import { Excavation } from './Excavation';
+import { Perspective } from './Perspective';
+import { Archive } from './Archive';
 import { paintSourceArt } from '../engine/sourceArt';
 import { useKeys, shuffled } from './hooks';
 import { gradeOf, GATE_PASS } from '../state/save';
@@ -196,7 +198,13 @@ export function ChallengeOverlay({ game, age, station, done }: { game: Game; age
     audio.sfx(ok ? 'correct' : 'wrong');
     if (ok) setSolved(true);
   };
-  const kicker = { timeline: 'Chronology', causes: 'Causation', match: 'Connections', anachronism: 'Close reading', myth: 'Myth or history?', crossexam: 'Cross-examination', excavation: 'Excavation' }[c.type];
+  const solvedOnce = () => {
+    if (!solved) {
+      setSolved(true);
+      audio.sfx('discover');
+    }
+  };
+  const kicker = { timeline: 'Chronology', causes: 'Causation', match: 'Connections', anachronism: 'Close reading', myth: 'Myth or history?', crossexam: 'Cross-examination', excavation: 'Excavation', perspective: 'Perspective shift', archive: 'Archive search' }[c.type];
   return (
     <Panel
       accent={accentOf(age)}
@@ -217,7 +225,11 @@ export function ChallengeOverlay({ game, age, station, done }: { game: Game; age
       }
     >
       <p className="cx-prompt">{c.prompt}</p>
-      {c.type === 'excavation' ? (
+      {c.type === 'perspective' ? (
+        <Perspective game={game} c={c} id={station.id} onSolved={solvedOnce} />
+      ) : c.type === 'archive' ? (
+        <Archive game={game} c={c} id={station.id} onSolved={solvedOnce} />
+      ) : c.type === 'excavation' ? (
         <Excavation
           game={game}
           c={c}

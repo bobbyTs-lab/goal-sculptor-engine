@@ -1,22 +1,13 @@
 import { useMemo, useState } from 'react';
 import { AGES } from '../content';
-import type { Age, CrossExamChallenge, EvidenceCard, Look } from '../content/types';
+import type { Age, CrossExamChallenge, EvidenceCard } from '../content/types';
 import type { Game } from '../Game';
 import { audio } from '../engine/audio';
-import { paintPortrait } from '../engine/sprites';
-import { hash, rng } from '../engine/rng';
+import { portraitFor } from './portraits';
 import { EvidenceCardView } from './Casebook';
 import { ageEvidence, hasCard } from './evidence';
 import { useKeys } from './hooks';
 import { burst, centreOf } from './juice';
-
-function witnessUrl(c: CrossExamChallenge): string {
-  const R = rng(hash(c.witness));
-  const look: Look =
-    c.witnessLook ||
-    ({ skin: R.pick(['#f0c8a0', '#e0b48f', '#c89070', '#a87050', '#8a5a3a']), robe: '#3a2a4a', trim: '#e8dcc0', hair: '#2a1a10', hat: 'none', prop: 'none' } as Look);
-  return paintPortrait(look).toCanvas().toDataURL();
-}
 
 /**
  * Cross-examination: read a testimony statement by statement. Press a
@@ -109,7 +100,7 @@ export function CrossExam({ game, age, c, onSolved }: { game: Game; age: Age; c:
   return (
     <div className="cx-duel">
       <div className="cx-duel-head">
-        <img className="cx-duel-portrait" src={witnessUrl(c)} alt="" />
+        <img className="cx-duel-portrait" src={portraitFor(c.witness, c.witnessLook)} alt="" />
         <div style={{ flex: 1, minWidth: 0 }}>
           <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
             <b className="cx-gold">{c.witness}</b>

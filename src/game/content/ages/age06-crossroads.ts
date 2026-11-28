@@ -276,6 +276,59 @@ export const age06: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd6-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining an old world history',
+        prompt: 'An old popular history of the medieval world testifies, in the confident words of its day. Press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'An old popular history (imagined composite of 19th- and 20th-century views)',
+        witnessLook: { skin: '#e8c8a8', robe: '#2e3a2a', trim: '#b89a5a', hair: '#9a9a9a', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'In the House of Wisdom, Baghdad\'s great translation academy, scholars worked side by side to turn the Greeks into Arabic.',
+            contradicts: ['e6-house-wisdom'],
+            press: 'A grand name carrying a whole institution. What did the Arabic term name, and do the reports of actual translations ever mention it?',
+            reveal: 'No surviving report of a Greek-to-Arabic translation mentions the bayt al-ḥikma. Gutas (1998) argued that the sources point to a palace library; the "translation academy" is a modern image.',
+          },
+          {
+            text: 'Ibn Faḍlān saw the Rūs with his own eyes, when they came to trade and camped by the river.',
+            press: 'True: he writes as an eyewitness, and his detail on their weapons and trade suggests close observation. But eyewitnesses choose their words too. Ask how he saw them, not only whether he did.',
+          },
+          {
+            text: 'The Rūs he met on the Volga were simply the first Russians.',
+            contradicts: ['e6-rus'],
+            press: 'An ethnic name read as a modern nation. Whose word was "Rūs", and what did it mean in 922?',
+            reveal: 'Rūs is the source\'s own word for river traders in furs and enslaved people, most likely of Scandinavian origin. An outsiders\' name, it shifted over time and only later named the people of Kyivan Rus\'.',
+          },
+          {
+            text: 'Far to the east, Song China slumbered, its economy unchanging.',
+            contradicts: ['e6-elvin'],
+            press: '"Unchanging" is a verdict, not an observation. What do Song sources themselves record about trade, money and print?',
+            reveal: 'Song sources attest maritime trade offices, printing, paper money and the mariner\'s compass. Historians debate the growth\'s scale and how to frame it — "economic revolution", "on the brink" — not whether it happened.',
+          },
+          {
+            text: 'Ghana was the name its own people gave their kingdom.',
+            contradicts: ['e6-ghana-title'],
+            press: 'Is "Ghana" a place, a people, a title or an outsider\'s label? Read what al-Bakrī actually says.',
+            reveal: 'Al-Bakrī says Ghāna was the title of the kings and Awkār the name of their land; Soninke tradition remembers Wagadu. In 1957 the Gold Coast took the name for a state far to the south-east.',
+          },
+          {
+            text: 'The Classic Maya were peaceful astronomer-priests whose glyphs recorded only calendars and gods.',
+            contradicts: ['e6-maya-texts', 'e6-maya-drought', 'e5-maya', 'e5-stela31'],
+            press: 'This picture was painted while no one could read the script. What do the inscriptions say, now that they can be read?',
+            reveal: 'Once read, after Knorozov (1952) and Proskouriakoff (1960), the texts proved to record royal births, wars and captives — dynastic history. War, with drought and political strain, helped empty the southern cities.',
+          },
+          {
+            text: 'In 1440 the humanist Lorenzo Valla showed that the Donation of Constantine was a forgery.',
+            press: 'True: and his proof lay in the text\'s own words, such as "satraps" and a Constantinople not yet built. Words can show a later author; they cannot say exactly when or where it was forged.',
+          },
+        ],
+        explanation: 'Old histories are texts too. Read their grand names, labels and verdicts as closely as an envoy\'s report, test each claim against what the sources say, and say plainly where a claim survives.',
+        skill: 'close-reading',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd6-gate',
       title: 'The Feudal Construct',
