@@ -32,10 +32,11 @@ export function TouchControls({ input }: { input: ClayInput }) {
     input.setTouchMove(0, 0);
   };
 
-  const button = (action: "jump" | "crouch", label: string, className: string) => (
+  const button = (action: "jump" | "crouch", label: string, className: string, style: React.CSSProperties) => (
     <button
       type="button"
       aria-label={label}
+      style={style}
       className={`pointer-events-auto absolute flex items-center justify-center rounded-full border border-white/25 bg-black/35 text-sm font-semibold text-white/90 shadow-lg backdrop-blur-sm active:scale-95 active:bg-[#e09a24]/50 ${className}`}
       onPointerDown={(e) => {
         e.currentTarget.setPointerCapture(e.pointerId);
@@ -72,10 +73,20 @@ export function TouchControls({ input }: { input: ClayInput }) {
         </>
       )}
       {!stick && (
-        <div className="absolute bottom-10 left-10 h-24 w-24 rounded-full border border-dashed border-white/20" aria-hidden />
+        <div
+          className="absolute h-24 w-24 rounded-full border border-dashed border-white/20"
+          style={{ bottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))", left: "calc(2.5rem + env(safe-area-inset-left, 0px))" }}
+          aria-hidden
+        />
       )}
-      {button("jump", "Jump", "bottom-10 right-6 h-20 w-20")}
-      {button("crouch", "Squish", "bottom-32 right-24 h-14 w-14 text-xs")}
+      {button("jump", "Jump", "h-20 w-20", {
+        bottom: "calc(2.5rem + env(safe-area-inset-bottom, 0px))",
+        right: "calc(1.5rem + env(safe-area-inset-right, 0px))",
+      })}
+      {button("crouch", "Squish", "h-14 w-14 text-xs", {
+        bottom: "calc(8rem + env(safe-area-inset-bottom, 0px))",
+        right: "calc(6rem + env(safe-area-inset-right, 0px))",
+      })}
     </div>
   );
 }

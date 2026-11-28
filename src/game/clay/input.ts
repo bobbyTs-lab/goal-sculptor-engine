@@ -141,7 +141,13 @@ export class ClayInput {
     if (this.held('KeyQ')) { lookX -= 2.2 * dt; this.sinceLook = 0; }
     if (this.held('KeyE')) { lookX += 2.2 * dt; this.sinceLook = 0; }
 
-    const pads = typeof navigator !== 'undefined' && navigator.getGamepads ? navigator.getGamepads() : [];
+    // getGamepads() throws in frames without the 'gamepad' permission (e.g. sandboxed embeds)
+    let pads: ReadonlyArray<Gamepad | null> = [];
+    try {
+      if (typeof navigator !== 'undefined' && navigator.getGamepads) pads = navigator.getGamepads();
+    } catch {
+      pads = [];
+    }
     for (const gp of pads) {
       if (!gp || !gp.connected) continue;
       const dz = (v: number) => (Math.abs(v) < 0.15 ? 0 : (v - Math.sign(v) * 0.15) / 0.85);

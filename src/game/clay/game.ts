@@ -26,6 +26,19 @@ export interface GameCallbacks {
 
 const FIXED = 1 / 120;
 
+/** Serializable progress, so a take survives a live reload of the page. */
+export interface ClaySnapshot {
+  v: 1;
+  started: boolean;
+  won: boolean;
+  stars: number[];
+  elapsedMs: number;
+  x: number;
+  z: number;
+  heading: number;
+  yaw: number;
+}
+
 const QUALITY_POST: Record<Quality, { dpr: number; post: PostSettings; clayLQ: boolean; shadow: number }> = {
   low: { dpr: 1, post: { ao: false, dof: true, film: true, msaa: 2, dofQuality: 1.5 }, clayLQ: true, shadow: 1024 },
   medium: { dpr: 1.5, post: { ao: true, dof: true, film: true, msaa: 4, dofQuality: 1.05 }, clayLQ: false, shadow: 2048 },
@@ -91,6 +104,8 @@ export class ClayGame {
   private downgrades = 0;
 
   private events: PipEvent[] = [];
+  private readonly reducedMotion =
+    typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
   private tmp = new THREE.Vector3();
 
   constructor(private readonly container: HTMLElement, private settings: ClaySettings, private readonly cb: GameCallbacks = {}) {
@@ -187,6 +202,47 @@ export class ClayGame {
 
   get elapsed() {
     return this.elapsedMs;
+  }
+
+  get collectedCount() {
+    return this.collected;
+  }
+
+  snapshot(): ClaySnapshot {
+    return {
+      v: 1,
+      started: this.started,
+      won: this.won,
+      stars: this.world ? this.world.stars.filter((s) => s.collected).map((s) => s.index) : [],
+      elapsedMs: Math.round(this.elapsedMs),
+      x: this.ctrl.x,
+      z: this.ctrl.z,
+      heading: this.ctrl.heading,
+      yaw: this.yaw,
+    };
+  }
+
+  /** Apply a snapshot after init(). Returns false (and changes nothing) if there's nothing to resume. */
+  restoreSnapshot(s: Partial<ClaySnapshot> | null | undefined): boolean {
+    if (!s || s.v !== 1 || !s.started || s.won || !this.world) return false;
+    const num = (v: unknown, d: number) => (typeof v === 'number' && Number.isFinite(v) ? v : d);
+    const ids = new Set((Array.isArray(s.stars) ? s.stars : []).filter((i) => Number.isInteger(i)));
+    this.collected = 0;
+    for (const st of this.world.stars) {
+      st.collected = ids.has(st.index);
+      st.collectT = st.collected ? 1 : 0;
+      if (st.collected) this.collected++;
+    }
+    if (this.collected >= this.totalStars) return false;
+    this.elapsedMs = Math.max(0, num(s.elapsedMs, 0));
+    this.ctrl.reset(num(s.x, SPAWN.x), num(s.z, SPAWN.z), num(s.heading, SPAWN.heading), this.query);
+    this.yaw = num(s.yaw, this.ctrl.heading + Math.PI);
+    this.updateCamera(0, true);
+    this.pip.root.position.set(this.ctrl.x, this.ctrl.y, this.ctrl.z);
+    this.pip.root.rotation.y = this.ctrl.heading;
+    this.applyCamera();
+    this.needsRender = true;
+    return true;
   }
 
   restart() {
@@ -295,7 +351,7 @@ export class ClayGame {
         this.yaw -= inp.lookX;
         this.pitch = clamp(this.pitch + inp.lookY, 0.06, 0.95);
         this.dist = clamp(this.dist + inp.zoom * 0.35, 2.0, 6.5);
-      } else {
+      } else if (!this.reducedMotion) {
         this.yaw += dt * 0.06;
       }
 
@@ -419,7 +475,7 @@ export class ClayGame {
           break;
         case 'pound':
           this.audio.pound();
-          this.shake = 0.4;
+          this.shake = this.reducedMotion ? 0 : 0.4;
           this.world.shockwave(e.x, e.z, 1);
           if (e.inWater) {
             this.world.water.addRipple(e.x, e.z, 2.2);
