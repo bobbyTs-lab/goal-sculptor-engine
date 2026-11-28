@@ -276,6 +276,69 @@ export const age07: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd7-seminar',
+      title: 'Who Built Great Zimbabwe?',
+      region: 'Southern Africa',
+      question: 'Who built Great Zimbabwe, and why did colonial writers and a settler state go on insisting that its African builders could not have done so?',
+      briefing: [
+        'Great Zimbabwe\'s dry-stone walls were raised without mortar between about the twelfth and fifteenth centuries. After the German explorer Karl Mauch reached them in 1871, European writers credited Phoenicians, Arabs or the Queen of Sheba. In 1891 J. Theodore Bent, with Cecil Rhodes\'s backing, dug there and argued for builders from South Arabia. The idea suited a new colony: outsiders, not Africans, had built its finest past.',
+        'R. N. Hall, employed by the Rhodesian administration in 1902–04, cleared away deep deposits in search of ancient builders, destroying much evidence. In 1905 David Randall-MacIver, sent by the British Association, dated imports in the layers and concluded that the builders were African and the walls medieval. In 1929 the Association sent Gertrude Caton-Thompson, whose excavations confirmed it.',
+        'Radiocarbon dating, from the 1950s, refined her dates. But after the settler government declared independence in 1965, the Rhodesian Front pressed archaeologists to play down the site\'s African origins; Peter Garlake, Inspector of Monuments, left the country in 1970. Today Shadreck Chirikure and colleagues argue over chronology and political form, not over the builders.',
+      ],
+      scholars: [
+        { name: 'J. Theodore Bent', work: 'The Ruined Cities of Mashonaland', year: 1892, position: 'The ruins were the work of ancient foreigners, Phoenicians or Sabaeans from South Arabia, not of the region\'s African peoples.' },
+        { name: 'Gertrude Caton-Thompson', work: 'The Zimbabwe Culture: Ruins and Reactions', year: 1931, position: 'Stratified excavation confirmed Randall-MacIver\'s verdict of 1906: the builders were African, and the walls medieval rather than ancient.' },
+        { name: 'Peter S. Garlake', work: 'Great Zimbabwe', year: 1973, position: 'A synthesis of the excavations: ancestors of the Shona built Great Zimbabwe as the capital of a powerful state whose rulers drew on religion as well as trade.' },
+        { name: 'Shadreck Chirikure and colleagues', work: '"A Bayesian chronology for Great Zimbabwe: re-threading the sequence of a vandalised monument", Antiquity 87', year: 2013, position: 'Modelling radiocarbon dates with imports and surviving layers, they argue that occupation overlapped with Mapungubwe\'s, favouring several centres of power over a single line of successive capitals.' },
+      ],
+      questions: [
+        {
+          id: 'd7-seminar-q1',
+          prompt: 'Why did Bent, Hall and many settler readers credit Great Zimbabwe to ancient foreigners?',
+          options: [
+            { text: 'A new settler colony wanted a past in which Africans had not built its greatest monument, and the theory supplied it.', correct: true, feedback: 'Yes. The theory rested on assumption, not excavation, and it flattered the colony\'s claim to the land. That is why it outlived the evidence.' },
+            { text: 'The walls were bonded with mortar and spanned by true arches, more like Near Eastern work than any local building.', feedback: 'No. The walls are dry stone, laid without mortar, and nothing in their building points to Near Eastern masons.' },
+            { text: 'Early radiocarbon dates had put the walls before 1000 BCE, far too early for any African kingdom then known.', feedback: 'No. Radiocarbon dating came only in the 1950s, and it confirmed a medieval date.' },
+            { text: 'Partly caution: no one had yet excavated at the site, so outside builders could not be ruled out.', feedback: 'No. Bent dug there in 1891. The foreign theory came before the evidence, and survived it.' },
+          ],
+          explanation: 'When a theory outlives the evidence against it, ask whom it served. Interests do not make a claim false, but they can explain why it persists.',
+          skill: 'perspective',
+        },
+        {
+          id: 'd7-seminar-q2',
+          prompt: 'Randall-MacIver had already reached his verdict in 1906. Why did Caton-Thompson\'s excavations of 1929 carry such weight?',
+          options: [
+            { text: 'She dug layers that Hall had missed, and their finds and imports confirmed African builders and a medieval date.', correct: true, feedback: 'Yes. A second excavator, working in undisturbed deposits, independently corroborated Randall-MacIver\'s verdict.' },
+            { text: 'She dated wooden beams in the walls by radiocarbon, which fixed their building firmly in the fourteenth century.', feedback: 'No. Radiocarbon dating arrived only in the 1950s; her dates came from stratified finds and imports.' },
+            { text: 'She came with the backing of Rhodes\'s company, and its official support made her verdict hard for settlers to reject.', feedback: 'No. Rhodes\'s backing went to Bent in 1891. Caton-Thompson was sent by the British Association.' },
+            { text: 'She relied less on digging than on Shona oral traditions, which named the builders and many of their kings.', feedback: 'No. Her case rested on excavation, layer by layer. That is what made it so hard to dismiss.' },
+          ],
+          explanation: 'An independent second excavation turns a claim into a finding. Ask whether new work corroborates the old with fresh evidence or merely repeats it.',
+          skill: 'corroboration',
+        },
+        {
+          id: 'd7-seminar-q3',
+          prompt: 'Why did "who built it?" stay a public question after 1931, and what do archaeologists such as Chirikure debate today?',
+          options: [
+            { text: 'Settler politics, not new evidence, kept it alive; scholars now argue over chronology and how power was organised.', correct: true, feedback: 'Yes. The builders are not in doubt. The live questions are when each part was occupied, and whether power had one centre or several.' },
+            { text: 'New finds in the 1960s reopened the case for Arab builders, which was settled only after independence in 1980.', feedback: 'No. No new evidence favoured foreign builders. The pressure came from the Rhodesian Front government, not from the finds.' },
+            { text: 'Doubt remains about the builders, since the Bayesian dates suggest that Swahili-coast migrants may have raised the walls.', feedback: 'No. Chirikure\'s chronology concerns dates and political structure; it does not question the African builders.' },
+            { text: 'Garlake\'s book of 1973 revived the theory of foreign builders, but the Rhodesian government tried to suppress it.', feedback: 'Reversed. Garlake defended the African origins, and it was his work that the government opposed.' },
+          ],
+          explanation: 'Separate a settled question from a politically live one, and both from the questions that specialists are actually debating now.',
+          skill: 'historiography',
+        },
+      ],
+      synthesis: [
+        'The builders are not in doubt: Great Zimbabwe was raised by ancestors of the Shona-speaking peoples, as the capital of a state that traded gold and ivory towards the Swahili coast. The foreign-builder theories were never sustained by excavation; they lasted because they served colonial and then settler politics.',
+        'What remains open is chronology and political form. Early clearances destroyed much evidence, so dates must be modelled. Thomas Huffman\'s sequence of successive capitals, from Mapungubwe to Great Zimbabwe, is challenged by Chirikure and colleagues, who argue for overlap and several centres of power. The debate continues.',
+      ],
+      evidence: [
+        { id: 'e7-zimbabwe-layers', title: 'Undisturbed layers at Great Zimbabwe', kind: 'site', origin: 'Great Zimbabwe · excavated by Caton-Thompson, 1929', text: 'Digging layers that earlier clearances had missed, Caton-Thompson found African material and datable imports. They confirmed Randall-MacIver\'s verdict: African builders, medieval walls.', caveat: 'Hall\'s clearances had destroyed much of the sequence, so dates rest on surviving pockets; radiocarbon refined them from the 1950s.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd7-crossexam',
       challenge: {
@@ -529,5 +592,7 @@ export const age07: Age = {
     { author: 'Monica H. Green (ed.)', title: 'Pandemic Disease in the Medieval World: Rethinking the Black Death', year: 2015, level: 'deep', note: 'How genetics, archaeology and history are rewriting the pandemic.' },
     { author: 'T. H. Aston & C. H. E. Philpin (eds.)', title: 'The Brenner Debate: Agrarian Class Structure and Economic Development in Pre-Industrial Europe', year: 1985, level: 'deep', note: 'The whole controversy in one volume.' },
     { author: 'Bruce M. S. Campbell', title: 'The Great Transition: Climate, Disease and Society in the Late-Medieval World', year: 2016, level: 'deep', note: 'Nature as an active cause in the fourteenth-century crisis.' },
+    { author: 'Innocent Pikirayi', title: 'The Zimbabwe Culture: Origins and Decline of Southern Zambezian States', year: 2001, level: 'core', note: 'A Zimbabwean archaeologist\'s synthesis of the plateau states and their stone-walled sites.' },
+    { author: 'Gertrude Caton-Thompson', title: 'The Zimbabwe Culture: Ruins and Reactions', year: 1931, level: 'deep', note: 'The excavation report that settled, for archaeologists, who the builders were.' },
   ],
 };

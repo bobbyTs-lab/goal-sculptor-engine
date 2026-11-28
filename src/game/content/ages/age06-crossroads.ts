@@ -276,6 +276,69 @@ export const age06: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd6-seminar',
+      title: 'A Tang–Song Transition?',
+      region: 'East Asia',
+      question: 'Did China pass through one decisive transformation between the mid-Tang and the Song, and if so, of what kind, and when?',
+      briefing: [
+        'In 1922 the Kyoto sinologist Naitō Konan argued that between the mid-Tang and the early Song, China passed from its "medieval" to its "early modern" age: rule by great aristocratic clans gave way to an autocratic emperor governing through officials, and the standing of commoners rose. Miyakawa Hisayuki brought the "Naitō hypothesis" to Western readers in 1955.',
+        'Mark Elvin (1973) found a "medieval economic revolution" in farming, transport, money and markets. Robert Hartwell (1982) traced change across 750–1550: population moved south, and a professional elite of intermarrying bureaucratic lineages, dominant in the Northern Song, gave way to locally rooted gentry in the Southern Song. Critics add that "medieval" and "early modern" are Europe\'s periods.',
+        'Nicolas Tackett (2014) tested the clans\' fate against more than 3,000 tomb epitaphs. The great families still dominated high office in the late ninth century; their power broke in the violence after Huang Chao\'s rebels took the two capitals in 880–81. In 2003 Paul Jakov Smith and Richard von Glahn proposed a further "Song–Yuan–Ming transition", from the early twelfth to the late fifteenth century.',
+      ],
+      scholars: [
+        { name: 'Naitō Konan', work: '"Gaikatsuteki Tō-Sō jidai kan" (A General View of the Tang–Song Era), Rekishi to chiri 9', year: 1922, position: 'Between the mid-Tang and the early Song, aristocratic rule gave way to imperial autocracy and a rising commoner society: the start of China\'s "early modern" age.' },
+        { name: 'Mark Elvin', work: 'The Pattern of the Chinese Past', year: 1973, position: 'A "medieval economic revolution" in farming, transport, money and markets transformed Tang–Song China; a later "high-level equilibrium trap" explains why it did not lead on to industrialisation.' },
+        { name: 'Robert M. Hartwell', work: '"Demographic, Political, and Social Transformations of China, 750–1550", Harvard Journal of Asiatic Studies 42', year: 1982, position: 'Change ran over eight centuries: population shifted south, and a professional elite of bureaucratic lineages dominated Northern Song government before giving way to locally rooted gentry.' },
+        { name: 'Paul Jakov Smith and Richard von Glahn (eds.)', work: 'The Song-Yuan-Ming Transition in Chinese History', year: 2003, position: 'The era from the early twelfth to the late fifteenth century, Mongol rule included, was a distinct period linking the Tang–Song changes to late imperial China, not an interruption or a decline.' },
+      ],
+      questions: [
+        {
+          id: 'd6-seminar-q1',
+          prompt: 'What was the core of Naitō Konan\'s hypothesis of 1922?',
+          options: [
+            { text: 'Clan aristocracy gave way to imperial autocracy and a rising commoner society: China\'s "early modern" age began.', correct: true, feedback: 'Yes. Naitō\'s markers were political and social: the clans\' decline, the emperor\'s new power, the rise of commoners.' },
+            { text: 'Song China declined from Tang greatness, its military weakness opening a long stagnation that the West later ended.', feedback: 'The reverse. Naitō saw the Song as the start of a new, "early modern" age, not as a decline from the Tang.' },
+            { text: 'Tang slavery gave way to Song feudalism, as the Marxist laws of social development required of every society.', feedback: 'That is a Marxist periodisation, not Naitō\'s. His terms were "medieval" and "early modern", aristocracy and autocracy.' },
+            { text: 'Song China stood on the brink of an industrial revolution of its own, until the Mongol conquest cut its growth short.', feedback: 'A later "on the brink" story, not Naitō\'s claim, and one that measures Song China against a British destination.' },
+          ],
+          explanation: 'Before testing a famous hypothesis, state exactly what it claims and in whose terms. Many later arguments attack a version its author never held.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd6-seminar-q2',
+          prompt: 'What did Tackett\'s epitaphs change in the debate over the great clans?',
+          options: [
+            { text: 'They showed the clans dominating high office until the late ninth century, then destroyed in the violence after 880.', correct: true, feedback: 'Yes. On this evidence the clans\' end was sudden and violent, not a slow erosion by the examinations.' },
+            { text: 'They showed the examinations wearing the clans down gradually over two centuries, as older accounts had assumed.', feedback: 'The reverse. Tackett argued against gradual decline: the clans held high office until the violence that began in 880.' },
+            { text: 'They showed the clans surviving under new names into the Song, so that the elite did not in fact change at all.', feedback: 'No. The epitaphs record the destruction of the old capital elite; the change in who governed was real.' },
+            { text: 'They showed the Song founder purging the old families after 960, to make room for examination graduates.', feedback: 'No. The clans\' power was broken before the Song began, in the decades of violence after 880.' },
+          ],
+          explanation: 'New evidence can confirm that a change happened while overturning how it happened. Separate the fact of a change from its pace and mechanism.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd6-seminar-q3',
+          prompt: 'Hartwell (1982) and Smith and von Glahn (2003) stretched the time frame. What follows for the "Tang–Song transition"?',
+          options: [
+            { text: 'It becomes one stage in a long, uneven change, in which the Southern Song and the Yuan matter as well.', correct: true, feedback: 'Yes. Both widen the lens: change ran across centuries, and the Southern Song and Mongol eras were creative, not dead ends.' },
+            { text: 'It disappears, since across 750–1550 historians can measure no change in China\'s economy, elite or state.', feedback: 'Too far. Neither denies change: Hartwell\'s whole article traces transformations of population and elite.' },
+            { text: 'It is confirmed as a single break, because the Mongols undid the Song gains and the Ming restored Tang ways.', feedback: 'No. Smith and von Glahn reject the picture of the Yuan as interruption and decline.' },
+            { text: 'It moves to the Ming: Naitō was right about the change, but mistook its date by some five centuries.', feedback: 'No. They do not relocate one break; they argue for a further, distinct period linking the Song to late imperial China.' },
+          ],
+          explanation: 'Periodisation is an argument. Moving or widening a period\'s boundaries changes which causes, and which regions, come into view.',
+          skill: 'argument',
+        },
+      ],
+      synthesis: [
+        'Few historians now doubt that China in 1100 differed deeply from China in 700: a larger, more southern population, more commerce and print, and a court elite no longer drawn from a few great clans. Whether to call this one "transition", and whether "medieval" and "early modern" fit Chinese history at all, remains contested.',
+        'Research has stretched and split the change. Hartwell and the Song–Yuan–Ming volume place much of it in the twelfth to fifteenth centuries; Tackett makes the clans\' end sudden and violent rather than gradual. The open questions concern timing, causes and regional variation, and the words used to name them.',
+      ],
+      evidence: [
+        { id: 'e6-epitaphs', title: 'Epitaphs of the Tang elite', kind: 'scholarship', origin: 'Tang China · 9th century; Tackett, 2014', text: 'More than 3,000 tomb epitaphs show the great clans still dominating high office in the late ninth century. Their power broke in the violence after Huang Chao\'s rebels took the two capitals in 880–81.', caveat: 'Families commissioned epitaphs to praise their dead, and those that survive come unevenly from different regions and ranks.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd6-crossexam',
       challenge: {
@@ -532,5 +595,7 @@ export const age06: Age = {
     { author: 'Dimitri Gutas', title: 'Greek Thought, Arabic Culture', year: 1998, level: 'deep', note: 'The standard social history of the Graeco-Arabic translation movement.' },
     { author: 'Susan Reynolds', title: 'Fiefs and Vassals: The Medieval Evidence Reinterpreted', year: 1994, level: 'deep', note: 'The book that dismantled the fief-and-vassal model by re-reading the documents.' },
     { author: 'N. Levtzion & J. F. P. Hopkins (eds.)', title: 'Corpus of Early Arabic Sources for West African History', year: 1981, level: 'deep', note: 'The essential translated sources, al-Bakrī included.' },
+    { author: 'Nicolas Tackett', title: 'The Destruction of the Medieval Chinese Aristocracy', year: 2014, level: 'core', note: 'Thousands of tomb epitaphs on when, and how, the great Tang clans came to an end.' },
+    { author: 'Paul Jakov Smith & Richard von Glahn (eds.)', title: 'The Song-Yuan-Ming Transition in Chinese History', year: 2003, level: 'deep', note: 'Essays making the case for a distinct period, c. 1127–1500, Mongol rule included.' },
   ],
 };

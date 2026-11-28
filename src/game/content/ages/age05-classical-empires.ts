@@ -272,6 +272,69 @@ export const age05: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd5-seminar',
+      title: 'Who Ruled Teotihuacan?',
+      region: 'Mesoamerica',
+      question: 'Was Teotihuacan ruled by kings, by a council of co-rulers, or by a mix of the two that changed over time?',
+      briefing: [
+        'Teotihuacan housed perhaps 100,000 people (estimates vary) in some 2,300 apartment compounds, and its builders raised vast pyramids. Yet no royal tomb has been securely identified, its murals and sculpture show no portraits of named rulers, and its own signs are barely read. Maya cities, which carved their kings everywhere, make the silence stark.',
+        'Esther Pasztory (1997) read the anonymous art as a deliberate image of an integrated community. Linda Manzanilla, who excavated the Xalla palace compound, argues for co-rulers: perhaps four lords drawn from four districts of the city. Annabeth Headrick (2007) argues for real kings, allied with military orders against the heads of powerful lineages, who appear in art only through the insignia of office.',
+        'At the building of the Feathered Serpent Pyramid (c. 150–250 CE), more than a hundred people were sacrificed, many dressed as warriors and probably in the city\'s own service. About a century later its façade was buried behind a new platform. A tunnel beneath the pyramid, explored since 2003, has yielded rich offerings but no royal tomb.',
+      ],
+      scholars: [
+        { name: 'Esther Pasztory', work: 'Teotihuacan: An Experiment in Living', year: 1997, position: 'An art historian\'s reading: the city\'s art refrained from glorifying rulers and projected an orderly, integrated community, a deliberately collective ideology.' },
+        { name: 'Annabeth Headrick', work: 'The Teotihuacan Trinity: The Sociopolitical Structure of an Ancient Mesoamerican City', year: 2007, position: 'Powerful kings existed but were shown only through the insignia of their office. They allied with military orders to hold their own against the heads of kin-based groups.' },
+        { name: 'Linda R. Manzanilla', work: '"Cooperation and tensions in multiethnic corporate societies using Teotihuacan, Central Mexico, as a case study", PNAS 112', year: 2015, position: 'A corporate society governed by co-rulers, perhaps four lords from the four districts. Competing neighbourhood elites in between bred tensions that set the stage for the city\'s collapse.' },
+        { name: 'George L. Cowgill', work: 'Ancient Teotihuacan: Early Urbanism in Central Mexico', year: 2015, position: 'A cautious synthesis: the vast early monuments point to powerful rulers, but government may have become more collective later, with real limits on rulers\' power.' },
+      ],
+      questions: [
+        {
+          id: 'd5-seminar-q1',
+          prompt: 'Why can archaeologists not name Teotihuacan\'s rulers, as Maya inscriptions let them name Tikal\'s?',
+          options: [
+            { text: 'No royal tomb has been securely found, the art shows no named portraits, and the city\'s own signs are barely read.', correct: true, feedback: 'Yes. Three silences combine: no securely identified royal burial, no named portraits, and a sign system that is barely understood.' },
+            { text: 'Its rulers\' tombs were found long ago, but the names carved in them are in a script that no one can yet read.', feedback: 'No. No royal tomb has been securely identified; the tunnel under the Feathered Serpent Pyramid yielded offerings, not a king.' },
+            { text: 'Its palaces lie under the modern town, so none of the residences of its elite has yet been excavated by archaeologists.', feedback: 'No. Palace compounds such as Xalla have been excavated, and they are central to Manzanilla\'s case for co-rulers.' },
+            { text: 'There were no rulers to name: the apartment compounds show a city of equals, without an elite of any kind.', feedback: 'Too far. Palaces, mass sacrifice and rich offerings show a powerful elite. Anonymous art is not evidence of equality.' },
+          ],
+          explanation: 'An absence of evidence must be explained before it can be used. Ask what you would expect to find, and whether it would have survived.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd5-seminar-q2',
+          prompt: 'Manzanilla and Headrick face the same faceless art. How do their readings of it differ?',
+          options: [
+            { text: 'Manzanilla sees a council of co-rulers; Headrick, real kings who were shown only by the insignia of office.', correct: true, feedback: 'Yes. One absence supports opposite readings: collective rule made visible as anonymity, or kingship deliberately depersonalised.' },
+            { text: 'Headrick sees a council of four co-rulers; Manzanilla, a single dynasty allied with the city\'s military orders.', feedback: 'Reversed. Manzanilla argues for co-rulers drawn from the city\'s districts; Headrick for kings allied with military orders.' },
+            { text: 'Both see a single royal dynasty, and they disagree mainly about whether it came from Oaxaca or the Gulf coast.', feedback: 'No. Neither argues for a foreign dynasty, and Manzanilla doubts that a single dynasty ruled at all.' },
+            { text: 'Manzanilla sees priests ruling without lords; Headrick sees no central power, but rival lineages and orders.', feedback: 'No. Manzanilla\'s co-rulers were lords, not a priesthood, and Headrick argues that powerful kings existed.' },
+          ],
+          explanation: 'When one absence supports opposite theories, it cannot decide between them. Look for evidence that one theory predicts and the other does not.',
+          skill: 'argument',
+        },
+        {
+          id: 'd5-seminar-q3',
+          prompt: 'What does the Feathered Serpent Pyramid contribute, on a cautious reading such as Cowgill\'s?',
+          options: [
+            { text: 'Mass sacrifice at its building suggests strong early rulers; burying its façade later may mark a shift in government.', correct: true, feedback: 'Yes. Cowgill sees powerful early rulers and perhaps more collective government later. The façade\'s burial may also have been a ritual act.' },
+            { text: 'A royal tomb found in its tunnel named an early king, and has largely settled the debate in favour of kingship.', feedback: 'No. The tunnel, explored since 2003, yielded rich offerings but no royal tomb. The question remains open.' },
+            { text: 'Its victims were foreign captives, so it shows a conquest state ruled by its generals rather than by kings or a council.', feedback: 'No. Many were dressed as warriors, probably in the city\'s own service. Their deaths point to a strong central authority.' },
+            { text: 'Since thousands of citizens built it together, it shows that the city was governed collectively from its founding.', feedback: 'Collective labour shows organisation, not who gave the orders. The sacrifices point rather to powerful early rulers.' },
+          ],
+          explanation: 'One monument can witness a change of regime, but read it with care: a single act, such as burying a façade, can carry more than one meaning.',
+          skill: 'evidence',
+        },
+      ],
+      synthesis: [
+        'Most specialists agree that Teotihuacan had a powerful state, able to plan a city, raise vast pyramids and stage mass sacrifice. What remains open is its form. Many, with Cowgill, suspect strong early rulers and more collective government later; Manzanilla argues for co-rulers, Headrick for kings who chose anonymity.',
+        'The debate turns on how to read an absence. No tomb and no portrait may mean no kings, kings who chose not to be portrayed, or tombs not yet found. Maya texts at Tikal name a lord, Spearthrower Owl, whom David Stuart reads as a ruler of Teotihuacan: if so, the city had a named king, seen through foreign eyes. That reading is still debated.',
+      ],
+      evidence: [
+        { id: 'e5-feathered-serpent', title: 'The Feathered Serpent Pyramid', kind: 'site', origin: 'Teotihuacan, Basin of Mexico · c. 150–250 CE', text: 'More than a hundred people, many dressed as warriors, were sacrificed at its building. About a century later its façade was buried behind a new platform; a tunnel beneath, explored since 2003, has found no royal tomb.', caveat: 'Burying the façade may mark a change of regime or a respectful ritual act; a royal tomb may yet be found, or may have been emptied in antiquity.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd5-crossexam',
       challenge: {
@@ -526,5 +589,7 @@ export const age05: Age = {
     { author: 'Simon Martin & Nikolai Grube', title: 'Chronicle of the Maya Kings and Queens', year: 2000, level: 'core', note: 'Dynastic histories of the Classic Maya reconstructed from the inscriptions.' },
     { author: 'Touraj Daryaee', title: 'Sasanian Persia: The Rise and Fall of an Empire', year: 2009, level: 'deep', note: 'Rome\'s great rival seen from Iran.' },
     { author: 'Stuart Munro-Hay', title: 'Aksum: An African Civilisation of Late Antiquity', year: 1991, level: 'deep', note: 'The standard account of Aksum from its coins, inscriptions and archaeology.' },
+    { author: 'George L. Cowgill', title: 'Ancient Teotihuacan: Early Urbanism in Central Mexico', year: 2015, level: 'core', note: 'The standard synthesis, by an archaeologist who worked on the city for over four decades.' },
+    { author: 'Annabeth Headrick', title: 'The Teotihuacan Trinity: The Sociopolitical Structure of an Ancient Mesoamerican City', year: 2007, level: 'deep', note: 'An art historian\'s case for hidden kings, kin groups and military orders.' },
   ],
 };

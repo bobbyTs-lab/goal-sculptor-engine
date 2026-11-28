@@ -263,6 +263,69 @@ export const age08: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd8-seminar',
+      title: 'A Socialist Empire?',
+      region: 'Andes',
+      question: 'Was Tawantinsuyu a "socialist empire", or do Andean principles of reciprocity, redistribution and vertical control explain it better?',
+      briefing: [
+        'In 1928 Louis Baudin, a French liberal economist, called Tawantinsuyu a "socialist empire": a planned order without private property, imposed on the older collectivism of the ayllu. He leaned on chroniclers such as Garcilaso de la Vega (1609), who idealised the Inca. That year the Peruvian Marxist José Carlos Mariátegui wrote of "Inca communism", seeing in the ayllu a root for socialism.',
+        'John V. Murra set European labels aside. In a 1955 dissertation, published in Spanish in 1978 and in English in 1980, he argued, following Karl Polanyi, that the state levied labour, not goods, on the model of ayllu reciprocity, and redistributed from its storehouses. Spanish inspection records of the 1560s showed communities working land in distant ecological zones: his "vertical archipelago".',
+        'María Rostworowski (1988) stressed the bargaining between Inca rulers and local lords (curacas), and showed that the coast was different: a sixteenth-century report counts thousands of merchants in Chincha. Terence D\'Altroy (2002) described a state financed by labour service, its own lands and herds, and storehouses, with arrangements that varied by province.',
+      ],
+      scholars: [
+        { name: 'Louis Baudin', work: 'L\'Empire socialiste des Inka', year: 1928, position: 'The Inca state was a planned state socialism imposed on the ayllu\'s agrarian collectivism, run by a powerful bureaucracy and without private property.' },
+        { name: 'John V. Murra', work: 'The Economic Organization of the Inka State', year: 1980, position: 'Andean, not European, categories: the state levied labour, not goods, on the model of ayllu reciprocity and redistributed from its storehouses, while communities reached resources across ecological zones.' },
+        { name: 'María Rostworowski', work: 'Historia del Tahuantinsuyu', year: 1988, position: 'Inca power rested on reciprocity with local lords and on the labour of subject ethnic groups; Andean economies varied, and the coast had specialist traders.' },
+        { name: 'Terence N. D\'Altroy', work: 'The Incas', year: 2002, position: 'A synthesis of archaeology and documents: a state financed by labour service, state lands, herds and storehouses, whose arrangements varied from province to province.' },
+      ],
+      questions: [
+        {
+          id: 'd8-seminar-q1',
+          prompt: 'Why did Baudin, in 1928, see a "socialist empire" in the Andes?',
+          options: [
+            { text: 'He read idealising chroniclers, Garcilaso above all, through Europe\'s own quarrel over socialism.', correct: true, feedback: 'Yes. A liberal critic of socialism read idealised sources through his own era\'s debate. The label says as much about 1928 as about the Inca.' },
+            { text: 'As a Marxist, like Mariátegui, he held up the Inca state to Peru as a model for its socialist future.', feedback: 'No. Baudin was a liberal economist writing critically. It was Mariátegui who saw in the ayllu a root for socialism.' },
+            { text: 'He had read khipu census cords himself and found equal rations recorded for each household in them.', feedback: 'No. He relied on chroniclers. Khipu were read by Andean specialists, and their number system was worked out only in the twentieth century.' },
+            { text: 'He followed the Spanish inspection records of the 1560s, which Murra would later read differently.', feedback: 'No. The inspection records were Murra\'s evidence; Baudin leaned on chroniclers such as Garcilaso.' },
+          ],
+          explanation: 'Labels such as "socialist" or "feudal" carry the debates of the labeller\'s own time. Ask where a category came from before applying it.',
+          skill: 'perspective',
+        },
+        {
+          id: 'd8-seminar-q2',
+          prompt: 'What did the inspection records of the 1560s let Murra see that the chronicles had not?',
+          options: [
+            { text: 'Local lords describing turns of labour owed to the state, and communities farming in distant ecological zones.', correct: true, feedback: 'Yes. Testimony from the local level showed labour obligations and vertical control: the basis of his reciprocity model.' },
+            { text: 'Markets and coined money in the highland towns, which showed that the Inca economy was at heart a capitalist one.', feedback: 'No. Murra found a state that levied labour, not a market economy built on coin.' },
+            { text: 'Equal shares of land and food guaranteed to each household, as Baudin had claimed, but set out in more detail.', feedback: 'No. The records show labour owed to the state. Murra set Baudin\'s socialist label aside rather than refining it.' },
+            { text: 'The Inca abolishing the ayllu altogether and replacing it with collective farms run by imperial officials.', feedback: 'No. The ayllu remained the base of community life, and of the labour that the state drew on.' },
+          ],
+          explanation: 'Records made close to the ground, for practical ends, can correct grand narratives. Ask who was speaking, and why they were asked.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd8-seminar-q3',
+          prompt: 'What did Rostworowski\'s work on the coast, and syntheses such as D\'Altroy\'s, add to Murra\'s picture?',
+          options: [
+            { text: 'Variety: economies differed by region, the coast had specialist traders, and arrangements varied by province.', correct: true, feedback: 'Yes. Murra\'s framework stands, but tested and qualified: no single model fits every part of so varied an empire.' },
+            { text: 'Confirmation: the vertical archipelago fitted every region, from the coast to the forest, much as Murra first described it.', feedback: 'No. Rostworowski showed that the coast differed, with specialist traders such as Chincha\'s.' },
+            { text: 'Reversal: Tawantinsuyu was at heart a market economy, and reciprocity was mostly an invention of Spanish writers.', feedback: 'Too far. The coast had traders, but labour service and reciprocity with local lords remained central to the state.' },
+            { text: 'A return to Baudin: once the merchants of Chincha came to light, the case for state socialism grew stronger.', feedback: 'No. Merchants are evidence of exchange, not of state planning. They complicate Baudin\'s picture as well as Murra\'s.' },
+          ],
+          explanation: 'A strong model invites testing in new places. The usual result is not refutation but limits: where it fits, where it does not, and why.',
+          skill: 'argument',
+        },
+      ],
+      synthesis: [
+        'Few specialists now call Tawantinsuyu "socialist" or "feudal": both labels import European categories. Murra\'s framework of reciprocity, redistribution and vertical control remains foundational, but it has been tested and qualified, and it fits some highland groups better than the coast.',
+        'What remains debated is the balance between Andean reciprocity and imperial extraction, how far arrangements varied by province, and how much colonial records, made for Spanish purposes a generation after 1532, can reveal of Inca practice.',
+      ],
+      evidence: [
+        { id: 'e8-visitas', title: 'Inspections of the 1560s', kind: 'text', origin: 'Huánuco (1562) and Chucuito (1567), Peru', text: 'Spanish inspectors questioned local lords, household by household in Huánuco, about the duties once owed to the Inca. Murra read in them turns of labour, not goods, and colonists in distant ecological zones.', caveat: 'Colonial inquiries made a generation after 1532 for Spanish ends; the lords who answered had interests of their own.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd8-crossexam',
       challenge: {
@@ -518,5 +581,7 @@ export const age08: Age = {
     { author: 'Terence N. D\'Altroy', title: 'The Incas', year: 2002, level: 'core', note: 'A standard archaeological and historical synthesis of Tawantinsuyu.' },
     { author: 'James Lockhart', title: 'The Nahuas After the Conquest', year: 1992, level: 'deep', note: 'Nahuatl-language documents and the social history of colonial central Mexico.' },
     { author: 'Peter S. Garlake', title: 'Great Zimbabwe', year: 1973, level: 'deep', note: 'The archaeologist whose work the Rhodesian regime tried to silence.' },
+    { author: 'María Rostworowski', title: 'History of the Inca Realm', year: 1999, level: 'core', note: 'The English translation of her Historia del Tahuantinsuyu (1988): the Inca state seen through Andean lords and ethnic groups.' },
+    { author: 'John V. Murra', title: 'The Economic Organization of the Inka State', year: 1980, level: 'deep', note: 'His 1955 dissertation: the founding statement of reciprocity and redistribution in the Inca economy.' },
   ],
 };
