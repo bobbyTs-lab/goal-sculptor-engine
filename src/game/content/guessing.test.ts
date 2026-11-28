@@ -54,6 +54,15 @@ const BOTS: Record<string, (o: Option[]) => number[]> = {
   'hedge, then longest': (o) => best(o, (x) => (HEDGES.test(x.text) ? 1000 : 0) + x.text.length),
   'no absolutes + hedge': (o) => best(o, (x) => (ABSOLUTES.test(x.text) ? 0 : 2) + (HEDGES.test(x.text) ? 1 : 0)),
   'no absolutes, then longest': (o) => best(o, (x) => (ABSOLUTES.test(x.text) ? 0 : 1000) + x.text.length),
+  // elimination strategies: strike out the extreme option and guess among the rest
+  'never the longest': (o) => {
+    const m = Math.max(...o.map((x) => x.text.length));
+    return o.map((_, i) => i).filter((i) => o[i].text.length < m);
+  },
+  'never the shortest': (o) => {
+    const m = Math.min(...o.map((x) => x.text.length));
+    return o.map((_, i) => i).filter((i) => o[i].text.length > m);
+  },
 };
 
 const expected = (it: Item, picks: number[]) => picks.filter((i) => it.options[i].correct).length / picks.length;
@@ -79,8 +88,9 @@ describe('guessing guard', () => {
       report.push(`  Viva only, ${name}: ${((100 * viva.reduce((sum, it) => sum + expected(it, bot(it.options)), 0)) / viva.length).toFixed(0)}%`);
     console.log(`items ${all.length}, chance ${(100 * chance).toFixed(0)}%\n` + report.join('\n'));
     // Chance is about 26%; the Viva pass mark is 70%. Measured after the
-    // 2026 rebalance: longest 21%, shortest 16%, avoid-absolutes 37%,
-    // no-absolutes-plus-hedge 42%. The last is the residual cue to remove next.
+    // 2026 rebalance: longest 16%, shortest 16%, eliminate-the-longest 29%,
+    // avoid-absolutes 36%, no-absolutes-plus-hedge 41% (the residual cue in
+    // the Age questions). On the Viva alone no strategy exceeds 37%.
     for (const [name, s] of Object.entries(scores)) expect(s, `${name} bot`).toBeLessThanOrEqual(0.45);
     expect(scores.longest).toBeLessThanOrEqual(0.4);
     expect(scores.shortest).toBeLessThanOrEqual(0.4);
