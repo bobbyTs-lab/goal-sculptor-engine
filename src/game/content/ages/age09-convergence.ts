@@ -48,7 +48,7 @@ export const age09: Age = {
         id: 'd9-sangley-q',
         prompt: 'Why did so much American silver end up in China? Which explanation fits the evidence best?',
         options: [
-          { text: 'A vast Ming market, taxed in silver, valued the metal more than Europe or the Americas did, so traders profited by shipping it east.', correct: true, feedback: 'Yes. Comparing silver\'s value across markets explains the direction of the flow. Chinese demand, not European initiative alone, drove the trade.' },
+          { text: 'A vast Ming market, taxed in silver, valued the metal more than Europe or the Americas did, so traders profited by shipping it east to China.', correct: true, feedback: 'Yes. Comparing silver\'s value across markets explains the direction of the flow. Chinese demand, not European initiative alone, drove the trade.' },
           { text: 'Portuguese and Spanish warships forced Ming China to open its ports and to accept American silver in payment for silk and porcelain.', feedback: 'No. Ming China was not coerced. Chinese merchants and officials sought silver; Europeans were intermediaries in an Asian-centred trade.' },
           { text: 'China had no other source of silver, so all the metal its economy needed had to come from Potosí and the other mines of the Americas.', feedback: 'China also imported vast quantities from Japan in this period. The issue was relative value and demand, not total absence.' },
           { text: 'Chinese elites hoarded silver as jewellery and ornament, so demand for it was a luxury fashion, not a need of the economy.', feedback: 'Silver was money: it paid taxes and wages and settled trade. That is why demand was so large.' },
@@ -435,7 +435,7 @@ export const age09: Age = {
           id: 'd9-gate-q3',
           prompt: 'Which conclusion best fits the debate now?',
           options: [
-            { text: 'Military change was real, but early expansion relied on allies, disease and maritime niches, and decisive superiority came mainly after c. 1750.', correct: true, feedback: 'Yes. That synthesis takes Parker\'s evidence, Andrade\'s chronology and Sharman\'s stress on deference and alliance seriously.' },
+            { text: 'Military change was real, but early expansion relied heavily on allies, disease and maritime niches, and decisive superiority came mainly after c. 1750.', correct: true, feedback: 'Yes. That synthesis takes Parker\'s evidence, Andrade\'s chronology and Sharman\'s stress on deference and alliance seriously.' },
             { text: 'Allies and disease played a part, but from 1500 onward European guns, fortresses and broadside ships explain expansion overseas — as Parker argued.', feedback: 'Few now accept that guns won the world from 1500: Ottomans, Mughals and Qing defeated or contained Europeans for centuries, and the edge came later.' },
             { text: 'No military revolution took place: Roberts\'s critics have won, and early modern Europe saw just a slow growth in the size of armies.', feedback: 'Armies grew, fortifications changed and states expanded to pay for war. The debate is over meaning and scale, not existence.' },
             { text: 'Military history has proved a dead end for global history: trade, disease and alliances, not war, decided where empires rose and fell after 1500.', feedback: 'War shaped empires, states and trade everywhere. The question is how, and that requires comparison.' },

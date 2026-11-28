@@ -174,7 +174,7 @@ export const age11: Age = {
           id: 'd11-wannsee-q1',
           prompt: 'The minutes speak of "evacuation", "natural diminution" and a remnant to be "treated accordingly". How should a historian read this language?',
           options: [
-            { text: 'As bureaucratic euphemism for genocide — decoded by context and by participants\' later testimony — and itself a sign of a wish to conceal.', correct: true, feedback: 'Yes. At his trial in 1961 Eichmann testified that the talk had been blunter than the edited minutes. Euphemism is evidence, not innocence.' },
+            { text: 'As bureaucratic euphemism for genocide — decoded by context and by participants\' later testimony — and in itself a sign of a wish to conceal.', correct: true, feedback: 'Yes. At his trial in 1961 Eichmann testified that the talk had been blunter than the edited minutes. Euphemism is evidence, not innocence.' },
             { text: 'Literally, as plans for resettlement and forced labour in the East; mass murder came later, when deportation proved impractical in wartime.', feedback: 'Read in context — shootings and gassings already under way since 1941, a remnant to be "treated accordingly" — the literal reading collapses.' },
             { text: 'As too ambiguous to stand as evidence on their own: without explicit words for killing, the minutes cannot show an intent to murder.', feedback: 'The vagueness was deliberate, but historians read documents in series and against other evidence. Together they leave no real doubt.' },
             { text: 'As one note-taker\'s private gloss: Eichmann\'s phrasing reflects his own views, not the policy that the officials agreed at the table.', feedback: 'These were official minutes, drafted for Heydrich and circulated to the participants\' ministries — an institutional record, not a private gloss.' },
@@ -335,7 +335,7 @@ export const age11: Age = {
           id: 'd11-archive-q2',
           prompt: 'Ringelblum demanded comprehensiveness and objectivity while his community was being murdered. What does this suggest about objectivity?',
           options: [
-            { text: 'That being objective can mean fidelity to the facts and breadth of witness, not indifference, so commitment and rigour can go together.', correct: true, feedback: 'Yes. He was not neutral about Nazism; he was determined that the record be accurate and full enough to be believed.' },
+            { text: 'That being objective can mean fidelity to the facts and breadth of witness, not indifference, so commitment and rigour can go well together.', correct: true, feedback: 'Yes. He was not neutral about Nazism; he was determined that the record be accurate and full enough to be believed.' },
             { text: 'That he set his own feelings aside, recording the destruction of his community with an outsider\'s detachment — "faithful and unadorned".', feedback: 'He and his colleagues risked and lost their lives for the archive. Objectivity here was a discipline of method, not detachment.' },
             { text: 'That objectivity is impossible for victims; the archive is best read as moving testimony of suffering, not as evidence.', feedback: 'The archive is itself a counter-example: a deliberate and largely successful pursuit of a truthful record under the worst conditions.' },
           ],
@@ -509,7 +509,7 @@ export const age11: Age = {
           id: 'd11-gate-q2',
           prompt: 'Browning wrote that "explaining is not excusing; understanding is not forgiving". What does this mean for a historian?',
           options: [
-            { text: 'A historian can account for the killing and still hold the killers answerable: the refusers prove the men had a choice.', correct: true, feedback: 'Yes. Explanation maps the pressures; judgement asks what people did with the freedom they still had.' },
+            { text: 'A historian can account for how the killing happened and still hold the killers answerable: the refusers prove the men had a choice.', correct: true, feedback: 'Yes. Explanation maps the pressures; judgement asks what people did with the freedom they still had.' },
             { text: 'Historians should explain and leave judgement to courts and readers; moral verdicts have no place in a work of history.', feedback: 'Browning does judge. His point is that judgement should follow understanding, not be replaced by it.' },
             { text: 'Understanding how ordinary people came to kill means entering their outlook, and so feeling some sympathy for them.', feedback: 'Understanding is an intellectual act — reconstructing motives and conditions. It requires no sympathy and implies none.' },
             { text: 'If conformity, deference and war explain how ordinary men came to kill, the killers are excused: anyone in their place would have done the same.', feedback: 'Not anyone: a minority refused, and none was seriously punished for it. Neither situation nor ideology excuses the choices people made.' },

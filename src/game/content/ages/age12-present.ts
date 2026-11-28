@@ -108,7 +108,7 @@ export const age12: Age = {
           id: 'd12-fukuyama-q3',
           prompt: 'Fukuyama wrote as communism was collapsing in Eastern Europe. What does placing the essay in that context add?',
           options: [
-            { text: 'It explains why the thesis seemed so plausible then, and warns us to test it against later evidence rather than the mood of its moment.', correct: true, feedback: 'Yes. Context explains a thesis\'s appeal; it does not decide its truth. Both questions matter.' },
+            { text: 'It explains why the thesis seemed so plausible then, and warns us to test it against later evidence rather than against the mood of its moment.', correct: true, feedback: 'Yes. Context explains a thesis\'s appeal; it does not decide its truth. Both questions matter.' },
             { text: 'It shows the thesis was propaganda: a US State Department official had good reason to declare his own government\'s system the final one.', feedback: 'Context can reveal interests, but rejecting an argument because of its origin is the genetic fallacy. Test the claim itself.' },
             { text: 'Little that matters: an argument stands or falls by its logic alone, so the date and setting of an essay are beside the point.', feedback: 'Context helps us grasp what an author meant and why — essential for fair evaluation, even though it cannot decide truth.' },
             { text: 'It shows the thesis was true for its time: in 1989 no rival model was left standing, whatever later events may have changed.', feedback: 'Context explains a thesis\'s appeal; it does not decide its truth, then or now. Whether rivals existed in 1989 is itself a question for evidence.' },
@@ -423,7 +423,7 @@ export const age12: Age = {
           id: 'd12-gate-q2',
           prompt: 'Which position best survives this debate?',
           options: [
-            { text: 'Historians cannot be neutral but can be objective in a disciplined sense, bound by evidence, open about their stance and answerable to critics.', correct: true, feedback: 'This is close to Thomas Haskell\'s "objectivity is not neutrality" (1990) and to much current practice.' },
+            { text: 'Historians cannot be neutral but can be objective in a disciplined sense, bound by evidence, open about their stance and answerable to their critics.', correct: true, feedback: 'This is close to Thomas Haskell\'s "objectivity is not neutrality" (1990) and to much current practice.' },
             { text: 'With enough archives and rigorous source criticism, a historian can set aside personal perspective and reach a complete neutrality about the past.', feedback: 'Selection, language and questions always carry a perspective. More archives improve accuracy, not neutrality.' },
             { text: 'Since every history is a narrative shaped by the plot its author chose, histories are equally valid stories; evidence cannot rank them.', feedback: 'White\'s insight about narrative does not mean every account fits the evidence equally well. Irving\'s did not.' },
             { text: 'Objectivity changed with each generation, as Novick showed, so what counts in the end is persuasion: the history that convinces most readers wins.', feedback: 'Novick traced the ideal\'s history; that does not make persuasion the test. Persuasion without evidence is propaganda.' },
