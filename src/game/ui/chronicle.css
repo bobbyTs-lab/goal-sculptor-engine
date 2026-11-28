@@ -1514,3 +1514,28 @@ button.cx-ev:focus-visible {
     border-color: rgba(216, 208, 232, 0.45);
   }
 }
+
+.cx-lesson-list {
+  margin: 6px 0 0;
+  padding-left: 26px;
+  list-style: decimal;
+}
+
+.cx-lesson-list li {
+  margin: 6px 0;
+}
+
+.cx-lesson-list li::marker {
+  color: #ffe08a;
+  font-weight: 600;
+}
+
+.cx-toolkit-lesson {
+  margin: 4px 0 0;
+  font-size: 15px;
+}
+
+.cx-toolkit-lesson summary {
+  cursor: pointer;
+  color: #f2d27a;
+}

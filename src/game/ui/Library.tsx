@@ -368,6 +368,16 @@ export function ToolkitOverlay({ game, done }: { game: Game; done: Done }) {
             <div className="cx-muted" style={{ fontSize: 15 }}>
               {SKILLS[k].blurb}
             </div>
+            {learnedAt && game.save.introSeen[learnedAt.id] && (
+              <details className="cx-toolkit-lesson">
+                <summary>Lesson · {learnedAt.lesson.title}</summary>
+                <ol className="cx-lesson-list">
+                  {learnedAt.lesson.lines.map((l, n) => (
+                    <li key={n}>{l.text}</li>
+                  ))}
+                </ol>
+              </details>
+            )}
           </div>
         );
       })}
@@ -536,6 +546,44 @@ export function ArchiveHub({ game, done, open }: { game: Game; done: Done; open:
           </button>
         ))}
       </div>
+    </Panel>
+  );
+}
+
+/** The Age's skill as a short procedure, on one card (replaces six dialogue boxes). */
+export function LessonCard({ age, done }: { age: Age; done: Done }) {
+  useKeys(
+    {
+      Enter: (e) => {
+        e.preventDefault();
+        done(true);
+      },
+    },
+    [],
+  );
+  return (
+    <Panel
+      accent="#ffe08a"
+      kicker={`Lesson · Age ${roman(age.num)} · ${SKILLS[age.skill].name}`}
+      title={age.lesson.title}
+      onClose={() => done(true)}
+      closeLabel="Begin"
+      foot={
+        <button className="cx-btn primary" onClick={() => done(true)} autoFocus>
+          Begin exploring →
+        </button>
+      }
+    >
+      <p className="cx-muted" style={{ marginTop: 0 }}>
+        {SKILLS[age.skill].blurb} It stays in your Toolkit (Esc → Archive).
+      </p>
+      <ol className="cx-lesson-list">
+        {age.lesson.lines.map((l, i) => (
+          <li key={i} className="cx-prose">
+            {l.text}
+          </li>
+        ))}
+      </ol>
     </Panel>
   );
 }

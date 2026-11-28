@@ -23,6 +23,7 @@ export type OverlayReq =
   | { kind: 'debate'; age: Age; station: DebateStation }
   | { kind: 'seminar'; age: Age; station: SeminarStation }
   | { kind: 'summary'; age: Age; first: boolean }
+  | { kind: 'lesson'; age: Age }
   | { kind: 'review'; mode: 'gate' | 'archive'; age?: Age }
   | { kind: 'menu' }
   | { kind: 'codex'; focus?: string }
@@ -366,17 +367,16 @@ export class Game {
         this.titleCard = { t: 0, dur: first ? 4.2 : 2.6, age, then: first ? () => (age.num === 1 ? (this.tutorial = { t: 0, then: intro }) : intro()) : undefined };
         this.cam = this.save.settings.reduceMotion ? 0 : this.panSpan();
       });
+    // The intro is spoken; the lesson is one card the player can skim.
     const intro = () =>
       this.say(age.intro.map((l) => this.lineFor(l)), () => {
-        this.say(
-          age.lesson.lines.map((l) => ({ ...this.lineFor(l), role: `Lesson · ${age.lesson.title}` })),
-          () => {
-            this.save.introSeen[age.id] = true;
-            this.persist();
-            this.toast(`New skill · ${SKILLS[age.skill].name}`, '#ffe08a');
-            audio.sfx('unlock');
-          },
-        );
+        this.afterOverlay = () => {
+          this.save.introSeen[age.id] = true;
+          this.persist();
+          this.toast(`New skill · ${SKILLS[age.skill].name}`, '#ffe08a');
+          audio.sfx('unlock');
+        };
+        this.openOverlay({ kind: 'lesson', age });
       });
     if (age.num > 1 && prevAgesWithCards && !this.save.gateSeen[age.id]) {
       this.afterOverlay = () => {

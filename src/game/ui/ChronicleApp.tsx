@@ -3,7 +3,7 @@ import { Game, OverlayReq } from '../Game';
 import { W, H } from '../world/scenes';
 import type { Action } from '../engine/input';
 import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay, SeminarOverlay } from './Learning';
-import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay, ArchiveHub } from './Library';
+import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay, ArchiveHub, LessonCard } from './Library';
 import { VivaOverlay, DiplomaOverlay } from './Viva';
 import { CasebookOverlay } from './Casebook';
 import { AskOverlay } from './Ask';
@@ -115,6 +115,8 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <ChallengeOverlay game={game} age={req.age} station={req.station} done={close} />;
     case 'debate':
       return <DebateOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'lesson':
+      return <LessonCard age={req.age} done={close} />;
     case 'summary':
       return <AgeSummary game={game} age={req.age} first={req.first} done={close} />;
     case 'seminar':
