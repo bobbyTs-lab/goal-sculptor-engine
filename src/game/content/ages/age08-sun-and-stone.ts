@@ -321,11 +321,11 @@ export const age08: Age = {
       duel: [
         {
           scholar: 'William H. Prescott',
-          claim: 'A superstitious empire was doomed: bound by omens and prophecy, Motecuhzoma took the Spaniards for returning gods and gave way.',
+          claim: 'Spanish courage and leadership won Mexico: Cortés and a few hundred Spaniards triumphed over a doomed empire.',
           mode: 'rebut',
-          accept: ['e8-quetzalcoatl', 'e8-cortes'],
-          win: 'Cortés\'s letter of 1520 claims a political submission and never mentions a god, though divinity would have helped his case. The returning-god story appears only decades later.',
-          miss: 'Check what the earliest sources say, and what they leave out.',
+          accept: ['e8-allies', 'e8-lienzo'],
+          win: 'Tens of thousands of Indigenous allies, Tlaxcalans above all, fought the Mexica, and Tlaxcala remembered itself as a conqueror. The siege of 1521 was largely an Indigenous war.',
+          miss: 'Who else fought against the Mexica, and in what numbers?',
         },
         {
           scholar: 'Miguel León-Portilla',
@@ -344,12 +344,12 @@ export const age08: Age = {
           miss: 'Look for disease at work before the conquerors arrived.',
         },
         {
-          scholar: 'Matthew Restall',
-          claim: 'The war was fought mainly by Indigenous allies; the tale of a handful of Spanish geniuses is a myth.',
-          mode: 'support',
-          accept: ['e8-allies', 'e8-lienzo'],
-          win: 'Tens of thousands of allies, Tlaxcalans above all, fought the Mexica, and Tlaxcala remembered itself as a conqueror. The siege of 1521 was largely an Indigenous war.',
-          miss: 'Who else fought against the Mexica, and in what numbers?',
+          scholar: 'A sceptic',
+          claim: 'Motecuhzoma gave way because he believed Cortés was the god Quetzalcoatl, returning as foretold.',
+          mode: 'rebut',
+          accept: ['e8-quetzalcoatl', 'e8-cortes'],
+          win: 'Cortés\'s letter of 1520 claims a political submission and never mentions a god, though divinity would have helped his case. The returning-god story appears only decades later.',
+          miss: 'Check what the earliest sources say, and what they leave out.',
         },
       ],
       synthesis: [
@@ -453,7 +453,7 @@ export const age08: Age = {
   curiosities: [
     { id: 'q8-nan-madol', title: 'A city of basalt islets', text: 'Off Pohnpei in Micronesia lie the ruins of Nan Madol: nearly a hundred artificial islets walled with stacked basalt columns. Dating suggests monumental building began c. 1180–1200; by local tradition it was the seat of the Saudeleur rulers.' },
     { id: 'q8-vijayanagara', title: 'As large as Rome', text: 'Vijayanagara, capital of a south Indian empire founded c. 1336, was probably one of the largest cities in the world around 1500. Domingo Paes, a Portuguese visitor c. 1520, wrote that it was as large as Rome and very beautiful to the sight.' },
-    { id: 'q8-hangul', title: 'An alphabet for everyone', text: 'In 1446 King Sejong of Joseon promulgated a new alphabet, now called Hangul, so that ordinary people, who struggled with Chinese characters, could write Korean. Its commentary explains that the basic consonants picture the mouth making each sound.' },
+    { id: 'q8-hangul', title: 'An alphabet for everyone', text: 'In 1446 King Sejong of Joseon promulgated a new alphabet, now called Hangul, so that ordinary people, who struggled with Chinese characters, could write Korean. Its commentary explains that the basic consonants picture the speech organs shaping each sound.' },
   ],
 
   readings: [

@@ -152,7 +152,7 @@ export const age09: Age = {
       },
       unlocks: ['c9-gunpowder'],
       evidence: [
-        { id: 'e9-panipat', title: 'Guns at Chaldiran and Panipat', kind: 'text', origin: 'Chaldiran and Panipat · 1514–26', text: 'Ottoman guns defeated the Safavids at Chaldiran in 1514. At Panipat in 1526 Babur won Hindustan with cannon and matchlocks behind a line of carts, a method learned from the Ottomans.', caveat: 'Known through Mughal sources such as Babur\'s own memoirs: the victor\'s telling of his victory.' },
+        { id: 'e9-panipat', title: 'Guns at Chaldiran and Panipat', kind: 'text', origin: 'Chaldiran and Panipat · 1514–26', text: 'Ottoman guns defeated the Safavids at Chaldiran in 1514. At Panipat in 1526 Babur won Hindustan with cannon and matchlocks behind a line of carts, a method learned from the Ottomans.', caveat: 'Panipat is known through Mughal sources such as Babur\'s own memoirs: the victor\'s telling of his victory.' },
         { id: 'e9-mughal-revenue', title: 'Akbar\'s survey and ranks', kind: 'text', origin: 'Mughal India · c. 1580', text: 'Fields were measured, yields averaged over ten years and revenue fixed in cash. Every officer held a numbered rank, a mansab, obliging him to keep a set number of horsemen.', caveat: 'Known from court sources such as Abu\'l-Fazl\'s Akbarnāma: the view from the throne, not from the villages surveyed.' },
       ],
     },

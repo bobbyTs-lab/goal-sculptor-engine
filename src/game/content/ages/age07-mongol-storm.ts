@@ -119,7 +119,7 @@ export const age07: Age = {
         },
       ],
       evidence: [
-        { id: 'e7-juvayni', title: 'Juvaynī on Otrar and Bukhara', kind: 'text', origin: 'Persian court history · c. 1252–60', text: 'The governor of Otrar kills a Mongol caravan\'s merchants and seizes their goods (1218); at Bukhara, Chinggis tells the people that he is the punishment of God for their great sins.', caveat: 'Written decades later by an official in Mongol service, born after Bukhara fell: a shaped narrative to check against others.' },
+        { id: 'e7-juvayni', title: 'Juvaynī on Otrar and Bukhara', kind: 'text', origin: 'Persian court history · c. 1252–60', text: 'The governor of Otrar kills the merchants of a caravan from the Khan\'s lands and seizes their goods (1218); at Bukhara, Chinggis tells the people that he is the punishment of God for their great sins.', caveat: 'Written decades later by an official in Mongol service, born after Bukhara fell: a shaped narrative to check against others.' },
       ],
     },
     {
@@ -151,7 +151,7 @@ export const age07: Age = {
       },
       unlocks: ['c7-africa', 'c7-travellers'],
       evidence: [
-        { id: 'e7-sunjata', title: 'The Sunjata epic', kind: 'testimony', origin: 'Mande oral tradition · written down 1960', text: 'Handed down orally by jeliw for centuries, the epic tells how Sunjata came back from exile, defeated Sumanguru of Sosso at Kirina, and founded the power of Mali.', caveat: 'Oral tradition keeps meaning and legitimacy more surely than chronology; Kirina\'s usual date, c. 1235, is a reconstruction.' },
+        { id: 'e7-sunjata', title: 'The Sunjata epic', kind: 'testimony', origin: 'Mande oral tradition · Niane\'s version, 1960', text: 'Handed down orally by jeliw for centuries, the epic tells how Sunjata came back from exile, defeated Sumanguru of Sosso at Kirina, and founded the power of Mali.', caveat: 'Oral tradition keeps meaning and legitimacy more surely than chronology; Kirina\'s usual date, c. 1235, is a reconstruction.' },
         { id: 'e7-musa-gold', title: 'Mansa Musa\'s gold in Cairo', kind: 'text', origin: 'Al-ʿUmarī, writing in Cairo · after 1324', text: 'Mansa Musa\'s pilgrimage passed through Cairo in 1324. Al-ʿUmarī, writing there some years later, reported that the gold spent and given away lowered its value for years.', caveat: 'Mali\'s wealth seen from Cairo: an outsider\'s report of an effect, written after the event.' },
       ],
     },
@@ -178,7 +178,7 @@ export const age07: Age = {
       },
       unlocks: ['c7-pax'],
       evidence: [
-        { id: 'e7-armies', title: 'Smaller armies, sharper methods', kind: 'scholarship', origin: 'Mongol campaigns · 1206–60', text: 'Mongol field armies were often smaller than their opponents\' forces. Their edge lay in mobility, discipline, intelligence and the conquered engineers they employed.', caveat: 'Medieval numbers are often impossible, so army sizes are estimates; "often smaller" is a pattern, not a rule.' },
+        { id: 'e7-armies', title: 'Smaller armies, sharper methods', kind: 'scholarship', origin: 'Mongol campaigns · 1206–60', text: 'Mongol field armies were often smaller than their opponents\' forces. Their edge lay in mobility, discipline, intelligence and the conquered engineers they employed.', caveat: 'Medieval casualty figures are often impossible, and army sizes are estimates too; "often smaller" is a pattern, not a rule.' },
       ],
     },
     {

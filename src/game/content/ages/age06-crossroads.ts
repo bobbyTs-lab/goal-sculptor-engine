@@ -119,7 +119,7 @@ export const age06: Age = {
         },
       ],
       evidence: [
-        { id: 'e6-ibn-fadlan', title: 'Ibn Faḍlān among the Rūs', kind: 'text', origin: 'The Volga, for the ʿAbbāsid court · after 922', text: 'An envoy who met the Rūs admires their bodies, "like palm trees", then calls them "the filthiest of God\'s creatures". Every example he gives is a breach of Islamic ritual washing.', caveat: 'Close observation framed by his own norms; the full text survives in a single manuscript, found at Mashhad in 1923.' },
+        { id: 'e6-ibn-fadlan', title: 'Ibn Faḍlān among the Rūs', kind: 'text', origin: 'The Volga, for the ʿAbbāsid court · after 922', text: 'An envoy who met the Rūs admires their bodies, "like palm trees", then calls them "the filthiest of God\'s creatures". Every example he gives is a breach of Islamic ritual washing.', caveat: 'Close observation framed by his own norms; the fullest text survives in a single manuscript, found at Mashhad in 1923.' },
         { id: 'e6-rus', title: 'The name "Rūs"', kind: 'text', origin: 'Ibn Faḍlān\'s Risāla · 921–22', text: 'The source\'s own word for river traders in furs and enslaved people, most likely of Scandinavian origin. An outsiders\' name, it shifted over time and later named the people of Kyivan Rus\'.', caveat: 'Their origin is argued, not known: the "Normanist" controversy over it has run since the eighteenth century.' },
       ],
     },
