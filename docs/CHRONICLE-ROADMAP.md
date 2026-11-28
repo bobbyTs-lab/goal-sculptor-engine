@@ -21,6 +21,12 @@ review arrived. The adopted score on each metric is the harsher of the two.
 | Graphics | 7 | 6 | **6** | Lovely procedural backdrops, but characters are tiny and generic, foregrounds empty, and some source art crude. |
 | Ambition | 9 | 8 | **8** | Ambitious in scope; a 10 requires measured learning. |
 
+**After the version 3 review**, every finding marked *Done* below was fixed
+and verified by tests and in a browser. The adopted scores stay as they are
+until a further independent review has played the fixed build. Self-estimates
+are higher (Goal about 4.5, Design about 5.5), but they are not adopted until
+someone else confirms them.
+
 **The honest ceiling on goal adherence.** No game can confer doctoral
 sophistication. A doctorate means command of hundreds of monographs,
 research languages, archival work, and an original contribution judged by
@@ -31,7 +37,10 @@ can give. It must also be shown by measurement, not asserted.
 
 - **P0: style cues still let a bot pass the Viva.**
   - Answers were recognisable by clause punctuation, by avoiding absolutes and by echoing the station's text. A punctuation bot scored 46% overall and 63% on the Viva; a held-out style classifier scored 58% and 73%. In the browser a bot reached "Doctor of the Archive".
-  - Response: `guessing.ts` now plays every item with 20 bots and a leave-one-Age-out style classifier, and the guard fails above 45% for any bot or 40% for the classifier. Every item is being rewritten until it passes. *(In progress.)*
+  - Response: `guessing.ts` now plays every item with 20 bots and a leave-one-Age-out style classifier.
+  - All 209 items and the Viva were rewritten so that punctuation, absolutes, register and echo no longer point to the answer.
+  - Result: no bot scores above 29% (chance is 26%). The classifier scores 22% overall and 23% on the Viva (it was 58% and 73%).
+  - The guard now fails above 36% for any bot or 32% for the classifier. *(Done.)*
 - **The dissertation evidence was listed strong-first.** It is now shuffled per attempt. *(Done.)*
 - **Retakes leaked answers.**
   - Options now reshuffle per attempt. The exam and the dissertation reveal nothing until the verdict.
@@ -40,9 +49,15 @@ can give. It must also be shown by measurement, not asserted.
 - **Keyboard-only players were blocked** in Match, Anachronism and the comprehensive-exam drill. These now use role=button, tabindex and Enter/Space. *(Done.)*
 - **Little at stake.**
   - Cross-examination no longer names the cards you are missing. *(Done.)*
-  - Next: costs for "Show me the answer", and failure states that matter.
-- **Content defects:** a second defensible answer in `d1-drawing-q3`, and two 1914 "causes" ruled out by their dates alone. *(Being fixed.)*
-- **Repetition.** The archive search's answer was guessable from a fonds name. *(Being fixed.)* Next: excavation, perspective and archive mechanics in more Ages, and Ages with different shapes.
+  - Revealing a challenge's answer costs 15 insight. *(Done.)*
+  - Next: failure states that matter, and choices with consequences.
+- **Content defects.**
+  - `d1-drawing-q3` now has one answer.
+  - The two dated-out 1914 "causes" are replaced by real red herrings: the Baghdad railway terms initialled in June 1914, and Jaurès's assassination on 31 July. *(Done.)*
+- **Repetition.**
+  - The archive search's answer was guessable from a fonds name. It now has six fonds with four compensation-related leads (Treasury loan, National Debt Office payments, the Commission, Anti-Slavery Society papers), so the player must reason from provenance. *(Done.)*
+  - Next: excavation, perspective and archive mechanics in more Ages, and Ages with different shapes.
+- **Onboarding.** Each Age's six-box lecture is now one skimmable lesson card, which is also kept in the Toolkit. *(Done.)*
 - **Polish.**
   - The tutorial overlap, the touch pad covering the ground, Reduce motion not reaching the canvas, and a silent live region are fixed. *(Done.)*
   - Next: text rendered at 2× for legibility.
