@@ -175,7 +175,7 @@ export const age12: Age = {
         { text: 'From 7 April 1994, for about a hundred days, Hutu Power leaders, soldiers and militias — the Interahamwe — organised the killing of Rwanda\'s Tutsi, and of Hutu who opposed them.' },
         { text: 'Estimates of the dead range from about 500,000 to more than 800,000; the Rwandan government\'s own count exceeds one million. Many victims were killed by neighbours mobilised by local officials.' },
         { text: 'The organisation is documented: militias trained in advance, a radio station — RTLM — urging listeners to kill, administrators directing the killing in their communes.' },
-        { who: 'Minerva', text: 'The categories had a history. Belgian rule fixed "Hutu", "Tutsi" and "Twa" on identity cards in the 1930s. As the killing began, the UN cut its peacekeeping force from about 2,500 to a few hundred.' },
+        { who: 'Minerva', text: 'The categories had a history. Belgian rule fixed "Hutu", "Tutsi" and "Twa" on identity cards in the 1930s. Two weeks into the killing, the UN Security Council voted to cut its peacekeeping force from about 2,500 to a few hundred.' },
         { who: 'Minerva', text: 'This researcher is a composite. The evidence is real: survivors\' testimony, perpetrators\' confessions in the gacaca community courts, trials at the international tribunal in Arusha, UN and government archives.' },
         { who: 'Minerva', text: 'In Rwanda memory is also state policy, and scholars debate how freely the past can be discussed there. Note the limits of a record as carefully as its strengths.' },
       ],
@@ -207,7 +207,7 @@ export const age12: Age = {
         excerpt:
           'Human activity has grown so large — in population, the burning of fossil fuels, the damming of rivers, the clearing of land, the extinction of species and the altered chemistry of the atmosphere — that humankind has become a major geological force. The authors therefore propose calling the current epoch the "Anthropocene", to stress humanity\'s central role in geology and ecology. For its start they suggest the late eighteenth century, when air trapped in polar ice begins to show rising carbon dioxide and methane — a date that coincides with James Watt\'s steam engine of 1784.',
         provenance:
-          'A two-page essay in a scientific newsletter. Crutzen, a Dutch atmospheric chemist who shared the 1995 Nobel Prize in Chemistry for work on ozone, reportedly coined the word at a meeting in 2000; Stoermer, an American ecologist, had used it informally before.',
+          'A two-page essay in a scientific newsletter. Crutzen, a Dutch atmospheric chemist who shared the 1995 Nobel Prize in Chemistry for work on ozone, reportedly hit on the word independently at a meeting in 2000; Stoermer, an American biologist, had used it informally before.',
         context:
           'The term spread across the sciences and humanities. A working group of geologists later proposed a formal epoch beginning c. 1950, marked by plutonium fallout, with Crawford Lake in Canada as the reference site. In March 2024 the relevant subcommission voted the proposal down, and the International Union of Geological Sciences upheld the decision.',
       },
@@ -323,7 +323,7 @@ export const age12: Age = {
         'The Soviet Union dissolved in December 1991. Francis Fukuyama\'s "The End of History?" (1989) read the moment as the triumph of liberal democracy; Samuel Huntington\'s "The Clash of Civilizations?" (1993) predicted conflict along cultural lines; Jacques Derrida\'s Spectres de Marx (1993) attacked the triumphalism. Each was a thesis about the shape of the present.',
         'The 1990s brought new democracies and new wars. South Africa held its first democratic election in April 1994, and its Truth and Reconciliation Commission (1996–98) offered amnesty in exchange for full disclosure. Yugoslavia broke up in war; at Srebrenica in July 1995 Bosnian Serb forces murdered more than 8,000 Bosniak men and boys, a crime international courts have ruled genocide.',
         'On 11 September 2001 al-Qaeda attacks killed nearly 3,000 people in the United States. The US-led wars in Afghanistan (2001–21) and Iraq (from 2003) followed, with hundreds of thousands of deaths in the region on varying estimates.',
-        'History went to court and to parliament. In Mabo (1992) Australia\'s High Court recognised native title; Keith Windschuttle\'s The Fabrication of Aboriginal History (2002) ignited Australia\'s "History Wars", answered by historians including Henry Reynolds and Lyndall Ryan. Footnotes became public battlegrounds.',
+        'History went to court and to parliament. In Mabo (1992) Australia\'s High Court recognised native title; Keith Windschuttle\'s The Fabrication of Aboriginal History (2002) intensified Australia\'s "History Wars", answered by historians including Henry Reynolds and Lyndall Ryan. Footnotes became public battlegrounds.',
       ],
     },
     {

@@ -40,7 +40,7 @@ export const age11: Age = {
         { text: 'We crossed the black water to France in 1914, two divisions of us, and went into the line before winter. The cold here is like nothing in the Punjab.' },
         { text: 'I cannot write, so a comrade writes my letters home. We choose our words carefully: everyone knows the censor reads them.' },
         { who: 'Minerva', text: 'The censor of Indian mails copied and translated extracts to watch morale. Those translations survive in London and are among our best sources for these men — filtered twice, by the scribe and by the censor.' },
-        { who: 'Minerva', text: 'Well over a million Indians served as soldiers and labourers in the war. Around 200,000 West Africans fought for France, and some 140,000 Chinese labourers worked behind the Western Front.' },
+        { who: 'Minerva', text: 'Well over a million Indians served as soldiers and labourers in the war. Roughly 200,000 West Africans were recruited into France\'s army, and some 140,000 Chinese labourers worked behind the Western Front.' },
         { who: 'Minerva', text: 'In East Africa hundreds of thousands of African porters were conscripted, and very many died. Then the influenza of 1918–19 killed somewhere between about 17 and 50 million people — probably more than the war.' },
         { who: 'Minerva', text: 'This sepoy is a composite. His crossing, the cold and the censor are documented; his feelings are my reconstruction from censored letters, which tell us what men chose to say, not all they felt.' },
       ],
@@ -49,7 +49,7 @@ export const age11: Age = {
         prompt: 'For decades colonial soldiers barely featured in European commemoration of 1914–18. What best explains this?',
         options: [
           { text: 'Commemoration was built as national story by states and veterans\' groups, and imperial racial hierarchies shaped whose sacrifice was honoured.', correct: true, feedback: 'Yes. Memory is made, not given. Since the centenary of 2014–18, museums and memorials have begun to include these men.' },
-          { text: 'They played only a minor part in the war.', feedback: 'More than a million Indians and hundreds of thousands of Africans and Chinese served. Their absence from memory was not proportionate to their part.' },
+          { text: 'They played only a minor part in the war.', feedback: 'More than a million Indians, hundreds of thousands of Africans and some 140,000 Chinese labourers served. Their absence from memory was not proportionate to their part.' },
           { text: 'No records of them survive.', feedback: 'Many survive: censors\' reports, war diaries, photographs, pension files. The question is who chose to use them.' },
           { text: 'They preferred to be forgotten.', feedback: 'There is no evidence of this. Veterans in India, Senegal and elsewhere campaigned for recognition and pensions.' },
         ],
@@ -72,7 +72,7 @@ export const age11: Age = {
         excerpt:
           'Heydrich announced that he had been charged with preparing the "final solution of the Jewish question" in Europe. Emigration, he said, had now been replaced, with the Führer\'s prior approval, by the evacuation of the Jews to the East. A table counted some eleven million Jews, including those of Britain and neutral states. In the course of the final solution, Jews fit for work would be taken east in large labour columns, separated by sex, to build roads, and a large part would doubtless fall away through natural diminution. Any final remnant — being the most resistant — would have to be treated accordingly, lest it become the seed of a Jewish revival.',
         provenance:
-          'Thirty copies were made. Only one is known to survive — copy no. 16, sent to Martin Luther of the Foreign Office. It came to light among captured Foreign Office files in 1946–47 and was used as evidence at Nuremberg. The villa is now a memorial and education centre.',
+          'Thirty copies were made. Only one is known to survive — copy no. 16, sent to Martin Luther of the Foreign Office. It came to light among captured Foreign Office files in 1947 and was used as evidence at Nuremberg. The villa is now a memorial and education centre.',
         context:
           'Fifteen senior SS, Party and government officials attended. Mass shootings of Jews in the occupied Soviet Union had begun in June 1941, and gassings at Chełmno in December 1941. The meeting coordinated and extended a genocide already under way; it did not begin it.',
       },
@@ -126,7 +126,7 @@ export const age11: Age = {
         { text: 'The new state took its name from ancient Ghana, the West African empire of Wagadu. My pupils now ask about Asante and the Akan states, not only about British governors.' },
         { who: 'Minerva', text: 'Ghana\'s independence became a symbol across Africa and its diaspora. In 1960 alone seventeen African states became independent. At Bandung in 1955, Asian and African states had met to claim a voice outside the Cold War blocs.' },
         { who: 'Minerva', text: 'Decolonisation was also war. In Algeria (1954–62) French forces used torture and mass internment; estimates of Algerian deaths run from a few hundred thousand to the official Algerian figure of 1.5 million.' },
-        { who: 'Minerva', text: 'In Kenya, Britain detained tens of thousands during the Mau Mau Emergency (1952–60). In 2011 a lawsuit by Kenyan survivors forced the release of colonial files secretly kept at Hanslope Park. Others had been destroyed.' },
+        { who: 'Minerva', text: 'In Kenya\'s Mau Mau Emergency (1952–60) Britain detained tens of thousands without trial. In 2011 a lawsuit by Kenyan survivors forced the release of colonial files secretly kept at Hanslope Park. Others had been destroyed.' },
         { who: 'Minerva', text: 'The teacher is a composite; the ceremony, the name and the files are documented. Notice how the missing files once made colonial violence look smaller than it was.' },
       ],
       question: {
@@ -156,7 +156,7 @@ export const age11: Age = {
           { text: 'Balkan nationalism, and Austria-Hungary\'s fear for its survival after the Balkan Wars of 1912–13', role: 'structural', note: 'Serbia\'s growth alarmed Vienna; South Slav nationalism threatened a multinational empire.' },
           { text: 'Germany\'s "blank cheque" of unconditional support to Austria-Hungary, 5–6 July 1914', role: 'contingent', note: 'A choice made in Berlin, central to Fritz Fischer\'s case for German responsibility.' },
           { text: 'Austria-Hungary\'s ultimatum to Serbia on 23 July, framed to be hard to accept', role: 'contingent', note: 'Vienna chose a confrontation that risked Russian intervention.' },
-          { text: 'Russia\'s general mobilisation on 30 July', role: 'contingent', note: 'A decision Christopher Clark weighs heavily; it set off German mobilisation and war plans.' },
+          { text: 'Russia\'s general mobilisation on 30 July', role: 'contingent', accept: ['trigger'], note: 'A decision Christopher Clark weighs heavily; it set off German mobilisation and war plans. Calling it the trigger of the continental war is also defensible.' },
           { text: 'The assassination of Archduke Franz Ferdinand by Gavrilo Princip at Sarajevo, 28 June 1914', role: 'trigger', note: 'The spark. Without it the July Crisis would not have happened then — but earlier Balkan crises had passed without war.' },
           { text: 'The sinking of the liner Lusitania by a German submarine', role: 'red-herring', note: 'That was May 1915. It hardened American opinion against Germany but played no part in the outbreak.' },
           { text: 'The "war guilt" article of the Treaty of Versailles', role: 'red-herring', note: 'Article 231 (1919) was a verdict after the war, not a cause of it — though it shaped the later debate over blame.' },
@@ -176,7 +176,7 @@ export const age11: Age = {
         { text: 'For fifty years Partition was told as high politics: Mountbatten, Nehru, Jinnah, and a boundary drawn by Cyril Radcliffe in about five weeks.' },
         { text: 'So I sat with families in Delhi and in Lahore and asked what happened to them in 1947. Many had never told their own children.' },
         { who: 'Minerva', text: 'Partition displaced perhaps 10 to 20 million people. Estimates of the dead range from about 200,000 to 2 million; the uncertainty is itself a product of chaos and of what states chose to count.' },
-        { who: 'Minerva', text: 'Women were targeted. Official estimates put abductions at around 75,000–100,000, and some women were killed by their own families in the name of "honour". Survivors often kept silent for decades.' },
+        { who: 'Minerva', text: 'Women were targeted. Commonly cited estimates put abductions at around 75,000–100,000, and some women were killed by their own families in the name of "honour". Survivors often kept silent for decades.' },
         { who: 'Minerva', text: 'Oral history recovered what the files left out. Urvashi Butalia\'s The Other Side of Silence (1998), and work by Ritu Menon and Kamla Bhasin, made women\'s experiences central.' },
         { who: 'Minerva', text: 'This interviewer is a composite. Testimony given fifty years on is evidence of memory as well as events; Alessandro Portelli argued that is a strength. Corroborate the facts; respect the meanings.' },
       ],
@@ -200,7 +200,7 @@ export const age11: Age = {
       source: {
         title: 'The Oyneg Shabes Archive: Ringelblum on its aims',
         creator: 'Emanuel Ringelblum (1900–1944), historian',
-        date: 'Warsaw ghetto, c. 1943',
+        date: 'Warsaw ghetto, c. 1942–43',
         origin: 'Warsaw, German-occupied Poland',
         kind: 'Essay (in Yiddish) describing a clandestine archive',
         translation: 'Close paraphrase based on the English translations quoted in Samuel D. Kassow, Who Will Write Our History? (2007)',
@@ -321,7 +321,7 @@ export const age11: Age = {
       body: [
         'The war of 1914–18 began in the Balkans and was fought across Europe, the Middle East, Africa, Asia and the oceans. Around 9 to 11 million soldiers died, along with millions of civilians. Empires mobilised their colonies: well over a million Indians, hundreds of thousands of Africans and some 140,000 Chinese labourers served.',
         'The question of responsibility began at once: Article 231 of the Treaty of Versailles (1919) assigned it to Germany and its allies. Fritz Fischer\'s Griff nach der Weltmacht (1961) revived the case for German responsibility from German archives, provoking fierce controversy in West Germany. Christopher Clark\'s The Sleepwalkers (2012) gave weight to decisions in Vienna, Belgrade, St Petersburg, Paris and London as well as Berlin.',
-        'The influenza pandemic of 1918–19 killed somewhere between about 17 and 50 million people, possibly more; the width of the range reflects poor records, especially in Asia and Africa. India suffered the largest number of deaths. Its memory was long overshadowed by the war — a striking case of selective remembrance.',
+        'The influenza pandemic of 1918–19 killed somewhere between about 17 and 50 million people, possibly more; the width of the range reflects poor records, especially in Asia and Africa. India, on most estimates, suffered the largest number of deaths. Its memory was long overshadowed by the war — a striking case of selective remembrance.',
       ],
     },
     {
@@ -338,9 +338,9 @@ export const age11: Age = {
       title: 'The Holocaust: Evidence and Interpretation',
       body: [
         'Nazi Germany and its collaborators murdered about six million Jews — some two-thirds of Europe\'s pre-war Jewish population — by mass shooting, gassing, starvation and forced labour. Roma and Sinti, disabled people, Soviet prisoners of war, Poles and others were also persecuted and murdered in great numbers.',
-        'The killing escalated through 1941: mass shootings in the occupied Soviet Union from June, the first gassings at Chełmno in December. The Wannsee Conference (January 1942) coordinated deportations from across Europe; Bełżec, Sobibór, Treblinka and Auschwitz-Birkenau became centres of murder.',
+        'The killing escalated through 1941: mass shootings in the occupied Soviet Union from June, systematic gassing at Chełmno from December. The Wannsee Conference (January 1942) coordinated deportations from across Europe; Bełżec, Sobibór, Treblinka and Auschwitz-Birkenau became centres of murder.',
         'Tim Mason named the divide between "intentionalists" (such as Lucy Dawidowicz, 1975) and "functionalists" (such as Martin Broszat and Hans Mommsen). Ian Kershaw\'s idea of "working towards the Führer" joined them: officials competed to realise what they took to be Hitler\'s wishes. Saul Friedländer insisted on integrating the victims\' voices.',
-        'In 2000 David Irving lost the libel case he had brought against Deborah Lipstadt, who had called him a Holocaust denier. Richard J. Evans and other expert witnesses showed how Irving had misrepresented his sources, and Mr Justice Gray found that he had persistently and deliberately distorted historical evidence.',
+        'In 2000 David Irving lost the libel case he had brought against Deborah Lipstadt, who had called him a Holocaust denier. Richard J. Evans and other expert witnesses showed how Irving had misrepresented his sources, and Mr Justice Gray found that he had persistently and deliberately misrepresented and manipulated historical evidence.',
       ],
     },
     {
@@ -349,8 +349,8 @@ export const age11: Age = {
       body: [
         'The Second World War killed something like 70–85 million people, most of them civilians. The Soviet Union lost about 27 million; China, at war with Japan from 1937, at least 14 million on most estimates, and possibly far more. Famine in Bengal in 1943, worsened by wartime policy, killed some 2–3 million.',
         'Imperial Japan committed mass atrocities, including the massacre at Nanjing in 1937–38 and the forced sexual slavery of the so-called "comfort women". Germany\'s war in the East was a war of racial annihilation. Allied strategic bombing killed hundreds of thousands of civilians in German and Japanese cities.',
-        'The atomic bombs dropped on Hiroshima (6 August 1945) and Nagasaki (9 August) killed, on commonly cited estimates, about 140,000 and over 70,000 people respectively by the end of 1945, among them many Korean forced labourers. The Soviet Union declared war on Japan on 8 August; Japan announced its surrender on 15 August.',
-        'Henry Stimson\'s 1947 article defended the bombs as the alternative to a costly invasion. Gar Alperovitz\'s Atomic Diplomacy (1965) argued they were aimed partly at the USSR. J. Samuel Walker and Tsuyoshi Hasegawa (Racing the Enemy, 2005), who stressed the Soviet entry, complicated both views. In 1995 a planned Smithsonian exhibition of the Enola Gay was cancelled after protests — a war over memory.',
+        'The atomic bombs dropped on Hiroshima (6 August 1945) and Nagasaki (9 August) killed, on commonly cited estimates, about 140,000 and some 70,000 people respectively by the end of 1945, among them many Koreans, some of them forced labourers. The Soviet Union declared war on Japan on 8 August; Japan announced its surrender on 15 August.',
+        'Henry Stimson\'s 1947 article defended the bombs as the alternative to a costly invasion. Gar Alperovitz\'s Atomic Diplomacy (1965) argued they were aimed partly at the USSR. J. Samuel Walker and Tsuyoshi Hasegawa — the latter stressing the shock of the Soviet entry in Racing the Enemy (2005) — complicated both views. In 1995 a planned Smithsonian exhibition of the Enola Gay was cancelled after protests — a war over memory.',
       ],
     },
     {

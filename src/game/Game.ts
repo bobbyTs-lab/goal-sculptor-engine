@@ -171,9 +171,13 @@ export class Game {
     this.input.anyPressed = true;
   };
 
+  cloudPush?: () => void;
+
   persist() {
+    this.save.updated = Date.now();
     writeSave(this.save);
     this.onChange();
+    this.cloudPush?.();
   }
 
   private markDay() {

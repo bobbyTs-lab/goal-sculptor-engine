@@ -7,6 +7,7 @@ import { audio } from '../engine/audio';
 import { buildQueue, review, intervalFor, Grade, DAY } from '../state/srs';
 import { rankOf, resetSave } from '../state/save';
 import { Panel } from './Shell';
+import { isStandalone } from './env';
 import { useKeys } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -398,7 +399,7 @@ export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open
     ['About & evidence base', () => open('about')],
   ];
   if (inWorld) items.push(['Return to the globe', () => (done(true), game.leaveToMap())]);
-  items.push(['Leave to TELOS', () => (location.href = '/')]);
+  if (!isStandalone()) items.push(['Leave to TELOS', () => (location.href = '/')]);
   return (
     <Panel accent="#ffe08a" kicker={rankOf(game.save)} title="Paused" onClose={() => done(true)}>
       <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 380 }}>

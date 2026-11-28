@@ -36,7 +36,7 @@ export const viva: Viva = {
       id: 'v-q3',
       prompt: 'The Black Death (Age 7) and the 1918 influenza (Age 11) each killed tens of millions. Why is the first far more often called a structural turning point?',
       options: [
-        { text: 'It killed perhaps a third to a half or more of the population in many regions and recurred for generations, reshaping land and labour; the 1918 pandemic killed a few per cent of a far larger world population.', correct: true, feedback: 'Yes. Proportion and recurrence matter more than absolute totals for structural change.' },
+        { text: 'It killed perhaps a third to a half or more of the population in many regions and recurred for generations, reshaping land and labour; the 1918 pandemic killed perhaps one to three per cent of a far larger world population.', correct: true, feedback: 'Yes. Proportion and recurrence matter more than absolute totals for structural change.' },
         { text: 'Because one was caused by a bacterium and the other by a virus.', feedback: 'The pathogen matters medically, but the historical question concerns demographic and social consequences.' },
         { text: 'Because the 1918 pandemic left almost no sources.', feedback: 'It left plenty. Its neglect in memory is a separate puzzle (Age 11).' },
         { text: 'Because medieval people were more fearful.', feedback: 'Unmeasurable and condescending. The difference lies in the share of the population killed and in recurrence.' },
@@ -136,7 +136,7 @@ export const viva: Viva = {
       id: 'v-q12',
       prompt: 'Ranajit Guha read colonial counter-insurgency records "against the grain" to recover peasant politics (Age 12). Which earlier case would that method most directly illuminate?',
       options: [
-        { text: 'The 1857 uprising in India (Age 10), known largely through British records written to suppress it.', correct: true, feedback: 'Yes. The rebels\' aims can be read through their enemies\' fears, orders and descriptions.' },
+        { text: 'The 1857 uprising in India (Age 10), known largely through British records, many written to suppress it.', correct: true, feedback: 'Yes. The rebels\' aims can be read through their enemies\' fears, orders and descriptions.' },
         { text: 'The Meiji Constitution of 1889.', feedback: 'An elite state document. Useful, but not the kind of case the method was designed for.' },
         { text: 'The General Act of the Berlin Conference.', feedback: 'A diplomatic text agreed among European states — precisely the view from above.' },
       ],
@@ -201,9 +201,9 @@ export const viva: Viva = {
     },
     {
       id: 'v-q18',
-      prompt: 'A post from Tahrir Square in 2011 (Age 12) and a monastic chronicle of the plague (Age 7) share which problem of survival?',
+      prompt: 'A post from Tahrir Square in 2011 (Age 12) and a medieval chronicler\'s account of the plague (Age 7) share which problem of survival?',
       options: [
-        { text: 'Survival depends on institutions with their own priorities — monasteries then, platforms and web archives now — that decide what is copied, kept or deleted.', correct: true, feedback: 'Yes. In both cases what survives has been filtered by keepers whose aims were not ours.' },
+        { text: 'Survival depends on institutions with their own priorities — monastic libraries and royal archives then, platforms and web archives now — that decide what is copied, kept or deleted.', correct: true, feedback: 'Yes. In both cases what survives has been filtered by keepers whose aims were not ours.' },
         { text: 'Both are usually forgeries.', feedback: 'Neither is typically forged; the issue is selective survival.' },
         { text: 'Neither can be dated.', feedback: 'Both can often be dated precisely. Survival, not dating, is the shared problem.' },
       ],
@@ -292,14 +292,14 @@ export const viva: Viva = {
         { text: 'Robert Allen\'s comparisons: builders\' wages in London far above those in Delhi or Beijing, and coal near Newcastle among the cheapest energy anywhere', strong: true, note: 'Directly tests the mechanism the thesis proposes. Check how the wage series were built.' },
         { text: 'The Calico Acts of 1700 and 1721 restricting Indian cotton cloth, and British efforts to imitate it', strong: true, note: 'Supports the claim that Indian competition shaped which industry mechanised first (Parthasarathi).' },
         { text: 'By the 1830s most of Lancashire\'s raw cotton came from slave plantations in the American South', strong: true, note: 'Strong evidence for how cotton expanded so fast; it bears on scaling up more than on why mechanisation began.' },
-        { text: 'Jane Humphries and Benjamin Schneider (2019): hand-spinners\' earnings were low and their labour plentiful', strong: true, note: 'Strong — and it cuts against the thesis. A good dissertation must answer it, not hide it.' },
+        { text: 'Jane Humphries and Benjamin Schneider (2019): hand-spinners\' earnings were low and their labour plentiful', strong: false, note: 'Important, but it cuts against the thesis rather than supporting it: it challenges the high-wage premise. A good dissertation must answer it, not cite it as support.' },
         { text: 'Britain is an island with a long coastline', strong: false, note: 'Weak: Japan and others are islands too; a coastline alone explains nothing about machines.' },
         { text: 'James Watt\'s personal brilliance', strong: false, note: 'Weak: individuals matter, but the question is why such inventions were developed and adopted in Britain.' },
         { text: 'Britain was mainly Protestant', strong: false, note: 'Weak: so were the Dutch Republic, Prussia and Scandinavia, which did not lead in the same way.' },
         { text: 'Britain industrialised first, so it must have had the right conditions', strong: false, note: 'Circular: it assumes what it should prove.' },
       ],
       counter: [
-        { text: 'On the Dutch objection: concede that Dutch wages were high, but show that Dutch energy — peat and imported coal — was dear; the thesis turns on wages relative to energy prices, a ratio distinctive to Britain.', correct: true, feedback: 'Best: it accepts the fact, sharpens the mechanism and shows why the counter-example fits.' },
+        { text: 'On the Dutch objection: concede that Dutch wages were high, but show that Dutch energy — peat and imported coal — cost more than coal on British coalfields; the thesis turns on wages relative to energy prices, a ratio distinctive to Britain.', correct: true, feedback: 'Best: it accepts the fact, sharpens the mechanism and shows why the counter-example fits.' },
         { text: 'On the Dutch objection: dismiss it, since the Netherlands was too small to matter.', feedback: 'Dismissive. Size is not the issue, and the counter-example tests the mechanism directly.' },
         { text: 'On the Dutch objection: abandon the wage argument entirely.', feedback: 'Over-concession. The objection calls for refinement, not surrender.' },
         { text: 'On the Dutch objection: say the Dutch simply lacked inventiveness.', feedback: 'Unfalsifiable and false: the Dutch Republic was a centre of science and technology.' },
@@ -351,7 +351,7 @@ export const viva: Viva = {
         { text: 'Jared Diamond\'s Guns, Germs, and Steel (1997)', strong: false, note: 'A synthesis, not evidence — and its stress on guns and steel is questioned for this case.' },
       ],
       counter: [
-        { text: 'On the "Spaniards still won" objection: concede that Spanish leadership, steel and ships were necessary, then argue they were not sufficient — the Spaniards\' rout from the city in 1520 shows what they could do alone.', correct: true, feedback: 'Best: it separates necessary from sufficient causes and uses evidence to rank them.' },
+        { text: 'On the "Spaniards still won" objection: concede that Spanish leadership, steel and ships were necessary, then argue they were not sufficient — the Spaniards\' rout from the city in 1520 shows the limits of their own strength.', correct: true, feedback: 'Best: it separates necessary from sufficient causes and uses evidence to rank them.' },
         { text: 'On the "Spaniards still won" objection: deny that the Spanish played any important role.', feedback: 'Overcorrection. The thesis does not need, and the evidence does not support, erasing the Spanish.' },
         { text: 'On the "Spaniards still won" objection: abandon the alliance argument.', feedback: 'Over-concession. The objection can be met by distinguishing necessary from sufficient causes.' },
         { text: 'On the "Spaniards still won" objection: say all Spanish sources are lies.', feedback: 'Blanket rejection of a type of source is not method — and Cortés\'s letters even support the alliance case.' },

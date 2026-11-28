@@ -175,3 +175,17 @@ src/pages/Chronicle.tsx   lazy-loaded route, rendered outside AppLayout
   station of each Age, and font coverage of every character in every string.
 
 To add or edit content, follow `src/game/content/CONTENT_GUIDE.md`.
+
+## Published Artifact build
+
+`npm run build:artifact` bundles the game into a single page,
+`dist-artifact/chronicle.html`, for publishing as a claude.ai Artifact:
+
+- React and ReactDOM 18.3.1 load from cdnjs as UMD globals.
+- Everything else, including the curriculum, is inlined.
+- The page loads Pixelify Sans from Google Fonts.
+
+In that build, `src/game/state/cloud.ts` mirrors each signed-in player's
+save to their private `data/users/<id>/chronicle` document through the
+`db` and `user` capabilities, so progress follows them across devices.
+Everywhere else, `localStorage` remains the save.

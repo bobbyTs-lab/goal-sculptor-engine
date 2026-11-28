@@ -5,6 +5,8 @@ import type { Action } from '../engine/input';
 import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay } from './Learning';
 import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay } from './Library';
 import { VivaOverlay, DiplomaOverlay } from './Viva';
+import { connectCloudSave } from '../state/cloud';
+import { isStandalone } from './env';
 import './chronicle.css';
 
 export default function ChronicleApp() {
@@ -22,8 +24,9 @@ export default function ChronicleApp() {
     g.onOverlay = (r) => setOverlay(r);
     g.onChange = () => force();
     g.start();
+    void connectCloudSave(g);
     const prevTitle = document.title;
-    document.title = 'CHRONICLE — A History of the World';
+    if (!isStandalone()) document.title = 'CHRONICLE — A History of the World';
     return () => {
       g.destroy();
       document.title = prevTitle;

@@ -82,7 +82,7 @@ export const age10: Age = {
             { text: 'Women, poorer "passive" citizens below a tax threshold, and the enslaved people of France\'s colonies.', correct: true, feedback: 'Yes. Olympe de Gouges answered with a Declaration of the Rights of Woman (1791); slavery was abolished in 1794, restored in 1802 and ended only in 1848.' },
             { text: 'No one — the Declaration applied to everyone at once.', feedback: 'The Constitution of 1791 limited voting to "active" citizens who paid a set amount of tax, and excluded women entirely.' },
             { text: 'Only the former nobility.', feedback: 'Hereditary nobility was abolished in 1790, but former nobles could still be citizens. The exclusions lay elsewhere.' },
-            { text: 'Only Protestants and Jews.', feedback: 'Protestants gained civil rights in 1789 and Jews in 1790–91 after real struggles — but these were not the main exclusions by 1791.' },
+            { text: 'Only Protestants and Jews.', feedback: 'Protestants won equal political rights in 1789 and Jews in 1790–91 after real struggles — but these were not the main exclusions by 1791.' },
           ],
           explanation: 'Universal language does not tell you how a text was applied. Ask who wrote it, whom it was meant to include, and who fought to be included.',
           skill: 'contextualization',
@@ -202,18 +202,18 @@ export const age10: Age = {
         kind: 'Autobiography, published by subscription',
         translation: 'Original English; text of the ninth edition (London, 1794)',
         excerpt:
-          'This kingdom is divided into many provinces or districts: in one of the most remote and fertile of which I was born, in the year 1745, situated in a charming fruitful vale, named Essaka. … The first object which saluted my eyes when I arrived on the coast was the sea, and a slave-ship, which was then riding at anchor, and waiting for its cargo. These filled me with astonishment, which was soon converted into terror… … A commercial intercourse with Africa opens an inexhaustible source of wealth to the manufacturing interest of Great Britain, and to all which the slave-trade is an objection.',
+          'This kingdom is divided into many provinces or districts: in one of the most remote and fertile of which, I was born, in the year 1745, situated in a charming fruitful vale, named Essaka. … The first object which saluted my eyes when I arrived on the coast, was the sea, and a slave-ship, which was then riding at anchor, and waiting for its cargo. These filled me with astonishment, which was soon converted into terror… … A commercial intercourse with Africa opens an inexhaustible source of wealth to the manufacturing interests of Great Britain, and to all which the slave-trade is an objection.',
         provenance:
           'Published in London in 1789 and sold by subscription; Equiano revised it through nine British editions in his lifetime. Historians identify the region he describes with Igbo-speaking country in present-day south-eastern Nigeria.',
         context:
-          'Equiano, enslaved as a child, bought his freedom in 1766 and became a leading Black abolitionist in London. His book appeared as Parliament first debated the slave trade. In 2005 Vincent Carretta reported a 1759 baptismal record and a 1773 naval muster roll giving his birthplace as Carolina.',
+          'Equiano, enslaved as a child, bought his freedom in 1766 and became a leading Black abolitionist in London. His book appeared as Parliament first debated abolishing the slave trade. From 1999, and in his 2005 biography, Vincent Carretta reported a 1759 baptismal record and a 1773 naval muster roll giving his birthplace as Carolina.',
       },
       questions: [
         {
           id: 'd10-equiano-q1',
           prompt: 'Carretta\'s two records name Carolina; the Narrative names Essaka. What is the most careful response?',
           options: [
-            { text: 'Weigh both: the records are significant but not conclusive — a clerk may have written what he was told or assumed — so the birthplace remains genuinely disputed.', correct: true, feedback: 'Yes. Carretta argued for reasonable doubt, not proof; Paul Lovejoy and others defend an African birth. Say what each side rests on.' },
+            { text: 'Weigh both: the records are significant but not conclusive — a clerk may have written what he was told or assumed — so the birthplace remains genuinely disputed.', correct: true, feedback: 'Yes. Carretta argued for reasonable doubt, not proof; Paul Lovejoy (2006) and others defend an African birth. Say what each side rests on.' },
             { text: 'The official records settle it: he was born in Carolina.', feedback: 'Official records can be wrong or strategic. A boy\'s answer to a clerk, or a clerk\'s assumption, is not automatically better than the man\'s account.' },
             { text: 'His own account settles it: he was born in Africa.', feedback: 'Autobiographers also shape their stories, especially in a political campaign. The records still need explaining.' },
             { text: 'The dispute makes the whole book worthless as evidence.', feedback: 'No. Much of the Narrative is well corroborated, and even contested chapters are evidence of abolitionist argument and of shared memory.' },
@@ -223,7 +223,7 @@ export const age10: Age = {
         },
         {
           id: 'd10-equiano-q2',
-          prompt: 'Why did the birthplace debate matter so much to historians after 2005?',
+          prompt: 'Why did the birthplace debate matter so much to historians after Carretta\'s findings?',
           options: [
             { text: 'Equiano\'s account of Igbo life and the Middle Passage had been taught as a rare first-hand African testimony; the debate was about what kind of evidence the text is.', correct: true, feedback: 'Exactly. If he was Carolina-born, the Africa chapters become memory gathered from others and from reading — still evidence, but of a different kind.' },
             { text: 'Because it proved the slave trade had been exaggerated.', feedback: 'No. The scale and horror of the trade rest on vast independent evidence, such as the voyage records of the Trans-Atlantic Slave Trade Database.' },
@@ -397,7 +397,7 @@ export const age10: Age = {
     { id: 'd10-k6', q: 'Which two factors does Robert Allen (2009) stress for Britain\'s industrial lead?', a: 'High wages and cheap coal, which made labour-saving, energy-using machines profitable there first.' },
     { id: 'd10-k7', q: 'What was Eric Williams\'s two-part thesis in Capitalism and Slavery (1944)?', a: 'Slavery\'s profits aided British industrialisation, and economic change more than humanitarianism ended slavery.' },
     { id: 'd10-k8', q: 'What did Kenneth Pomeranz argue in The Great Divergence (2000)?', a: 'Core regions of China and Europe were comparable c. 1750; coal and the Americas let Britain escape ecological limits.' },
-    { id: 'd10-k9', q: 'What did Vincent Carretta report about Equiano in 2005?', a: 'A 1759 baptismal record and a 1773 muster roll giving his birthplace as Carolina — reopening where he was born.' },
+    { id: 'd10-k9', q: 'What did Vincent Carretta report about Equiano (1999; biography 2005)?', a: 'A 1759 baptismal record and a 1773 muster roll giving his birthplace as Carolina — reopening where he was born.' },
     { id: 'd10-k10', q: 'What did the Berlin Conference of 1884–85 actually do?', a: 'Set rules for European claims, such as effective occupation of coasts, and recognised Leopold\'s Congo; it drew few borders itself.' },
     { id: 'd10-k11', q: 'Who called the 1857 uprising "The Indian War of Independence", and when?', a: 'V. D. Savarkar, in a book of 1909 that the British banned.' },
     { id: 'd10-k12', q: 'What does Mike Davis\'s Late Victorian Holocausts (2001) argue?', a: 'That colonial policy and world markets turned El Niño droughts into famines killing roughly 30–60 million people.' },

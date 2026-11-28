@@ -23,6 +23,8 @@ export interface AnswerRecord {
 export interface SaveData {
   version: 1;
   created: number;
+  /** Last change, epoch ms (used to reconcile local and account saves). */
+  updated?: number;
   unlocked: number; // highest Age number the player may enter
   ageDone: Record<string, boolean>;
   stationsDone: Record<string, boolean>;
