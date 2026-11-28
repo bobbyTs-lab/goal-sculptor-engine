@@ -11,6 +11,7 @@ import { AskPanel } from './Ask';
 import { CrossExam } from './CrossExam';
 import { Excavation } from './Excavation';
 import { useKeys, shuffled } from './hooks';
+import { gradeOf, GATE_PASS } from '../state/save';
 
 type Done = (completed: boolean) => void;
 
@@ -32,6 +33,12 @@ export function SourceOverlay({ game, age, station, done }: { game: Game; age: A
   const s = station.source;
   const [step, setStep] = useState<'source' | 'read' | number | 'done'>('source');
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [prediction, setPrediction] = useState(game.save.predictions?.[station.id] || '');
+  const predictionWords = prediction.trim() ? prediction.trim().split(/\s+/).length : 0;
+  const savePrediction = () => {
+    game.save.predictions[station.id] = prediction.trim();
+    game.persist();
+  };
   const fields: [string, string, string][] = [
     ['creator', 'Who made it?', s.creator],
     ['date', 'When?', s.date],
@@ -57,12 +64,7 @@ export function SourceOverlay({ game, age, station, done }: { game: Game; age: A
             <span className="cx-muted" style={{ marginRight: 'auto', fontSize: 15 }}>
               Expert historians read the attribution before the text.
             </span>
-            {!allRevealed && (
-              <button className="cx-btn small" onClick={() => setRevealed(Object.fromEntries(fields.map(([k]) => [k, true])))}>
-                Reveal all
-              </button>
-            )}
-            <button className="cx-btn primary" disabled={!allRevealed} onClick={() => (audio.sfx('page'), setStep('read'))}>
+            <button className="cx-btn primary" disabled={!allRevealed || predictionWords < 5} onClick={() => (savePrediction(), audio.sfx('page'), setStep('read'))}>
               Read the source
             </button>
           </>
@@ -99,15 +101,35 @@ export function SourceOverlay({ game, age, station, done }: { game: Game; age: A
             ))}
           </div>
           {allRevealed && (
-            <div className="cx-attr" style={{ marginTop: 10 }}>
-              <div className="k">How did it reach us?</div>
-              <div className="v">{s.provenance}</div>
-            </div>
+            <>
+              <div className="cx-attr" style={{ marginTop: 10 }}>
+                <div className="k">How did it reach us?</div>
+                <div className="v">{s.provenance}</div>
+              </div>
+              <label className="cx-kicker" htmlFor="cx-predict" style={{ display: 'block', marginTop: 12 }}>
+                Your prediction, before reading
+              </label>
+              <textarea
+                id="cx-predict"
+                className="cx-input"
+                rows={2}
+                value={prediction}
+                onChange={(e) => setPrediction(e.target.value)}
+                placeholder="This is likely good evidence for… but not for…"
+                aria-label="Your prediction of what this source can and cannot show"
+              />
+              <div className="cx-muted" style={{ fontSize: 13 }}>A sentence is enough. You will compare it with what you find.</div>
+            </>
           )}
         </>
       )}
       {step === 'read' && (
         <>
+          {prediction.trim() && (
+            <div className="cx-feedback neutral" style={{ marginLeft: 0 }}>
+              <b className="cx-gold">You predicted:</b> {prediction.trim()}
+            </div>
+          )}
           <div>
             <span className="cx-tag">{label}</span>
           </div>
@@ -117,7 +139,11 @@ export function SourceOverlay({ game, age, station, done }: { game: Game; age: A
             <div className="v">{s.context}</div>
           </div>
           <div style={{ marginTop: 10 }}>
-            <AskPanel compact context={`Age ${age.num} (${age.title}), reading the primary source "${s.title}" by ${s.creator}, ${s.date}, ${s.origin}. Excerpt: ${s.excerpt}`} starters={['What can this source not tell us?', 'Who else wrote about this, and do they agree?', 'How have historians used this source?']} />
+            <AskPanel
+              compact
+              context={`Age ${age.num} (${age.title}), reading the primary source "${s.title}" by ${s.creator}, ${s.date}, ${s.origin}. Excerpt: ${s.excerpt}${prediction.trim() ? ` The learner predicted, before reading: "${prediction.trim()}"` : ''}`}
+              starters={[...(prediction.trim() ? ['Compare my prediction with the source'] : []), 'What can this source not tell us?', 'How have historians used this source?']}
+            />
           </div>
         </>
       )}
@@ -527,6 +553,18 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
   const order: Step[] = ['brief', 'scholars', ...(hasDuel ? (['duel'] as Step[]) : []), ...station.questions.map((_, i) => i), 'essay', 'synth'];
   const idx = order.indexOf(step);
   const afterScholars: Step = hasDuel ? 'duel' : 0;
+  const [firstTries, setFirstTries] = useState<boolean[]>([]);
+  const record = (ok: boolean) => setFirstTries((f) => [...f, ok]);
+  const possible = (station.duel?.length || 0) + station.questions.length;
+  const score = possible ? firstTries.filter(Boolean).length / possible : 1;
+  const finishGate = () => {
+    const prev = game.save.gateScores[station.id];
+    if (prev === undefined || score > prev) {
+      game.save.gateScores[station.id] = score;
+      game.persist();
+    }
+    done(true);
+  };
   useKeys({ Enter: () => (step === 'brief' ? setStep('scholars') : step === 'scholars' ? setStep(afterScholars) : undefined) }, [step]);
   return (
     <Panel
@@ -546,7 +584,7 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
             {hasDuel ? 'Enter the duel →' : 'Face the questions →'}
           </button>
         ) : step === 'synth' ? (
-          <button className="cx-btn primary" onClick={() => done(true)} autoFocus>
+          <button className="cx-btn primary" onClick={finishGate} autoFocus>
             Pass through the Gate
           </button>
         ) : undefined
@@ -583,13 +621,25 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
           ))}
         </>
       )}
-      {step === 'duel' && <DuelView game={game} age={age} station={station} onWon={() => setStep(station.questions.length ? 0 : 'essay')} />}
+      {step === 'duel' && <DuelView game={game} age={age} station={station} onRound={record} onWon={() => setStep(station.questions.length ? 0 : 'essay')} />}
       {typeof step === 'number' && (
-        <QuestionCard q={station.questions[step]} game={game} onSolved={() => (step + 1 < station.questions.length ? setStep(step + 1) : (audio.sfx('discover'), setStep('essay')))} />
+        <QuestionCard
+          key={station.questions[step].id}
+          q={station.questions[step]}
+          game={game}
+          onExamAnswer={record}
+          onSolved={() => (step + 1 < station.questions.length ? setStep(step + 1) : (audio.sfx('discover'), setStep('essay')))}
+        />
       )}
       {step === 'essay' && <EssayStep game={game} station={station} onDone={() => setStep('synth')} />}
       {step === 'synth' && (
         <>
+          <div className={`cx-feedback ${score >= GATE_PASS ? 'right' : 'wrong'}`} style={{ marginLeft: 0, marginBottom: 12 }}>
+            <b>Committee grade: {gradeOf(score)}</b> ({Math.round(score * 100)}% first time across the duel and questions).{' '}
+            {score >= GATE_PASS
+              ? 'The Viva requires a C or better at every Gate.'
+              : 'The Viva requires a C or better here. You may pass on now and return to this Gate to raise your grade.'}
+          </div>
           <div className="cx-kicker" style={{ marginBottom: 6 }}>
             Where the field stands
           </div>

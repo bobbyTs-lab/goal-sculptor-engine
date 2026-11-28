@@ -41,6 +41,10 @@ export interface SaveData {
   essays: Record<string, { text: string; score: number; feedback: string; at: number }>;
   /** Missed questions later answered correctly first time on a revisit. */
   mended: Record<string, boolean>;
+  /** Sourcing predictions written before reading each source. */
+  predictions: Record<string, string>;
+  /** Best score (0–1) at each Historian's Gate: first-try duel rounds and questions. */
+  gateScores: Record<string, number>;
   insight: number;
   viva?: { passed: boolean; score: number; at: number };
   settings: Settings;
@@ -73,6 +77,8 @@ export function freshSave(): SaveData {
     curios: {},
     essays: {},
     mended: {},
+    predictions: {},
+    gateScores: {},
     insight: 0,
     settings: { ...DEFAULT_SETTINGS },
     days: [],
@@ -112,6 +118,13 @@ export const RANKS = [
   { min: 6, title: 'Master of the Archive' },
   { min: 9, title: 'Doctoral Candidate' },
 ];
+
+export const GATE_PASS = 0.55;
+
+export function gradeOf(score: number | undefined): string {
+  if (score === undefined) return '–';
+  return score >= 0.85 ? 'A' : score >= 0.7 ? 'B' : score >= GATE_PASS ? 'C' : 'D';
+}
 
 export function rankOf(d: SaveData): string {
   if (d.viva?.passed) return 'Doctor of the Archive';

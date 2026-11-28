@@ -12,7 +12,7 @@ import { hex, shade, mix, css } from './engine/color';
 import { Input } from './engine/input';
 import { audio } from './engine/audio';
 import { rng } from './engine/rng';
-import { loadSave, writeSave, SaveData, rankOf } from './state/save';
+import { loadSave, writeSave, SaveData, rankOf, gradeOf, GATE_PASS } from './state/save';
 import { review as srsReview, Grade, countDue } from './state/srs';
 
 export type OverlayReq =
@@ -529,6 +529,10 @@ export class Game {
           then?.();
         } else this.iris = null;
       }
+      // Nothing responds to input mid-transition (it could reopen a station over the map).
+      this.input.clear();
+      this.rt?.update(dt, this.cam, 0);
+      return;
     }
     if (this.input.hit('mute')) {
       const m = audio.toggleMute();
@@ -619,6 +623,15 @@ export class Game {
 
   private tryEnter() {
     if (this.sel === AGES.length) {
+      const weak = AGES.filter((a) => {
+        const g = a.stations.find((s) => s.kind === 'debate');
+        return !g || (this.save.gateScores[g.id] ?? -1) < GATE_PASS;
+      });
+      if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id] && weak.length) {
+        audio.sfx('cancel');
+        this.toast(`The committee wants a C or better at every Gate: Age ${weak.map((a) => roman(a.num)).join(', ')}`, '#f0a8b8');
+        return;
+      }
       if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id]) {
         audio.sfx('portal');
         this.openOverlay({ kind: 'viva' });
@@ -872,6 +885,9 @@ export class Game {
       if (done) {
         const stars = this.ageStars(age);
         for (let k = 0; k < 3; k++) this.star(ctx, px + pw - 30 + k * 8, py + 8, k < stars);
+        const gate = age.stations.find((s) => s.kind === 'debate');
+        const sc = gate ? this.save.gateScores[gate.id] : undefined;
+        drawText(ctx, `GATE ${gradeOf(sc)}`, px + pw - 40, py + 5, sc !== undefined && sc >= GATE_PASS ? '#a8f0b8' : '#f0a8b8', { shadow: '#0a0814', align: 'right' });
       }
       let y = py + 17;
       for (const l of wrap(age.title, pw - 16)) {
@@ -887,7 +903,7 @@ export class Game {
       y += 3;
       drawText(ctx, `SKILL · ${SKILLS[age.skill].name.toUpperCase()}`, px + 8, y, '#ffe08a', { shadow: '#0a0814' });
       y += LINE_H;
-      drawText(ctx, ellipsize(age.focus.label, pw - 16), px + 8, y, '#8a84b0', { shadow: '#0a0814' });
+      if (y + LINE_H <= py + ph - 29) drawText(ctx, ellipsize(age.focus.label, pw - 16), px + 8, y, '#8a84b0', { shadow: '#0a0814' });
       const stationsDone = age.stations.filter((s) => this.save.stationsDone[s.id]).length;
       // stations pips
       for (let i = 0; i < age.stations.length; i++) {

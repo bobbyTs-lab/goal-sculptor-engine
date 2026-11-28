@@ -103,7 +103,7 @@ function portraitUrl(name: string, year: number): string {
  * The evidence duel: each round a scholar makes a claim; the player presents
  * the Casebook card that rebuts or supports it. Three marks of credibility.
  */
-export function DuelView({ game, age, station, onWon }: { game: Game; age: Age; station: DebateStation; onWon: () => void }) {
+export function DuelView({ game, age, station, onWon, onRound }: { game: Game; age: Age; station: DebateStation; onWon: () => void; onRound?: (firstTry: boolean) => void }) {
   const rounds: DuelRound[] = station.duel || [];
   // The Gate opens only when every station is done, so the whole Age's evidence is in hand.
   const hand = useMemo(() => shuffled(ageEvidence(age), station.id + 'hand'), [age, station]);
@@ -124,6 +124,7 @@ export function DuelView({ game, age, station, onWon }: { game: Game; age: Age; 
     if (won || out || finished) return;
     if (r.accept.includes(c.id)) {
       setWon(c.id);
+      onRound?.(tried.length === 0 && losses === 0);
       setStamp('win');
       audio.sfx('correct');
       const [x, y] = centreOf(el);
@@ -143,6 +144,8 @@ export function DuelView({ game, age, station, onWon }: { game: Game; age: Age; 
     setWon(null);
     setTried([]);
     setHinted([]);
+    setLosses(0);
+    setHearts(3);
     if (ri + 1 >= rounds.length) {
       setRi(ri + 1);
       audio.sfx('unlock');
@@ -248,7 +251,10 @@ export function DuelView({ game, age, station, onWon }: { game: Game; age: Age; 
               setLosses(losses + 1);
               setHearts(3);
               setTried([]);
-              if (losses >= 1) next();
+              if (losses >= 1) {
+                onRound?.(false);
+                next();
+              }
             }}
           >
             {losses >= 1 ? 'Continue' : 'Regain your composure and try again'}
