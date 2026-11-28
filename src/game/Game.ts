@@ -5,6 +5,7 @@ import { SCENES, W, H } from './world/scenes';
 import { buildScene, BuiltScene } from './world/build';
 import { SceneRuntime } from './world/runtime';
 import { drawGlobe } from './world/globe';
+import { lightSprite, sceneLight, type SceneLight } from './engine/lighting';
 import { paintApprentice, paintNpc, paintPortrait, paintOwl, paintOwlPortrait, paintGate, paintRelic, paintPlinth } from './engine/sprites';
 import { drawText, drawTitle, wrap, LINE_H, cellCount, measure, ellipsize } from './engine/font';
 import { frame, button, keycap, Hit } from './engine/ui';
@@ -105,6 +106,8 @@ export class Game {
   age: Age | null = null;
   built: BuiltScene | null = null;
   rt: SceneRuntime | null = null;
+  /** How characters are lit in the current scene. */
+  light: SceneLight | null = null;
   px = 60;
   facing = 1;
   walkDist = 0;
@@ -388,6 +391,7 @@ export class Game {
     const worldW = FIRST_X + (age.stations.length - 1) * STATION_GAP + 170;
     this.built = buildScene(def, worldW);
     this.rt = new SceneRuntime(this.built);
+    this.light = sceneLight(def);
     this.px = 70;
     this.cam = 0;
     this.facing = 1;
@@ -973,6 +977,13 @@ export class Game {
     ctx.fillRect(x - 1, y - 1, 3, 3);
   }
 
+  /** Light a character sprite for the current scene; `mirrored` if it will be drawn flipped. */
+  private lit(c: HTMLCanvasElement, mirrored = false): HTMLCanvasElement {
+    const L = this.light;
+    if (!L) return c;
+    return lightSprite(c, L, mirrored ? (-L.side as -1 | 1) : L.side);
+  }
+
   private sprite(key: string, make: () => HTMLCanvasElement) {
     let s = this.sprites.get(key);
     if (!s) {
@@ -1008,7 +1019,7 @@ export class Game {
         const gaze = Math.abs(dist) < 70 ? Math.sign(dist) : 0;
         const speaking = this.dlg?.lines[this.dlg.i]?.speaker === st.id && Math.floor(this.t * 3) % 2 === 0;
         const f = speaking ? 3 : blink ? 2 : Math.floor(this.t * 1.4 + i) % 2;
-        const spr = this.sprite(`${st.id}:${f}:${gaze}`, () => paintNpc(st.look, f, gaze).toCanvas());
+        const spr = this.sprite(`${st.id}:${f}:${gaze}`, () => this.lit(paintNpc(st.look, f, gaze).toCanvas()));
         // Echoes not yet heard stay faint, then solidify as you approach.
         const solid = done ? 1 : Math.max(0.35, Math.min(1, 1 - (Math.abs(dist) - 30) / 110));
         if (solid < 1) {
@@ -1123,7 +1134,10 @@ export class Game {
     const moving = this.input.held('left') || this.input.held('right') || this.targetX !== null || stepping;
     const frameIdx = moving && (!this.dlg || stepping) ? Math.floor(this.walkDist / 7) % 4 : 0;
     const flutter = Math.floor(this.t * 8) % 8;
-    const pl = this.sprite(`pl:${frameIdx}:${flutter}:${moving}`, () => paintApprentice(frameIdx, flutter * 0.8, moving).toCanvas());
+    const lightKey = `${this.light?.key}:${this.facing < 0 ? 'l' : 'r'}`;
+    const pl = this.sprite(`pl:${lightKey}:${frameIdx}:${flutter}:${moving}`, () =>
+      this.lit(paintApprentice(frameIdx, flutter * 0.8, moving).toCanvas(), this.facing < 0),
+    );
     ctx.fillStyle = 'rgba(10,6,20,0.32)';
     ctx.fillRect(Math.round(this.px - cam) - 6, FEET - 1, 12, 2);
     if (this.facing < 0) {
@@ -1135,7 +1149,7 @@ export class Game {
     } else ctx.drawImage(pl, Math.round(this.px - cam) - 11, FEET - pl.height + 2);
     // owl
     const of = moving ? Math.floor(this.t * 8) % 2 : 0;
-    const owl = this.sprite(`owl:${of}`, () => paintOwl(of).toCanvas());
+    const owl = this.sprite(`owl:${this.light?.key}:${of}`, () => this.lit(paintOwl(of).toCanvas()));
     ctx.drawImage(owl, Math.round(this.owl.x - cam) - 7, Math.round(this.owl.y) - 7);
     rt.drawFront(ctx, cam);
     // prompt
