@@ -147,7 +147,7 @@ one correct `reconstruction` among lures written to the rules below.
 Reference: `d11-amritsar`.
 
 **Archive search** (`type: 'archive'`). A research question, a finding aid of
-2–5 `fonds` arranged by **provenance** (the body that created the records),
+2–6 `fonds` arranged by **provenance** (the body that created the records),
 at least 6 items, `slips` ≥ `need` and fewer than the items. Useless items
 teach as much as useful ones: give each a `why`. Catalogues are imagined but
 modelled on real practice; say so in `archive`, and name the real series if it

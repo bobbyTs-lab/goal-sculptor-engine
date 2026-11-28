@@ -176,7 +176,7 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
         } else if (c.type === 'archive') {
           const items = c.fonds.flatMap((f) => f.series.flatMap((s) => s.items));
           const useful = items.filter((it) => it.useful).length;
-          if (c.fonds.length < 2 || c.fonds.length > 5) errs.push(`${W}: archive needs 2–5 fonds`);
+          if (c.fonds.length < 2 || c.fonds.length > 6) errs.push(`${W}: archive needs 2–6 fonds`);
           if (items.length < 6) errs.push(`${W}: archive needs ≥6 catalogue items`);
           if (c.need < 1 || c.need > useful) errs.push(`${W}: archive needs ${c.need} useful items but has ${useful}`);
           if (c.slips < c.need || c.slips >= items.length) errs.push(`${W}: archive slips must be ≥ need and fewer than the items`);

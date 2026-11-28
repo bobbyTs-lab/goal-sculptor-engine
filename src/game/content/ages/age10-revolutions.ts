@@ -315,6 +315,44 @@ export const age10: Age = {
             ],
           },
           {
+            name: 'HM Treasury',
+            creator: 'The finance ministry. It found the money: in 1835 it borrowed £15 million through a syndicate led by Nathan Mayer Rothschild and Moses Montefiore.',
+            series: [
+              {
+                name: 'The compensation loan',
+                scope: 'Papers on raising the loan of 1835: terms, contractors and the securities issued.',
+                items: [
+                  {
+                    title: 'Contract for the loan of £15 million',
+                    dates: '1835',
+                    reveals: 'The terms on which the syndicate underwrote new government securities, and the dates for paying in the instalments.',
+                    useful: false,
+                    why: 'This tells you where the money came from, not where it went. The lenders were paid interest; the payees are recorded elsewhere.',
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            name: 'National Debt Office',
+            creator: 'The office that managed government stock and, under the 1833 Act, made the compensation payments the Commission awarded.',
+            series: [
+              {
+                name: 'Registers of compensation paid',
+                scope: 'Payments made on awards, with the payee and the sum (the real series is NDO 4).',
+                items: [
+                  {
+                    title: 'Register of payments: Jamaica awards',
+                    dates: '1835–40',
+                    reveals: 'Entry by entry: the claim number, the person paid, the sum, and often a London agent or bank receiving the money on the payee\'s behalf.',
+                    useful: true,
+                    why: 'The office that paid recorded whom it paid. With the Commission\'s awards, this shows the money reaching owners, creditors and their agents.',
+                  },
+                ],
+              },
+            ],
+          },
+          {
             name: 'Slave Compensation Commission',
             creator: 'Set up under the 1833 Act to value the enslaved people held by each owner, hear claims for them and award the money. Payment was made through the National Debt Office in London.',
             series: [
@@ -373,19 +411,19 @@ export const age10: Age = {
             ],
           },
           {
-            name: 'A missionary society',
-            creator: 'Missionaries in the Caribbean wrote regularly to their society\'s headquarters in London about their chapels and congregations.',
+            name: 'Anti-Slavery Society',
+            creator: 'The campaigning society in London. It kept its minutes, correspondence and the pamphlets it printed against slavery and, later, against apprenticeship.',
             series: [
               {
-                name: 'Letters from Jamaica',
-                scope: 'Correspondence from missionaries in the field.',
+                name: 'Papers on the compensation question',
+                scope: 'Resolutions, pamphlets and letters about the £20 million and the apprenticeship system.',
                 items: [
                   {
-                    title: 'Letters of a Baptist missionary',
-                    dates: '1834–38',
-                    reveals: 'Crowded chapels, punishments ordered by magistrates during the apprenticeship, and the celebrations when full freedom came on 1 August 1838.',
+                    title: 'Pamphlets and resolutions on compensation',
+                    dates: '1833–38',
+                    reveals: 'Arguments over whether owners deserved payment at all, attacks on apprenticeship, and petitions for immediate and full emancipation.',
                     useful: false,
-                    why: 'Rich on the lives of the formerly enslaved, but the society paid no compensation. Records sit with whoever made them.',
+                    why: 'The campaigners argued about compensation but did not pay it. Their papers record the debate, not the payees: records sit with whoever made them.',
                   },
                 ],
               },
