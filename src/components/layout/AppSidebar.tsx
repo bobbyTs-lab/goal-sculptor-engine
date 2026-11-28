@@ -1,4 +1,4 @@
-import { Target, Dumbbell, Home, Settings, Calendar, Users } from "lucide-react";
+import { Target, Dumbbell, Home, Settings, Calendar, Users, Gamepad2 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 import {
@@ -20,6 +20,7 @@ const navItems = [
   { title: "Goals", url: "/goals", icon: Target },
   { title: "People", url: "/people", icon: Users },
   { title: "Workouts", url: "/workouts", icon: Dumbbell },
+  { title: "Play", url: "/clay", icon: Gamepad2 },
   { title: "Settings", url: "/settings", icon: Settings },
 ];
 

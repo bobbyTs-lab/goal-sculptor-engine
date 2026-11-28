@@ -47,7 +47,16 @@ Workout types are in `src/types/workout.ts`. Core domain logic lives in:
 
 ### Storage Keys
 
-All `localStorage` keys are prefixed `telos_`: `telos_goals`, `telos_sessions`, `telos_exercise_configs`, `telos_weekly_plan`, `telos_settings`, `telos_achievements`, `telos_weekly_schedule`, `telos_time_blocks`, `telos_repeatable_blocks`, `telos_contacts`.
+All `localStorage` keys are prefixed `telos_`: `telos_goals`, `telos_sessions`, `telos_exercise_configs`, `telos_weekly_plan`, `telos_settings`, `telos_achievements`, `telos_weekly_schedule`, `telos_time_blocks`, `telos_repeatable_blocks`, `telos_contacts`, `telos_clay_game`.
+
+### Claymation Game (`/clay`)
+
+"Thumbprint Meadow" is a three.js game in `src/game/clay/`, lazy-loaded by `src/pages/ClayGame.tsx` (rendered full-screen through a portal, so three.js never enters the main bundle).
+- `game.ts` — engine loop: fixed 120 Hz physics, stop-motion pose commits via `stopMotion.ts`, camera rig, events → footprints/craters/ripples
+- `shaders.ts` + `clayMaterial.ts` — procedural plasticine (fingerprints, strokes, boil) injected into `MeshPhysicalMaterial` via `onBeforeCompile`
+- `post.ts` — AO, depth of field, film finish; `deform.ts` — GPU height field for footprints
+- Pure, unit-tested logic: `controller.ts`, `collision.ts`, `terrain.ts`, `layout.ts`, `stopMotion.ts`, `settings.ts` (tests in `__tests__/`)
+- In dev builds `window.__clayGame` exposes the engine for automated visual checks.
 
 ### Routing & Layout
 

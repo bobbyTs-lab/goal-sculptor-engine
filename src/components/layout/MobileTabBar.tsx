@@ -1,4 +1,4 @@
-import { Home, Calendar, Target, Users, Dumbbell } from "lucide-react";
+import { Home, Calendar, Target, Users, Dumbbell, Gamepad2 } from "lucide-react";
 import { NavLink } from "@/components/NavLink";
 import { useLocation } from "react-router-dom";
 
@@ -8,6 +8,7 @@ const tabs = [
   { title: "Goals", url: "/goals", icon: Target },
   { title: "People", url: "/people", icon: Users },
   { title: "Gym", url: "/workouts", icon: Dumbbell },
+  { title: "Play", url: "/clay", icon: Gamepad2 },
 ];
 
 export function MobileTabBar() {
