@@ -6,15 +6,20 @@ It separates work that can be done in code from work that needs people:
 playtesters, historians, artists and learners. Scores here are claims to
 be tested, not marketing.
 
-## Current honest ratings (version 2.2)
+## Current honest ratings (version 3)
 
-| Metric | Score | The single biggest thing holding it back |
-|---|---|---|
-| Fun | **5** | Every Age has the same seven-station walk, and the game is still mostly reading. Duels, curiosities, stars and streaks help. But there are no bespoke mechanics, no choices with consequences, and no playtesting. |
-| Goal adherence (doctoral sophistication, seamlessly) | **4** | It now trains the right moves: historiography recall, the comprehensive-exam drill, written arguments, an oral defence and reading seminars. But the depth is still survey level, roughly 15 hours. Outside the Claude viewer, assessment is mostly multiple choice. No learning outcome has been measured, and no expert historian has reviewed the content. |
-| Design | **7** | The pedagogy is evidence-based and the systems fit together. But the canvas and DOM UI are split, the menu keeps growing, onboarding is thin, nothing adapts to the learner's skill, and no usability test has been run. |
-| Graphics | **6.5** | The procedural backdrops are genuinely strong. Characters are small, generated and lightly animated; there is no bespoke key art; the UI is styled in CSS rather than drawn as pixel art. |
-| Ambition | **9** | It spans the whole world from origins to the present: research-based pedagogy, Claude as examiner, spaced memory, a procedural art and music engine, and a Viva. |
+A fresh independent reviewer played version 3 in a browser, wrote bots
+against its assessment, and checked 15 claims across all 12 Ages, without
+seeing any earlier ratings. Self-ratings were written down before the
+review arrived. The adopted score on each metric is the harsher of the two.
+
+| Metric | Self (v3) | Independent (v3) | Adopted | The single biggest thing holding it back |
+|---|---|---|---|---|
+| Fun | 5 | 4 | **4** | A straight corridor of reading and answering. Every Age shares one layout. Little is at stake, and the player makes no choices. |
+| Goal adherence | 4.5 | 4 | **4** | The writing is rigorous and global (106 real scholarly positions, 12 non-European seminars), but depth is survey level: about 2,300 words of primary text. Assessment is mostly recognition, and style cues let a bot pass the Viva (fix under way, below). |
+| Design | 6 | 5 | **5** | Onboarding is a lecture. Some challenges were not keyboard-operable (fixed). The live region was silent outside dialogue (fixed). No usability test. |
+| Graphics | 7 | 6 | **6** | Lovely procedural backdrops, but characters are tiny and generic, foregrounds empty, and some source art crude. |
+| Ambition | 9 | 8 | **8** | Ambitious in scope; a 10 requires measured learning. |
 
 **The honest ceiling on goal adherence.** No game can confer doctoral
 sophistication. A doctorate means command of hundreds of monographs,
@@ -22,45 +27,57 @@ research languages, archival work, and an original contribution judged by
 experts. For this metric, a 10 means the best doctoral preparation a game
 can give. It must also be shown by measurement, not asserted.
 
-## Independent review (version 2.2)
+## Independent review (version 3): findings and responses
 
-A fresh reviewer, with no access to the ratings above, played the build in
-a browser and measured the content with scripts.
+- **P0: style cues still let a bot pass the Viva.**
+  - Answers were recognisable by clause punctuation, by avoiding absolutes and by echoing the station's text. A punctuation bot scored 46% overall and 63% on the Viva; a held-out style classifier scored 58% and 73%. In the browser a bot reached "Doctor of the Archive".
+  - Response: `guessing.ts` now plays every item with 20 bots and a leave-one-Age-out style classifier, and the guard fails above 45% for any bot or 40% for the classifier. Every item is being rewritten until it passes. *(In progress.)*
+- **The dissertation evidence was listed strong-first.** It is now shuffled per attempt. *(Done.)*
+- **Retakes leaked answers.**
+  - Options now reshuffle per attempt. The exam and the dissertation reveal nothing until the verdict.
+  - A failed attempt brings a 30-minute cooldown, and its dissertation topic is rested for the next attempt. *(Done.)*
+  - Next: a larger pool of fresh Viva items.
+- **Keyboard-only players were blocked** in Match, Anachronism and the comprehensive-exam drill. These now use role=button, tabindex and Enter/Space. *(Done.)*
+- **Little at stake.**
+  - Cross-examination no longer names the cards you are missing. *(Done.)*
+  - Next: costs for "Show me the answer", and failure states that matter.
+- **Content defects:** a second defensible answer in `d1-drawing-q3`, and two 1914 "causes" ruled out by their dates alone. *(Being fixed.)*
+- **Repetition.** The archive search's answer was guessable from a fonds name. *(Being fixed.)* Next: excavation, perspective and archive mechanics in more Ages, and Ages with different shapes.
+- **Polish.**
+  - The tutorial overlap, the touch pad covering the ground, Reduce motion not reaching the canvas, and a silent live region are fixed. *(Done.)*
+  - Next: text rendered at 2× for legibility.
+- **Factual accuracy:** no errors in 15 web-verified checks across all 12 Ages.
 
-| Metric | Self | Independent | Adopted (the harsher) |
+## Done since version 2.2
+
+- **Assessment:**
+  - every multiple-choice item rebalanced: the longest-option bot fell from 97% to 2% on the Viva;
+  - a guessing guard in the test suite;
+  - no reveals and per-attempt shuffles in the Viva.
+- **Signature mechanics:**
+  - cross-examination in all 12 Ages;
+  - excavation (Age I);
+  - perspective shift at Amritsar, 1919 (Age XI);
+  - archive search in the 1834 compensation records (Age X).
+- **Breadth:** a seminar in every Age centred on Asia, Africa, the Americas or Oceania. Topics: Sahul, Amazonia, the Indus script, the Buddha's dates, Teotihuacan, the Tang–Song transition, Great Zimbabwe, the Inca economy, Rodney and Thornton, 1857, the Great Leap famine, and the East Asian miracle.
+- **Feel:**
+  - characters lit by each scene's light;
+  - an establishing pan on title cards;
+  - a "memory restored" summary at the end of each Age.
+- **Fixes:**
+  - a broken "fi" ligature across all text;
+  - Enter skipping the scholars page at every Gate;
+  - the Buddha's "traditional" date corrected.
+
+## Independent review (version 2.2), for the record
+
+| Metric | Self | Independent | Adopted |
 |---|---|---|---|
-| Fun | 5 | 4 | **4** |
-| Goal adherence | 4 | 3 | **3** |
-| Design | 7 | 5 | **5** |
-| Graphics | 6.5 | 7 | **6.5** |
-| Ambition | 9 | 8 | **8** |
-
-Its findings, and what was done:
-
-- **P0: guessable assessment.** In 165 of 166 multiple-choice questions
-  the correct answer was the longest option, and a bot that always picked
-  the longest option passed the Viva with 97%.
-  - Fix: a validator rule on option length, plus a rewrite of every
-    question so the lures are as long, specific and tempting as the
-    answer. *(In progress.)*
-- **No stakes.** Each Gate now awards a grade from A to D. The Viva
-  requires a C or better at every Gate, and a Gate can be re-attempted to
-  raise its grade. *(Done.)*
-- **Sourcing was a "reveal all" click.** Reading a source now requires a
-  written prediction, which Minerva can compare with the text. *(Done.)*
-- **Writing was optional and only worked in the Claude viewer.** It is now
-  required at every Gate. In the Claude viewer an AI examiner scores it;
-  elsewhere the learner self-assesses against the same rubric. *(Done.)*
-- **Bugs.** The map text overlap and input leaking through screen
-  transitions are fixed. *(Done.)*
-- **Too thin, and too European.** The debates lean towards Europe (Rome,
-  feudalism, the Brenner debate, the Military Revolution).
-  - Next: a second debate in every Age, centred on Asia, Africa, the
-    Americas or Oceania.
-  - Next: more timeline challenges, and harder anachronisms.
-- **The art is hidden behind generic panels.** Next: overlays styled to
-  match each Age's art, sources drawn as pixel images (tablets, bones,
-  scrolls, photographs), and bigger animated characters.
+| Fun | 5 | 4 | 4 |
+| Goal adherence | 4 | 3 | 3 |
+| Design | 7 | 5 | 5 |
+| Graphics | 6.5 | 7 | 6.5 |
+| Ambition | 9 | 8 | 8 |
 
 ## What a true 10 means: acceptance criteria
 
@@ -131,8 +148,8 @@ Deliver the above, plus:
 
 | Phase | Work | Can be done in code? |
 |---|---|---|
-| 1 | Cross-examination and Excavation mechanics; a third source per Age; the Archive hub; the tutorial; adaptive hints | Yes |
-| 2 | Perspective-shift and Archive-search mechanics; a second debate per Age; a character overhaul; key art for title cards | Yes |
+| 1 | Cross-examination and Excavation mechanics *(done)*; a third source per Age *(open)*; the Archive hub *(done)*; the tutorial *(done; to be made hands-on)*; adaptive hints *(done)* | Yes |
+| 2 | Perspective-shift and Archive-search mechanics *(done, one Age each)*; a second debate per Age *(done: seminars)*; a character overhaul *(open; scene lighting done)*; key art for title cards *(establishing pan done)* | Yes |
 | 3 | Rubric scoring of written source analyses; reading tracker; research-skills modules; the capstone | Yes, using the Claude viewer |
 | 4 | Playtests, historian review, a usability study and a learning-outcome study | Needs people |
 | 5 | Professional art and music pass; group seminars; teacher mode | Partly |
