@@ -47,10 +47,10 @@ export const age12: Age = {
         id: 'd12-library-q',
         prompt: 'Which is the most defensible thesis about Egypt\'s uprising of 2011?',
         options: [
-          { text: 'Grievances over police abuse, unemployment, prices and a closed political system drove the protests, which social media helped organise but did not create.', correct: true, feedback: 'Strong: specific, arguable and testable — for example against the labour strikes of 2006–08 and evidence of who mobilised whom.' },
+          { text: 'Grievances — police abuse, unemployment, prices, a closed political system — drove the protests, which social media helped organise but did not create.', correct: true, feedback: 'Strong: specific, arguable and testable — for example against the labour strikes of 2006–08 and evidence of who mobilised whom.' },
           { text: 'Facebook caused the revolution: a page in Khaled Said\'s name, set up after his death in June 2010, called the protests of 25 January 2011 that brought Mubarak down.', feedback: 'Too monocausal. A page calling protests shows mobilisation, not cause; it cannot explain why similar online activity elsewhere produced no uprising.' },
           { text: 'After decades of police abuse, unemployment, rising prices and a closed political system, revolution was bound to come — social media merely set its date.', feedback: 'Unfalsifiable: no evidence could count against "bound to come". "Inevitable" usually means only that we know how it turned out — and it cannot explain why 2011.' },
-          { text: 'Large crowds gathered in Cairo, Alexandria and other cities from 25 January 2011 — and on 11 February, as the protests went on, Mubarak resigned.', feedback: 'True, but descriptive. A thesis must claim something a reasonable person could dispute — here, why it happened.' },
+          { text: 'Large crowds gathered in Cairo, Alexandria and other cities from 25 January 2011, and on 11 February, as the protests went on, Mubarak resigned.', feedback: 'True, but descriptive. A thesis must claim something a reasonable person could dispute — here, why it happened.' },
         ],
         explanation: 'A good thesis is specific, arguable and defensible. Watch for the three failures: too broad, unfalsifiable, merely descriptive.',
         skill: 'argument',
@@ -84,9 +84,9 @@ export const age12: Age = {
           id: 'd12-fukuyama-q1',
           prompt: 'What exactly is Fukuyama\'s thesis?',
           options: [
-            { text: 'That liberal democracy no longer faced a serious rival as a universal model of legitimate government.', correct: true, feedback: 'Yes. It is a claim about ideas and legitimacy, not about events or the conduct of every state.' },
+            { text: 'That liberal democracy, as a universal model of legitimate government, no longer faced a serious rival.', correct: true, feedback: 'Yes. It is a claim about ideas and legitimacy, not about events or the conduct of every state.' },
             { text: 'That after the Cold War no events of real historical importance — wars, revolutions, crises — would happen.', feedback: 'The commonest misreading. He said explicitly that events would go on happening; "history" meant the contest of ideas.' },
-            { text: 'That Western liberal democracy, the final form of human government, had already been universalised in practice.', feedback: 'He acknowledged liberalism\'s victory was incomplete in the material world; the claim concerns its lack of ideological rivals.' },
+            { text: 'That Western liberalism, the final form of human government, had already been universalised in practice.', feedback: 'He acknowledged liberalism\'s victory was incomplete in the material world; the claim concerns its lack of ideological rivals.' },
             { text: 'That the United States, as the last superpower, would now shape and police a single world order.', feedback: 'The essay is about the triumph of an idea, not the power of one state.' },
           ],
           explanation: 'Before attacking a thesis, state it in its most accurate and strongest form. Many "refutations" of Fukuyama refute a claim he never made.',
@@ -110,7 +110,7 @@ export const age12: Age = {
           options: [
             { text: 'It explains why the thesis seemed so plausible then, and warns us to test it against later evidence rather than the mood of its moment.', correct: true, feedback: 'Yes. Context explains a thesis\'s appeal; it does not decide its truth. Both questions matter.' },
             { text: 'It shows the thesis was propaganda: a US State Department official had good reason to declare his own government\'s system the final one.', feedback: 'Context can reveal interests, but rejecting an argument because of its origin is the genetic fallacy. Test the claim itself.' },
-            { text: 'Little that matters: an argument stands or falls by its logic, so the date and setting of an essay are beside the point.', feedback: 'Context helps us grasp what an author meant and why — essential for fair evaluation, even though it cannot decide truth.' },
+            { text: 'Little that matters: an argument stands or falls by its logic alone, so the date and setting of an essay are beside the point.', feedback: 'Context helps us grasp what an author meant and why — essential for fair evaluation, even though it cannot decide truth.' },
             { text: 'It shows the thesis was true for its time: in 1989 no rival model was left standing, whatever later events may have changed.', feedback: 'Context explains a thesis\'s appeal; it does not decide its truth, then or now. Whether rivals existed in 1989 is itself a question for evidence.' },
           ],
           explanation: 'Context and validity are separate questions. Situate a thesis to understand it; test it against evidence to judge it.',
@@ -143,7 +143,7 @@ export const age12: Age = {
         options: [
           { text: 'From 1978 the party-state controlled land, credit and key industries, designed the zones and opened markets selectively: a state-directed path.', correct: true, feedback: 'Yes. It meets the claim on its own ground, with evidence, and narrows it to what the record supports.' },
           { text: 'The growth came with sharp inequality, labour abuses and environmental damage; as the record shows, what China achieved is not prosperity.', feedback: 'The costs are real, but this changes the subject: the claim is about what caused the growth, and listing its costs does not answer that.' },
-          { text: 'Free markets do not create prosperity: China grew in spite of its reforms, and the opening after 1978, as critics argue, brought inequality and abuse.', feedback: 'An overreaching counter-thesis is as weak as the original. Meet a claim with evidence, not with its opposite.' },
+          { text: 'Free markets never create prosperity: China grew in spite of its reforms, and the opening after 1978, as critics argue, brought inequality and abuse.', feedback: 'An overreaching counter-thesis is as weak as the original. Meet a claim with evidence, not with its opposite.' },
           { text: 'The claim comes from a commentator with an ideological stake in free markets, so it can be set aside without engaging the evidence.', feedback: 'Bias may explain why someone argues something; it does not show they are wrong. Answer the argument.' },
         ],
         explanation: 'A good counter-argument engages the claim directly, uses evidence and offers a better-supported alternative — not a slogan in reverse.',
@@ -235,7 +235,7 @@ export const age12: Age = {
           prompt: 'Crutzen and Stoermer chose the late 18th century; the working group chose c. 1950; others have argued for 1610 or for the origins of farming. What does this show?',
           options: [
             { text: 'That choosing a start date is choosing a thesis about what drove the change: fossil-fuelled industry, the post-1945 "Great Acceleration", colonial conquest or farming.', correct: true, feedback: 'Yes. Simon Lewis and Mark Maslin\'s 1610 date, for example, ties the epoch to the deaths of millions in the Americas after 1492 (Ages 8–9).' },
-            { text: 'That the science is too unsettled to use: if experts cannot agree on a start date within thousands of years, the Anthropocene is not a real phenomenon for historians.', feedback: 'They agree on the evidence of human impact; they disagree about which marker best defines a boundary — a classic argument about periodisation.' },
+            { text: 'That the science is still too unsettled to use: if experts cannot agree on a start date within thousands of years, the Anthropocene is not a real phenomenon at all.', feedback: 'They agree on the evidence of human impact; they disagree about which marker best defines a boundary — a classic argument about periodisation.' },
             { text: 'That the earliest proposed date, the origins of farming, is the right one, since each later marker, from 1610 to 1950, is a consequence of that first change.', feedback: 'Earliest is not best, and a first cause is not a marker. Each date is judged by how well it captures a global, datable change.' },
             { text: 'That c. 1950 is the correct date, since plutonium fallout is a physical marker; the other dates, 1610 included, rest on historians\' stories.', feedback: 'Every proposal rests on physical evidence, such as gases trapped in polar ice. And the 1950 proposal was itself voted down in 2024: the choice remains an argument.' },
           ],
@@ -248,7 +248,7 @@ export const age12: Age = {
           options: [
             { text: 'No. The 2024 vote ruled on a formal unit of the geological time scale and its markers, not on the evidence of human impact.', correct: true, feedback: 'Right. Several critics prefer to treat the Anthropocene as an ongoing "event" rather than an epoch with one start date. Know the scope of a ruling before citing it.' },
             { text: 'Yes. Geologists weighed the evidence of human activity and found it too slight to mark in the rock record as a geological force.', feedback: 'That misreads the vote. The dispute was about stratigraphic definition and markers, not about whether human impacts are real.' },
-            { text: 'Partly. The subcommission accepted that human activity is real, but found it too recent and too local to count as a major geological force.', feedback: 'The vote ruled on a formal unit and its marker, not on the scale of human impact; it made no finding that the impact is local.' },
+            { text: 'Not quite. The subcommission accepted that human activity is real, but found it too recent and too local to count as a major geological force.', feedback: 'The vote ruled on a formal unit and its marker, not on the scale of human impact; it made no finding that the impact is local.' },
             { text: 'Yes, in effect: once the epoch was voted down, scholars and scientists should stop using the word "Anthropocene".', feedback: 'Formal and informal uses differ. The term remains widely used to describe the scale of human impact.' },
           ],
           explanation: 'Check the scope of a piece of evidence before you cite it. A ruling on a narrow question does not settle a broader one.',
@@ -260,7 +260,7 @@ export const age12: Age = {
           options: [
             { text: 'Both are claims about the shape of history on very different scales: Fukuyama\'s culminates in an idea, and Chakrabarty\'s is entangled with planetary time.', correct: true, feedback: 'Yes. Reading them together shows how much a thesis depends on what one counts as "history" in the first place.' },
             { text: 'They make the same argument in different words; both say that the old human story of progress, and its contest of ideas, has come to an end.', feedback: 'Fukuyama\'s history is the history of ideas of government; Chakrabarty\'s takes in geology and climate. Similar words, different subjects.' },
-            { text: 'Chakrabarty refutes Fukuyama: climate change shows that liberal democracies cannot govern a warming planet, so liberalism now faces a serious rival.', feedback: 'Chakrabarty\'s essay is not about democracy\'s rivals; it asks what history must include once humans act as a geological force.' },
+            { text: 'Chakrabarty refutes Fukuyama: climate change shows that liberal democracies cannot govern a warming planet, so liberalism now faces a serious rival after all.', feedback: 'Chakrabarty\'s essay is not about democracy\'s rivals; it asks what history must include once humans act as a geological force.' },
             { text: 'They cannot be compared: one is political philosophy, the other climate science, so neither can bear on the claims the other makes.', feedback: 'Both are arguments about what history is and includes. Comparing their scope is exactly how to see what each counts as "history".' },
           ],
           explanation: 'Compare theses by their scope and by how they define their subject. Many disagreements are really about what is being measured.',
@@ -320,8 +320,8 @@ export const age12: Age = {
           prompt: 'How did the crisis of 1997 reframe the debate?',
           options: [
             { text: 'It vindicated Krugman\'s 1994 forecast of a financial crash, which he had based on Young\'s low estimates of productivity growth.', feedback: 'Krugman forecast that growth would slow, not that a financial crisis would come; the crash had other causes, still debated.' },
-            { text: 'It made little difference to the debate, since the crisis that began when Thailand let the baht float was over within a few months.', feedback: 'No. It spread to Indonesia and South Korea, among others, and it changed how the whole model was judged.' },
-            { text: 'It ended the debate in the World Bank\'s favour, since the crash showed that industrial policy had contributed little to the region\'s growth.', feedback: 'Too strong. The World Bank had been cautious about industrial policy, and the crisis spoke to finance, not to decades of industrial growth.' },
+            { text: 'It made little difference to the debate, since the crisis that began when Thailand let the baht float in July was over within a few months.', feedback: 'No. It spread to Indonesia and South Korea, among others, and it changed how the whole model was judged.' },
+            { text: 'It ended the debate in the World Bank\'s favour, since the crash showed that industrial policy had contributed little to the region\'s rapid growth.', feedback: 'Too strong. The World Bank had been cautious about industrial policy, and the crisis spoke to finance, not to decades of industrial growth.' },
             { text: 'It turned the question to whether close ties between state and business were a strength or a weakness, and whether liberalisation was to blame.', correct: true, feedback: 'Yes. "Crony capitalism" recast the developmental state as the problem; its defenders blamed hasty financial liberalisation and panic.' },
           ],
           explanation: 'Events reframe historical debates. Ask how a crisis changed the question being asked, not only which side it seemed to favour.',
@@ -412,9 +412,9 @@ export const age12: Age = {
           id: 'd12-gate-q1',
           prompt: 'What did Ranke\'s "wie es eigentlich gewesen" mean in its own context?',
           options: [
-            { text: 'A refusal to judge the past or instruct the present, and a commitment to critical use of sources; "eigentlich" can mean "essentially".', correct: true, feedback: 'Yes. Ranke was no naive fact-collector: he was a deeply religious thinker who sought the essential character of each age.' },
+            { text: 'A refusal to judge the past or teach the present, and a commitment to critical use of sources; "eigentlich" can mean "essentially".', correct: true, feedback: 'Yes. Ranke was no naive fact-collector: he was a deeply religious thinker who sought the essential character of each age.' },
             { text: 'A claim that historians can be perfectly neutral recorders: gather the facts, and the past will speak for itself, without interpretation.', feedback: 'That is how later "scientific" historians, especially in America, read him. Novick shows how the slogan was simplified.' },
-            { text: 'A promise to instruct the present for the benefit of the future — showing Germans how their state had essentially come to be.', feedback: 'Ranke served the Prussian state, but this phrase rejects the task of instructing the present.' },
+            { text: 'A promise to instruct the present for the benefit of the future — showing Germans how their state had come to be what it was.', feedback: 'Ranke served the Prussian state, but this phrase rejects the task of instructing the present.' },
           ],
           explanation: 'Read famous slogans in their original setting. Historiography often begins by recovering what a founder actually meant.',
           skill: 'historiography',
@@ -425,7 +425,7 @@ export const age12: Age = {
           options: [
             { text: 'Historians cannot be neutral but can be objective in a disciplined sense, bound by evidence, open about their stance and answerable to critics.', correct: true, feedback: 'This is close to Thomas Haskell\'s "objectivity is not neutrality" (1990) and to much current practice.' },
             { text: 'With enough archives and rigorous source criticism, a historian can set aside personal perspective and reach a complete neutrality about the past.', feedback: 'Selection, language and questions always carry a perspective. More archives improve accuracy, not neutrality.' },
-            { text: 'Since each history is a narrative shaped by the plot its author chose, histories are equally valid stories; evidence cannot rank them.', feedback: 'White\'s insight about narrative does not mean every account fits the evidence equally well. Irving\'s did not.' },
+            { text: 'Since every history is a narrative shaped by the plot its author chose, histories are equally valid stories; evidence cannot rank them.', feedback: 'White\'s insight about narrative does not mean every account fits the evidence equally well. Irving\'s did not.' },
             { text: 'Objectivity changed with each generation, as Novick showed, so what counts in the end is persuasion: the history that convinces most readers wins.', feedback: 'Novick traced the ideal\'s history; that does not make persuasion the test. Persuasion without evidence is propaganda.' },
           ],
           explanation: 'Distinguish neutrality (having no stance) from objectivity (accountability to evidence and to critics). The second is achievable; the first is not.',
@@ -436,7 +436,7 @@ export const age12: Age = {
           prompt: 'How does the Irving v Lipstadt trial (2000) bear on the debate?',
           options: [
             { text: 'It showed that interpretations may differ but some claims can be tested against sources and shown false; narrative does not license fabrication.', correct: true, feedback: 'Yes. Evans followed Irving\'s footnotes back to the documents and showed systematic distortion.' },
-            { text: 'It showed that courts, not historians, are the final judges of historical truth — a judge\'s ruling was needed to establish that Irving\'s account was false.', feedback: 'The court decided a libel claim. It relied on historians\' expertise about evidence; it did not replace historical method.' },
+            { text: 'It proved that courts, not historians, are the final judges of historical truth — a judge\'s ruling was needed to establish that Irving\'s account was false.', feedback: 'The court decided a libel claim. It relied on historians\' expertise about evidence; it did not replace historical method.' },
             { text: 'It showed that history is political through and through: the trial set one camp of historians against another, and the verdict reflected whose story the judge preferred.', feedback: 'The opposite: the case turned on demonstrable falsification of documents, which anyone could check against the sources.' },
           ],
           explanation: 'The test of objectivity is practical: can others check a claim against the sources? Where they can, some accounts fail.',

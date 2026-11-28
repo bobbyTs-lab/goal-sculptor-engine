@@ -127,7 +127,7 @@ export const age11: Age = {
         ],
         reconstructions: [
           {
-            text: 'Troops fired without warning on an unarmed crowd to make an example across the Punjab. Hundreds died, perhaps more than 1,000, and the dead lay in the Bagh overnight.',
+            text: 'Soldiers opened fire without warning on an unarmed crowd to make an example across the Punjab. Hundreds died, perhaps over 1,000, and the bodies lay in the Bagh all night.',
             correct: true,
             feedback: 'Yes. It rests on Dyer\'s own admissions, the survivors\' agreement with them, a death toll given honestly as a range, and Ratan Devi\'s account of the night.',
           },
@@ -174,10 +174,10 @@ export const age11: Age = {
           id: 'd11-wannsee-q1',
           prompt: 'The minutes speak of "evacuation", "natural diminution" and a remnant to be "treated accordingly". How should a historian read this language?',
           options: [
-            { text: 'As bureaucratic euphemism for murder, decoded by the context and by participants\' later testimony, and itself a sign of intent to conceal.', correct: true, feedback: 'Yes. At his trial in 1961 Eichmann testified that the talk had been blunter than the edited minutes. Euphemism is evidence, not innocence.' },
+            { text: 'As bureaucratic euphemism for genocide — decoded by context and by participants\' later testimony — and itself a sign of a wish to conceal.', correct: true, feedback: 'Yes. At his trial in 1961 Eichmann testified that the talk had been blunter than the edited minutes. Euphemism is evidence, not innocence.' },
             { text: 'Literally, as plans for resettlement and forced labour in the East; mass murder came later, when deportation proved impractical in wartime.', feedback: 'Read in context — shootings and gassings already under way since 1941, a remnant to be "treated accordingly" — the literal reading collapses.' },
             { text: 'As too ambiguous to stand as evidence on their own: without explicit words for killing, the minutes cannot show an intent to murder.', feedback: 'The vagueness was deliberate, but historians read documents in series and against other evidence. Together they leave no real doubt.' },
-            { text: 'As one note-taker\'s private gloss: Eichmann\'s phrasing reflects his own views, not the policy agreed at the table.', feedback: 'These were official minutes, drafted for Heydrich and circulated to the participants\' ministries — an institutional record, not a private gloss.' },
+            { text: 'As one note-taker\'s private gloss: Eichmann\'s phrasing reflects his own views, not the policy that the officials agreed at the table.', feedback: 'These were official minutes, drafted for Heydrich and circulated to the participants\' ministries — an institutional record, not a private gloss.' },
           ],
           explanation: 'Perpetrators rarely name their crimes. Read euphemism in context and against other sources; the effort to disguise is itself evidence.',
           skill: 'ethics',
@@ -186,7 +186,7 @@ export const age11: Age = {
           id: 'd11-wannsee-q2',
           prompt: 'Did the Wannsee Conference "decide" on the Holocaust?',
           options: [
-            { text: 'No. Mass murder was under way by 1941, and the meeting coordinated its extension across Europe; when the decision took shape is debated.', correct: true, feedback: 'Right. Most historians see a series of escalating decisions in 1941, with Wannsee coordinating a policy already being carried out.' },
+            { text: 'No. Shootings and gassings began in 1941, and the meeting organised their spread across the continent; when the decision took shape is debated.', correct: true, feedback: 'Right. Most historians see a series of escalating decisions in 1941, with Wannsee coordinating a policy already being carried out.' },
             { text: 'Yes. It was the moment the Holocaust was decided: the officials agreed there to murder Europe\'s Jews — the "final solution" — and set it in motion.', feedback: 'A common belief, but the shootings in the Soviet Union from June 1941 and the gassings at Chełmno in December came first.' },
             { text: 'No. The record shows the killing was not centrally coordinated; it grew from local initiatives in the East, and Berlin learned of it afterwards.', feedback: 'Local initiative mattered, but this very meeting is evidence of central coordination between the SS, the Party and the ministries.' },
           ],
@@ -197,9 +197,9 @@ export const age11: Age = {
           id: 'd11-wannsee-q3',
           prompt: 'Deniers make much of the absence of a single signed order from Hitler. How do historians answer?',
           options: [
-            { text: 'With converging independent evidence, as in Irving v Lipstadt in 2000: minutes like these, perpetrators\' and survivors\' testimony, demography, the camps.', correct: true, feedback: 'Yes. History rests on many sources that corroborate one another, not on one "smoking gun". The judge found that Irving had distorted evidence.' },
-            { text: 'By arguing that a written order once existed and was destroyed in 1945 — so that its absence is itself the evidence of a cover-up.', feedback: 'An argument from silence proves nothing either way. Historians need no lost order: the case rests on many surviving sources that corroborate one another.' },
-            { text: 'By conceding that, without a signed order, Hitler\'s own part remains unproven; the guilt of the SS, and of the officials at Wannsee, is clear.', feedback: 'No. Few events rest on one document. Hitler\'s part is shown by many converging sources; the minutes themselves cite the Führer\'s prior approval.' },
+            { text: 'With converging independent evidence, as in Irving v Lipstadt: minutes like these, perpetrators\' and survivors\' testimony, demography, the camps.', correct: true, feedback: 'Yes. History rests on many sources that corroborate one another, not on one "smoking gun". The judge found that Irving had distorted evidence.' },
+            { text: 'By arguing that a written order must once have existed and was destroyed in 1945 — so that its absence is itself the evidence of a cover-up.', feedback: 'An argument from silence proves nothing either way. Historians need no lost order: the case rests on many surviving sources that corroborate one another.' },
+            { text: 'By conceding that, without a signed order, Hitler\'s own part remains unproven; the guilt of the SS, and of the officials who met at Wannsee, is clear.', feedback: 'No. Few events rest on one document. Hitler\'s part is shown by many converging sources; the minutes themselves cite the Führer\'s prior approval.' },
             { text: 'By declining to debate deniers on the evidence, since engaging their arguments, in court or in print, lends them a legitimacy they lack.', feedback: 'Historians do not treat denial as a legitimate view, but they can and do show exactly how it falsifies the evidence — as in court against Irving.' },
           ],
           explanation: 'Corroboration answers denial: many independent sources, made for different purposes, all pointing the same way.',
@@ -232,7 +232,7 @@ export const age11: Age = {
         prompt: 'What is the chief lesson of these "migrated archives" for historians?',
         options: [
           { text: 'Silence in an archive can be manufactured: states hide and destroy records, so gaps must be investigated rather than read as absence.', correct: true, feedback: 'Yes. Historians such as Caroline Elkins and David Anderson had relied on survivors and scattered records; the files corroborated much of their work.' },
-          { text: 'Official archives are complete if you search long enough: the Hanslope files, kept since independence, were waiting for a historian to ask.', feedback: 'The files were secretly kept from researchers, and others were destroyed at independence. It took a lawsuit by survivors to force their release.' },
+          { text: 'Official archives are complete if you search long enough: the Hanslope files, kept since independence, were waiting all along for a historian to ask.', feedback: 'The files were secretly kept from researchers, and others were destroyed at independence. It took a lawsuit by survivors to force their release.' },
           { text: 'Survivors\' testimony counts for little until documents confirm it; the Mau Mau claims became history when the files were released.', feedback: 'Survivors pointed to abuses that the files later confirmed. Testimony and documents test each other.' },
           { text: 'Historians of the Emergency had exaggerated colonial violence, and the released files, from Hanslope Park, revised their figures downwards.', feedback: 'The released files tended to confirm, not weaken, accounts of systematic abuse in the detention camps.' },
         ],
@@ -288,7 +288,7 @@ export const age11: Age = {
         id: 'd11-partition-q',
         prompt: 'An elderly witness dates her family\'s flight to a month that does not match the official record. What should the oral historian do?',
         options: [
-          { text: 'Compare her date with other accounts, note the mismatch, and treat her story as a window on experience and memory.', correct: true, feedback: 'Yes. A misremembered date does not cancel a memory of violence; it shows how memory works. Corroborate, record and interpret.' },
+          { text: 'Compare her dating with other accounts, note the mismatch, and treat her story as a window on experience and on remembering.', correct: true, feedback: 'Yes. A misremembered date does not cancel a memory of violence; it shows how memory works. Corroborate, record and interpret.' },
           { text: 'Set the testimony aside: given fifty years on, it is evidence of memory, not of events, and a wrong date shows it.', feedback: 'Memory is evidence of events as well, and its slips can be studied. A wrong date does not cancel a memory of violence; written records contain errors too.' },
           { text: 'Correct the date in the transcript to match the official record, so that readers are not distracted from the substance of her story.', feedback: 'Never alter testimony. Record what was said and annotate it; the discrepancy may itself be evidence of how memory works.' },
           { text: 'Trust her date over the files, which left out so much: records of 1947 were made amid chaos by states with reasons to distort.', feedback: 'The record may be wrong — but test both. Distrust of the state is no reason simply to reverse your trust.' },
@@ -324,9 +324,9 @@ export const age11: Age = {
           id: 'd11-archive-q1',
           prompt: 'The Wannsee minutes and the Oyneg Shabes archive concern the same genocide. Why does a historian need both?',
           options: [
-            { text: 'Perpetrators\' papers show the planning, victims\' records the experience, agency and meaning. A history from the killers\' paperwork alone repeats their view.', correct: true, feedback: 'Yes. Saul Friedländer called for an "integrated history" that brings victims\' voices into the account of policy.' },
+            { text: 'Perpetrators\' papers show the planning, victims\' records experience, agency and meaning. A history from killers\' paperwork alone repeats their view.', correct: true, feedback: 'Yes. Saul Friedländer called for an "integrated history" that brings victims\' voices into the account of policy.' },
             { text: 'The perpetrators\' documents are the more objective, being official records made at the time for no outside audience; victims\' writings come second.', feedback: 'Perpetrator records were written in euphemism for bureaucratic ends and edited for circulation. No kind of source is objective by default.' },
-            { text: 'The victims\' records are more truthful, so the perpetrators\' euphemistic minutes can be set aside now that the ghetto\'s own testimony has survived.', feedback: 'Victims\' testimony is indispensable, but decisions and machinery must also be traced in the perpetrators\' records.' },
+            { text: 'The victims\' records are more truthful, so the perpetrators\' euphemistic minutes can be set aside now that the ghetto\'s own testimony has been recovered.', feedback: 'Victims\' testimony is indispensable, but decisions and machinery must also be traced in the perpetrators\' records.' },
           ],
           explanation: 'Ask whose sources a history is built from. Including the persecuted is a matter of accuracy as well as of ethics.',
           skill: 'ethics',
@@ -335,7 +335,7 @@ export const age11: Age = {
           id: 'd11-archive-q2',
           prompt: 'Ringelblum demanded comprehensiveness and objectivity while his community was being murdered. What does this suggest about objectivity?',
           options: [
-            { text: 'That objectivity can mean fidelity to evidence and breadth of testimony, not indifference, so commitment and rigour can go together.', correct: true, feedback: 'Yes. He was not neutral about Nazism; he was determined that the record be accurate and full enough to be believed.' },
+            { text: 'That being objective can mean fidelity to the facts and breadth of witness, not indifference, so commitment and rigour can go together.', correct: true, feedback: 'Yes. He was not neutral about Nazism; he was determined that the record be accurate and full enough to be believed.' },
             { text: 'That he set his own feelings aside, recording the destruction of his community with an outsider\'s detachment — "faithful and unadorned".', feedback: 'He and his colleagues risked and lost their lives for the archive. Objectivity here was a discipline of method, not detachment.' },
             { text: 'That objectivity is impossible for victims; the archive is best read as moving testimony of suffering, not as evidence.', feedback: 'The archive is itself a counter-example: a deliberate and largely successful pursuit of a truthful record under the worst conditions.' },
           ],
@@ -380,8 +380,8 @@ export const age11: Age = {
           id: 'd11-seminar-q1',
           prompt: 'Why do serious estimates of the famine\'s death toll run from under 20 million to 45 million?',
           options: [
-            { text: 'The low figures come from the Party\'s own statisticians and the high ones from its foreign critics; the gap reflects politics, not method.', feedback: 'Tempting, but Western demographers such as Ashton and Banister found about 30 million, and critics of Dikötter attack his method, not his politics.' },
-            { text: 'Excess deaths are a counterfactual: every total turns on the "normal" death rate assumed, on corrections for unregistered deaths and on the sources trusted.', correct: true, feedback: 'Yes. No reliable count exists; every figure compares the deaths recorded or reconstructed with the deaths that would have occurred anyway.' },
+            { text: 'The low figures come from the Party\'s own statisticians and the high ones from its foreign critics; the gap reflects their politics, not their method.', feedback: 'Tempting, but Western demographers such as Ashton and Banister found about 30 million, and critics of Dikötter attack his method, not his politics.' },
+            { text: 'Excess deaths are a counterfactual: every total turns on the "normal" death rate assumed, the corrections for unregistered deaths and the sources trusted.', correct: true, feedback: 'Yes. No reliable count exists; every figure compares the deaths recorded or reconstructed with the deaths that would have occurred anyway.' },
             { text: 'China published no census between 1953 and 1990, so each estimate of the toll is a guess with no demographic data behind it.', feedback: 'No. The censuses of 1964 and 1982 are the basis of the demographic reconstructions; the dispute is over how to read them.' },
             { text: 'Some estimates count just 1960, the worst year, while others count the whole Leap; once the years are aligned, the figures largely agree.', feedback: 'The leading estimates cover 1958–61 or 1958–62. The gap between 30 and 45 million comes from baselines and sources, not from the years chosen.' },
           ],
@@ -392,7 +392,7 @@ export const age11: Age = {
           id: 'd11-seminar-q2',
           prompt: 'Dikötter and Wemheuer agree that the regime caused mass death. Where exactly do they divide?',
           options: [
-            { text: 'Over the facts of procurement: Wemheuer showed that the state took no more grain than usual; the deaths followed from drought and flood.', feedback: 'No. Neither makes the weather the main cause; Wemheuer\'s subject is the conflict over food that the state\'s demands created.' },
+            { text: 'Over the facts of procurement: Wemheuer showed that the state took no more grain than usual; the deaths followed from drought and from flood.', feedback: 'No. Neither makes the weather the main cause; Wemheuer\'s subject is the conflict over food that the state\'s demands created.' },
             { text: 'Over the archives: Wemheuer argued that the Party files Dikötter used were forgeries — a dispute about the authenticity of the sources.', feedback: 'No. Critics question how Dikötter sampled and read the archives, and his baselines, not whether the documents are genuine.' },
             { text: 'Over the scale: Wemheuer accepted 45 million, but he denied that Mao knew, and blamed local officials for the deaths in the villages.', feedback: 'Wemheuer thought 45 million higher than other estimates, and his account is of the state\'s choices, not of local officials alone.' },
             { text: 'Over intent: for Dikötter terror was the Leap\'s core; for Wemheuer a state made peasants pay for industry, culpably but with no plan to kill.', correct: true, feedback: 'Yes. Both assign responsibility to the regime; they differ on whether mass death was a means, or the foreseeable price of policies pursued regardless.' },
@@ -404,7 +404,7 @@ export const age11: Age = {
           id: 'd11-seminar-q3',
           prompt: 'Yang Jisheng was a journalist at the state news agency, his father died in the famine, and his book was published in Hong Kong and never legally sold on the mainland. How should these facts shape a reading of Tombstone?',
           options: [
-            { text: 'They explain his motive and access, so test his figures and documents as you would any author\'s: neither grief nor a ban makes them true.', correct: true, feedback: 'Yes. Sourcing tells you what to check, not what to conclude. His documents and figures stand or fall on scrutiny.' },
+            { text: 'They explain his motive and access, so check his numbers and papers as you would any author\'s: neither grief nor censorship makes them true.', correct: true, feedback: 'Yes. Sourcing tells you what to check, not what to conclude. His documents and figures stand or fall on scrutiny.' },
             { text: 'His personal loss makes the book a memoir, not a history; his death toll should be set aside in favour of the demographers\' work.', feedback: 'A personal stake is a reason to check, not to dismiss. Tombstone rests on years of archival work as well as memory.' },
             { text: 'His career inside Xinhua, the state news agency, makes him a Party loyalist, so the book probably understates the famine to protect the system.', feedback: 'The reverse: Yang blames the system itself. Access gained inside the state let him reach records outsiders could not.' },
             { text: 'The ban on the mainland is evidence that his figures are accurate, since a state suppresses those books it cannot refute.', feedback: 'States suppress books for many reasons. A ban is evidence of political sensitivity, not of a book\'s accuracy.' },
@@ -498,9 +498,9 @@ export const age11: Age = {
           id: 'd11-gate-q1',
           prompt: 'Browning and Goldhagen used the same interrogation records. Why did they reach such different conclusions?',
           options: [
-            { text: 'They asked different questions of the evidence and weighed it differently; Browning stressed situation and refusers, Goldhagen a uniquely German antisemitism.', correct: true, feedback: 'Yes. Same sources, different frameworks. Critics argued that Goldhagen read the records selectively; Browning answered him in later editions.' },
-            { text: 'One of them misused the evidence outright — specialists showed that quotations in his book had been invented, so the dispute turned on fabrication.', feedback: 'No. Critics argued that Goldhagen read the records selectively, but the dispute was over interpretation and method, not fabrication.' },
-            { text: 'The records were too thin to decide anything; each historian, Browning and Goldhagen alike, filled the gaps with the theory he had brought to them.', feedback: 'They were rich — interrogations of many former members in the 1960s. The difficulty is reading self-serving testimony critically, not a lack of it.' },
+            { text: 'They asked different questions and weighed the files differently: Browning stressed situation and refusers, Goldhagen a uniquely German antisemitism.', correct: true, feedback: 'Yes. Same sources, different frameworks. Critics argued that Goldhagen read the records selectively; Browning answered him in later editions.' },
+            { text: 'One of them misused the evidence outright — specialists showed that quotations in his book had been invented, so the whole dispute turned on fabrication.', feedback: 'No. Critics argued that Goldhagen read the records selectively, but the dispute was over interpretation and method, not fabrication.' },
+            { text: 'The records were too thin and fragmentary to decide anything; each historian filled the gaps with the theory that he had brought to them.', feedback: 'They were rich — interrogations of many former members in the 1960s. The difficulty is reading self-serving testimony critically, not a lack of it.' },
           ],
           explanation: 'Evidence does not interpret itself. Compare how historians select, weigh and read the same sources.',
           skill: 'historiography',

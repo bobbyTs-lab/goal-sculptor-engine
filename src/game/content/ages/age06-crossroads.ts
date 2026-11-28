@@ -97,7 +97,7 @@ export const age06: Age = {
           id: 'd6-ibn-fadlan-q2',
           prompt: '"They are like palm trees." How should we read this comparison?',
           options: [
-            { text: 'As an image chosen for readers in Iraq, for whom the date palm was the obvious measure of height, and of a straight bearing.', correct: true, feedback: 'Yes. A simile is aimed at its audience. In Baghdad the palm was the natural yardstick of height; it is praise framed in the reader\'s world.' },
+            { text: 'As an image chosen for readers in Iraq, for whom the date palm was the obvious measure of height, and of an upright bearing.', correct: true, feedback: 'Yes. A simile is aimed at its audience. In Baghdad the palm was the natural yardstick of height; it is praise framed in the reader\'s world.' },
             { text: 'As a clue to geography: these Rūs had come up the Volga from southern lands, where palm trees grew by the rivers.', feedback: 'No. The comparison is the writer\'s, made for readers in Baghdad. It tells us about his audience, not where the Rūs came from.' },
             { text: 'As sarcasm: having just admired their bodies, he hints that they are tall but empty, like a barren palm.', feedback: 'Nothing signals irony: he admires their bodies before condemning their habits. Reading sarcasm into a text needs evidence from the text.' },
             { text: 'As a copyist\'s later flourish, since the fullest text survives in a single manuscript, found centuries later at Mashhad.', feedback: 'A single manuscript is a reason for care, not proof of interpolation. Suspect a passage when the manuscripts or style give you a reason.' },
@@ -437,7 +437,7 @@ export const age06: Age = {
           id: 'd6-gate-q3',
           prompt: 'Many historians still use "feudal" today. What is the most defensible position?',
           options: [
-            { text: 'Use it only with an explicit definition, say legal or economic; then test it against the sources of one place and time.', correct: true, feedback: 'Yes. That is the practical lesson most scholars drew from the debate. A definition is part of the argument.' },
+            { text: 'Use it only with an explicit definition, such as a legal or social one; then test it against the sources of one place and time.', correct: true, feedback: 'Yes. That is the practical lesson most scholars drew from the debate. A definition is part of the argument.' },
             { text: 'Drop the word entirely: the debate showed that it is meaningless, and any use of it repeats the textbook error.', feedback: 'Some scholars would agree, but the concept still does work in comparative and Marxist history. Banning words is no substitute for defining them.' },
             { text: 'Keep the textbook pyramid of king, lords, vassals and serfs: it is a simplification close enough for most purposes.', feedback: 'The pyramid misrepresents how varied, regional and negotiated medieval relationships were. "Close enough" is where the tyranny begins.' },
             { text: 'Apply it to any society with lords and dependent peasants, anywhere in the world, so that comparison becomes possible.', feedback: 'Then it explains nothing, since nearly every agrarian society had rulers and cultivators. A concept must exclude something to be useful.' },

@@ -48,9 +48,9 @@ export const age09: Age = {
         id: 'd9-sangley-q',
         prompt: 'Why did so much American silver end up in China? Which explanation fits the evidence best?',
         options: [
-          { text: 'A vast Chinese economy taxed in silver valued it more than Europe or the Americas did, so merchants profited by shipping it east.', correct: true, feedback: 'Yes. Comparing silver\'s value across markets explains the direction of the flow. Chinese demand, not European initiative alone, drove the trade.' },
+          { text: 'A vast Ming market, taxed in silver, valued the metal more than Europe or the Americas did, so traders profited by shipping it east.', correct: true, feedback: 'Yes. Comparing silver\'s value across markets explains the direction of the flow. Chinese demand, not European initiative alone, drove the trade.' },
           { text: 'Portuguese and Spanish warships forced Ming China to open its ports and to accept American silver in payment for silk and porcelain.', feedback: 'No. Ming China was not coerced. Chinese merchants and officials sought silver; Europeans were intermediaries in an Asian-centred trade.' },
-          { text: 'China had no other source of silver — so the metal its economy needed had to come from Potosí and the other mines of the Americas.', feedback: 'China also imported vast quantities from Japan in this period. The issue was relative value and demand, not total absence.' },
+          { text: 'China had no other source of silver, so all the metal its economy needed had to come from Potosí and the other mines of the Americas.', feedback: 'China also imported vast quantities from Japan in this period. The issue was relative value and demand, not total absence.' },
           { text: 'Chinese elites hoarded silver as jewellery and ornament, so demand for it was a luxury fashion, not a need of the economy.', feedback: 'Silver was money: it paid taxes and wages and settled trade. That is why demand was so large.' },
         ],
         explanation: 'Comparing prices across markets can explain flows of goods. Ask where something was worth more, and why.',
@@ -84,7 +84,7 @@ export const age09: Age = {
           id: 'd9-afonso-q1',
           prompt: 'What does Afonso actually ask the Portuguese king to do?',
           options: [
-            { text: 'Rein in the uncontrolled merchants who seize free subjects and erode his authority; send only priests and teachers.', correct: true, feedback: 'Yes. His complaint is lost authority and the enslavement of free subjects, nobles included. He soon accepted a trade regulated under royal supervision.' },
+            { text: 'Rein in the uncontrolled traders who seize free people and erode his authority; send him only priests and schoolmasters.', correct: true, feedback: 'Yes. His complaint is lost authority and the enslavement of free subjects, nobles included. He soon accepted a trade regulated under royal supervision.' },
             { text: 'Abolish slavery itself; his words "no trade in slaves nor any outlet for them" rest on the principle that no person may be owned.', feedback: 'That projects later abolitionism onto him. He objected to the uncontrolled seizure of free people; Kongo had its own slavery, and he soon accepted royal checks.' },
             { text: 'Withdraw the Portuguese from Kongo, priests and teachers included, and end the alliance between the two Christian crowns.', feedback: 'No. He asks for priests and teachers, and writes as a Christian ally and fellow king seeking help within the relationship.' },
             { text: 'Send more merchants and goods, so that competition among traders would raise the prices Kongo was paid for captives.', feedback: 'The reverse: he asks for no more merchandise, because the merchants\' trade dissolves his vassals\' loyalty to the crown.' },
@@ -142,7 +142,7 @@ export const age09: Age = {
         id: 'd9-mughal-q',
         prompt: 'Why is "gunpowder empire" a risky comparative label?',
         options: [
-          { text: 'Because it picks one shared technology and implies that it alone explains the empires, though their rise rested on many differing factors.', correct: true, feedback: 'Yes. A label built on one trait can become a hidden causal claim. Compare institutions, revenue and legitimacy too.' },
+          { text: 'Because it picks one shared technology and implies that it explains the empires — though their rise rested on many factors that differed.', correct: true, feedback: 'Yes. A label built on one trait can become a hidden causal claim. Compare institutions, revenue and legitimacy too.' },
           { text: 'Because these empires made little real use of guns: like the early Safavids, they rose on cavalry and religious devotion instead.', feedback: 'They used guns extensively: Chaldiran (1514) and Panipat (1526) show it. The question is how much guns explain.' },
           { text: 'Because the record shows European states led in effective firearms, so the label credits the Islamic empires with a European technology.', feedback: 'Gunpowder was a Chinese invention, and the Ottomans were among the leading gun-founders of the age.' },
           { text: 'Because it groups the Ottomans, Safavids and Mughals, who were bitter rivals; comparing rival states with one another distorts the evidence.', feedback: 'Comparison is valuable, rivals included. The risk is a label that decides in advance the answer the comparison is meant to test.' },
@@ -199,7 +199,7 @@ export const age09: Age = {
         id: 'd9-dying-q',
         prompt: 'Compare the Black Death in Europe (1346–53) with the catastrophe in the Americas after 1492. Which statement is best supported?',
         options: [
-          { text: 'Both began with new diseases, but after 1492 repeated epidemics, conquest and enslavement in the Americas deepened the collapse and blocked recovery.', correct: true, feedback: 'Yes. Comparison isolates the difference: after 1350 Europeans kept control of their land and labour; Indigenous Americans were losing both.' },
+          { text: 'Each began with new pathogens, yet after 1492 repeated epidemics, invasion and enslavement deepened the collapse and blocked recovery.', correct: true, feedback: 'Yes. Comparison isolates the difference: after 1350 Europeans kept control of their land and labour; Indigenous Americans were losing both.' },
           { text: 'Both struck people with no immunity, but in each case disease explains most of the toll; conquest and war added little.', feedback: 'The comparison shows the opposite. Similar biological shocks had different outcomes because the political and social contexts differed.' },
           { text: 'The Black Death was the deadlier: it killed a third to a half of Europeans, while the Americas lost a smaller share of their peoples overall.', feedback: 'Most estimates for the Americas, roughly 80–90 per cent over a century, exceed even high estimates of 30–60 per cent for the Black Death.' },
           { text: 'Indigenous Americans died in far greater numbers because they were genetically weaker than Europeans, as older histories claimed.', feedback: 'An old, discredited idea. Lack of prior exposure mattered, but war, enslavement, famine and disruption greatly increased vulnerability.' },
@@ -236,7 +236,7 @@ export const age09: Age = {
           prompt: 'Busbecq compares Ottoman merit with European birth. What is the main purpose of his comparison?',
           options: [
             { text: 'To criticise his own society, holding up the Turks as a mirror to show readers at home what aristocratic privilege cost them.', correct: true, feedback: 'Yes. Comparisons by contemporaries are often arguments about home. The Ottomans here are partly a mirror held up to Habsburg readers.' },
-            { text: 'To record, as an envoy, how the Sultan filled the highest offices in the public service, for the use of Habsburg policy-makers.', feedback: 'Nothing here is counted or neutral. "For the most part" and "no opening left for merit" are rhetorical sweeps.' },
+            { text: 'To record neutrally, as an envoy, how the Sultan filled the highest offices in the public service, for Habsburg policy-makers.', feedback: 'Nothing here is counted or neutral. "For the most part" and "no opening left for merit" are rhetorical sweeps.' },
             { text: 'To praise Islam itself — hinting to his Christian readers that the Sultan\'s faith produced better government than theirs.', feedback: 'No. Busbecq remained a Catholic in Habsburg service; he admired Ottoman institutions to sharpen Christian resolve.' },
             { text: 'To expose the Ottomans as upstarts: a state run by the sons of shepherds was, to a noble reader, plainly barbarous.', feedback: 'Quite the reverse in this passage. Busbecq is unusually admiring, and says of his own world that there is "no opening left for merit".' },
           ],
@@ -250,7 +250,7 @@ export const age09: Age = {
             { text: 'Many were Christian boys taken by the devşirme and raised as the sultan\'s slaves, so this "merit" worked inside coerced recruitment.', correct: true, feedback: 'Yes. Careers open to talent and enslavement were two sides of one institution. Busbecq\'s comparison with European "birth" leaves that out.' },
             { text: 'They rose through open competition in the public service; posts went by examination, as they did for officials in Ming China.', feedback: 'No. Advancement came through the palace system, patronage and the sultan\'s favour, not through public examinations.' },
             { text: 'They rose by buying their offices, which was the usual route to high rank in the sixteenth-century states, Ottoman and European alike.', feedback: 'Sale of office was a feature of some European states, France above all. Busbecq\'s point is a contrast, though patronage mattered in both.' },
-            { text: 'The phrase is literally true: high office went to the sons of shepherds because the Sultan barred the well-born from his service.', feedback: 'Busbecq generalises: "for the most part". Many officials came from established families, and some offices passed within households.' },
+            { text: 'The phrase is literally true: high office went only to the sons of shepherds, because the Sultan barred the well-born from his service.', feedback: 'Busbecq generalises: "for the most part". Many officials came from established families, and some offices passed within households.' },
           ],
           explanation: 'Before accepting a comparison, check what each side of it leaves out. Here "merit" hides the coercion of the devşirme.',
           skill: 'comparison',
@@ -295,7 +295,7 @@ export const age09: Age = {
           prompt: 'Thornton showed African rulers and merchants controlling the trade before 1680. What does that finding imply about responsibility?',
           options: [
             { text: 'It locates power and choice before 1680 without excusing anyone: European demand set the trade\'s scale, and the captives had no choice at all.', correct: true, feedback: 'Yes. Agency is a claim about who decided what, not a verdict. Sellers chose, buyers chose, and the people sold bore the cost.' },
-            { text: 'It moves much of the moral responsibility from European buyers to African rulers and merchants; they could have refused to sell.', feedback: 'A common misuse of the argument. Showing that sellers made choices does not reduce the responsibility of the buyers whose demand drove the trade.' },
+            { text: 'It moves the moral responsibility from European buyers to African rulers and merchants, who were free to refuse every sale.', feedback: 'A common misuse of the argument. Showing that sellers made choices does not reduce the responsibility of the buyers whose demand drove the trade.' },
             { text: 'It suggests those sold were already slaves under African law, so the trade added little new suffering to African societies.', feedback: 'No. Lovejoy argues the export trade spread enslavement; existing slave markets were a channel, not a limit, and every captive shipped was a new loss.' },
             { text: 'It shows the trade did Africa less lasting harm than Rodney argued: states strong enough to set its terms could, and did, protect their people.', feedback: 'A non sequitur. Thornton\'s case concerns control of the trade, not its effects; Rodney, Lovejoy and Inikori argue that the harm was deep.' },
           ],
@@ -411,7 +411,7 @@ export const age09: Age = {
           id: 'd9-gate-q1',
           prompt: 'What kind of argument did Parker make that Roberts had not?',
           options: [
-            { text: 'A global one: he linked European military change after 1500 to the rise of Western power across the world.', correct: true, feedback: 'Yes. Roberts\'s revolution concerned European states; Parker turned it into an explanation of global power — which invited global comparison.' },
+            { text: 'A global one: he tied Europe\'s new ways of war after 1500 to the rise of Western power across the world.', correct: true, feedback: 'Yes. Roberts\'s revolution concerned European states; Parker turned it into an explanation of global power — which invited global comparison.' },
             { text: 'A sceptical one: he doubted that any real military change had taken place in early modern Europe.', feedback: 'No. Parker strengthened and extended the revolution thesis; it was later critics who questioned its timing and scale.' },
             { text: 'A narrower one: he confined the revolution to drill, linear tactics and larger armies in the Netherlands and Sweden.', feedback: 'That was nearer Roberts\'s starting point. Parker ranged from Italian fortresses to Asian and African warfare.' },
             { text: 'An epidemiological one: he argued that disease, not weapons, explained European success overseas.', feedback: 'Disease belongs to other debates. Parker\'s argument centred on military technology and organisation.' },
@@ -423,10 +423,10 @@ export const age09: Age = {
           id: 'd9-gate-q2',
           prompt: 'How did Andrade\'s comparison with China challenge the thesis?',
           options: [
-            { text: 'By showing that China kept pace in gunpowder warfare and fell behind only in the 1700s, so Europe\'s edge was late and contingent.', correct: true, feedback: 'Yes. If China kept pace until the eighteenth century, an early-modern "revolution" cannot explain a gap that opened later.' },
+            { text: 'By showing that Ming and Qing armies kept pace in gunpowder warfare until the 1700s, so Europe\'s edge came late and was contingent.', correct: true, feedback: 'Yes. If China kept pace until the eighteenth century, an early-modern "revolution" cannot explain a gap that opened later.' },
             { text: 'By showing that China, though it invented gunpowder, was slow to adopt guns, so the West\'s lead was there from the start.', feedback: 'Andrade shows the opposite: gunpowder weapons were invented in China and used there for centuries.' },
             { text: 'By showing that European guns were too crude to matter much — so Europe\'s expansion owed little to military change.', feedback: 'Europeans did develop powerful guns and fortresses. The point is timing and comparison, not denial.' },
-            { text: 'By showing that Chinese civilisation was the more advanced, so that Europe\'s later rise was a mere fluke of the eighteenth century.', feedback: 'Andrade compares military practice, not civilisations; ranking is not his method, and he does not call Europe\'s later lead a fluke.' },
+            { text: 'By showing that Chinese civilisation was the more advanced, so that Europe\'s later rise was simply a fluke of the eighteenth century.', feedback: 'Andrade compares military practice, not civilisations; ranking is not his method, and he does not call Europe\'s later lead a fluke.' },
           ],
           explanation: 'A comparative test can move a supposed cause in time. Ask when a difference actually appeared before using it to explain an outcome.',
           skill: 'comparison',
