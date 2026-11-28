@@ -449,7 +449,7 @@ export const age04: Age = {
     { id: 'd4-k4', q: 'Why are the Buddha\'s dates uncertain?', a: 'His teachings were written down centuries later; many specialists now place his death c. 400 BCE rather than 483/486 BCE.' },
     { id: 'd4-k5', q: 'What did Mahavira teach?', a: 'Revered by Jains, he taught strict non-harm (ahimsa) and ascetic discipline to free the soul from karma.' },
     { id: 'd4-k6', q: 'What does the Cyrus Cylinder say about Cyrus?', a: 'In Babylonian royal style: that Marduk chose him to replace Nabonidus, and that he restored gods and peoples to their homes.' },
-    { id: 'd4-k7', q: 'Why is calling the Cyrus Cylinder a "charter of human rights" anachronistic?', a: 'It is royal propaganda in an old Mesopotamian genre; "human rights" is a modern concept, and the label dates from 1971.' },
+    { id: 'd4-k7', q: 'Why is calling the Cyrus Cylinder a "charter of human rights" anachronistic?', a: 'It is royal propaganda in an old Mesopotamian genre; "human rights" is a modern concept, a label promoted by the last Shah\'s government and made famous in 1971.' },
     { id: 'd4-k8', q: 'When did Babylon destroy Jerusalem, and what followed?', a: 'In 587/586 BCE. Judah\'s elite were deported, and much of the Hebrew Bible took shape during and after the exile.' },
     { id: 'd4-k9', q: 'Who could vote in Pericles\' Athens?', a: 'Only adult male citizens with two Athenian parents — not women, resident foreigners or enslaved people.' },
     { id: 'd4-k10', q: 'Where and when did coins first appear?', a: 'In Lydia, western Anatolia, in the late 7th century BCE, struck in electrum.' },
