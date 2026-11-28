@@ -341,7 +341,7 @@ export const age09: Age = {
           scholar: 'Jeremy Black',
           claim: 'Military power grew out of state capacity: how states raised revenue and bound their elites mattered more than any single weapon.',
           mode: 'support',
-          accept: ['e9-mughal-revenue', 'e9-solutions'],
+          accept: ['e9-mughal-revenue', 'e9-solutions', 'e9-busbecq'],
           win: 'Akbar\'s land survey paid for mansab ranks that kept horsemen in the field; the devşirme and the Single Whip met the same needs of loyalty and revenue. Armies rested on administration.',
           miss: 'Look for how a state paid and bound its soldiers.',
         },

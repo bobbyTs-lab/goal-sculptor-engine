@@ -451,8 +451,8 @@ export const age08: Age = {
   ],
 
   curiosities: [
-    { id: 'q8-nan-madol', title: 'A city of basalt islets', text: 'Off Pohnpei in Micronesia lie the ruins of Nan Madol: nearly a hundred artificial islets walled with stacked basalt columns. Coral dating shows monumental building under way by c. 1200, perhaps earlier; by local tradition it was the seat of the Saudeleur rulers.' },
-    { id: 'q8-vijayanagara', title: 'As large as Rome', text: 'Vijayanagara, capital of a south Indian empire founded c. 1336, was probably one of the largest cities in the world around 1500. Domingo Paes, a Portuguese visitor c. 1520, wrote that the part he could see from a hill seemed as large as Rome, and very beautiful.' },
+    { id: 'q8-nan-madol', title: 'A city of basalt islets', text: 'Off Pohnpei in Micronesia lie the ruins of Nan Madol: nearly a hundred artificial islets walled with stacked basalt columns. Coral dates show monumental building under way by c. 1200, perhaps earlier; by local tradition it was the seat of the Saudeleur rulers.' },
+    { id: 'q8-vijayanagara', title: 'As large as Rome', text: 'Vijayanagara, capital of a south Indian empire founded c. 1336, was probably one of the largest cities in the world around 1500. Domingo Paes, a Portuguese visitor c. 1520, wrote that what he saw from a hill seemed as large as Rome, and very beautiful.' },
     { id: 'q8-hangul', title: 'An alphabet for everyone', text: 'King Sejong of Joseon completed a new alphabet, now called Hangul, in 1443 and promulgated it in 1446, so that commoners who could not master Chinese characters could write Korean. Its 1446 commentary says the basic consonants picture the speech organs.' },
   ],
 

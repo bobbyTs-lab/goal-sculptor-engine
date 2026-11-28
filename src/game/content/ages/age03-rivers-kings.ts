@@ -273,6 +273,59 @@ export const age03: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd3-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining an old history',
+        prompt: 'An old popular history of the ancient world testifies. Press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'An old popular history (imagined composite of 19th-century views)',
+        witnessLook: { skin: '#f0d0b0', robe: '#2a2630', trim: '#c0a060', hair: '#8a8a8a', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'Writing was invented to record the glorious deeds of kings and the hymns of priests.',
+            contradicts: ['e3-uruk'],
+            press: 'A claim about origins. What do the earliest tablets actually record?',
+            reveal: 'Most archaic tablets from Uruk record rations, fields, herds and labour; most of the rest are word lists for scribes. Writing began as bookkeeping, not praise.',
+          },
+          {
+            text: 'Hammurabi presented himself as a king sent by the gods to protect the weak.',
+            press: 'True: his prologue says so. The question is not whether he said it but why, and for whom. Self-presentation is evidence of ideals, not of practice.',
+          },
+          {
+            text: 'His laws show us how justice was actually done in the courts of Babylon.',
+            contradicts: ['e3-laws'],
+            press: 'Does a law code describe practice, or prescribe it?',
+            reveal: 'The code is prescriptive. No surviving court record cites it, so it shows royal ideals and categories, not what judges actually did.',
+          },
+          {
+            text: 'The pyramids were raised by vast gangs of slaves driven by the lash.',
+            contradicts: ['e3-giza-town', 'e3-merer'],
+            press: 'A vivid image. What does the evidence from the building site show about the workers?',
+            reveal: 'Builders were housed, fed and buried beside the king\'s monument, and Merer\'s logbook records organised, provisioned crews. Compelled labour, perhaps, but not slave gangs under the lash.',
+          },
+          {
+            text: 'Every great early civilisation was ruled by god-kings who covered their cities with monuments to their conquests.',
+            contradicts: ['e3-indus'],
+            press: '"Every" is a large word. Is there a great early urban society without royal display?',
+            reveal: 'The Indus cities had planned streets and shared standards, but no identified palaces, royal tombs or images of conquering kings.',
+          },
+          {
+            text: 'No civilisation can arise without writing.',
+            contradicts: ['e3-caral'],
+            press: 'What counts as evidence of a complex society? Is writing the only test?',
+            reveal: 'Caral raised a large planned centre of platform mounds around 2600 BCE with no known writing. Complex societies do not all leave texts.',
+          },
+          {
+            text: 'Around 1200 BCE many palaces of the eastern Mediterranean fell within a few generations.',
+            press: 'This holds: Hattusa, Ugarit and the Mycenaean palaces fell. What the evidence cannot show by itself is why.',
+          },
+        ],
+        explanation: 'Old histories are sources too: they reveal the assumptions of their authors. Test each claim against specific evidence, and say plainly where a claim survives the test.',
+        skill: 'sourcing',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd3-gate',
       title: 'Why the State?',
