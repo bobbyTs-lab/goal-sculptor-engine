@@ -361,6 +361,7 @@ export class Game {
         this.loadAge(age);
         const first = !this.save.introSeen[age.id];
         this.titleCard = { t: 0, dur: first ? 4.2 : 2.6, age, then: first ? () => (age.num === 1 ? (this.tutorial = { t: 0, then: intro }) : intro()) : undefined };
+        this.cam = this.panSpan();
       });
     const intro = () =>
       this.say(age.intro.map((l) => this.lineFor(l)), () => {
@@ -563,10 +564,14 @@ export class Game {
     }
     if (this.titleCard && this.mode === 'world') {
       this.titleCard.t += dt;
+      // A slow establishing pan across the Age's landscape, ending where play begins.
+      const k = Math.min(1, this.titleCard.t / this.titleCard.dur);
+      this.cam = Math.round(this.panSpan() * (1 - k * k * (3 - 2 * k)));
       const skip = this.titleCard.t > 0.8 && (this.input.hit('confirm') || this.input.pointer.clicked);
       if (this.titleCard.t >= this.titleCard.dur || skip) {
         const then = this.titleCard.then;
         this.titleCard = null;
+        this.cam = Math.max(0, Math.min((this.built?.worldW ?? W) - W, this.px - W * 0.42));
         then?.();
       }
       this.rt?.update(dt, this.cam, 0);
@@ -864,7 +869,10 @@ export class Game {
       const msg = this.save.unlocked > 1 || Object.keys(this.save.introSeen).length ? 'PRESS ANY KEY TO CONTINUE' : 'PRESS ANY KEY TO BEGIN';
       if (Math.floor(this.t * 1.6) % 2 === 0) drawText(ctx, msg, 160, 82, '#fff4c8', { shadow: '#0a0814', align: 'center' });
     }
-    drawText(ctx, 'Arrows move · Z / Enter act · Esc menu · M sound', 160, 168, '#8a84b0', { shadow: '#0a0814', align: 'center' });
+    // a dark band so the controls stay legible over the globe
+    ctx.fillStyle = 'rgba(8,6,20,0.78)';
+    ctx.fillRect(0, 163, 320, 13);
+    drawText(ctx, 'Arrows move · Z / Enter act · Esc menu · M sound', 160, 168, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
   }
 
   private drawMap() {
@@ -1250,6 +1258,12 @@ export class Game {
     else drawText(ctx, words, W / 2, 80, '#ffe08a', { shadow: '#0a0814', align: 'center' });
     drawText(ctx, 'Your Toolkit and the Codex record what you have earned.', W / 2, 104, '#a8a0c8', { shadow: '#0a0814', align: 'center' });
     ctx.globalAlpha = 1;
+  }
+
+  /** How far the title card's establishing pan travels. */
+  private panSpan() {
+    if (!this.built || !this.titleCard) return 0;
+    return Math.max(0, Math.min(this.built.worldW - W, this.titleCard.dur > 3 ? 300 : 160));
   }
 
   /** A cinematic title card when an Age begins. */
