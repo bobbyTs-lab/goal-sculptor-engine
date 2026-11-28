@@ -218,8 +218,16 @@ export function ChallengeOverlay({ game, age, station, done }: { game: Game; age
             Continue
           </button>
         ) : attempts >= 2 ? (
-          <button className="cx-btn" onClick={() => (setSolved(true), audio.sfx('page'))}>
-            Show me the answer
+          <button
+            className="cx-btn"
+            onClick={() => {
+              game.save.insight = Math.max(0, game.save.insight - 15);
+              game.persist();
+              setSolved(true);
+              audio.sfx('page');
+            }}
+          >
+            Show me the answer <span className="cx-muted">(−15 insight)</span>
           </button>
         ) : undefined
       }
