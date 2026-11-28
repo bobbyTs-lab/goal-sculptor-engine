@@ -273,6 +273,69 @@ export const age03: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd3-seminar',
+      title: 'Was the Indus Script Writing?',
+      region: 'South Asia',
+      question: 'Do the Indus signs record a spoken language, or were they a system of symbols that encoded no speech at all?',
+      briefing: [
+        'The Indus cities of c. 2600–1900 BCE left several thousand inscriptions, mostly on seals and tablets, using around 400 different signs. Most run to about five signs, and no bilingual text has been found. Most specialists have read them as writing. Asko Parpola (1994) argued for a logo-syllabic script, of the same type as Sumerian cuneiform, writing an early Dravidian language through rebus puns.',
+        'In 2004 Steve Farmer, Richard Sproat and Michael Witzel argued that the signs were not writing. The texts are short, about a quarter of the signs occur only once, and signs seldom repeat within a text as they do in true scripts. They rejected the idea that longer texts were lost on perishable materials. In 2009 Rajesh Rao and colleagues answered with statistics; Sproat replied that such tests do not work as published.',
+        'The stakes are political too. A reading could make the Harappans ancestors of today\'s Dravidian speakers, or of the Vedic Indo-Aryans. In 2000 Witzel and Farmer showed that a "horse seal", offered as proof of a horse-using Vedic Harappa, was a manipulated image of a bull seal. In 2025 the government of Tamil Nadu offered a prize of $1 million for a decipherment.',
+      ],
+      scholars: [
+        { name: 'Asko Parpola', work: 'Deciphering the Indus Script', year: 1994, position: 'The signs form a logo-syllabic script for a Proto-Dravidian language. By rebus, the fish sign reads mīn, a word meaning both "fish" and "star", and so can mark the divine.' },
+        { name: 'Steve Farmer, Richard Sproat & Michael Witzel', work: '"The Collapse of the Indus-Script Thesis: The Myth of a Literate Harappan Civilization", Electronic Journal of Vedic Studies', year: 2004, position: 'The inscriptions are too short, with too many one-off signs and too little repetition, to encode speech: they were non-linguistic symbols, and Harappan literacy is a myth.' },
+        { name: 'Rajesh P. N. Rao and colleagues', work: '"Entropic Evidence for Linguistic Structure in the Indus Script", Science', year: 2009, position: 'How predictable each sign is from the one before (conditional entropy) puts Indus texts closer to Sumerian, Old Tamil or English than to DNA or Fortran code: support for writing, not proof.' },
+        { name: 'Richard Sproat', work: '"A statistical comparison of written language and nonlinguistic symbol systems", Language', year: 2014, position: 'Tested on many more symbol systems, from Mesopotamian boundary stones to totem poles, the proposed measures fail as published; by his tests the Indus signs class as non-linguistic.' },
+      ],
+      questions: [
+        {
+          id: 'd3-seminar-q1',
+          prompt: 'Why can no proposed reading of the Indus signs, Parpola\'s included, yet be confirmed?',
+          options: [
+            { text: 'No bilingual text exists, and the inscriptions are too short to test a reading for consistency across many texts.', correct: true, feedback: 'Yes. Other decipherments were checked against bilinguals or long texts. Without either, a reading can be elegant and still unprovable.' },
+            { text: 'The signs have not been catalogued, so scholars still cannot agree even roughly how many different signs the script used.', feedback: 'They have been catalogued many times: sign lists run to around 400 signs. The problem is reading them, not counting them.' },
+            { text: 'Too few inscriptions survive: fewer than a hundred inscribed objects are known, far too small a sample for any method.', feedback: 'Several thousand inscriptions survive. The difficulty is that each is so short, and that none comes with a translation.' },
+            { text: 'The script was read in the 1990s, but political quarrels in South Asia have largely kept the decipherment from acceptance.', feedback: 'No decipherment has won general acceptance on the evidence. Politics colours the debate; it is not what blocks an agreed reading.' },
+          ],
+          explanation: 'A decipherment is a hypothesis that must make testable predictions. Ask what independent evidence could show it to be wrong.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd3-seminar-q2',
+          prompt: 'Rao and colleagues found Indus sign sequences closer to languages than to their non-linguistic samples. Why did that not settle the question?',
+          options: [
+            { text: 'Tested on more symbol systems, such measures failed to tell writing from non-writing, and Rao\'s team claimed support, short of proof.', correct: true, feedback: 'Yes. One statistic can resemble language by accident. Sproat\'s wider comparison, and the authors\' own caution, kept the question open.' },
+            { text: 'Their test compared the signs with Sanskrit alone, so it could not show they were closer to Dravidian or any other language.', feedback: 'No. They compared Sumerian, Old Tamil and English, among others. The objection was to the measure itself, not to a narrow sample.' },
+            { text: 'It largely settled it: since 2009 most specialists have accepted that the signs are a deciphered script for early Tamil.', feedback: 'No. The script is undeciphered. A statistical resemblance says nothing about which language, if any, the signs wrote.' },
+            { text: 'The study found the signs closest to DNA and to Fortran code, which made a linguistic reading harder rather than easier.', feedback: 'The reverse: they found the signs closer to languages than to DNA or Fortran. The dispute was over whether that result means anything.' },
+          ],
+          explanation: 'One resemblance is weak evidence. A test means something only once it has been shown to separate the very cases it claims to separate.',
+          skill: 'argument',
+        },
+        {
+          id: 'd3-seminar-q3',
+          prompt: 'Why is the debate over the Indus script politically charged in modern South Asia?',
+          options: [
+            { text: 'A reading could make the Harappans ancestors of Dravidian speakers or of Vedic Indo-Aryans, claims tied to identity today.', correct: true, feedback: 'Yes. That is why a doctored "horse seal" mattered, and why Tamil Nadu offered a prize. Historians must keep such hopes out of the evidence.' },
+            { text: 'A seal of a horse proved that Harappa was Vedic, and Farmer and Witzel campaigned to keep the find out of the textbooks.', feedback: 'Reversed. Witzel and Farmer showed that the "horse seal" was a manipulated image of a bull seal, offered as evidence for a Vedic Harappa.' },
+            { text: 'The non-linguistic thesis was devised by Indian nationalists who wished to deny that foreign scholars could read the script.', feedback: 'No. Its authors were Western-based scholars, and Witzel and Farmer had earlier exposed a nationalist hoax. Motives must be shown, not assumed.' },
+            { text: 'It is not charged: the dispute is a technical one among statisticians, with no bearing on who the Harappans were.', feedback: 'Statistics are only part of it. A reading could make the Harappans ancestors of Dravidian or Indo-Aryan speakers, and that matters today.' },
+          ],
+          explanation: 'Ask who wants the past to say what, and why. Political hopes can manufacture evidence, as with the "horse seal", and colour how fair arguments are heard.',
+          skill: 'perspective',
+        },
+      ],
+      synthesis: [
+        'Most specialists still think the signs encoded language, at least in part, but no decipherment has won general acceptance, and the non-linguistic case has serious defenders. Statistics have sharpened the question without settling it: Rao\'s group itself argued that, short of a decipherment, neither thesis can be proved.',
+        'What would settle it is new evidence: a bilingual inscription, perhaps from Mesopotamia, where Indus seals have been found, or a much longer text. Until then, say what the signs\' distribution shows, keep every reading provisional, and do not let modern hopes supply what the inscriptions cannot.',
+      ],
+      evidence: [
+        { id: 'e3-indus-signs', title: 'Short texts, many rare signs', kind: 'data', origin: 'Indus cities · c. 2600–1900 BCE', text: 'Several thousand inscriptions, mostly on seals and tablets, use around 400 signs. Most run to about five signs, about a quarter of the signs occur only once, and no bilingual text is known.', caveat: 'Counts depend on how signs and variants are sorted; longer texts on perishable materials, if any existed, would not survive.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd3-crossexam',
       challenge: {
@@ -527,5 +590,7 @@ export const age03: Age = {
     { author: 'Hans J. Nissen, Peter Damerow & Robert K. Englund', title: 'Archaic Bookkeeping: Early Writing and Techniques of Economic Administration in the Ancient Near East', year: 1993, level: 'deep', note: 'How proto-cuneiform worked, and why accounting came first.' },
     { author: 'David N. Keightley', title: 'Sources of Shang History: The Oracle-Bone Inscriptions of Bronze Age China', year: 1978, level: 'deep', note: 'The foundational Western guide to reading oracle bones as historical sources.' },
     { author: 'Martha T. Roth', title: 'Law Collections from Mesopotamia and Asia Minor', year: 1995, level: 'deep', note: 'Modern translations of the law collections, with notes on their nature and use.' },
+    { author: 'Asko Parpola', title: 'Deciphering the Indus Script', year: 1994, level: 'core', note: 'The fullest guide to the script and the Dravidian hypothesis, by its leading specialist.' },
+    { author: 'Steve Farmer, Richard Sproat & Michael Witzel', title: '"The Collapse of the Indus-Script Thesis: The Myth of a Literate Harappan Civilization", Electronic Journal of Vedic Studies 11', year: 2004, level: 'deep', note: 'The provocative case that the signs were not writing; read it with Rao et al. (2009) and Parpola\'s replies.' },
   ],
 };

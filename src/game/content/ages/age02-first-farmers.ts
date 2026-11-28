@@ -273,6 +273,69 @@ export const age02: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd2-seminar',
+      title: 'A Counterfeit Paradise?',
+      region: 'Amazonia',
+      question: 'Did poor soils keep Amazonia thinly peopled and its cultures simple, or did people cultivate and reshape the forest from early on?',
+      briefing: [
+        'In Amazonia: Man and Culture in a Counterfeit Paradise (1971), Betty Meggers argued that the forest\'s lushness deceived. Its leached soils capped farming, so societies stayed small and simple. Where complex cultures did appear, such as the mound-builders of Marajó Island, she and Clifford Evans had judged them migrants from the west who declined in the forest.',
+        'Evidence from this Age has worn that ceiling down. Anna Roosevelt\'s team dated pottery at Taperinha, a shell midden on the lower Amazon, to c. 8,000–7,000 years ago, among the oldest in the Americas. On forest islands in Bolivia\'s Llanos de Moxos, plant microfossils show squash and manioc grown by c. 10,250 years ago and maize by c. 6,850. Clement and colleagues (2015) list at least 83 native species domesticated to some degree by 1492.',
+        'Much of the strongest evidence is later. Fertile dark earths (terra preta), formed around old settlements, mostly date from the last 2,500 years. Marajoara mounds flourished in roughly the first millennium CE and after, and the linked Upper Xingu villages that Michael Heckenberger mapped with Kuikuro colleagues date c. 1250–1650 CE. Carlos Fausto and Eduardo Neves ask whether the Old World idea of a Neolithic fits Amazonia at all.',
+      ],
+      scholars: [
+        { name: 'Betty J. Meggers', work: 'Amazonia: Man and Culture in a Counterfeit Paradise', year: 1971, position: 'Environmental limitation: nutrient-poor soils set a ceiling on farming, population and social complexity, so Amazonian societies stayed small, and complex cultures there were intrusions that declined.' },
+        { name: 'Anna C. Roosevelt and colleagues', work: '"Eighth Millennium Pottery from a Prehistoric Shell Midden in the Brazilian Amazon", Science', year: 1991, position: 'Fishing and foraging people at Taperinha made pottery c. 8,000–7,000 years ago, among the oldest in the Americas. Roosevelt also argued that Marajoara\'s mound-builders were a local, not an Andean, development.' },
+        { name: 'Michael J. Heckenberger', work: 'The Ecology of Power: Culture, Place, and Personhood in the Southern Amazon, A.D. 1000–2000', year: 2005, position: 'In the Upper Xingu, with Kuikuro collaborators, he traced plazas, roads, ditches and managed forest around linked villages: a built landscape, not a pristine wilderness.' },
+        { name: 'Carlos Fausto & Eduardo G. Neves', work: '"Was there ever a Neolithic in the Neotropics? Plant familiarisation and biodiversity in the Amazon", Antiquity', year: 2018, position: 'Amazonia was an early, independent centre of domestication, yet full reliance on farming came late; the "familiarisation" of many plants fits better than an Old World-style Neolithic.' },
+      ],
+      questions: [
+        {
+          id: 'd2-seminar-q1',
+          prompt: 'Why did Meggers and Evans treat the mound-builders of Marajó as migrants who declined?',
+          options: [
+            { text: 'Their model held that the forest could not sustain complex society, so complex cultures found there had to come from outside.', correct: true, feedback: 'Yes. The conclusion followed from the premise. Roosevelt\'s later work made Marajoara a local development, turning the case against the model.' },
+            { text: 'Andean writing on Marajoara pottery showed that the builders had come down the Amazon from the highland kingdoms of the west.', feedback: 'No Andean writing exists on Marajoara pottery. The argument came from environmental theory, not from inscriptions.' },
+            { text: 'The island\'s floodplain soils were among the richest in South America, which they argued had probably drawn in newcomers.', feedback: 'That reverses their premise. Meggers stressed how poor Amazonian soils were; that is why complexity seemed to need an outside origin.' },
+            { text: 'Roosevelt\'s dates showed Marajoara was younger than related Andean cultures, so influence probably flowed down from the west.', feedback: 'The reverse: Roosevelt argued for a local origin. And Meggers and Evans had made their case decades before her work.' },
+          ],
+          explanation: 'A theory can decide in advance what the evidence must mean. When a model explains away every exception, test the premise, not the exceptions.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd2-seminar-q2',
+          prompt: 'A student cites terra preta as proof that Amazonians were enriching their soils by 5000 BCE. What is the best correction?',
+          options: [
+            { text: 'Most dark earths formed within the last 2,500 years; for this Age the case rests on early crops, pottery and forest islands.', correct: true, feedback: 'Yes. Dark earths are strong evidence against Meggers, but for later periods. Match each piece of evidence to the time it can speak for.' },
+            { text: 'None is needed: dark earths began with the first farmers some 10,000 years ago and spread steadily across the basin from then on.', feedback: 'No. Most dark earths are far later, from the last 2,500 years. Early cultivation in this Age is shown by plant microfossils instead.' },
+            { text: 'Dark earths formed after Europeans arrived, from the ash of villages burnt in the conquest, so they postdate every Indigenous society.', feedback: 'No. They formed around Indigenous settlements long before 1492. They are later than this Age, not later than Indigenous history.' },
+            { text: 'Dark earths cannot be dated, so they may be placed in whichever period best suits the argument being made about Amazonia.', feedback: 'They can be dated, for example by radiocarbon on charcoal within them, which is how we know most are later than this Age.' },
+          ],
+          explanation: 'Strong evidence for one period is not evidence for another. Before citing a find, check that its date matches the claim it is asked to support.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd2-seminar-q3',
+          prompt: 'What do Fausto and Neves mean by asking whether there was ever a Neolithic in Amazonia?',
+          options: [
+            { text: 'That Amazonians domesticated plants early but relied on farming late, so a sequence built on south-west Asia is the wrong yardstick.', correct: true, feedback: 'Yes. Domestication and dependence on farming need not arrive together. Judged by the Fertile Crescent, Amazonia only looks "incomplete".' },
+            { text: 'That Amazonia domesticated no plants of its own and took all its crops ready-made from the Andes and from Mesoamerica.', feedback: 'No. They treat Amazonia as an independent centre of domestication: squash and manioc were grown in the Llanos de Moxos by c. 10,250 years ago.' },
+            { text: 'That Meggers was largely right: lacking a Neolithic Revolution, Amazonian societies stayed simple until European contact.', feedback: 'No. Questioning the Neolithic label is not a return to Meggers. Later Xingu villages and Marajoara mounds show complex, built landscapes.' },
+            { text: 'That farming reached Amazonia late, after about 1000 CE, so the region mostly falls outside the story of early agriculture.', feedback: 'No. Squash and manioc were grown in the Llanos de Moxos by c. 10,250 years ago. The point is the long gap before full reliance on farming.' },
+          ],
+          explanation: 'Categories built on one region can distort others. Ask whether a period label describes the evidence, or measures it against someone else\'s path.',
+          skill: 'comparison',
+        },
+      ],
+      synthesis: [
+        'Meggers\'s strict ceiling has few defenders now. Early crops, early pottery and forest islands show people cultivating and reshaping parts of Amazonia from the early Holocene, and the later dark earths, mounds and Xingu villages show dense, built landscapes. Some now count south-western Amazonia among the world\'s early centres of plant domestication.',
+        'How far the forest was transformed is still open. McMichael, Piperno, Bush and colleagues (2012) found little charcoal and few signs of crops in most soil cores from forests between the rivers of western Amazonia, and they contested Clement and colleagues\' picture of a domesticated Amazonia. Human impact was probably patchy, heaviest along rivers and bluffs. Population estimates, up to Neves\'s 8–10 million, remain disputed.',
+      ],
+      evidence: [
+        { id: 'e2-moxos', title: 'Early crops in the Llanos de Moxos', kind: 'site', origin: 'Llanos de Moxos, Bolivian Amazon · c. 10,250–6,850 years ago', text: 'Plant microfossils (phytoliths) from forest islands in a seasonally flooded savanna show squash and manioc grown by c. 10,250 years ago and maize by c. 6,850: early cultivation in Amazonia.', caveat: 'Phytoliths name plants but cannot always show domestic forms, and only a few dozen of thousands of forest islands were sampled.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd2-crossexam',
       challenge: {
@@ -528,5 +591,7 @@ export const age02: Age = {
     { author: 'Ian Hodder', title: 'The Leopard\'s Tale: Revealing the Mysteries of Çatalhöyük', year: 2006, level: 'core', note: 'The excavation director\'s own account of the site and its interpretation.' },
     { author: 'Mark Nathan Cohen & George J. Armelagos (eds.)', title: 'Paleopathology at the Origins of Agriculture', year: 1984, level: 'deep', note: 'The founding comparative study of farming\'s health costs.' },
     { author: 'Andrew Sherratt', title: '"Plough and Pastoralism: Aspects of the Secondary Products Revolution", in Pattern of the Past', year: 1981, level: 'deep', note: 'The classic model of changing animal use, much tested since.' },
+    { author: 'Betty J. Meggers', title: 'Amazonia: Man and Culture in a Counterfeit Paradise', year: 1971, level: 'core', note: 'The classic case for environmental limitation (revised 1996); read it to see what later work overturned.' },
+    { author: 'Charles R. Clement et al.', title: '"The domestication of Amazonia before European conquest", Proceedings of the Royal Society B 282', year: 2015, level: 'deep', note: 'Domesticated plants and landscapes across the basin; read it with its critics, McMichael, Piperno and Bush.' },
   ],
 };

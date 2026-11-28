@@ -581,7 +581,17 @@ export function DebateOverlay({ game, age, station, done }: { game: Game; age: A
     }
     done(true);
   };
-  useKeys({ Enter: () => (step === 'brief' ? setStep('scholars') : step === 'scholars' ? setStep(afterScholars) : undefined) }, [step]);
+  // preventDefault: the focused button would otherwise also fire, skipping a step
+  useKeys(
+    {
+      Enter: (e) => {
+        if (step !== 'brief' && step !== 'scholars') return;
+        e.preventDefault();
+        setStep(step === 'brief' ? 'scholars' : afterScholars);
+      },
+    },
+    [step],
+  );
   return (
     <Panel
       wide={step === 'duel'}
@@ -681,7 +691,16 @@ export function SeminarOverlay({ game, age, station, done }: { game: Game; age: 
   const [step, setStep] = useState<Step>('brief');
   const scholars = [...station.scholars].sort((a, b) => a.year - b.year);
   const order: Step[] = ['brief', 'scholars', ...station.questions.map((_, i) => i), 'synth'];
-  useKeys({ Enter: () => (step === 'brief' ? setStep('scholars') : step === 'scholars' ? setStep(0) : undefined) }, [step]);
+  useKeys(
+    {
+      Enter: (e) => {
+        if (step !== 'brief' && step !== 'scholars') return;
+        e.preventDefault();
+        setStep(step === 'brief' ? 'scholars' : 0);
+      },
+    },
+    [step],
+  );
   return (
     <Panel
       accent={accentOf(age)}

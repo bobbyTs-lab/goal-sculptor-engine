@@ -316,6 +316,69 @@ export const age01: Age = {
       },
     },
     {
+      kind: 'seminar',
+      id: 'd1-seminar',
+      title: 'When Did People Reach Sahul?',
+      region: 'Oceania',
+      question: 'Did people first reach Sahul, the Ice Age continent of Australia and New Guinea, about 65,000 years ago, or nearer 50,000?',
+      briefing: [
+        'In 1990 Richard Roberts, Rhys Jones and M. A. Smith used luminescence on the sands of Malakunanja II, a rock shelter in Arnhem Land now called Madjedbebe, to date its first artefacts to 50,000–60,000 years ago, beyond radiocarbon\'s reach. In 2017 Chris Clarkson and colleagues, working under an agreement giving the Mirarr traditional owners control, dated its lowest dense band of artefacts to about 65,000 years ago, give or take some 6,000.',
+        'Their single-grain optically stimulated luminescence (OSL) dates when sand grains were last exposed to sunlight. James O\'Connell, Jim Allen and colleagues replied that in loose sand artefacts can sink into older layers, and read the regional record as a purposeful seaborne colonisation about 50,000 years ago or a little later. Caution had a history: luminescence dates of over 100,000 years for Jinmium (1996) proved far too old.',
+        'The answer bears on when people left Africa and how long they shared Sahul with its giant animals; some genetic estimates favour the later date, others do not. It also has public lives. The Mirarr used the 2017 results to argue for protecting the site, which lies in a uranium-mining lease, and the Uluru Statement from the Heart (2017) set science\'s "more than 60,000 years" beside reckonings from the Creation.',
+      ],
+      scholars: [
+        { name: 'Richard G. Roberts, Rhys Jones & M. A. Smith', work: '"Thermoluminescence dating of a 50,000-year-old human occupation site in northern Australia", Nature', year: 1990, position: 'Luminescence dates on the sands of Malakunanja II (now Madjedbebe) put its first artefacts at 50,000–60,000 years ago, older than radiocarbon could measure.' },
+        { name: 'Chris Clarkson, Zenobia Jacobs, Ben Marwick and colleagues', work: '"Human occupation of northern Australia by 65,000 years ago", Nature', year: 2017, position: 'Re-excavating Madjedbebe with the Mirarr, they dated its lowest dense artefacts, with ground ochre and grindstones, to c. 65,000 years ago, and used refitted pieces and trampling tests to argue the artefacts had not sunk far.' },
+        { name: 'James F. O\'Connell, Jim Allen and colleagues', work: '"When did Homo sapiens first reach Southeast Asia and Sahul?", PNAS', year: 2018, position: 'Reviewing sites from south China to Sahul, they judged an age over 50,000 years for Madjedbebe unlikely to be valid: disturbance in its sands may have carried artefacts down into older layers.' },
+        { name: 'Billy Griffiths', work: 'Deep Time Dreaming: Uncovering Ancient Australia', year: 2018, position: 'A history of Australian archaeology as a humanistic and political enterprise, tracing how Aboriginal communities came to shape research, and wary of treating older as better.' },
+      ],
+      questions: [
+        {
+          id: 'd1-seminar-q1',
+          prompt: 'What exactly do the single-grain OSL dates at Madjedbebe measure, and why does that matter to the critics?',
+          options: [
+            { text: 'When sand grains were last exposed to sunlight; they date the tools only if the tools have stayed where they were buried.', correct: true, feedback: 'Yes. OSL dates the burial of the sediment. The whole dispute is whether the artefacts are as old as the sand around them, or have moved down into it.' },
+            { text: 'When the quartz tools themselves were knapped, from crystals inside the stone, so movement in the sand cannot alter their ages.', feedback: 'No. Knapping does not reset a luminescence clock. The method dates when grains of sand were last in sunlight, which is why tool movement matters.' },
+            { text: 'When charcoal from the oldest hearths was burnt, by calibrated radiocarbon, which critics think was contaminated by younger carbon.', feedback: 'Radiocarbon reaches back only about 50,000 years, so it cannot give a date of 65,000. That is why luminescence was used.' },
+            { text: 'When the ochre was last heated, by thermoluminescence, which gives a minimum age, so people probably arrived even earlier.', feedback: 'The 2017 dates come from optically stimulated luminescence on sand grains, not from heated ochre, and they are not minimum ages.' },
+          ],
+          explanation: 'Before trusting a date, ask what event it measures and how that event is linked to the human act you care about. The link is where the arguments live.',
+          skill: 'chronology',
+        },
+        {
+          id: 'd1-seminar-q2',
+          prompt: 'What is the heart of O\'Connell and Allen\'s case against the 65,000-year date?',
+          options: [
+            { text: 'In loose sand, artefacts can work down into older layers, so the oldest tools may be younger than the sand dated around them.', correct: true, feedback: 'Yes. They question the link between tools and dated sand, not the physics of luminescence. Clarkson\'s team answered with refits and trampling tests.' },
+            { text: 'Ice Age people could not yet build seagoing craft, so Sahul was reached on foot once a falling sea had bared a land bridge.', feedback: 'No. Even at the lowest sea level Sahul needed open-sea crossings. O\'Connell and Allen argue for a purposeful seaborne colonisation, not a walk.' },
+            { text: 'Radiocarbon dates on the same layers came out near 50,000 years, and they largely trust radiocarbon over luminescence.', feedback: 'Radiocarbon fades out at about 50,000 years, so a radiocarbon date there is a minimum at best. Their case concerns moving artefacts, not a rival method.' },
+            { text: 'The lowest tools look too advanced for 65,000 years ago, so they probably belong to a later wave of more skilled newcomers.', feedback: 'That is an older "revolution" style of argument, not theirs. The dispute is about where the artefacts lay and whether they moved.' },
+          ],
+          explanation: 'Many dating disputes are not about the laboratory but about association: does the dated material really belong with the traces of people?',
+          skill: 'evidence',
+        },
+        {
+          id: 'd1-seminar-q3',
+          prompt: 'Why does the dating debate matter to Aboriginal communities, on the evidence of this seminar?',
+          options: [
+            { text: 'The dates carry weight in heritage and national politics, yet Aboriginal belonging to Country does not hang on which figure wins.', correct: true, feedback: 'Yes. The Mirarr used the findings to argue for protecting their Country, and the Uluru Statement cites science, but Aboriginal histories do not wait on the lab.' },
+            { text: 'The 2017 date was imposed on them: the excavators did not consult Aboriginal people, who rejected the findings as an intrusion.', feedback: 'No. The Mirarr traditional owners controlled the 2017 excavation under a formal agreement, and used its results to argue for protecting the site.' },
+            { text: 'Only scientists care: Aboriginal leaders have kept scientific dates out of their public statements about their own long history.', feedback: 'No. The Uluru Statement from the Heart (2017) sets science\'s "more than 60,000 years" beside reckonings from the Creation.' },
+            { text: 'A later date would mean the first Australians were not the ancestors of Aboriginal people, so the earlier date protects their claim.', feedback: 'No. Both dates concern the arrival of the ancestors of Aboriginal Australians. Neither puts anyone else first.' },
+          ],
+          explanation: 'Dates are not only measurements; they enter politics and identity. Ask who uses a date, for what, and beside which other ways of knowing the past it sits.',
+          skill: 'perspective',
+        },
+      ],
+      synthesis: [
+        'The field is split. Many archaeologists accept c. 65,000 years for Madjedbebe; others, led by O\'Connell and Allen, hold to about 50,000 or a little later, and the exchange of replies continues. What is agreed is the outline: people reached Sahul by sea, on any reckoning by about 47,000–50,000 years ago, among the earliest open-sea voyagers anywhere.',
+        'Griffiths warns against treating older as better. The more searching questions are how people lived, travelled and changed the land, and who decides how sites are dug and remembered. At Madjedbebe the traditional owners held that decision by agreement.',
+      ],
+      evidence: [
+        { id: 'e1-madjedbebe', title: 'The lowest artefacts at Madjedbebe', kind: 'site', origin: 'Madjedbebe, Arnhem Land, Australia · c. 65,000 BP (OSL)', text: 'Single-grain OSL dates on the sand around a dense lowest band of artefacts place first occupation about 65,000 years ago, give or take some 6,000: the core of the long chronology.', caveat: 'OSL dates the burial of the sand, not the tools; critics argue that artefacts may have sunk through loose sand into older layers.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd1-crossexam',
       challenge: {
@@ -566,5 +629,7 @@ export const age01: Age = {
     { author: 'Daniel Lord Smail', title: 'On Deep History and the Brain', year: 2008, level: 'deep', note: 'A historian\'s case against beginning history with writing.' },
     { author: 'Clive Gamble', title: 'Settling the Earth: The Archaeology of Deep Human History', year: 2013, level: 'deep', note: 'Archaeological synthesis of human dispersals.' },
     { author: 'Sally McBrearty & Alison S. Brooks', title: '"The revolution that wasn\'t", Journal of Human Evolution 39', year: 2000, level: 'deep', note: 'The article that reframed the behavioural modernity debate.' },
+    { author: 'Billy Griffiths', title: 'Deep Time Dreaming: Uncovering Ancient Australia', year: 2018, level: 'core', note: 'A prize-winning history of Australian archaeology, its politics and its growing partnership with Aboriginal communities.' },
+    { author: 'Chris Clarkson et al.', title: '"Human occupation of northern Australia by 65,000 years ago", Nature 547', year: 2017, level: 'deep', note: 'The excavation report behind the long chronology; read it with O\'Connell, Allen and colleagues\' critique (PNAS, 2018).' },
   ],
 };

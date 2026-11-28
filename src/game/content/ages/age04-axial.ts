@@ -131,7 +131,7 @@ export const age04: Age = {
         { text: 'Some follow the sage of the Shakyas, called the Buddha, the awakened one. Others follow Mahavira, revered by the Jains, who taught that no living being may be harmed. The Ajivikas say that all is fated.' },
         { text: 'Brahmin teachers speak of atman, the self, and brahman, the reality behind all things. We all argue about karma, rebirth and how to escape the cycle. Kings patronise us; merchants feed us.' },
         { who: 'Minerva', text: 'The texts about these teachers were written down long afterwards: the Pali Buddhist canon in Sri Lanka in the 1st century BCE, Jain scriptures later still. Even the Buddha\'s dates are uncertain.' },
-        { who: 'Minerva', text: 'Tradition placed his death in 483 or 486 BCE; many specialists now prefer about 400 BCE, give or take a few decades. Shift that date, and his supposed "contemporaries" in other lands shift too.' },
+        { who: 'Minerva', text: 'The long chronology, from the Sri Lankan chronicles, puts his death in 486 or 483 BCE; many specialists now prefer about 400 BCE. Shift that date, and his supposed "contemporaries" shift too.' },
       ],
       question: {
         id: 'd4-renouncer-q',
@@ -147,7 +147,7 @@ export const age04: Age = {
       },
       unlocks: ['c4-india'],
       evidence: [
-        { id: 'e4-buddha-dates', title: 'The Buddha\'s moving dates', kind: 'scholarship', origin: 'Ganges valley · d. 483/486 BCE (trad.) or c. 400 BCE', text: 'Tradition placed the Buddha\'s death in 483 or 486 BCE; many specialists now prefer about 400 BCE. His teachings were first written down in Sri Lanka in the 1st century BCE.', caveat: 'The question remains open; shift his date and his supposed "contemporaries" in other lands shift too.' },
+        { id: 'e4-buddha-dates', title: 'The Buddha\'s moving dates', kind: 'scholarship', origin: 'Ganges valley · d. 486/483 BCE (long chronology) or c. 400 BCE', text: 'The long chronology puts the Buddha\'s death in 486 or 483 BCE; many specialists now prefer about 400 BCE. His teachings were first written down in Sri Lanka in the 1st century BCE.', caveat: 'The question remains open; shift his date and his supposed "contemporaries" in other lands shift too.' },
         { id: 'e4-renouncers', title: 'Renouncers among new cities', kind: 'scholarship', origin: 'Ganges valley · from c. 6th century BCE', text: 'As new walled cities and kingdoms grew and Magadha rose to power, Buddhist, Jain and Ajivika renouncers left their households to seek release from the cycle of rebirth.', caveat: 'The texts about them were written down centuries later; they show what traditions remembered.' },
       ],
     },
@@ -272,6 +272,69 @@ export const age04: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd4-seminar',
+      title: 'When Did the Buddha Live?',
+      region: 'South Asia',
+      question: 'Did the Buddha die in the 480s BCE, as a corrected Sri Lankan chronology implies, or nearer 400 BCE or later?',
+      briefing: [
+        'Every date for the Buddha counts back from Ashoka, whose reign (c. 268–232 BCE) is anchored because one of his edicts names five Hellenistic kings. The Sri Lankan chronicles, the Dipavamsa and Mahavamsa, compiled in about the 4th and 5th centuries CE, put the death 218 years before Ashoka\'s consecration. Theravada tradition dates it to 544/543 BCE; re-anchored on Ashoka\'s modern dates, the 218 years give c. 486 or 483 BCE.',
+        'That "corrected long chronology" held for decades. Northern Buddhist sources in Sanskrit and Chinese put only about 100 years between the death and Ashoka: c. 368 BCE, the "short chronology". In 1988 Heinz Bechert convened a symposium near Göttingen, published from 1991. He argued that the death fell considerably later than c. 480 BCE, in the 4th century, but denied that 368 was a historical date.',
+        'Richard Gombrich read the Dipavamsa\'s own figures for its succession of Vinaya masters, the monks who kept the monastic rules, as implying 136 years, not 218: a death c. 404 BCE. Archaeology cannot date a person directly. But at Lumbini, which an Ashokan pillar marks as the birthplace, Robin Coningham\'s team found a timber structure beneath Ashoka\'s brick temple, dated to the 6th century BCE.',
+      ],
+      scholars: [
+        { name: 'Wilhelm Geiger', work: 'The Mahāvaṃsa or the Great Chronicle of Ceylon', year: 1912, position: 'Translating the chronicle, he trusted its interval of 218 years between the Buddha\'s death and Ashoka\'s consecration but re-anchored it on modern dates for Ashoka: the death probably fell in 483 BCE.' },
+        { name: 'Heinz Bechert (ed.)', work: 'The Dating of the Historical Buddha / Die Datierung des historischen Buddha, Part 1', year: 1991, position: 'The corrected long chronology cannot be upheld: the death fell considerably later, probably in the 4th century BCE. Yet no exact date can be fixed, and 368 BCE has no historical basis.' },
+        { name: 'Richard Gombrich', work: '"Dating the Buddha: a red herring revealed", in Bechert (ed.), The Dating of the Historical Buddha, Part 2', year: 1992, position: 'The Dipavamsa\'s own figures for its lineage of Vinaya masters imply 136 years, not 218, from the death to Ashoka\'s consecration: the Buddha died c. 404 BCE, within a few years.' },
+        { name: 'Robin Coningham and colleagues', work: '"The earliest Buddhist shrine: excavating the birthplace of the Buddha, Lumbini (Nepal)", Antiquity', year: 2013, position: 'Postholes of a timber structure beneath Ashoka\'s brick temple, dated by radiocarbon and luminescence to the 6th century BCE, may mark the earliest Buddhist shrine and support an earlier date for the Buddha.' },
+      ],
+      questions: [
+        {
+          id: 'd4-seminar-q1',
+          prompt: 'Why do the long and short chronologies differ by more than a century?',
+          options: [
+            { text: 'Both count back from Ashoka, but the Sri Lankan chronicles put 218 years between them, the northern sources only about 100.', correct: true, feedback: 'Yes. The anchor is shared; the interval is not. The debate is over which tradition\'s number to trust, and how those numbers were built.' },
+            { text: 'The two traditions disagree about Ashoka\'s own reign, which one places in the 4th century BCE and the other in the 3rd.', feedback: 'No. Both are re-anchored on the same Ashoka, c. 268–232 BCE, fixed by the Hellenistic kings in his edicts. They differ over the interval.' },
+            { text: 'The long chronology rests on radiocarbon dates from Lumbini, while the short one rests on the testimony of texts.', feedback: 'No. Both chronologies come from Buddhist texts. The Lumbini dates were published only in 2013, long after both were formulated.' },
+            { text: 'The Sri Lankan chronicles count from Greek kings and the northern sources from Chinese dynasties, so their calendars clash.', feedback: 'No. Both count years from the Buddha\'s death to Ashoka. The Greek kings are a modern way of fixing Ashoka himself.' },
+          ],
+          explanation: 'A relative chronology is only as good as its anchor and its intervals. Ask which part of a date is fixed, and which is borrowed from tradition.',
+          skill: 'chronology',
+        },
+        {
+          id: 'd4-seminar-q2',
+          prompt: 'What did the Göttingen symposium change?',
+          options: [
+            { text: 'It broke the long acceptance of a death c. 480 BCE: many arguments now pointed later, though no new date won agreement.', correct: true, feedback: 'Yes. Bechert said plainly that no new chronology would satisfy most experts. The symposium shifted the burden of proof rather than settling it.' },
+            { text: 'It settled the question: its participants agreed that the Buddha died in 368 BCE, exactly as the short chronology holds.', feedback: 'No. Bechert, its organiser, denied that 368 BCE was a historical date, and the papers offered a range of later dates.' },
+            { text: 'It confirmed the Theravada date of 544/543 BCE by checking the Sri Lankan chronicles against the archaeology of Lumbini.', feedback: 'No. The symposium moved scholarship away from early dates, and the Lumbini excavation was published only in 2013.' },
+            { text: 'It concluded that the Buddha was probably a legend, so the attempt to date his life was largely abandoned afterwards.', feedback: 'No. The debate was about when he lived, not whether. Gombrich and others went on dating him from the same sources.' },
+          ],
+          explanation: 'A field can reject an old consensus without agreeing on a new one. Report that state honestly rather than choosing a date that merely sounds precise.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd4-seminar-q3',
+          prompt: 'What can the Lumbini excavation tell us about the Buddha\'s dates?',
+          options: [
+            { text: 'It dates a structure at a place Ashoka honoured as the birthplace; tying it to the Buddha\'s own lifetime is an inference.', correct: true, feedback: 'Yes. Archaeology dates timber, not a person. The link to the Buddha runs through a tradition already strong by Ashoka\'s time.' },
+            { text: 'It fixes his birth in the 6th century BCE, because radiocarbon dated the wood of a shrine built by his own family.', feedback: 'Over-claim. Nothing identifies the builders, and an early shrine at a sacred place need not date the teacher it was later linked to.' },
+            { text: 'It tells us nothing, because the site was identified as the Buddha\'s birthplace only by modern archaeologists.', feedback: 'No. An Ashokan pillar of the 3rd century BCE marks it as the birthplace. The question is what that tradition can tell us.' },
+            { text: 'It supports the short chronology, since the timber shrine was probably built later than about 368 BCE.', feedback: 'No. The timber structure was dated to the 6th century BCE, which is why its excavators took it to favour an earlier date.' },
+          ],
+          explanation: 'Contextualise a find before attaching it to a famous name. Ask what was dated, how it is linked to the person, and who first made that link.',
+          skill: 'contextualization',
+        },
+      ],
+      synthesis: [
+        'No date commands agreement. Many specialists now place the death around 400 BCE, give or take a few decades; Lance Cousins, reviewing the Göttingen volumes, favoured such a median chronology. Others still defend c. 480 BCE, and Theravada Buddhists keep their own era, whose 2,500th year was celebrated in 1956. Outside specialists greeted the Lumbini dates with caution.',
+        'The method is the lesson. Each date is Ashoka plus an interval taken from a tradition written down centuries later, so the argument is really about how those traditions were built. Archaeology can date cities, coins and shrines, and test whether the urban world of the texts fits one century better than another, but it cannot by itself give the year a teacher died.',
+      ],
+      evidence: [
+        { id: 'e4-ashoka-anchor', title: 'Counting back from Ashoka', kind: 'text', origin: 'Sri Lankan and northern Buddhist traditions · intervals from Ashoka (r. c. 268–232 BCE)', text: 'Every date for the Buddha is Ashoka plus an interval: 218 years in the Sri Lankan chronicles (c. 486/483 BCE once re-anchored), about 100 in northern sources (c. 368 BCE), 136 in Gombrich\'s reading (c. 404 BCE).', caveat: 'The intervals come from traditions written down centuries later; Ashoka\'s own date rests on the Hellenistic kings named in his edicts.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd4-crossexam',
       challenge: {
@@ -285,7 +348,7 @@ export const age04: Age = {
             text: 'We can be sure that the Buddha and Kongzi were contemporaries, and that Zarathustra lived in the same age.',
             contradicts: ['e4-buddha-dates', 'e4-zarathustra'],
             press: 'A synchronism is only as firm as its dates. How securely is each teacher dated, and by what kind of evidence?',
-            reveal: 'Tradition put the Buddha\'s death in 483 or 486 BCE, but many specialists now prefer about 400 BCE; estimates for Zarathustra run from about 1500 to 500 BCE. "We can be sure" outruns the evidence.',
+            reveal: 'The long chronology put the Buddha\'s death in 486 or 483 BCE, but many specialists now prefer about 400 BCE; estimates for Zarathustra run from about 1500 to 500 BCE. "We can be sure" outruns the evidence.',
           },
           {
             text: 'Kongzi grounded order in hierarchy: prince and minister, father and son, each keeping to his role.',
@@ -444,7 +507,7 @@ export const age04: Age = {
       body: [
         'From around the 6th century BCE new cities and kingdoms grew in the Ganges valley, and Magadha became the most powerful of them. In this world, renouncers left their households to seek release from the cycle of rebirth.',
         'The oldest Upanishads, probably composed before the Buddha, explored the identity of atman, the self, with brahman, ultimate reality. The Buddha taught the Middle Way and the Four Noble Truths; Mahavira, revered by Jains, taught strict non-harm (ahimsa) and asceticism.',
-        'Our sources are late: Buddhist teachings were transmitted orally and written down in Sri Lanka in the 1st century BCE. The traditional dates for the Buddha\'s death (483 or 486 BCE) have been widely revised to about 400 BCE, though the question remains open.',
+        'Our sources are late: Buddhist teachings were transmitted orally and written down in Sri Lanka in the 1st century BCE. The long-chronology dates for the Buddha\'s death (486 or 483 BCE), derived from the Sri Lankan chronicles, have been widely revised to about 400 BCE, though the question remains open.',
       ],
     },
     {
@@ -525,5 +588,7 @@ export const age04: Age = {
     { author: 'Johannes Bronkhorst', title: 'Greater Magadha: Studies in the Culture of Early India', year: 2007, level: 'deep', note: 'Argues that the renouncer traditions arose in a distinct eastern Gangetic culture.' },
     { author: 'E. Bruce Brooks & A. Taeko Brooks', title: 'The Original Analects: Sayings of Confucius and His Successors', year: 1998, level: 'deep', note: 'A bold, much-debated theory that the Analects grew layer by layer over two centuries.' },
     { author: 'Irving Finkel (ed.)', title: 'The Cyrus Cylinder: The King of Persia\'s Proclamation from Ancient Babylon', year: 2013, level: 'deep', note: 'Text, translation, and the cylinder\'s ancient and modern contexts.' },
+    { author: 'Heinz Bechert (ed.)', title: 'The Dating of the Historical Buddha / Die Datierung des historischen Buddha, Part 1', year: 1991, level: 'deep', note: 'Papers from the 1988 symposium that reopened the question; Gombrich\'s essay is in Part 2 (1992).' },
+    { author: 'L. S. Cousins', title: '"The Dating of the Historical Buddha: A Review Article", Journal of the Royal Asiatic Society 6', year: 1996, level: 'core', note: 'A clear guide to the rival chronologies and to what the Göttingen volumes achieved.' },
   ],
 };
