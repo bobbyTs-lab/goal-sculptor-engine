@@ -269,6 +269,59 @@ export const age10: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd10-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining a Victorian history',
+        prompt: 'A late-Victorian school history testifies about the age it lived through. Press each statement, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'A Victorian school history (imagined composite of 19th-century views)',
+        witnessLook: { skin: '#efd2b4', robe: '#1e2433', trim: '#b8995a', hair: '#7a6a5a', hat: 'tophat', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'In August 1789 the French Assembly declared that men are born and remain free and equal in rights.',
+            press: 'True: that is Article 1. The question is not what the words said but to whom they were applied, and who had to fight to be included.',
+          },
+          {
+            text: 'And so it was: from 1789 every person under French rule was free and equal in rights.',
+            contradicts: ['e10-declaration', 'e10-haiti'],
+            press: 'Universal words are not universal practice. Who still lacked rights in 1791, in France and in its colonies?',
+            reveal: 'The 1791 constitution kept women and poorer "passive" citizens from the vote, and colonial slavery went on: the enslaved of Saint-Domingue rose in 1791, and abolition came only in 1793–94.',
+          },
+          {
+            text: 'The rising in Saint-Domingue was a mere slave revolt, too slight to stand beside the great revolution in France.',
+            contradicts: ['e10-haiti', 'e10-silencing'],
+            press: 'A judgement of significance. What did the rising achieve — and why might a 19th-century writer find it hard to take seriously?',
+            reveal: 'It became a revolution: slavery was abolished, Napoleon\'s army was defeated, and in 1804 Haiti declared independence. Trouillot argued that racial assumptions made it hard to conceive, so it was explained away then and minimised in later histories.',
+          },
+          {
+            text: 'Asia had nothing to teach British industry: Indian cloth was always crude beside English work.',
+            contradicts: ['e10-calico'],
+            press: '"Always" invites a test of dates. What did British buyers and makers think of Indian cloth around 1700?',
+            reveal: 'Indian calicoes set the standard British makers imitated, and were so prized that Parliament passed laws against them in 1700 and 1721. In cotton, Britain began as the follower.',
+          },
+          {
+            text: 'By the 1840s Lancashire cloth was flooding the markets of India.',
+            press: 'True: the reversal is documented. But a position reached by the 1840s says nothing about what came before it, or why it changed.',
+          },
+          {
+            text: 'Lancashire\'s cotton owed nothing to slavery: it was the work of free English hands from first to last.',
+            contradicts: ['e10-cotton'],
+            press: 'A claim about the whole chain of production, not just the mill. Where did the raw cotton come from?',
+            reveal: 'The looms were in Manchester, but the chain began in slavery: Lancashire\'s raw cotton came from slave plantations in the American South.',
+          },
+          {
+            text: 'The Indian famines of the 1870s were acts of nature alone: the monsoon failed, the food ran out, and the people died.',
+            contradicts: ['e10-famine', 'e10-sen'],
+            press: 'Drought was real. But is a trigger the whole cause? Ask who could still obtain food, and what policy and markets did.',
+            reveal: 'Sen showed that people starve when they lose the means to obtain food, not only when it runs out; Davis tied the toll to imperial policy, relief and markets. His case is disputed, but "nature alone" is not tenable.',
+          },
+        ],
+        explanation: 'An old history is a source for its own age: date it, find the assumptions behind its questions, and test each claim against the evidence. A claim is not wrong because it is old, only when the evidence breaks it.',
+        skill: 'historiography',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd10-gate',
       title: 'The Great Divergence',

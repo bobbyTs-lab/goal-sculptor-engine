@@ -269,6 +269,59 @@ export const age11: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd11-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining an imperial history',
+        prompt: 'A school history written as the empires ended testifies about the century. Its statements touch real suffering: press each one with care, then present the evidence that breaks it. Some statements hold up.',
+        witness: 'An imperial school history (imagined composite of mid-20th-century views)',
+        witnessLook: { skin: '#ecd0b4', robe: '#4a4632', trim: '#a8904a', hair: '#8a8a8a', hat: 'none', prop: 'book', elder: true },
+        statements: [
+          {
+            text: 'The assassination of Archduke Franz Ferdinand at Sarajevo on 28 June 1914 set off the crisis that ended in war.',
+            press: 'True: Sarajevo was the spark of the July Crisis. But a spark explains when a fire starts, not why it spreads. Ask what came next.',
+          },
+          {
+            text: 'From that moment war was inevitable: the alliances bound every ally to march, and no one could have chosen otherwise.',
+            contradicts: ['e11-july'],
+            press: 'Inevitability is a comfortable claim: if no one could choose, no one is answerable. Did every ally march, and were there decisions in July?',
+            reveal: 'Italy, Germany\'s ally, stayed out in 1914. Alliances and war plans were structures, but war came through choices: Germany\'s "blank cheque", Vienna\'s ultimatum, Russia\'s general mobilisation.',
+          },
+          {
+            text: 'The Great War was Europe\'s war, fought by Europeans; the peoples of the empires barely figured in it.',
+            contradicts: ['e11-empire', 'e11-censor'],
+            press: 'A claim about who fought, and about whose war it is remembered as. Who served, and in what numbers?',
+            reveal: 'Well over a million Indians served as soldiers and labourers, roughly 200,000 West Africans were recruited into France\'s army, and some 140,000 Chinese labourers worked behind the Western Front. A censor read Indian soldiers\' letters in France.',
+          },
+          {
+            text: 'Indian soldiers\' own letters, read by the censor, prove that the men felt nothing but loyal contentment.',
+            contradicts: ['e11-censor'],
+            press: 'An argument from a source. Who wrote these letters, who else read them, and could a writer say everything he felt?',
+            reveal: 'The letters were filtered twice: by comrades who wrote for men who could not, and by a censor every writer knew would read them. They show what men chose to say, not all they felt.',
+          },
+          {
+            text: 'India\'s independence in 1947 was an orderly transfer of power, settled by statesmen around a table.',
+            contradicts: ['e11-partition'],
+            press: 'A story told as high politics: Mountbatten, Nehru, Jinnah and Radcliffe\'s line. Whose experience of 1947 does it leave out?',
+            reveal: 'Partition displaced perhaps 10 to 20 million people and killed between about 200,000 and 2 million; women were targeted. Survivors\' testimony, recorded decades later, recovered what the files left out.',
+          },
+          {
+            text: 'Ghana became independent in March 1957, and in 1960 alone seventeen African states followed.',
+            press: 'True: the dates are documented. Notice the framing, though. Is independence told as a gift handed down or as something won — and was it peaceful everywhere?',
+          },
+          {
+            text: 'Britain\'s records of the Kenya Emergency are complete, and they show no systematic abuse in the camps.',
+            contradicts: ['e11-migrated'],
+            press: 'An argument from silence in an archive. Who kept these records, and what might they have removed?',
+            reveal: 'Officials secretly kept files at Hanslope Park and destroyed others at independence. Released in 2011 after a lawsuit by Kenyan survivors, the files tended to confirm accounts of systematic abuse in detention.',
+          },
+        ],
+        explanation: 'Comfortable histories work by leaving things out: colonial soldiers, choices, victims, missing files. Ask who is absent and who decided, test each claim against the evidence, and say plainly where it holds.',
+        skill: 'ethics',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd11-gate',
       title: 'Ordinary Men?',

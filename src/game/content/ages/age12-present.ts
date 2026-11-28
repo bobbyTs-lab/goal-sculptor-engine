@@ -270,6 +270,59 @@ export const age12: Age = {
       ],
     },
     {
+      kind: 'challenge',
+      id: 'd12-crossexam',
+      challenge: {
+        type: 'crossexam',
+        title: 'Cross-examining a confident commentator',
+        prompt: 'A commentator sums up the world since 1991. Press each statement, then present the evidence that breaks it. Some statements hold up, but a true premise can still carry a false conclusion.',
+        witness: 'A confident commentator (imagined composite of popular claims since 1991)',
+        witnessLook: { skin: '#d9ab85', robe: '#2b3542', trim: '#c9ccd4', hair: '#33261c', hat: 'none', prop: 'tablet' },
+        statements: [
+          {
+            text: 'Fukuyama claimed that after the Cold War nothing of historical importance would ever happen again.',
+            contradicts: ['e12-fukuyama'],
+            press: 'A summary of someone else\'s thesis. Before you attack it, check it: what did the essay actually say about events?',
+            reveal: 'The essay said explicitly that events would go on happening. Its claim was that liberal democracy had no serious rival as a universal idea of legitimate government — a different thesis, and the one a critic must answer.',
+          },
+          {
+            text: 'Australian law still holds that the continent was terra nullius, "no one\'s land", when Britain claimed it.',
+            contradicts: ['e12-mabo'],
+            press: 'A claim about the law as it stands. Has a court ruled on the doctrine since 1991?',
+            reveal: 'In Mabo v Queensland (No. 2), 1992, the High Court rejected the doctrine of terra nullius and recognised native title. The argument over Australia\'s past did not end in 1992, but the doctrine fell.',
+          },
+          {
+            text: 'The genocide against the Tutsi in Rwanda in 1994 was a spontaneous eruption of ancient tribal hatred.',
+            contradicts: ['e12-rwanda', 'e12-id-cards'],
+            press: 'An explanation that needs no planners and no history. Ask when, how and by whom the killing was organised, and how old the categories were.',
+            reveal: 'Militias trained in advance, RTLM radio urged listeners to kill and administrators directed killing in their communes; Belgian rule had fixed the categories on identity cards in the 1930s. Organised, with a colonial history: neither spontaneous nor ancient.',
+          },
+          {
+            text: 'On the World Bank\'s count, close to 800 million people in China have been lifted out of extreme poverty since 1978.',
+            press: 'This holds: it is the World Bank\'s figure. Ask what one headline number leaves out — inequality, labour abuses, environmental damage — and what it can prove about causes.',
+          },
+          {
+            text: 'Egypt\'s uprising of 2011 was a Facebook revolution: social media alone brought Mubarak down.',
+            contradicts: ['e12-khaled'],
+            press: 'A single-cause thesis. The page mattered; ask whether the evidence shows it was enough on its own.',
+            reveal: 'The page helped call the protests of 25 January, but that shows mobilisation, not sole cause: grievances and offline networks mattered too. "Alone" claims more than the evidence can bear.',
+          },
+          {
+            text: 'In March 2024 geologists voted down a formal Anthropocene epoch.',
+            press: 'True: the subcommission voted the proposal down, and the IUGS upheld the decision. The question is what exactly they were voting on.',
+          },
+          {
+            text: 'So science has ruled that humans have not really changed the planet.',
+            contradicts: ['e12-vote', 'e12-anthropocene'],
+            press: 'A true premise, then a leap. Does a vote on a formal unit of the time scale rule on human impact itself?',
+            reveal: 'The vote concerned a formal unit of the geological time scale and its marker, not whether humans have become a planetary force. Every proposed start date rests on the same evidence of human impact.',
+          },
+        ],
+        explanation: 'Popular claims fail in recognisable ways: a thesis misstated, a single cause, a ruling stretched beyond its scope. Concede what holds, and say exactly where, and why, the argument breaks.',
+        skill: 'argument',
+      },
+    },
+    {
       kind: 'debate',
       id: 'd12-gate',
       title: 'Can History Be Objective?',

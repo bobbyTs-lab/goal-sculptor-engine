@@ -10,6 +10,7 @@ import { DuelView, EssayStep } from './Casebook';
 import { AskPanel } from './Ask';
 import { CrossExam } from './CrossExam';
 import { Excavation } from './Excavation';
+import { paintSourceArt } from '../engine/sourceArt';
 import { useKeys, shuffled } from './hooks';
 import { gradeOf, GATE_PASS } from '../state/save';
 
@@ -31,6 +32,7 @@ export function QuestionOverlay({ game, age, station, done }: { game: Game; age:
 
 export function SourceOverlay({ game, age, station, done }: { game: Game; age: Age; station: SourceStation; done: Done }) {
   const s = station.source;
+  const artUrl = useMemo(() => paintSourceArt(`${s.kind} ${s.title}`, s.title).toDataURL(), [s]);
   const [step, setStep] = useState<'source' | 'read' | number | 'done'>('source');
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
   const [prediction, setPrediction] = useState(game.save.predictions?.[station.id] || '');
@@ -82,6 +84,7 @@ export function SourceOverlay({ game, age, station, done }: { game: Game; age: A
       <Steps n={total + 1} i={stepIdx} />
       {step === 'source' && (
         <>
+          <img className="cx-source-art" src={artUrl} alt={`Illustration: ${s.kind}`} />
           <p>
             <span className="cx-tag accent">Sourcing</span> Before reading a word, ask who made this, when, where and what kind of thing it is. Reveal each in turn and
             predict: what might this source be good evidence <em>for</em> — and what not?
@@ -125,6 +128,7 @@ export function SourceOverlay({ game, age, station, done }: { game: Game; age: A
       )}
       {step === 'read' && (
         <>
+          <img className="cx-source-art small" src={artUrl} alt="" />
           {prediction.trim() && (
             <div className="cx-feedback neutral" style={{ marginLeft: 0 }}>
               <b className="cx-gold">You predicted:</b> {prediction.trim()}

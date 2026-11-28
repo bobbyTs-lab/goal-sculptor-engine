@@ -1120,3 +1120,28 @@ button.cx-ev:focus-visible {
 .cx-calm .cx-dig-layer.active::after {
   animation: none;
 }
+
+.cx-source-art {
+  float: right;
+  width: 192px;
+  height: 128px;
+  margin: 0 0 8px 14px;
+  image-rendering: pixelated;
+  border: 3px solid #d8d0e8;
+  border-right-color: #6a6488;
+  border-bottom-color: #6a6488;
+  outline: 2px solid #0a0814;
+}
+
+.cx-source-art.small {
+  width: 144px;
+  height: 96px;
+}
+
+@media (max-width: 640px) {
+  .cx-source-art {
+    float: none;
+    display: block;
+    margin: 0 auto 10px;
+  }
+}
