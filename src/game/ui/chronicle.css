@@ -965,3 +965,15 @@ button.cx-ev:focus-visible {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+
+.cx-calm .cx-overlay,
+.cx-calm .cx-panel,
+.cx-calm .cx-feedback,
+.cx-calm .cx-stamp,
+.cx-calm .cx-ev.bad {
+  animation: none !important;
+}
+
+.cx-calm button.cx-ev:hover:not(:disabled) {
+  transform: none;
+}

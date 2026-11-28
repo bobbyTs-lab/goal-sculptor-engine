@@ -117,7 +117,7 @@ export const age10: Age = {
       ],
       unlocks: ['c10-atlantic'],
       evidence: [
-        { id: 'e10-declaration', title: 'Declaration of the Rights of Man', kind: 'text', origin: 'Versailles, France · 26 August 1789', text: 'Men are born and remain free and equal in rights; sovereignty lies in the nation; property is "a sacred and inviolable right". Free men of colour such as Raimond and Ogé invoked it to claim equal rights.', caveat: 'Universal words, limited reach: the 1791 constitution excluded women and poorer "passive" citizens, and colonial slavery went on until 1794.' },
+        { id: 'e10-declaration', title: 'Declaration of the Rights of Man', kind: 'text', origin: 'Versailles, France · 26 August 1789', text: 'Men are born and remain free and equal in rights; sovereignty lies in the nation; property is "a sacred and inviolable right". Free men of colour such as Raimond and Ogé invoked it to claim equal rights.', caveat: 'Universal words, limited reach: the 1791 constitution kept women and poorer "passive" citizens from the vote, and colonial slavery went on until 1794.' },
       ],
     },
     {
@@ -265,7 +265,7 @@ export const age10: Age = {
       ],
       unlocks: ['c10-slavery'],
       evidence: [
-        { id: 'e10-equiano', title: 'Equiano\'s Narrative', kind: 'testimony', origin: 'London · 1789', text: 'A leading Black abolitionist describes his birth in Essaka, in Igbo-speaking country, and the terror of the slave ship, and argues that free trade with Africa would enrich British manufacturers.', caveat: 'Carretta found a 1759 baptism and a 1773 muster roll naming Carolina as his birthplace; whether the Africa chapters are his own memory is disputed.' },
+        { id: 'e10-equiano', title: 'Equiano\'s Narrative', kind: 'testimony', origin: 'London · 1789', text: 'A leading Black abolitionist describes his birth in Essaka, in Igbo-speaking country, and the terror of the slave ship, and argues that commerce with Africa, not the slave trade, would enrich British manufacturers.', caveat: 'Carretta found a 1759 baptism and a 1773 muster roll naming Carolina as his birthplace; whether the Africa chapters are his own memory is disputed.' },
       ],
     },
     {
@@ -460,9 +460,9 @@ export const age10: Age = {
   ],
 
   curiosities: [
-    { id: 'q10-asmau', title: 'A scholar-poet of Sokoto', text: 'Nana Asmaʾu (1793–1864), daughter of Usman dan Fodio, founder of the Sokoto Caliphate in what is now northern Nigeria, wrote poems in Arabic, Fulfulde and Hausa. From c. 1830 she trained women teachers who taught her verse to women at home.' },
-    { id: 'q10-waitangi', title: 'One treaty, two texts', text: 'In 1840 some 540 Māori chiefs signed the Treaty of Waitangi with the British Crown, all but 39 on the Māori text. It granted kāwanatanga, governorship, and promised chiefs tino rangatiratanga, full chieftainship; the English text cedes sovereignty.' },
-    { id: 'q10-sequoyah', title: 'Sequoyah\'s syllabary', text: 'Sequoyah, a Cherokee silversmith who could not read English, completed a syllabary of more than 80 signs c. 1821. It spread fast, and from 1828 the Cherokee Phoenix newspaper printed in Cherokee and English side by side.' },
+    { id: 'q10-asmau', title: 'A scholar-poet of Sokoto', text: 'Nana Asmaʾu (1793–1864), daughter of Usman dan Fodio, founder of the Sokoto Caliphate in what is now northern Nigeria, wrote poems in Arabic, Fulfulde and Hausa. From the 1830s she trained women teachers, jajis, who took her verse to secluded women at home.' },
+    { id: 'q10-waitangi', title: 'One treaty, two texts', text: 'In 1840 some 540 rangatira (chiefs) signed the Treaty of Waitangi with the British Crown, all but 39 on the Māori text. That text grants kāwanatanga, governorship, and guarantees tino rangatiratanga, full chieftainship; the English text cedes sovereignty.' },
+    { id: 'q10-sequoyah', title: 'Sequoyah\'s syllabary', text: 'Sequoyah, a Cherokee silversmith who could not read English, completed a syllabary of more than 80 signs c. 1821. It spread fast, and from 1828 the Cherokee Phoenix newspaper printed in both Cherokee and English.' },
   ],
 
   readings: [

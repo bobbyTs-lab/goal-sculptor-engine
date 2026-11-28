@@ -329,7 +329,7 @@ export const age12: Age = {
           claim: 'Our age saves everything online, so its future historians will have a complete record from which to read the truth.',
           mode: 'rebut',
           accept: ['e12-link-rot'],
-          win: 'GeoCities closed in 2009, and by 2014 half the links in US Supreme Court opinions led nowhere. The digital record is shaped by loss, as every archive is: abundance is not completeness.',
+          win: 'GeoCities closed in 2009, and a 2014 study found half the links in US Supreme Court opinions no longer led to the material cited. The digital record is shaped by loss, as every archive is: abundance is not completeness.',
           miss: 'Find evidence of what happens to the web over time.',
         },
         {
@@ -457,9 +457,9 @@ export const age12: Age = {
   ],
 
   curiosities: [
-    { id: 'q12-timbuktu', title: 'The manuscripts of Timbuktu', text: 'In 2012–13, as armed groups held Timbuktu in Mali, librarians and couriers smuggled probably more than 300,000 manuscripts south to Bamako in footlockers. Militants burned some thousands at the Ahmed Baba Institute; most collections survived.' },
-    { id: 'q12-ecuador', title: 'Rights for nature', text: 'In 2008 Ecuador became the first country to write rights of nature into its constitution: nature, or Pacha Mama, has the right to exist and to regenerate its cycles. Ecuadorian courts have since used it to protect rivers and forests.' },
-    { id: 'q12-tuvalu', title: 'A nation\'s web address', text: 'Tuvalu, a Pacific nation of some 11,000 people, was assigned the internet domain .tv. Leasing it to companies since c. 2000 has earned millions of dollars a year — in some years roughly a tenth of government revenue.' },
+    { id: 'q12-timbuktu', title: 'The manuscripts of Timbuktu', text: 'In 2012–13, as armed groups held Timbuktu, in Mali, librarians and couriers smuggled manuscripts south to Bamako in trunks — over 300,000, by the organisers\' count. UNESCO counted 4,203 burned or stolen at the Ahmed Baba Institute; most collections survived.' },
+    { id: 'q12-ecuador', title: 'Rights for nature', text: 'In 2008 Ecuador became the first country to write rights of nature into its constitution: nature, or Pacha Mama, has the right to respect for its existence and the regeneration of its life cycles. Courts there have since used it to protect rivers and forests.' },
+    { id: 'q12-tuvalu', title: 'A nation\'s web address', text: 'Tuvalu, a Pacific nation of some 11,000 people, was assigned the internet domain .tv. Leasing it to companies since c. 2000 has earned millions of dollars a year — on reported figures, in some years close to a tenth of government revenue.' },
   ],
 
   readings: [

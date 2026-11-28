@@ -59,7 +59,7 @@ export const age11: Age = {
       unlocks: ['c11-great-war'],
       evidence: [
         { id: 'e11-censor', title: 'Censored Indian letters', kind: 'text', origin: 'Censor of Indian mails, France · 1914–18', text: 'The censor copied and translated extracts from Indian soldiers\' letters to watch morale. The translations survive in London and are among the best sources for these men.', caveat: 'Filtered twice: by the comrade who wrote for men who could not, and by the censor every writer knew would read it.' },
-        { id: 'e11-empire', title: 'An imperial war effort', kind: 'data', origin: 'Western Front and East Africa · 1914–18', text: 'Well over a million Indians served as soldiers and labourers; roughly 200,000 West Africans were recruited into France\'s army; some 140,000 Chinese labourers worked behind the Western Front.', caveat: 'Counts of service from imperial records: they cannot say what the war meant to these men, or how freely each one went.' },
+        { id: 'e11-empire', title: 'An imperial war effort', kind: 'data', origin: 'British and French empires · 1914–18', text: 'Well over a million Indians served as soldiers and labourers; roughly 200,000 West Africans were recruited into France\'s army; some 140,000 Chinese labourers worked behind the Western Front.', caveat: 'Counts of service from imperial records: they cannot say what the war meant to these men, or how freely each one went.' },
       ],
     },
     {
@@ -118,7 +118,7 @@ export const age11: Age = {
       ],
       unlocks: ['c11-holocaust'],
       evidence: [
-        { id: 'e11-wannsee', title: 'The Wannsee minutes', kind: 'text', origin: 'Am Großen Wannsee, Berlin · 20 January 1942', text: 'Fifteen senior SS, Party and ministry officials met; Heydrich said he had been charged with the "final solution". The minutes, drafted by Eichmann and sent to the ministries, disguise murder as "evacuation".', caveat: 'Euphemistic by design and edited for circulation. Only copy no. 16 of thirty survives, found among Foreign Office files in 1947.' },
+        { id: 'e11-wannsee', title: 'The Wannsee minutes', kind: 'text', origin: 'Am Großen Wannsee, Berlin · 20 January 1942', text: 'Fifteen senior SS, Party and ministry officials met; Heydrich said he had been charged with the "final solution". The minutes, drafted by Eichmann and sent to the ministries, disguise murder as "evacuation".', caveat: 'Euphemistic by design and edited for circulation. Of thirty copies only one, no. 16, is known to survive, found among Foreign Office files in 1947.' },
         { id: 'e11-before', title: 'Killing before Wannsee', kind: 'site', origin: 'Occupied Soviet Union; Chełmno, occupied Poland · 1941', text: 'Mass shootings of Jews in the occupied Soviet Union began in June 1941, and gassing at Chełmno in December 1941 — before the officials met at Wannsee.', caveat: 'Shows the genocide was under way before the meeting; it does not by itself date when or how the decision for total murder took shape.' },
       ],
     },
@@ -336,7 +336,7 @@ export const age11: Age = {
           claim: 'The Holocaust was ordered at the Wannsee Conference: that is where the decision to murder Europe\'s Jews was taken.',
           mode: 'rebut',
           accept: ['e11-before', 'e11-wannsee'],
-          win: 'Mass shootings began in June 1941 and gassing at Chełmno in December, before the meeting, and Heydrich spoke of a task already entrusted to him. Wannsee coordinated a genocide already under way.',
+          win: 'Mass shootings of Jews in the occupied Soviet Union began in June 1941 and gassing at Chełmno in December, before the meeting; Heydrich spoke of a task already entrusted to him. Wannsee coordinated a genocide already under way.',
           miss: 'Check the dates: what was already happening before January 1942?',
         },
         {
@@ -455,9 +455,9 @@ export const age11: Age = {
   ],
 
   curiosities: [
-    { id: 'q11-youth-pledge', title: 'The Youth Pledge', text: 'On 28 October 1928, at a youth congress in Batavia (now Jakarta), young nationalists pledged one motherland, one nation and one language: Indonesian. Based on Malay, a lingua franca of trade, it was chosen over Javanese, the largest group\'s language.' },
-    { id: 'q11-costa-rica', title: 'A country without an army', text: 'On 1 December 1948, after a short civil war, José Figueres struck a wall of the Bellavista barracks in San José to mark the abolition of Costa Rica\'s army. The 1949 constitution barred a permanent army; the barracks became the National Museum.' },
-    { id: 'q11-referendum', title: 'Counted at last', text: 'In 1967 almost 91 per cent of Australian voters approved changing the constitution so that Aboriginal people would be counted in the census and the Commonwealth could make laws for them. Contrary to a common belief, it did not grant citizenship or the vote.' },
+    { id: 'q11-youth-pledge', title: 'The Youth Pledge', text: 'On 28 October 1928 a youth congress in Batavia (now Jakarta) pledged one motherland and one nation, Indonesia, and to uphold a language of unity, Indonesian: a form of Malay, a lingua franca of trade, not Javanese, the largest group\'s tongue.' },
+    { id: 'q11-costa-rica', title: 'A country without an army', text: 'On 1 December 1948, after a short civil war, José Figueres struck a wall of the Bellavista barracks in San José to mark the abolition of Costa Rica\'s army. Article 12 of the 1949 constitution bans a standing army; the barracks now house the National Museum.' },
+    { id: 'q11-referendum', title: 'What the 1967 vote changed', text: 'In 1967 almost 91 per cent of Australian voters approved letting the Commonwealth make laws for Aboriginal people and include them in official population counts. Contrary to a common belief, it did not grant citizenship or the vote.' },
   ],
 
   readings: [

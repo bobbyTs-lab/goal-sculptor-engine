@@ -2,6 +2,7 @@
 export function burst(x?: number, y?: number, palette = ['#ffe08a', '#fff4c8', '#a8f0b8', '#a8d8ff', '#f8b048']) {
   if (typeof window === 'undefined') return;
   if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+  if (document.querySelector('.cx-root.cx-calm')) return;
   const cx = x ?? window.innerWidth / 2;
   const cy = y ?? window.innerHeight / 3;
   const cv = document.createElement('canvas');

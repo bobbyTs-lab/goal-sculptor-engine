@@ -66,7 +66,7 @@ export default function ChronicleApp() {
   });
 
   return (
-    <div className={`cx-root ${settings?.readableFont ? 'cx-readable' : ''}`}>
+    <div className={`cx-root ${settings?.readableFont ? 'cx-readable' : ''} ${settings?.reduceMotion ? 'cx-calm' : ''}`}>
       <div className="cx-sr" aria-live="polite">
         {spoken}
       </div>

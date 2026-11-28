@@ -407,6 +407,7 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
       {row('Text speed', <input type="range" min={15} max={120} step={5} value={s.textSpeed} onChange={(e) => upd({ textSpeed: +e.target.value })} />)}
       {row('Readable serif font', <input type="checkbox" checked={s.readableFont} onChange={(e) => upd({ readableFont: e.target.checked })} />)}
       {row('CRT scanlines', <input type="checkbox" checked={s.scanlines} onChange={(e) => upd({ scanlines: e.target.checked })} />)}
+      {row('Reduce motion', <input type="checkbox" checked={s.reduceMotion} onChange={(e) => upd({ reduceMotion: e.target.checked })} />)}
       <div className="cx-sep" />
       {!confirm ? (
         <button className="cx-btn" onClick={() => setConfirm(true)}>
