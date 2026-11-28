@@ -199,7 +199,7 @@ export const age06: Age = {
         id: 'd6-maya-q',
         prompt: 'Why did deciphering Maya texts overturn the picture of "peaceful astronomer-priests"?',
         options: [
-          { text: 'Once read, the inscriptions turned out to be dynastic history full of war: the old image rested on texts no one could read.', correct: true, feedback: 'Yes. An unread text is a mirror for its interpreters. Reading the words themselves replaced a romantic projection with dynastic politics.' },
+          { text: 'Once read, the inscriptions turned out to be dynastic history full of war — the old image rested on texts no one could read.', correct: true, feedback: 'Yes. An unread text is a mirror for its interpreters. Reading the words themselves replaced a romantic projection with dynastic politics.' },
           { text: 'Excavated fortifications and weapons showed that the inscriptions, full of calendars and gods, had been hiding constant warfare.', feedback: 'The archaeology of war mattered too, but the decisive shift came from reading the inscriptions, which themselves record wars and captives.' },
           { text: 'Spanish clergy burned the Maya books, and with the sources gone, scholars had filled the silence with a peaceful picture.', feedback: 'Spanish clergy burned many books, as at Maní in 1562, but four codices and thousands of inscriptions survive. The obstacle was reading them.' },
           { text: 'Lake sediments recorded droughts so severe, in the ninth and tenth centuries, that a society in such crisis could not stay peaceful.', feedback: 'The drought data came decades after decipherment, and they show climate stress, not war. Reading the texts is what overturned the image.' },
@@ -437,7 +437,7 @@ export const age06: Age = {
           id: 'd6-gate-q3',
           prompt: 'Many historians still use "feudal" today. What is the most defensible position?',
           options: [
-            { text: 'Use it only with an explicit definition, such as a legal or social one; then test it against the sources of one place and time.', correct: true, feedback: 'Yes. That is the practical lesson most scholars drew from the debate. A definition is part of the argument.' },
+            { text: 'Use it only with an explicit definition, such as a legal or social one, and test it against the sources of one place and time.', correct: true, feedback: 'Yes. That is the practical lesson most scholars drew from the debate. A definition is part of the argument.' },
             { text: 'Drop the word entirely: the debate showed that it is meaningless, and any use of it repeats the textbook error.', feedback: 'Some scholars would agree, but the concept still does work in comparative and Marxist history. Banning words is no substitute for defining them.' },
             { text: 'Keep the textbook pyramid of king, lords, vassals and serfs: it is a simplification close enough for most purposes.', feedback: 'The pyramid misrepresents how varied, regional and negotiated medieval relationships were. "Close enough" is where the tyranny begins.' },
             { text: 'Apply it to any society with lords and dependent peasants, anywhere in the world, so that comparison becomes possible.', feedback: 'Then it explains nothing, since nearly every agrarian society had rulers and cultivators. A concept must exclude something to be useful.' },

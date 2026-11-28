@@ -130,7 +130,7 @@ export const age08: Age = {
         prompt: 'Sixteenth-century Spanish writers often said Andean peoples "had no writing". Why is that judgement itself a perspective?',
         options: [
           { text: 'It measures Andean records against alphabetic script, though khipu held census and tribute data, which colonial courts accepted.', correct: true, feedback: 'Yes. Colonial officials heard khipu-based testimony in legal disputes. "No writing" says more about the observers\' yardstick than about Andean capacity.' },
-          { text: 'It was accurate: the Inca state ran on memory and spoken command, and kept no lasting records of its census or tribute.', feedback: 'They kept extensive records on khipu. The census, labour and storehouse systems depended on them.' },
+          { text: 'It was simply accurate: the Inca state ran on memory and spoken command, and kept no lasting records of its census or tribute.', feedback: 'They kept extensive records on khipu. The census, labour and storehouse systems depended on them.' },
           { text: 'It was fair, because khipu were decorative cords, a kind of mnemonic jewellery holding no information a reader could recover.', feedback: 'No. Knot type and position encode numbers in base ten, and colonial accounts describe khipukamayuq reading them aloud.' },
           { text: 'It hid the truth: the Inca had an alphabetic script of their own, which Spanish priests deliberately destroyed after the conquest.', feedback: 'There is no evidence of alphabetic writing. Correcting a prejudice with an invention is no better.' },
         ],
@@ -284,7 +284,7 @@ export const age08: Age = {
           id: 'd8-seminar-q1',
           prompt: 'Why did Baudin, in 1928, see a "socialist empire" in the Andes?',
           options: [
-            { text: 'He read idealising chroniclers, Garcilaso above all, through the lens of Europe\'s own quarrel over socialism.', correct: true, feedback: 'Yes. A liberal critic of socialism read idealised sources through his own era\'s debate. The label says as much about 1928 as about the Inca.' },
+            { text: 'He read idealising chroniclers, chiefly Garcilaso, through the lens of Europe\'s quarrel over socialism.', correct: true, feedback: 'Yes. A liberal critic of socialism read idealised sources through his own era\'s debate. The label says as much about 1928 as about the Inca.' },
             { text: 'As a Marxist, like Mariátegui, he held up the Inca state to Peru as a model for its socialist future.', feedback: 'No. Baudin was a liberal economist writing critically. It was Mariátegui who saw in the ayllu a root for socialism.' },
             { text: 'He had read khipu census cords himself and found equal rations recorded for each household in them.', feedback: 'No. He relied on chroniclers. Khipu were read by Andean specialists, and their number system was worked out only in the twentieth century.' },
             { text: 'He followed the Spanish inspection records of the 1560s, which Murra would later read differently.', feedback: 'No. The inspection records were Murra\'s evidence; Baudin leaned on chroniclers such as Garcilaso.' },
@@ -413,7 +413,7 @@ export const age08: Age = {
           id: 'd8-gate-q2',
           prompt: 'How would Restall or Townsend respond to Diamond\'s "guns, germs and steel"?',
           options: [
-            { text: 'Steel and smallpox mattered, but Indigenous allies, led by Tlaxcala, and the Mexica\'s own politics did more to decide this war.', correct: true, feedback: 'Yes. The smallpox of 1520 was devastating, but the Spanish contingent alone could not take a city of well over 100,000. Allies supplied most fighters, food and canoes.' },
+            { text: 'Steel and smallpox mattered, but Indigenous allies and the Mexica\'s own divided politics did more to decide this war.', correct: true, feedback: 'Yes. The smallpox of 1520 was devastating, but the Spanish contingent alone could not take a city of well over 100,000. Allies supplied most fighters, food and canoes.' },
             { text: 'Allies helped, but steel weapons, horses and Eurasian epidemic disease gave the Spanish the decisive edge in the war.', feedback: 'Restall counts technological supremacy among the myths. Guns were few, powder was scarce, and allies supplied most of the fighters.' },
             { text: 'They would deny that disease played any real part, since the Mexica held out for months after the smallpox struck.', feedback: 'Smallpox swept Tenochtitlan in late 1520 and killed the new ruler, Cuitlahuac. Neither historian denies its impact.' },
             { text: 'They would reject geography as irrelevant to history, and explain the war by the personalities of a few leaders.', feedback: 'Neither rejects geography. Their point is that a long-run explanation skips the political decisions that decided this particular war.' },

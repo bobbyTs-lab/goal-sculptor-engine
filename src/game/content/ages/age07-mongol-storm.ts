@@ -297,10 +297,10 @@ export const age07: Age = {
           id: 'd7-seminar-q1',
           prompt: 'Why did Bent, Hall and many settler readers credit Great Zimbabwe to ancient foreigners?',
           options: [
-            { text: 'It suited the settlers: if outsiders, not Africans, had raised the colony\'s finest monument, its claim to the land looked stronger.', correct: true, feedback: 'Yes. The theory rested on assumption, not excavation, and it flattered the colony\'s claim to the land. That is why it outlived the evidence.' },
+            { text: 'It flattered the settlers: if the land\'s finest ruins were foreign work, the colony\'s claim to that land looked stronger.', correct: true, feedback: 'Yes. The theory rested on assumption, not excavation, and it flattered the colony\'s claim to the land. That is why it outlived the evidence.' },
             { text: 'The walls were bonded with mortar and spanned by true arches, more like South Arabian work than any local building.', feedback: 'No. The walls are dry stone, laid without mortar, and nothing in their building points to Near Eastern masons.' },
             { text: 'Early radiocarbon dates had put the walls in the second millennium BCE, far too early for any African kingdom then known.', feedback: 'No. Radiocarbon dating came only in the 1950s, and it confirmed a medieval date.' },
-            { text: 'Partly caution: no one had yet excavated at the site, so outside builders could not be ruled out.', feedback: 'No. Bent dug there in 1891. The foreign theory came before the evidence, and survived it.' },
+            { text: 'Partly caution: no one had yet excavated the dry-stone walls, so outsiders, not Africans, could not be ruled out as builders.', feedback: 'No. Bent dug there in 1891. The foreign theory came before the evidence, and survived it.' },
           ],
           explanation: 'When a theory outlives the evidence against it, ask whom it served. Interests do not make a claim false, but they can explain why it persists.',
           skill: 'perspective',
@@ -427,7 +427,7 @@ export const age07: Age = {
           prompt: 'Why did the Brenner debate matter beyond medieval history?',
           options: [
             { text: 'It was really about the origins of capitalism: why agrarian change and sustained growth took hold first in England.', correct: true, feedback: 'Exactly. Brenner argued that English property relations pushed lords and tenants into market competition — the "agrarian origins of capitalism".' },
-            { text: 'It showed that history obeys natural laws, so that economic change can be predicted from population figures.', feedback: 'If anything, it showed how hard it is to reduce history to one law, demographic or Marxist.' },
+            { text: 'It showed that history obeys natural laws, so that economic change can be predicted from population figures alone.', feedback: 'If anything, it showed how hard it is to reduce history to one law, demographic or Marxist.' },
             { text: 'It settled how many Europeans the plague had killed, ending a century of argument over the scale of the mortality.', feedback: 'Mortality figures were not the issue, and they are still debated. The debate concerned the mechanisms of long-run economic change.' },
             { text: 'It discredited Marxist history, whose class-based models could not survive Postan\'s demographic evidence.', feedback: 'Brenner and Bois both wrote within Marxist traditions. The debate reinvigorated, and divided, that tradition.' },
           ],

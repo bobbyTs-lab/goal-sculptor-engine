@@ -200,7 +200,7 @@ export const age05: Age = {
         options: [
           { text: 'That a Teotihuacan-linked intervention in 378 changed Tikal\'s dynasty, but not whether by conquest, alliance or both.', correct: true, feedback: 'Yes. Agreement among sources confirms what they share. It cannot settle what none of them says.' },
           { text: 'That Teotihuacan conquered the Maya lowlands in 378, and went on ruling Tikal, Uaxactun and their neighbours from central Mexico.', feedback: 'Too broad. The evidence concerns particular cities and decades; Maya kingdoms remained independent players.' },
-          { text: 'Very little, since the inscriptions were carved by Maya scribes two generations later and probably share a single viewpoint.', feedback: 'Texts from different cities and decades, plus independent archaeology, are not a single witness. A shared viewpoint is a limit, not a nullity.' },
+          { text: 'Very little, since every inscription was carved by Maya scribes two generations later and probably shares a single viewpoint.', feedback: 'Texts from different cities and decades, plus independent archaeology, are not a single witness. A shared viewpoint is a limit, not a nullity.' },
           { text: 'That the arrival of 378 was invented by Tikal\'s new kings, descended from the newcomers, to give their line a foreign origin.', feedback: 'Nothing suggests invention: Uaxactun records it too, and archaeology backs it. The descendants\' bias is to be weighed, not proof of fiction.' },
         ],
         explanation: 'Corroboration confirms the overlap between witnesses. Note what all your sources share — including their point of view — before claiming more.',
