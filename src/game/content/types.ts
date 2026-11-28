@@ -1,0 +1,340 @@
+/**
+ * CHRONICLE — content schema.
+ *
+ * Every Age is a self-contained "memory" the player walks through. Stations
+ * are laid out left→right in the order given; the last station of every Age
+ * is a `debate` (the Historian's Gate) that only opens once every other
+ * station in the Age has been completed.
+ *
+ * Pedagogical contract (see docs/CHRONICLE.md):
+ *  - every multiple-choice option carries its own elaborated feedback
+ *  - every Age teaches exactly one named historian's skill (`skill`)
+ *  - imagined voices are flagged `imagined: true` and the game says so
+ *  - primary-source excerpts are verbatim from a named translation, or
+ *    clearly marked `isDescription` when the "source" is an object
+ */
+
+export type SkillId =
+  | 'chronology'
+  | 'evidence'
+  | 'sourcing'
+  | 'contextualization'
+  | 'corroboration'
+  | 'close-reading'
+  | 'causation'
+  | 'perspective'
+  | 'comparison'
+  | 'historiography'
+  | 'ethics'
+  | 'argument';
+
+export type SceneId =
+  | 'coast-cave'
+  | 'neolithic-hills'
+  | 'nile-sunset'
+  | 'misty-mountains'
+  | 'mediterranean'
+  | 'desert-night'
+  | 'steppe-storm'
+  | 'lake-city'
+  | 'harbor'
+  | 'industrial-night'
+  | 'winter-ruins'
+  | 'archive';
+
+export interface Option {
+  text: string;
+  correct?: boolean;
+  /** Shown when the player picks this option: why it is right or wrong. */
+  feedback: string;
+}
+
+export interface Question {
+  id: string;
+  prompt: string;
+  options: Option[];
+  /** Select-all-that-apply. Otherwise exactly one option is correct. */
+  multi?: boolean;
+  /** The general lesson, shown after any answer. */
+  explanation: string;
+  skill: SkillId;
+}
+
+export interface Line {
+  /** Undefined = the station's own speaker. 'Minerva' = the owl mentor. */
+  who?: string;
+  text: string;
+}
+
+export type HatKind =
+  | 'none'
+  | 'hood'
+  | 'turban'
+  | 'cap'
+  | 'crown'
+  | 'veil'
+  | 'helmet'
+  | 'topknot'
+  | 'feather'
+  | 'brimmed'
+  | 'scarf'
+  | 'tophat'
+  | 'wrap';
+
+export type PropKind =
+  | 'none'
+  | 'staff'
+  | 'scroll'
+  | 'spear'
+  | 'basket'
+  | 'tablet'
+  | 'book'
+  | 'lamp'
+  | 'brush'
+  | 'sickle'
+  | 'quill'
+  | 'pick';
+
+export interface Look {
+  /** Hex colours. */
+  skin: string;
+  robe: string;
+  trim: string;
+  hair: string;
+  hat?: HatKind;
+  prop?: PropKind;
+  elder?: boolean;
+}
+
+export interface PrimarySource {
+  title: string;
+  creator: string;
+  date: string;
+  origin: string;
+  /** e.g. "Law stele (basalt)", "Oracle-bone inscription", "Object" */
+  kind: string;
+  /** Translator & edition, for texts. */
+  translation?: string;
+  /** Verbatim translated excerpt — or, if isDescription, a description of an object. */
+  excerpt: string;
+  isDescription?: boolean;
+  /** True when `excerpt` is a faithful close paraphrase rather than verbatim wording. */
+  isParaphrase?: boolean;
+  /** Where it was found / how it survived / where it is now. */
+  provenance: string;
+  /** What a historian needs to know before reading it. */
+  context: string;
+}
+
+export interface Scholar {
+  name: string;
+  work: string;
+  year: number;
+  position: string;
+}
+
+export interface TimelineChallenge {
+  type: 'timeline';
+  title: string;
+  prompt: string;
+  /** `year`: negative = BCE / BP-derived. Used only for ordering; must be distinct. */
+  events: { label: string; year: number; when: string }[];
+  explanation: string;
+  skill: SkillId;
+}
+
+export interface CausesChallenge {
+  type: 'causes';
+  title: string;
+  prompt: string;
+  factors: {
+    text: string;
+    role: 'structural' | 'contingent' | 'trigger' | 'red-herring';
+    note: string;
+  }[];
+  explanation: string;
+  skill: SkillId;
+}
+
+export interface MatchChallenge {
+  type: 'match';
+  title: string;
+  prompt: string;
+  pairs: { left: string; right: string }[];
+  explanation: string;
+  skill: SkillId;
+}
+
+export interface AnachronismChallenge {
+  type: 'anachronism';
+  title: string;
+  prompt: string;
+  /** Concatenated in order to form the passage. Segments with `flaw` are the anachronisms. */
+  segments: { text: string; flaw?: string }[];
+  explanation: string;
+  skill: SkillId;
+}
+
+export interface MythChallenge {
+  type: 'myth';
+  title: string;
+  prompt: string;
+  claims: { text: string; verdict: 'myth' | 'supported' | 'contested'; note: string }[];
+  explanation: string;
+  skill: SkillId;
+}
+
+export type Challenge =
+  | TimelineChallenge
+  | CausesChallenge
+  | MatchChallenge
+  | AnachronismChallenge
+  | MythChallenge;
+
+interface StationBase {
+  id: string;
+  /** Codex entry ids unlocked on completion. */
+  unlocks?: string[];
+}
+
+export interface NpcStation extends StationBase {
+  kind: 'npc';
+  name: string;
+  /** e.g. "Imagined echo · Blombos Cave · c. 75,000 BP" */
+  role: string;
+  imagined?: boolean;
+  look: Look;
+  lines: Line[];
+  question?: Question;
+}
+
+export interface SourceStation extends StationBase {
+  kind: 'source';
+  source: PrimarySource;
+  questions: Question[];
+}
+
+export interface ChallengeStation extends StationBase {
+  kind: 'challenge';
+  challenge: Challenge;
+}
+
+export interface DebateStation extends StationBase {
+  kind: 'debate';
+  title: string;
+  question: string;
+  briefing: string[];
+  scholars: Scholar[];
+  questions: Question[];
+  synthesis: string[];
+}
+
+export type Station = NpcStation | SourceStation | ChallengeStation | DebateStation;
+
+export interface CodexEntry {
+  id: string;
+  title: string;
+  body: string[];
+}
+
+export interface Card {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export interface Reading {
+  author: string;
+  title: string;
+  year: number;
+  level: 'start' | 'core' | 'deep';
+  note: string;
+}
+
+export interface Age {
+  id: string;
+  num: number;
+  title: string;
+  subtitle: string;
+  span: string;
+  focus: { lon: number; lat: number; label: string };
+  scene: SceneId;
+  skill: SkillId;
+  lesson: { title: string; lines: Line[] };
+  intro: Line[];
+  outro: Line[];
+  stations: Station[];
+  codex: CodexEntry[];
+  cards: Card[];
+  readings: Reading[];
+}
+
+/* ---------- The final examination ---------- */
+
+export interface DissertationTopic {
+  id: string;
+  question: string;
+  theses: Option[];
+  evidence: { text: string; strong: boolean; note: string }[];
+  counter: Option[];
+  explanation: string;
+}
+
+export interface Viva {
+  intro: Line[];
+  /** Committee questions written for the Viva itself (synoptic, cross-Age). */
+  questions: Question[];
+  dissertations: DissertationTopic[];
+  outro: Line[];
+}
+
+export const SKILLS: Record<SkillId, { name: string; blurb: string }> = {
+  chronology: {
+    name: 'Chronology',
+    blurb: 'Placing things in time; knowing what a date measures and how certain it is.',
+  },
+  evidence: {
+    name: 'Evidence',
+    blurb: 'Reading material remains — bones, seeds, buildings — and matching claims to their strength.',
+  },
+  sourcing: {
+    name: 'Sourcing',
+    blurb: 'Before reading a text, asking who made it, when, for whom and why.',
+  },
+  contextualization: {
+    name: 'Context',
+    blurb: 'Situating a source in the world that produced it, not the world that reads it.',
+  },
+  corroboration: {
+    name: 'Corroboration',
+    blurb: 'Testing one account against others; weighing agreement and disagreement.',
+  },
+  'close-reading': {
+    name: 'Close Reading',
+    blurb: 'Attending to words, translation, genre and anachronism.',
+  },
+  causation: {
+    name: 'Causation',
+    blurb: 'Separating structure, contingency and trigger; resisting single causes.',
+  },
+  perspective: {
+    name: 'Perspective',
+    blurb: 'Recovering how people saw their own world — and noticing whose voices are missing.',
+  },
+  comparison: {
+    name: 'Comparison',
+    blurb: 'Comparing societies and tracing connections between them without ranking them.',
+  },
+  historiography: {
+    name: 'Historiography',
+    blurb: 'Knowing how interpretations were made, by whom, and why they changed.',
+  },
+  ethics: {
+    name: 'Ethics & Memory',
+    blurb: 'Judging the past responsibly; understanding how societies remember.',
+  },
+  argument: {
+    name: 'Argument',
+    blurb: 'Building a defensible thesis from evidence and meeting the best objection.',
+  },
+};

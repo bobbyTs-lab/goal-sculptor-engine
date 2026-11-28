@@ -1,0 +1,413 @@
+import type { Age } from '../types';
+
+export const age11: Age = {
+  id: 'extremes',
+  num: 11,
+  title: 'The Age of Extremes',
+  subtitle: 'World wars, genocide, decolonisation and the Cold War',
+  span: '1914 – 1991',
+  focus: { lon: 13.4, lat: 52.52, label: 'Berlin' },
+  scene: 'winter-ruins',
+  skill: 'ethics',
+
+  intro: [
+    { who: 'Minerva', text: 'Berlin, in winter. This city held the whole century: the Kaiser\'s capital, a fragile republic, Hitler\'s chancellery, a divided city — and, in November 1989, crowds pulling down a wall.' },
+    { who: 'Minerva', text: 'Eric Hobsbawm called 1914–1991 the Age of Extremes (1994). This memory contains world wars, genocide and famine. We will name what happened precisely — without spectacle and without euphemism.' },
+    { who: 'Minerva', text: 'Your skill here is ethics and memory: how to judge the past responsibly, and how societies decide what to remember and what to forget.' },
+  ],
+
+  lesson: {
+    title: 'Ethics & Memory: Judging Without Distorting',
+    lines: [
+      { who: 'Minerva', text: 'Historians cannot avoid judgement, but judgement comes last. First reconstruct what people knew, believed and could choose.' },
+      { who: 'Minerva', text: 'Beware presentism. In 2002 Lynn Hunt warned against reading the past only through present moral and political concerns. Understand a past world on its own terms before you judge it.' },
+      { who: 'Minerva', text: 'Yet context is not an alibi. Ask what alternatives existed and who objected at the time. Refusers, critics and victims show that other choices were possible.' },
+      { who: 'Minerva', text: 'Separate explanation from excuse. Showing how ordinary people came to kill does not make them less responsible; it shows how they used the choices they had.' },
+      { who: 'Minerva', text: 'Memory is not history. Pierre Nora contrasted living memory with history\'s critical reconstruction; memorials, anniversaries and textbooks are "sites of memory" that fix what a society chooses to recall.' },
+      { who: 'Minerva', text: 'Some questions have no two sides. Where evidence is overwhelming — as for the Holocaust — denial is not an interpretation but a falsification, and a historian says so plainly.' },
+    ],
+  },
+
+  stations: [
+    {
+      kind: 'npc',
+      id: 'd11-sepoy',
+      name: 'Sepoy',
+      role: 'Imagined echo · Indian Corps, Flanders · 1915',
+      imagined: true,
+      look: { skin: '#8a5a38', robe: '#7a6e48', trim: '#4f4129', hair: '#141010', hat: 'turban', prop: 'scroll' },
+      lines: [
+        { text: 'We crossed the black water to France in 1914, two divisions of us, and went into the line before winter. The cold here is like nothing in the Punjab.' },
+        { text: 'I cannot write, so a comrade writes my letters home. We choose our words carefully: everyone knows the censor reads them.' },
+        { who: 'Minerva', text: 'The censor of Indian mails copied and translated extracts to watch morale. Those translations survive in London and are among our best sources for these men — filtered twice, by the scribe and by the censor.' },
+        { who: 'Minerva', text: 'Well over a million Indians served as soldiers and labourers in the war. Around 200,000 West Africans fought for France, and some 140,000 Chinese labourers worked behind the Western Front.' },
+        { who: 'Minerva', text: 'In East Africa hundreds of thousands of African porters were conscripted, and very many died. Then the influenza of 1918–19 killed somewhere between about 17 and 50 million people — probably more than the war.' },
+        { who: 'Minerva', text: 'This sepoy is a composite. His crossing, the cold and the censor are documented; his feelings are my reconstruction from censored letters, which tell us what men chose to say, not all they felt.' },
+      ],
+      question: {
+        id: 'd11-sepoy-q',
+        prompt: 'For decades colonial soldiers barely featured in European commemoration of 1914–18. What best explains this?',
+        options: [
+          { text: 'Commemoration was built as national story by states and veterans\' groups, and imperial racial hierarchies shaped whose sacrifice was honoured.', correct: true, feedback: 'Yes. Memory is made, not given. Since the centenary of 2014–18, museums and memorials have begun to include these men.' },
+          { text: 'They played only a minor part in the war.', feedback: 'More than a million Indians and hundreds of thousands of Africans and Chinese served. Their absence from memory was not proportionate to their part.' },
+          { text: 'No records of them survive.', feedback: 'Many survive: censors\' reports, war diaries, photographs, pension files. The question is who chose to use them.' },
+          { text: 'They preferred to be forgotten.', feedback: 'There is no evidence of this. Veterans in India, Senegal and elsewhere campaigned for recognition and pensions.' },
+        ],
+        explanation: 'Ask of any memorial or national story: who is included, who is left out, and who decided?',
+        skill: 'ethics',
+      },
+      unlocks: ['c11-great-war'],
+    },
+    {
+      kind: 'source',
+      id: 'd11-wannsee',
+      source: {
+        title: 'Minutes of the Wannsee Conference',
+        creator: 'Reich Security Main Office (drafted by Adolf Eichmann for Reinhard Heydrich)',
+        date: '20 January 1942',
+        origin: 'Villa at Am Großen Wannsee 56–58, Berlin',
+        kind: 'Typed minutes, stamped secret',
+        translation: 'Close paraphrase of the English translation prepared for the Nuremberg war-crimes trials',
+        isParaphrase: true,
+        excerpt:
+          'Heydrich announced that he had been charged with preparing the "final solution of the Jewish question" in Europe. Emigration, he said, had now been replaced, with the Führer\'s prior approval, by the evacuation of the Jews to the East. A table counted some eleven million Jews, including those of Britain and neutral states. In the course of the final solution, Jews fit for work would be taken east in large labour columns, separated by sex, to build roads, and a large part would doubtless fall away through natural diminution. Any final remnant — being the most resistant — would have to be treated accordingly, lest it become the seed of a Jewish revival.',
+        provenance:
+          'Thirty copies were made. Only one is known to survive — copy no. 16, sent to Martin Luther of the Foreign Office. It came to light among captured Foreign Office files in 1946–47 and was used as evidence at Nuremberg. The villa is now a memorial and education centre.',
+        context:
+          'Fifteen senior SS, Party and government officials attended. Mass shootings of Jews in the occupied Soviet Union had begun in June 1941, and gassings at Chełmno in December 1941. The meeting coordinated and extended a genocide already under way; it did not begin it.',
+      },
+      questions: [
+        {
+          id: 'd11-wannsee-q1',
+          prompt: 'The minutes speak of "evacuation", "natural diminution" and a remnant to be "treated accordingly". How should a historian read this language?',
+          options: [
+            { text: 'As bureaucratic euphemism for murder, decoded by context and by participants\' later testimony; the euphemism itself shows an intent to conceal.', correct: true, feedback: 'Yes. At his trial in 1961 Eichmann testified that the talk had been blunter than the edited minutes. Euphemism is evidence, not innocence.' },
+            { text: 'Literally: the officials planned resettlement and labour.', feedback: 'Read in context — shootings and gassings already under way, a remnant to be "treated accordingly" — the literal reading collapses.' },
+            { text: 'As too ambiguous to tell us anything.', feedback: 'The vagueness was deliberate, but historians read documents in series and against other evidence. Together they leave no real doubt.' },
+            { text: 'As the private views of one note-taker.', feedback: 'These were official minutes circulated to senior participants and their ministries — an institutional record.' },
+          ],
+          explanation: 'Perpetrators rarely name their crimes. Read euphemism in context and against other sources; the effort to disguise is itself evidence.',
+          skill: 'ethics',
+        },
+        {
+          id: 'd11-wannsee-q2',
+          prompt: 'Did the Wannsee Conference "decide" on the Holocaust?',
+          options: [
+            { text: 'No. Mass murder was already under way; the meeting coordinated its extension across Europe — one reason historians debate when and how the decision took shape.', correct: true, feedback: 'Right. Most historians see a series of escalating decisions in 1941, with Wannsee coordinating a policy already being carried out.' },
+            { text: 'Yes — it was the moment the Holocaust was ordered.', feedback: 'A common belief, but the shootings in the Soviet Union and the gassings at Chełmno came first.' },
+            { text: 'No — the Holocaust was never centrally coordinated.', feedback: 'This very meeting is evidence of central coordination between the SS, the Party and the ministries.' },
+          ],
+          explanation: 'Distinguish decision, coordination and implementation. A famous document is not always the turning point it is taken to be.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd11-wannsee-q3',
+          prompt: 'Deniers make much of the absence of a single signed order from Hitler. How do historians answer?',
+          options: [
+            { text: 'With the convergence of independent evidence — documents like these minutes, perpetrators\' and survivors\' testimony, demography and the camps themselves — as the court found in Irving v Lipstadt (2000).', correct: true, feedback: 'Yes. History rests on many sources that corroborate one another, not on one "smoking gun". The judge found that Irving had distorted evidence.' },
+            { text: 'By admitting the case is unproven without such an order.', feedback: 'No. Few events rest on one document. The evidence for the Holocaust is among the most extensive for any event in history.' },
+            { text: 'By refusing to discuss evidence at all.', feedback: 'Historians do not treat denial as a legitimate view, but they can and do show exactly how it falsifies the evidence.' },
+          ],
+          explanation: 'Corroboration answers denial: many independent sources, made for different purposes, all pointing the same way.',
+          skill: 'ethics',
+        },
+      ],
+      unlocks: ['c11-holocaust'],
+    },
+    {
+      kind: 'npc',
+      id: 'd11-accra',
+      name: 'History teacher',
+      role: 'Imagined echo · Accra, Ghana · March 1957',
+      imagined: true,
+      look: { skin: '#4a2a1a', robe: '#d9a53a', trim: '#2f7a4a', hair: '#121010', hat: 'none', prop: 'book' },
+      lines: [
+        { text: 'At midnight Kwame Nkrumah stood before the crowd at the Old Polo Ground and told us that the battle had ended and Ghana was free for ever.' },
+        { text: 'The new state took its name from ancient Ghana, the West African empire of Wagadu. My pupils now ask about Asante and the Akan states, not only about British governors.' },
+        { who: 'Minerva', text: 'Ghana\'s independence became a symbol across Africa and its diaspora. In 1960 alone seventeen African states became independent. At Bandung in 1955, Asian and African states had met to claim a voice outside the Cold War blocs.' },
+        { who: 'Minerva', text: 'Decolonisation was also war. In Algeria (1954–62) French forces used torture and mass internment; estimates of Algerian deaths run from a few hundred thousand to the official Algerian figure of 1.5 million.' },
+        { who: 'Minerva', text: 'In Kenya, Britain detained tens of thousands during the Mau Mau Emergency (1952–60). In 2011 a lawsuit by Kenyan survivors forced the release of colonial files secretly kept at Hanslope Park. Others had been destroyed.' },
+        { who: 'Minerva', text: 'The teacher is a composite; the ceremony, the name and the files are documented. Notice how the missing files once made colonial violence look smaller than it was.' },
+      ],
+      question: {
+        id: 'd11-accra-q',
+        prompt: 'What is the chief lesson of these "migrated archives" for historians?',
+        options: [
+          { text: 'Silence in an archive can be manufactured: states select, hide and destroy records, so gaps must be investigated rather than read as absence of events.', correct: true, feedback: 'Yes. Historians such as Caroline Elkins and David Anderson had relied on survivors and scattered records; the files corroborated much of their work.' },
+          { text: 'Official archives are complete and neutral if you search long enough.', feedback: 'The case shows the opposite: officials deliberately removed and destroyed files at independence.' },
+          { text: 'Survivors\' testimony is worthless without documents.', feedback: 'Survivors pointed to abuses that the files later confirmed. Testimony and documents test each other.' },
+          { text: 'Colonial violence had been exaggerated by historians.', feedback: 'The released files tended to confirm, not weaken, accounts of systematic abuse in the detention camps.' },
+        ],
+        explanation: 'Ask of every archive who made it, who kept it and what was removed. Absence of evidence is not evidence of absence — least of all when someone had reasons to destroy it.',
+        skill: 'ethics',
+      },
+      unlocks: ['c11-decolonisation'],
+    },
+    {
+      kind: 'challenge',
+      id: 'd11-july',
+      challenge: {
+        type: 'causes',
+        title: 'Why August 1914?',
+        prompt: 'Sort each factor in the outbreak of the First World War: structural, contingent, trigger — or red herring.',
+        factors: [
+          { text: 'Two armed alliance blocs: Germany and Austria-Hungary against France and Russia, with Britain tied by ententes', role: 'structural', note: 'Alliances helped turn a Balkan quarrel into a continental war, but did not make war inevitable: Italy, allied to Germany, stayed out in 1914.' },
+          { text: 'War plans demanding rapid mobilisation, such as Germany\'s plan to defeat France first by marching through Belgium', role: 'structural', note: 'Military timetables compressed decision-making and made mobilisation look like war itself.' },
+          { text: 'Balkan nationalism, and Austria-Hungary\'s fear for its survival after the Balkan Wars of 1912–13', role: 'structural', note: 'Serbia\'s growth alarmed Vienna; South Slav nationalism threatened a multinational empire.' },
+          { text: 'Germany\'s "blank cheque" of unconditional support to Austria-Hungary, 5–6 July 1914', role: 'contingent', note: 'A choice made in Berlin, central to Fritz Fischer\'s case for German responsibility.' },
+          { text: 'Austria-Hungary\'s ultimatum to Serbia on 23 July, framed to be hard to accept', role: 'contingent', note: 'Vienna chose a confrontation that risked Russian intervention.' },
+          { text: 'Russia\'s general mobilisation on 30 July', role: 'contingent', note: 'A decision Christopher Clark weighs heavily; it set off German mobilisation and war plans.' },
+          { text: 'The assassination of Archduke Franz Ferdinand by Gavrilo Princip at Sarajevo, 28 June 1914', role: 'trigger', note: 'The spark. Without it the July Crisis would not have happened then — but earlier Balkan crises had passed without war.' },
+          { text: 'The sinking of the liner Lusitania by a German submarine', role: 'red-herring', note: 'That was May 1915. It hardened American opinion against Germany but played no part in the outbreak.' },
+          { text: 'The "war guilt" article of the Treaty of Versailles', role: 'red-herring', note: 'Article 231 (1919) was a verdict after the war, not a cause of it — though it shaped the later debate over blame.' },
+        ],
+        explanation: 'Causes are not blame. Fischer (1961) stressed German aims; Clark (2012) spread responsibility across capitals. Sorting causes is an argument; judging guilt is a further step.',
+        skill: 'ethics',
+      },
+    },
+    {
+      kind: 'npc',
+      id: 'd11-partition',
+      name: 'Oral historian',
+      role: 'Imagined echo · Delhi and Lahore · 1990s',
+      imagined: true,
+      look: { skin: '#a8744d', robe: '#7a2e3a', trim: '#e0c070', hair: '#2a1a14', hat: 'none', prop: 'tablet' },
+      lines: [
+        { text: 'For fifty years Partition was told as high politics: Mountbatten, Nehru, Jinnah, and a boundary drawn by Cyril Radcliffe in about five weeks.' },
+        { text: 'So I sat with families in Delhi and in Lahore and asked what happened to them in 1947. Many had never told their own children.' },
+        { who: 'Minerva', text: 'Partition displaced perhaps 10 to 20 million people. Estimates of the dead range from about 200,000 to 2 million; the uncertainty is itself a product of chaos and of what states chose to count.' },
+        { who: 'Minerva', text: 'Women were targeted. Official estimates put abductions at around 75,000–100,000, and some women were killed by their own families in the name of "honour". Survivors often kept silent for decades.' },
+        { who: 'Minerva', text: 'Oral history recovered what the files left out. Urvashi Butalia\'s The Other Side of Silence (1998), and work by Ritu Menon and Kamla Bhasin, made women\'s experiences central.' },
+        { who: 'Minerva', text: 'This interviewer is a composite. Testimony given fifty years on is evidence of memory as well as events; Alessandro Portelli argued that is a strength. Corroborate the facts; respect the meanings.' },
+      ],
+      question: {
+        id: 'd11-partition-q',
+        prompt: 'An elderly witness dates her family\'s flight to a month that does not match the official record. What should the oral historian do?',
+        options: [
+          { text: 'Check it against other sources, note the discrepancy, and treat the testimony as evidence of experience and memory — not as worthless.', correct: true, feedback: 'Yes. A misremembered date does not cancel a memory of violence; it shows how memory works. Corroborate, record and interpret.' },
+          { text: 'Discard the whole interview as unreliable.', feedback: 'That would erase exactly the voices oral history exists to recover. Written records contain errors too.' },
+          { text: 'Quietly correct the date in the transcript.', feedback: 'Never alter testimony. Record what was said and annotate it.' },
+          { text: 'Accept her date and assume the official record is wrong.', feedback: 'The record may be wrong — but test both. Do not simply reverse your trust.' },
+        ],
+        explanation: 'Oral history is a source like any other: corroborate where you can, preserve what was said, and treat memory itself as historical evidence.',
+        skill: 'ethics',
+      },
+      unlocks: ['c11-memory'],
+    },
+    {
+      kind: 'source',
+      id: 'd11-archive',
+      source: {
+        title: 'The Oyneg Shabes Archive: Ringelblum on its aims',
+        creator: 'Emanuel Ringelblum (1900–1944), historian',
+        date: 'Warsaw ghetto, c. 1943',
+        origin: 'Warsaw, German-occupied Poland',
+        kind: 'Essay (in Yiddish) describing a clandestine archive',
+        translation: 'Close paraphrase based on the English translations quoted in Samuel D. Kassow, Who Will Write Our History? (2007)',
+        isParaphrase: true,
+        excerpt:
+          'We tried to gather material on every side of Jewish life in the war, and to see the same events through the eyes of many people — workers and intellectuals, religious and secular, adults and children. Comprehensiveness was the first principle of our work; objectivity the second. We wanted to convey the whole truth, however bitter, in faithful and unadorned pictures.',
+        provenance:
+          'The archive — diaries, essays, surveys, children\'s writing, posters, ration cards, German decrees — was buried in metal boxes and milk cans in 1942–43. Two caches were recovered from the ruins after the war; a third has never been found. It is held by the Jewish Historical Institute in Warsaw.',
+        context:
+          'From 1940 Ringelblum led a secret group, code-named Oyneg Shabes ("Joy of the Sabbath"), that documented the ghetto as it was being destroyed. Most of its members were murdered; Ringelblum was killed in 1944. Its records are among the most important testimony created by the victims of the Holocaust.',
+      },
+      questions: [
+        {
+          id: 'd11-archive-q1',
+          prompt: 'The Wannsee minutes and the Oyneg Shabes archive concern the same genocide. Why does a historian need both?',
+          options: [
+            { text: 'Perpetrators\' documents show planning and decision; victims\' records show experience, agency and meaning. A history built only from the killers\' paperwork repeats their point of view.', correct: true, feedback: 'Yes. Saul Friedländer called for an "integrated history" that brings victims\' voices into the account of policy.' },
+            { text: 'The perpetrators\' documents are more objective, so they come first.', feedback: 'Perpetrator records were written in euphemism for bureaucratic ends. No kind of source is objective by default.' },
+            { text: 'The victims\' records are more truthful, so the perpetrators\' can be set aside.', feedback: 'Victims\' testimony is indispensable, but decisions and machinery must also be traced in the perpetrators\' records.' },
+          ],
+          explanation: 'Ask whose sources a history is built from. Including the persecuted is a matter of accuracy as well as of ethics.',
+          skill: 'ethics',
+        },
+        {
+          id: 'd11-archive-q2',
+          prompt: 'Ringelblum demanded comprehensiveness and objectivity while his community was being murdered. What does this suggest about objectivity?',
+          options: [
+            { text: 'That objectivity can mean fidelity to evidence and breadth of testimony, not indifference: moral commitment and rigour can go together.', correct: true, feedback: 'Yes. He was not neutral about Nazism; he was determined that the record be accurate and full enough to be believed.' },
+            { text: 'That he was indifferent to the outcome.', feedback: 'He and his colleagues risked and lost their lives for the archive. Objectivity here was a discipline, not detachment.' },
+            { text: 'That objectivity is impossible and should not be attempted.', feedback: 'The archive is itself a counter-example: a deliberate and largely successful pursuit of a truthful record under the worst conditions.' },
+          ],
+          explanation: 'Objectivity is not neutrality. A historian can hold strong moral convictions and still be bound by the evidence.',
+          skill: 'ethics',
+        },
+        {
+          id: 'd11-archive-q3',
+          prompt: 'Parts of the archive were damaged by water before recovery, and the third cache is lost. How should this shape historians\' claims?',
+          options: [
+            { text: 'State what is missing, avoid treating what survived as the whole picture, and treat the gaps as part of the archive\'s history.', correct: true, feedback: 'Right. Survival is itself an event to be explained.' },
+            { text: 'Ignore the gaps: what survives is representative.', feedback: 'There is no reason to assume so. The lost cache may have held quite different material.' },
+            { text: 'Draw no conclusions until the third cache is found.', feedback: 'Historians always work with incomplete records. The task is to make claims proportionate to what survives.' },
+          ],
+          explanation: 'Every archive is a survivor. Say what is missing and why, and fit the strength of your claim to the record.',
+          skill: 'evidence',
+        },
+      ],
+    },
+    {
+      kind: 'debate',
+      id: 'd11-gate',
+      title: 'Ordinary Men?',
+      question: 'How did ordinary people come to take part in genocide — and can explaining it go together with judging it?',
+      briefing: [
+        'Raul Hilberg\'s The Destruction of the European Jews (1961) reconstructed the Holocaust as a vast administrative process involving ministries, railways and firms. Hannah Arendt\'s report on the Eichmann trial (1963) spoke of "the banality of evil" — though later research shows Eichmann was a committed antisemite, not a thoughtless clerk.',
+        'For decades historians divided between "intentionalists", who stressed Hitler\'s long-held aim of annihilation, and "functionalists", who stressed competing agencies and "cumulative radicalisation". Most now combine them: ideology set the goal; initiative from below and the course of the war shaped how and when.',
+        'In Ordinary Men (1992) Christopher Browning studied Reserve Police Battalion 101, middle-aged men from Hamburg who shot and deported tens of thousands of Jews in Poland. From post-war judicial interrogations he concluded that most complied through conformity, deference and careerism, amid war and racism; a minority refused, and none was seriously punished for it.',
+        'In Hitler\'s Willing Executioners (1996) Daniel Goldhagen used the same records to argue that a distinctively German "eliminationist antisemitism" made such men willing killers. Specialists criticised his use of evidence and his single cause; the book was a sensation with the public, especially in Germany.',
+      ],
+      scholars: [
+        { name: 'Raul Hilberg', work: 'The Destruction of the European Jews', year: 1961, position: 'The genocide was carried out by a bureaucratic machine in which many officials each performed a part.' },
+        { name: 'Hannah Arendt', work: 'Eichmann in Jerusalem: A Report on the Banality of Evil', year: 1963, position: 'Great crimes can be committed by people who fail to think about what they are doing; evil need not be demonic.' },
+        { name: 'Christopher R. Browning', work: 'Ordinary Men: Reserve Police Battalion 101 and the Final Solution in Poland', year: 1992, position: 'Situational and social pressures, in a setting of war and racism, turned ordinary men into killers; choice remained, as the refusers show.' },
+        { name: 'Daniel Jonah Goldhagen', work: 'Hitler\'s Willing Executioners: Ordinary Germans and the Holocaust', year: 1996, position: 'A pervasive German "eliminationist antisemitism" made ordinary Germans willing executioners.' },
+        { name: 'Saul Friedländer', work: 'Nazi Germany and the Jews, vol. 1: The Years of Persecution, 1933–1939', year: 1997, position: 'An "integrated history" must join policy, society and the voices of the victims.' },
+      ],
+      questions: [
+        {
+          id: 'd11-gate-q1',
+          prompt: 'Browning and Goldhagen used the same interrogation records. Why did they reach such different conclusions?',
+          options: [
+            { text: 'They asked different questions and weighted the evidence differently: Browning stressed situational pressures and the refusers; Goldhagen stressed ideology and treated Germans as uniquely primed.', correct: true, feedback: 'Yes. Same sources, different frameworks. Critics argued that Goldhagen read the records selectively; Browning answered him in later editions.' },
+            { text: 'One of them invented evidence.', feedback: 'No. The dispute was over interpretation and method, not fabrication.' },
+            { text: 'The records were too thin to support any conclusion.', feedback: 'They were rich — interrogations of many former members in the 1960s. The difficulty is reading self-serving testimony critically.' },
+          ],
+          explanation: 'Evidence does not interpret itself. Compare how historians select, weigh and read the same sources.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd11-gate-q2',
+          prompt: 'Browning wrote that "explaining is not excusing; understanding is not forgiving". What does this mean for a historian?',
+          options: [
+            { text: 'Explaining how people came to kill does not remove their responsibility — the refusers show the men had choices.', correct: true, feedback: 'Yes. Explanation maps the pressures; judgement asks what people did with the freedom they still had.' },
+            { text: 'Historians should explain and never judge.', feedback: 'Browning does judge. His point is that judgement should follow understanding, not replace it.' },
+            { text: 'Understanding perpetrators means sympathising with them.', feedback: 'Understanding is an intellectual act — reconstructing motives and conditions. It implies no sympathy.' },
+            { text: 'If situational pressures explain the killing, the killers are excused.', feedback: 'Neither situation nor ideology excuses. Both are parts of an explanation of choices people made.' },
+          ],
+          explanation: 'Explanation and moral judgement are different tasks. Do the first rigorously so that the second can be just.',
+          skill: 'ethics',
+        },
+        {
+          id: 'd11-gate-q3',
+          prompt: 'Why is this debate not a matter of "both sides" about the Holocaust?',
+          options: [
+            { text: 'Both historians accept the established facts of the genocide and disagree about explanation; denial is not an interpretation but a falsification of evidence.', correct: true, feedback: 'Exactly. Legitimate debate is about why and how. Whether it happened is settled by overwhelming evidence.' },
+            { text: 'Because only one of them can be right about everything.', feedback: 'Many historians draw on both, and on others, in a combined explanation.' },
+            { text: 'Because the Holocaust is too terrible to be debated at all.', feedback: 'Its causes and dynamics are debated intensely. What is not open is the fact of the genocide itself.' },
+          ],
+          explanation: 'Distinguish disagreement over interpretation, which is the life of history, from denial of established fact, which is its negation.',
+          skill: 'ethics',
+        },
+      ],
+      synthesis: [
+        'Most historians now combine Browning\'s attention to situational pressures with close study of ideology, antisemitism and the racial war in the East, while rejecting Goldhagen\'s claim of a uniquely German, long-standing mindset. The perpetrators were many and their motives varied; their choices were their own.',
+        'You have practised the ethics of history: reconstruct before you judge, distinguish explaining from excusing, bring in the victims\' voices, and refuse the false balance that treats denial as a "side".',
+      ],
+    },
+  ],
+
+  outro: [
+    { who: 'Minerva', text: 'On 9 November 1989 the Berlin Wall opened; in December 1991 the Soviet Union dissolved. Hobsbawm\'s short twentieth century was over.' },
+    { who: 'Minerva', text: 'The last memory is the present itself — a history still being written, in which you are not only a reader but a witness.' },
+  ],
+
+  codex: [
+    {
+      id: 'c11-great-war',
+      title: 'A World War',
+      body: [
+        'The war of 1914–18 began in the Balkans and was fought across Europe, the Middle East, Africa, Asia and the oceans. Around 9 to 11 million soldiers died, along with millions of civilians. Empires mobilised their colonies: well over a million Indians, hundreds of thousands of Africans and some 140,000 Chinese labourers served.',
+        'The question of responsibility began at once: Article 231 of the Treaty of Versailles (1919) assigned it to Germany and its allies. Fritz Fischer\'s Griff nach der Weltmacht (1961) revived the case for German responsibility from German archives, provoking fierce controversy in West Germany. Christopher Clark\'s The Sleepwalkers (2012) gave weight to decisions in Vienna, Belgrade, St Petersburg, Paris and London as well as Berlin.',
+        'The influenza pandemic of 1918–19 killed somewhere between about 17 and 50 million people, possibly more; the width of the range reflects poor records, especially in Asia and Africa. India suffered the largest number of deaths. Its memory was long overshadowed by the war — a striking case of selective remembrance.',
+      ],
+    },
+    {
+      id: 'c11-interwar',
+      title: 'Revolution, Depression and Fascism',
+      body: [
+        'In 1917 the Russian Empire collapsed: the February Revolution ended the monarchy and the Bolsheviks seized power in October. Civil war, famine and terror followed. The Soviet state claimed to lead a world revolution and inspired communist parties from China to Latin America.',
+        'The Wall Street crash of October 1929 opened the Great Depression. World trade collapsed; unemployment reached about a quarter of the workforce in the United States and more than six million in Germany; commodity-exporting economies in Latin America, Africa and Asia were devastated.',
+        'Fascism — Mussolini\'s regime from 1922, Hitler\'s from 1933 — promised national rebirth through violence, dictatorship and the exclusion of "enemies within". Imperial Japan seized Manchuria in 1931 and invaded China in 1937; Italy invaded Ethiopia in 1935. Robert Paxton\'s The Anatomy of Fascism (2004) studies fascism by what fascists did rather than what they said.',
+      ],
+    },
+    {
+      id: 'c11-holocaust',
+      title: 'The Holocaust: Evidence and Interpretation',
+      body: [
+        'Nazi Germany and its collaborators murdered about six million Jews — some two-thirds of Europe\'s pre-war Jewish population — by mass shooting, gassing, starvation and forced labour. Roma and Sinti, disabled people, Soviet prisoners of war, Poles and others were also persecuted and murdered in great numbers.',
+        'The killing escalated through 1941: mass shootings in the occupied Soviet Union from June, the first gassings at Chełmno in December. The Wannsee Conference (January 1942) coordinated deportations from across Europe; Bełżec, Sobibór, Treblinka and Auschwitz-Birkenau became centres of murder.',
+        'Tim Mason named the divide between "intentionalists" (such as Lucy Dawidowicz, 1975) and "functionalists" (such as Martin Broszat and Hans Mommsen). Ian Kershaw\'s idea of "working towards the Führer" joined them: officials competed to realise what they took to be Hitler\'s wishes. Saul Friedländer insisted on integrating the victims\' voices.',
+        'In 2000 David Irving lost the libel case he had brought against Deborah Lipstadt, who had called him a Holocaust denier. Richard J. Evans and other expert witnesses showed how Irving had misrepresented his sources, and Mr Justice Gray found that he had persistently and deliberately distorted historical evidence.',
+      ],
+    },
+    {
+      id: 'c11-second-war',
+      title: 'Total War and the Bomb',
+      body: [
+        'The Second World War killed something like 70–85 million people, most of them civilians. The Soviet Union lost about 27 million; China, at war with Japan from 1937, at least 14 million on most estimates, and possibly far more. Famine in Bengal in 1943, worsened by wartime policy, killed some 2–3 million.',
+        'Imperial Japan committed mass atrocities, including the massacre at Nanjing in 1937–38 and the forced sexual slavery of the so-called "comfort women". Germany\'s war in the East was a war of racial annihilation. Allied strategic bombing killed hundreds of thousands of civilians in German and Japanese cities.',
+        'The atomic bombs dropped on Hiroshima (6 August 1945) and Nagasaki (9 August) killed, on commonly cited estimates, about 140,000 and over 70,000 people respectively by the end of 1945, among them many Korean forced labourers. The Soviet Union declared war on Japan on 8 August; Japan announced its surrender on 15 August.',
+        'Henry Stimson\'s 1947 article defended the bombs as the alternative to a costly invasion. Gar Alperovitz\'s Atomic Diplomacy (1965) argued they were aimed partly at the USSR. J. Samuel Walker and Tsuyoshi Hasegawa (Racing the Enemy, 2005), who stressed the Soviet entry, complicated both views. In 1995 a planned Smithsonian exhibition of the Enola Gay was cancelled after protests — a war over memory.',
+      ],
+    },
+    {
+      id: 'c11-decolonisation',
+      title: 'Decolonisation and Partition',
+      body: [
+        'Between 1945 and the mid-1970s most of Asia and Africa won independence: India and Pakistan in 1947, Indonesia (declared 1945, recognised 1949), Ghana in 1957 and seventeen African states in 1960. Portugal\'s colonial wars in Africa ended only after its own revolution of 1974.',
+        'Partition in August 1947 displaced perhaps 10–20 million people and killed between about 200,000 and 2 million. Oral historians such as Urvashi Butalia, Ritu Menon and Kamla Bhasin recovered the experiences of women, including the tens of thousands abducted, which official histories had left out.',
+        'Decolonisation was often violent. In Algeria (1954–62), in Kenya during the Mau Mau Emergency (1952–60), in Indochina and elsewhere, colonial powers used detention, torture and collective punishment. In 2011 the revelation of Britain\'s "migrated archives" showed that officials had hidden or destroyed records at independence.',
+        'At Bandung in 1955 Asian and African states met in a moment of anticolonial solidarity; the Non-Aligned Movement followed in 1961. Historians such as Frederick Cooper now study decolonisation as a contest of possible futures — federation, nation, pan-Africanism — not a single march to the nation-state.',
+      ],
+    },
+    {
+      id: 'c11-cold-war',
+      title: 'A Global Cold War',
+      body: [
+        'The rivalry between the United States and the Soviet Union, from the late 1940s to 1991, was "cold" in Europe but hot across much of the world: Korea (1950–53), Vietnam, Afghanistan, southern Africa, Central America. Odd Arne Westad\'s The Global Cold War (2005) put the Third World at its centre. In Indonesia in 1965–66, army-led killings of alleged communists claimed perhaps 500,000 to a million lives.',
+        'The Chinese Communist Party proclaimed the People\'s Republic on 1 October 1949. Mao\'s Great Leap Forward (1958–62) produced the deadliest famine on record, worst in 1959–61. Estimates of excess deaths range from under 20 million to 45 million or more; many demographic reconstructions cluster around 30 million.',
+        'Sources shape the numbers: demographers worked from the 1982 census and later surveys; Yang Jisheng (Tombstone, 2008) and Frank Dikötter (Mao\'s Great Famine, 2010) used Party archives and interviews, Dikötter estimating at least 45 million. Access to many such archives has since become harder — itself a historical fact.',
+        'In the United States the civil rights movement — the Montgomery bus boycott (1955–56), the Civil Rights Act (1964), the Voting Rights Act (1965) — was linked to struggles against colonialism and apartheid. In 1989 communist regimes fell across Eastern Europe while the army crushed the Tiananmen protests in Beijing; the Soviet Union dissolved in December 1991.',
+      ],
+    },
+    {
+      id: 'c11-memory',
+      title: 'Memory, Testimony and Judgement',
+      body: [
+        'Maurice Halbwachs, who died in Buchenwald in 1945, argued in 1925 that memory is collective: groups shape what individuals remember. Pierre Nora\'s Les Lieux de mémoire (1984–92) catalogued France\'s "sites of memory" — monuments, anthems, textbooks — formed as living memory faded.',
+        'Oral history grew from the 1960s and 1970s. Paul Thompson\'s The Voice of the Past (1978) and Alessandro Portelli\'s The Death of Luigi Trastulli (1991) argued that testimony reveals meanings as well as events; its errors and silences are themselves evidence.',
+        'Lynn Hunt\'s "Against Presentism" (2002) warned against judging the past only by present concerns; others reply that historians\' questions always come from the present. A responsible path is to let present concerns prompt questions, then answer them with evidence understood in its own context.',
+        'Judgement is sometimes public and unavoidable: in truth commissions (Argentina\'s Nunca Más report, 1984), in courts (Irving v Lipstadt, 2000), in debates over statues and apologies. Historians contribute expertise about evidence; they should not hand down verdicts the evidence cannot bear.',
+      ],
+    },
+  ],
+
+  cards: [
+    { id: 'd11-k1', q: 'Who called 1914–1991 "the Age of Extremes", and when?', a: 'Eric Hobsbawm, in The Age of Extremes: The Short Twentieth Century, 1914–1991 (1994).' },
+    { id: 'd11-k2', q: 'What did Fritz Fischer argue in Griff nach der Weltmacht (1961)?', a: 'That Germany\'s leaders bore the main responsibility for war in 1914, pursuing expansionist war aims.' },
+    { id: 'd11-k3', q: 'How does Christopher Clark\'s The Sleepwalkers (2012) treat responsibility for 1914?', a: 'As shared: decisions in Vienna, Belgrade, St Petersburg, Paris and London mattered alongside Berlin\'s.' },
+    { id: 'd11-k4', q: 'What range of deaths is usually given for the 1918–19 influenza pandemic?', a: 'About 17 to 50 million, possibly more; the range reflects poor records, especially outside Europe.' },
+    { id: 'd11-k5', q: 'What happened at the Wannsee Conference on 20 January 1942?', a: 'Senior officials chaired by Heydrich coordinated the deportation and murder of Europe\'s Jews — a genocide already under way.' },
+    { id: 'd11-k6', q: 'How many Jews were murdered in the Holocaust, and what share of European Jewry was that?', a: 'About six million — some two-thirds of Europe\'s pre-war Jewish population.' },
+    { id: 'd11-k7', q: 'Distinguish intentionalist and functionalist interpretations of the Holocaust.', a: 'Intentionalists stress Hitler\'s long-held aim; functionalists stress rival agencies and cumulative radicalisation.' },
+    { id: 'd11-k8', q: 'What did Christopher Browning conclude in Ordinary Men (1992)?', a: 'Most of the policemen killed through conformity, deference and careerism amid war and racism; a minority refused.' },
+    { id: 'd11-k9', q: 'What did the court find in Irving v Penguin Books and Lipstadt (2000)?', a: 'That Irving had deliberately distorted historical evidence; Lipstadt\'s description of him as a denier was justified.' },
+    { id: 'd11-k10', q: 'What ranges are estimated for deaths and displacement in the Partition of 1947?', a: 'About 200,000 to 2 million dead; perhaps 10–20 million displaced.' },
+    { id: 'd11-k11', q: 'What range of excess deaths is estimated for the Great Leap famine of 1959–61?', a: 'From under 20 million to 45 million or more; many demographic reconstructions cluster around 30 million.' },
+    { id: 'd11-k12', q: 'What is a lieu de mémoire, in Pierre Nora\'s sense?', a: 'A "site of memory" — monument, ritual, text or place — where a group fixes its memory of the past.' },
+  ],
+
+  readings: [
+    { author: 'Christopher Clark', title: 'The Sleepwalkers: How Europe Went to War in 1914', year: 2012, level: 'start', note: 'A vivid, archive-based account of the July Crisis that spreads responsibility across Europe.' },
+    { author: 'Urvashi Butalia', title: 'The Other Side of Silence: Voices from the Partition of India', year: 1998, level: 'start', note: 'Oral history that brought women\'s experiences of Partition to the centre.' },
+    { author: 'Eric Hobsbawm', title: 'The Age of Extremes: The Short Twentieth Century, 1914–1991', year: 1994, level: 'core', note: 'The classic one-volume interpretation, by a historian who lived through it.' },
+    { author: 'Christopher R. Browning', title: 'Ordinary Men: Reserve Police Battalion 101 and the Final Solution in Poland', year: 1992, level: 'core', note: 'A model of how to explain perpetrators without excusing them.' },
+    { author: 'Samuel D. Kassow', title: 'Who Will Write Our History? Emanuel Ringelblum, the Warsaw Ghetto, and the Oyneg Shabes Archive', year: 2007, level: 'core', note: 'The story of the victims who became the historians of their own destruction.' },
+    { author: 'Odd Arne Westad', title: 'The Global Cold War: Third World Interventions and the Making of Our Times', year: 2005, level: 'core', note: 'Moves the Cold War\'s centre of gravity to Asia, Africa and Latin America.' },
+    { author: 'Saul Friedländer', title: 'The Years of Extermination: Nazi Germany and the Jews, 1939–1945', year: 2007, level: 'deep', note: 'An "integrated history" weaving policy together with victims\' diaries and letters.' },
+    { author: 'Pierre Nora', title: '"Between Memory and History: Les Lieux de Mémoire", Representations 26', year: 1989, level: 'deep', note: 'The English-language statement of Nora\'s distinction between memory and history.' },
+  ],
+};

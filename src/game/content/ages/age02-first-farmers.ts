@@ -1,0 +1,417 @@
+import type { Age } from '../types';
+
+export const age02: Age = {
+  id: 'first-farmers',
+  num: 2,
+  title: 'Seeds and Settlements',
+  subtitle: 'Many roads to farming, and what it cost',
+  span: 'c. 10,000 – 3500 BCE',
+  focus: { lon: 38.92, lat: 37.22, label: 'Göbekli Tepe, south-eastern Anatolia' },
+  scene: 'neolithic-hills',
+  skill: 'evidence',
+
+  intro: [
+    { who: 'Minerva', text: 'The ice has gone and the seas have risen. In the hills above the Euphrates, Apprentice, people are raising carved stone pillars taller than three of you.' },
+    { who: 'Minerva', text: 'In this memory farming begins — not once but many times, in many places, and slowly. There is still no writing. Every witness here is a seed, a bone, a wall or a strand of DNA.' },
+    { who: 'Minerva', text: 'Your skill for this Age is evidence: learning what each kind of trace can, and cannot, tell us.' },
+  ],
+
+  lesson: {
+    title: 'Evidence: Making Things Testify',
+    lines: [
+      { who: 'Minerva', text: 'Without writing, the past speaks through things: seeds, bones, buildings, residues and genes. The skill is matching each claim to evidence that can bear its weight.' },
+      { who: 'Minerva', text: 'Step one: ask what survives and what does not. Charred grain lasts; taro and bananas rot. A blank on the map may be a gap in preservation, not in the past.' },
+      { who: 'Minerva', text: 'Step two: ask what a find directly shows. A wheat ear that does not shatter shows domestication. It does not show who owned the field, or why it was sown.' },
+      { who: 'Minerva', text: 'Step three: ask how representative it is. One cemetery, one house or one region cannot speak for a continent.' },
+      { who: 'Minerva', text: 'Step four: grade your claim. "Shows", "suggests", "is consistent with" and "cannot tell" are different verdicts. Strong words need strong evidence.' },
+      { who: 'Minerva', text: 'Step five: look for independent lines — plant remains, bones, isotopes, DNA — that converge. Agreement between different kinds of evidence is worth more than a pile of the same kind.' },
+    ],
+  },
+
+  stations: [
+    {
+      kind: 'npc',
+      id: 'd2-harvester',
+      name: 'Wild-grain harvester',
+      role: 'Imagined echo · Upper Euphrates hills · c. 9500 BCE',
+      imagined: true,
+      look: { skin: '#a8754f', robe: '#9c8a6a', trim: '#5e4a32', hair: '#2a1c12', hat: 'none', prop: 'sickle' },
+      lines: [
+        { text: 'When the wild wheat and barley ripen on these slopes, we come with sickles: flint blades set in handles of bone or wood. You can tell an old sickle by the shine the stalks polish onto the stone.' },
+        { text: 'We must be quick. Wild ears shatter when ripe and the grain falls to the ground. The ears that hold on longest are the ones that end up in our baskets.' },
+        { text: 'We store the grain, grind it on stones and sow some of it again near the camp. Nobody here has decided to become a farmer.' },
+        { who: 'Minerva', text: 'Harvesting, grinding and storing wild cereals are well attested here. Sowing harvested grain slowly favoured plants that did not shatter. In wheat and barley the change took a thousand years or more.' },
+        { who: 'Minerva', text: 'What the echo cannot tell us is why. Population pressure, climate swings, feasting, ritual and convenience have all been proposed. The seeds record a change, not the reason for it.' },
+      ],
+      question: {
+        id: 'd2-harvester-q',
+        prompt: 'What do archaeobotanists look for to show that a cereal had become domesticated?',
+        options: [
+          { text: 'A tough rachis: ears that hold their grains until harvest instead of shattering.', correct: true, feedback: 'Yes. Wild ears break apart to scatter seed; domestic ears wait for the sickle. The scar where a grain broke off reveals which kind it was.' },
+          { text: 'Grinding stones in a settlement.', feedback: 'People ground wild grain long before domestication — at Ohalo II by the Sea of Galilee about 23,000 years ago. Grinding shows use, not domestication.' },
+          { text: 'Large storage pits full of grain.', feedback: 'Storage shows planning and perhaps settled life, but wild grain can be stored too. It does not show that the plants themselves had changed.' },
+          { text: 'Fields with boundary walls.', feedback: 'Field systems this early are rare and hard to date, and wild stands can be tended without walls. The plant\'s own anatomy is the surest sign.' },
+        ],
+        explanation: 'Ask what a trace directly records. Domestication is a change in the plant, so the best evidence is in the plant itself.',
+        skill: 'evidence',
+      },
+      unlocks: ['c2-domestication'],
+    },
+    {
+      kind: 'source',
+      id: 'd2-gobekli',
+      source: {
+        title: 'Pillar 18, Enclosure D, Göbekli Tepe',
+        creator: 'Unknown builders',
+        date: 'Tenth millennium BCE (Pre-Pottery Neolithic A)',
+        origin: 'Göbekli Tepe, near Şanlıurfa, south-eastern Türkiye',
+        kind: 'Object — carved limestone T-shaped pillar, about 5.5 m tall',
+        isDescription: true,
+        excerpt:
+          'A limestone pillar shaped like a capital T stands at the centre of a stone-walled circle. Carved arms run down its sides; long-fingered hands meet above a belt, from which hangs what looks like a fox pelt. The T-shaped top reads as a head without a face. Other pillars at the site are carved with foxes, boars, snakes, birds and scorpions.',
+        provenance:
+          'Excavated from 1995 by a German Archaeological Institute team led by Klaus Schmidt, with the Şanlıurfa Museum. Dated by radiocarbon on material from the enclosure fills and plasters. Listed as a UNESCO World Heritage Site in 2018.',
+        context:
+          'The builders lived before domesticated crops or animals appear in the site\'s remains: the bones are of wild gazelle, aurochs and boar, the plants mostly wild cereals. Schmidt called it a temple built by hunter-gatherers. Later fieldwork has found cisterns, house-like buildings and very large numbers of grinding stones.',
+      },
+      questions: [
+        {
+          id: 'd2-gobekli-q1',
+          prompt: 'Schmidt argued that Göbekli Tepe was a ritual centre, not a place where people lived. Which finds have most weakened that view?',
+          options: [
+            { text: 'Later excavation of rainwater cisterns, domestic-looking buildings and very large numbers of grinding tools.', correct: true, feedback: 'Yes. These suggest people lived and processed food there, at least for long periods. The monuments stand; the "sanctuary only" reading has been revised.' },
+            { text: 'Domesticated wheat and sheep found in the enclosures.', feedback: 'No — the plant and animal remains are overwhelmingly wild. The revision concerns settlement, not domestication.' },
+            { text: 'A carved inscription describing daily life.', feedback: 'There is no writing at Göbekli Tepe. The symbols on the pillars have not been shown to encode language.' },
+            { text: 'New radiocarbon dates that make the site thousands of years younger.', feedback: 'The dates still place it in the tenth and ninth millennia BCE. The debate is about function, not age.' },
+          ],
+          explanation: 'An interpretation is only as strong as the sample behind it. When only a small part of a site has been dug, new trenches can overturn the story.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd2-gobekli-q2',
+          prompt: 'Does Göbekli Tepe prove that religion caused the invention of farming?',
+          options: [
+            { text: 'No. It shows large communal building here before domesticated crops; causation needs more than sequence.', correct: true, feedback: 'Right. "Before" is not "because". The site fits several theories — feasting, ritual, people gathering — and proves none on its own.' },
+            { text: 'Yes: the monuments came first and farming followed.', feedback: 'Following in time is not the same as being caused. Climate and population were changing in this period too.' },
+            { text: 'No, because the builders were already full-time farmers.', feedback: 'The evidence points the other way: wild plants and animals dominate. The builders were not yet farmers in the full sense.' },
+            { text: 'Yes, because the pillars depict gods of agriculture.', feedback: 'Nothing identifies the figures as gods of farming. The animals carved are mostly wild and often dangerous — foxes, snakes, scorpions, vultures.' },
+          ],
+          explanation: 'Sequence is evidence about order, not cause. To argue cause you need a mechanism, and other cases that fit it.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd2-gobekli-q3',
+          prompt: 'Genetic studies of wild einkorn place domestic einkorn\'s closest wild relatives in the Karacadağ hills, near Göbekli Tepe. What is the most careful use of this?',
+          options: [
+            { text: 'It puts the site in a landscape where domestication happened, making a link possible but not proven.', correct: true, feedback: 'Yes. Proximity invites a hypothesis; it does not establish one.' },
+            { text: 'It proves the builders of Göbekli Tepe invented wheat farming.', feedback: 'Plant genetics points to a region, not to particular people or a particular site.' },
+            { text: 'It shows that all wheat was domesticated at Göbekli Tepe itself.', feedback: 'Too precise. Emmer, barley and other crops have their own, often multiple, regions of origin.' },
+            { text: 'It is irrelevant: genetics cannot tell us anything about the past.', feedback: 'Genetics of living plants can locate likely areas of origin. Its limits are of resolution, not relevance.' },
+          ],
+          explanation: 'Two kinds of evidence can share a place without sharing a cause. Say exactly what each establishes before joining them.',
+          skill: 'evidence',
+        },
+      ],
+      unlocks: ['c2-gobekli'],
+    },
+    {
+      kind: 'npc',
+      id: 'd2-kuk',
+      name: 'Wetland gardener',
+      role: 'Imagined echo · Kuk Swamp, Wahgi Valley, New Guinea highlands · c. 5000 BCE',
+      imagined: true,
+      look: { skin: '#4a2c1c', robe: '#6b5536', trim: '#c84b2c', hair: '#121010', hat: 'none', prop: 'staff' },
+      lines: [
+        { text: 'Up here in the highlands, about 1,500 metres above the sea, we heap mounds at the swamp edge so the roots do not drown. In them grow taro, bananas and yams.' },
+        { text: 'We do not sow seeds. We plant cuttings, suckers and pieces of corm, so our gardens leave no heaps of charred grain for anyone to find.' },
+        { text: 'People were clearing and tending plants at this swamp long before my time. Long after me, others will cut ditches to drain it.' },
+        { who: 'Minerva', text: 'Excavations at Kuk found features of about 10,000 years ago, garden mounds of about 7,000–6,500 years ago and drainage ditches of about 4,000 years ago. Banana phytoliths and starch grains on tools reveal the plants.' },
+        { who: 'Minerva', text: 'Highland New Guinea is one of the world\'s independent centres of agriculture. For decades it was missed: archaeologists trained on cereal farming were looking for seeds and sickles.' },
+      ],
+      question: {
+        id: 'd2-kuk-q',
+        prompt: 'Why was New Guinea long left off maps of early farming?',
+        options: [
+          { text: 'Its crops grow from cuttings and rot easily, leaving few seeds; finding them took starch and phytolith analysis.', correct: true, feedback: 'Yes. The gap was in preservation and method, not in the past. Microscopic plant traces filled it.' },
+          { text: 'Farming reached New Guinea only with Austronesian-speaking voyagers from Asia.', feedback: 'Austronesian speakers reached the region\'s coasts only about 3,500 years ago — millennia after the Kuk gardens.' },
+          { text: 'Highland peoples lived too remotely to innovate.', feedback: 'This is an old prejudice dressed as geography. Isolation is not incapacity; Kuk shows highlanders developing their own farming.' },
+          { text: 'The tropics were almost empty of people in the early Holocene.', feedback: 'People had lived in New Guinea for tens of thousands of years by then, as the previous Age showed.' },
+        ],
+        explanation: 'Absence of evidence often reflects what survives and what researchers look for. Ask what a method can detect before trusting a blank on the map.',
+        skill: 'evidence',
+      },
+      unlocks: ['c2-centres'],
+    },
+    {
+      kind: 'challenge',
+      id: 'd2-match',
+      challenge: {
+        type: 'match',
+        title: 'What Can This Trace Tell Us?',
+        prompt: 'Match each piece of evidence to the question it can best answer.',
+        pairs: [
+          { left: 'Barley ears with a tough, non-shattering rachis (south-west Asia)', right: 'Whether a cereal had been domesticated' },
+          { left: 'A slowly rising share of non-shattering rice over centuries (lower Yangzi)', right: 'How gradually domestication proceeded' },
+          { left: 'Banana phytoliths and taro starch on stone tools (Kuk Swamp)', right: 'Farming of crops that leave few seeds' },
+          { left: 'Genetic comparison of living maize and wild teosinte (Mexico)', right: 'Which wild plant, in which region, a crop came from' },
+          { left: 'Ages and sexes of slaughtered goats (Ganj Dareh, Iran)', right: 'Herding before animals\' bodies changed shape' },
+          { left: 'Milk fats absorbed into pottery (Takarkori rock shelter, Libya)', right: 'Dairying in the Green Sahara' },
+          { left: 'Ancient genomes from Neolithic burials (Britain)', right: 'Migration and turnover of populations' },
+        ],
+        explanation:
+          'Each method answers its own question: plant anatomy for domestication, microfossils for seedless crops, genetics for origins, bones for herding, residues for diet, genomes for ancestry. Strong arguments combine several.',
+        skill: 'evidence',
+      },
+      unlocks: ['c2-herds'],
+    },
+    {
+      kind: 'npc',
+      id: 'd2-bioarch',
+      name: 'Bioarchaeologist',
+      role: 'Imagined echo · A skeletal laboratory · 2010s',
+      imagined: true,
+      look: { skin: '#c68e63', robe: '#e6e2d8', trim: '#3f7a5a', hair: '#1e1a18', hat: 'none', prop: 'tablet' },
+      lines: [
+        { text: 'Skeletons are archives. Where people took up farming we often see more tooth decay, more enamel defects from childhood stress, more signs of infection — and in some places, shorter stature.' },
+        { text: 'Crowding, dependence on a few starchy crops, and living close to animals and their waste all carried costs.' },
+        { text: 'Yet farming populations grew. Cemeteries hold more young people relative to adults, which implies more births. Jean-Pierre Bocquet-Appel called it the Neolithic demographic transition.' },
+        { text: 'Ancient DNA adds another layer. Farming reached Europe largely with people of Anatolian and Aegean ancestry, from about 6500 BCE, who mixed with local hunter-gatherers.' },
+        { who: 'Minerva', text: 'Note the shape of the claim: "often", "in some places". Health effects varied by region, period, sex and status. Some farming communities fared well; the bones do not tell one story.' },
+        { who: 'Minerva', text: 'And DNA traces ancestry, not identity. It cannot say what these migrants called themselves, what they spoke, or how they saw the people they met.' },
+      ],
+      question: {
+        id: 'd2-bioarch-q',
+        prompt: 'Many early farmers were less healthy than their foraging neighbours, yet farming spread. How can both be true?',
+        options: [
+          { text: 'Farming supported more births and denser settlement, so farming populations grew even when individuals fared worse.', correct: true, feedback: 'Yes. Health and numbers are different measures. A way of life can spread by demographic weight, not because it makes people well.' },
+          { text: 'Kings forced farmers to stay on the land.', feedback: 'There were no kings or states yet; they come thousands of years later. Coercion by rulers cannot explain the early spread.' },
+          { text: 'The skeletal evidence must be wrong.', feedback: 'The trend appears in many independent studies, though not everywhere. The better move is to explain the pattern, not dismiss it.' },
+          { text: 'Foragers knowingly chose worse health for their descendants.', feedback: 'No one could foresee effects across many generations. Choices were local and incremental.' },
+        ],
+        explanation: 'When evidence seems to conflict, check whether it measures different things. Individual wellbeing and population size can move in opposite directions.',
+        skill: 'evidence',
+      },
+      unlocks: ['c2-bodies'],
+    },
+    {
+      kind: 'source',
+      id: 'd2-catal',
+      source: {
+        title: 'A house at Çatalhöyük, with burials beneath its floor',
+        creator: 'Unknown inhabitants',
+        date: 'c. 7100–5950 BCE (occupation of the East Mound)',
+        origin: 'Çatalhöyük, Konya Plain, central Türkiye',
+        kind: 'Object — excavated mud-brick house and burials',
+        isDescription: true,
+        excerpt:
+          'A single-room mud-brick house, entered by a ladder through the roof. Its walls were replastered again and again; on some, the horns of wild bulls are set in plaster. The dead lie buried beneath the raised platforms where the living sat and slept. Houses are packed wall to wall with no streets between them. Most are similar in size, and no building stands out as a palace.',
+        provenance:
+          'Excavated by James Mellaart in 1961–65, and again from 1993 to 2017 by an international project led by Ian Hodder. A major study of the skeletons, led by Clark Spencer Larsen, was published in 2019.',
+        context:
+          'At its height perhaps 3,500–8,000 people lived here, growing cereals and pulses and herding sheep and goats. Isotopes suggest men and women ate similar diets. Bones show tooth decay, infection and healed head injuries. Mellaart saw evidence of a Mother Goddess cult.',
+      },
+      questions: [
+        {
+          id: 'd2-catal-q1',
+          prompt: 'Most houses are similar in size and no palace has been found. What is the most careful conclusion?',
+          options: [
+            { text: 'Differences of wealth and power were probably limited, or not expressed in buildings — other inequalities may leave no trace.', correct: true, feedback: 'Yes. House size measures one kind of difference, not every kind. The claim matches the evidence.' },
+            { text: 'Çatalhöyük was a perfectly equal society.', feedback: 'Too strong. Some houses held more burials and decoration, and roles by age or gender need not show in floor plans.' },
+            { text: 'A hidden ruler must have lived somewhere else.', feedback: 'There is no evidence for this. An argument from absence should not invent what is missing.' },
+            { text: 'Buildings tell us nothing about society.', feedback: 'Too sceptical. Architecture is real evidence of how people organised space; it simply cannot answer every question.' },
+          ],
+          explanation: 'Calibrate. "Consistent with", "suggests" and "proves" are different claims. Choose the one the evidence can bear.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd2-catal-q2',
+          prompt: 'In 1961 Mellaart found a clay figure of a large seated woman flanked by two big cats, and took it as proof of a Mother Goddess religion. What would a cautious archaeologist say?',
+          options: [
+            { text: 'One striking figure cannot establish a religion; figurines found since are mostly animals or schematic shapes.', correct: true, feedback: 'Right. Hodder\'s team recovered many figurines, few clearly female. The goddess reading rested on a handful of vivid pieces.' },
+            { text: 'The figure proves that women ruled Çatalhöyük.', feedback: 'Images do not map neatly onto power. A powerful female image could coexist with many kinds of social order.' },
+            { text: 'It must be a toy, so it means nothing.', feedback: 'Just as unsupported. Its meaning is uncertain — and "uncertain" is not "meaningless".' },
+            { text: 'Mellaart must be right, because he excavated it.', feedback: 'Excavators know contexts best, but their interpretations are arguments, open to testing like any other.' },
+          ],
+          explanation: 'Separate the object from the story told about it. Ask how many cases support a pattern, and what else could explain them.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd2-catal-q3',
+          prompt: 'Göbekli Tepe has monuments but little sign of farming; Çatalhöyük has farming but no monuments. Read together, what do they suggest?',
+          options: [
+            { text: 'There was no single package: monuments, settled life and farming did not arrive together or in a fixed order.', correct: true, feedback: 'Yes. Side by side, the two sites dissolve the idea of a "Neolithic package" arriving all at once.' },
+            { text: 'Farming destroyed the skills needed to build monuments.', feedback: 'Many farming societies built monuments — think of later megaliths. The contrast reflects different choices, not lost skills.' },
+            { text: 'Çatalhöyük must be older than Göbekli Tepe.', feedback: 'No: Göbekli Tepe began around 9500 BCE, Çatalhöyük about 7100 BCE, some 2,400 years later.' },
+            { text: 'Only one of the two sites can be typical of the Neolithic.', feedback: 'Neither is "typical" — that is the point. Exceptional sites test generalisations rather than confirm them.' },
+          ],
+          explanation: 'Read sources against each other. Two sites that break a rule in opposite ways are strong evidence that the rule was too simple.',
+          skill: 'evidence',
+        },
+      ],
+      unlocks: ['c2-catal'],
+    },
+    {
+      kind: 'debate',
+      id: 'd2-gate',
+      title: 'A Revolution in Slow Motion?',
+      question: 'Was the coming of farming a "revolution", a slow drift, or a set of choices that could be reversed?',
+      briefing: [
+        'In 1936 V. Gordon Childe\'s Man Makes Himself popularised a name for the change: the "Neolithic Revolution". Farming, villages, pottery and polished tools seemed to arrive together, setting humanity on the road to cities.',
+        'Bioarchaeologists then began to count the costs. In 1987 Jared Diamond called agriculture "the worst mistake in the history of the human race", drawing on skeletal studies of early farmers\' poorer health.',
+        'Archaeobotanists found domestication was slow: wild cereals were cultivated for centuries, even millennia, before domestic forms dominated. James C. Scott (2017) stressed the long gap between the first crops and the first states.',
+        'David Graeber and David Wengrow (2021) went further: people "played" at farming, took it up and dropped it, and chose their social arrangements consciously. Critics replied that they underplayed the pressures of population and competition.',
+      ],
+      scholars: [
+        { name: 'V. Gordon Childe', work: 'Man Makes Himself', year: 1936, position: 'Farming was a "Neolithic Revolution", comparable to the Industrial Revolution: a decisive economic shift that produced surplus, population growth and the preconditions for cities.' },
+        { name: 'Jared Diamond', work: '"The Worst Mistake in the History of the Human Race", Discover', year: 1987, position: 'Agriculture brought inequality, disease, poorer diets and harder work; on the evidence of skeletons, most people were worse off than foragers.' },
+        { name: 'James C. Scott', work: 'Against the Grain: A Deep History of the Earliest States', year: 2017, position: 'Settled life and cultivation long predated states; people avoided full dependence on grain for millennia, and early states later had to coerce them into it.' },
+        { name: 'David Graeber & David Wengrow', work: 'The Dawn of Everything: A New History of Humanity', year: 2021, position: 'Farming took some three thousand years to emerge in the Fertile Crescent and was often adopted, mixed and abandoned; people experimented consciously with social forms.' },
+        { name: 'Walter Scheidel', work: '"Resetting History\'s Dial?", a critique of The Dawn of Everything, Cliodynamics', year: 2022, position: 'Sceptical: the book showcases exceptional cases but underrates how strongly scale, farming and competition pushed societies towards hierarchy.' },
+      ],
+      questions: [
+        {
+          id: 'd2-gate-q1',
+          prompt: 'Why did "revolution" seem the right word to Childe in the 1930s?',
+          options: [
+            { text: 'The evidence then available was coarsely dated, so farming, villages and pottery seemed to appear together.', correct: true, feedback: 'Yes. Before radiocarbon dating (first applied in 1949), centuries of change could collapse into a single "moment" in the record.' },
+            { text: 'Radiocarbon dates showed farming spreading within a single century.', feedback: 'Radiocarbon dating was developed only from 1949, after Childe had coined his phrase.' },
+            { text: 'He thought farming was a mistake that a revolution had to undo.', feedback: 'The reverse: Childe saw farming as progress towards civilisation. The pessimistic reading came later.' },
+            { text: 'Ancient texts described the change as sudden.', feedback: 'There are no texts from the period; writing appears thousands of years later.' },
+          ],
+          explanation: 'The resolution of the evidence shapes the story. Coarse dating makes gradual processes look like revolutions.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd2-gate-q2',
+          prompt: 'Which evidence did most to undermine the idea of a quick revolution?',
+          options: [
+            { text: 'Plant remains showing that non-shattering cereals took a thousand years or more to dominate cultivated fields.', correct: true, feedback: 'Yes. Counting wild and domestic types, site by site and layer by layer, revealed the slow tempo of domestication.' },
+            { text: 'Skeletal evidence of poorer health among early farmers.', feedback: 'That evidence bears on whether farming was good for people, not on how fast it happened. Keep the two debates apart.' },
+            { text: 'The monuments of Göbekli Tepe.', feedback: 'Göbekli Tepe challenges the order of events (monuments before farming), not directly the speed of domestication.' },
+            { text: 'Evidence that farming began independently in several regions.', feedback: 'Multiple origins challenge a single-centre story, but each centre could in principle still have changed quickly.' },
+          ],
+          explanation: 'Match evidence to the specific question. Tempo, order, cause and consequence are separate questions with separate evidence.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd2-gate-q3',
+          prompt: 'Diamond saw a "mistake"; Graeber and Wengrow saw "experiments". What risk do both moral framings share?',
+          options: [
+            { text: 'Treating a long, regionally varied process as one decision that "humanity" made and can be judged for.', correct: true, feedback: 'Yes. No one chose farming for all humanity. Local, incremental choices added up to outcomes nobody intended.' },
+            { text: 'Both rely on written sources from the period.', feedback: 'There are none. Both rest on archaeology; the issue is how they generalise from it.' },
+            { text: 'Both deny that domestication happened.', feedback: 'Neither does. They disagree about its meaning, tempo and consequences, not its reality.' },
+            { text: 'Both ignore skeletal evidence.', feedback: 'Diamond built his case on skeletal studies, and Graeber and Wengrow discuss them too. The issue is generalisation, not neglect.' },
+          ],
+          explanation: 'Big narratives often smuggle in a single actor — "humanity" — making a single choice. Ask who actually decided, where, and over how long.',
+          skill: 'historiography',
+        },
+      ],
+      synthesis: [
+        'Most specialists now see the origins of farming as protracted, multi-centred and sometimes reversible: cultivation, herding and settled life combined in different orders and at different speeds, from the Yangzi to the Andes, over millennia.',
+        'Whether that history was a gain or a loss depends on whose bodies and which centuries you measure. Evaluation is a separate step from reconstruction, and it needs its own evidence.',
+      ],
+      unlocks: ['c2-revolution'],
+    },
+  ],
+
+  outro: [
+    { who: 'Minerva', text: 'You have watched farming begin many times, slowly and at a price. Evidence without writing can say a great deal — if you ask each trace the question it can answer.' },
+    { who: 'Minerva', text: 'Next, beside the great rivers, people begin pressing marks into clay, first to count grain and labour. The sources are about to start speaking — and arguing with you.' },
+  ],
+
+  codex: [
+    {
+      id: 'c2-domestication',
+      title: 'How Domestication Is Recognised',
+      body: [
+        'Domestication is a change in a plant or animal brought about by living with people. In cereals the key sign is a tough rachis: domestic ears keep their grains until harvest, while wild ears shatter. Grains also tend to grow larger, and seeds lose their dormancy.',
+        'Archaeobotanists measure the share of wild and domestic types among charred remains, site by site. In south-west Asia the domestic forms of wheat and barley took a thousand years or more to dominate — evidence that cultivation began long before domestication was complete.',
+        'Animals are harder to read. Early herding often shows first in kill-off patterns — which ages and sexes were slaughtered — and only later in changes of body size. At Ganj Dareh in the Zagros mountains, goats were being managed by about 8000 BCE.',
+      ],
+    },
+    {
+      id: 'c2-centres',
+      title: 'Many Centres, Many Paths',
+      body: [
+        'Farming was not invented once and then spread. It arose independently in at least seven regions — and, on broader definitions, many more. In south-west Asia: wheat, barley, lentils, peas and flax, then sheep, goats, cattle and pigs, from about 9500 BCE onwards.',
+        'In China, rice was domesticated slowly in the Yangzi valley, and broomcorn and foxtail millet in the north, with cultivation under way by about 7000–6000 BCE. In the New Guinea highlands, taro, bananas and yams were grown in mounds at Kuk Swamp by about 5000 BCE.',
+        'In Mesoamerica, teosinte — a wild grass with a few hard kernels — was transformed into maize, beginning about 9,000 years ago in the Balsas River valley; squash came earlier still. In the Andes, people domesticated squash, potatoes and quinoa, and later llamas and alpacas.',
+        'In Africa, herding of cattle, sheep and goats spread across a then-green Sahara before crops such as sorghum and pearl millet were domesticated, between about 3500 and 2500 BCE. In eastern North America, squash, sunflower, marsh elder and goosefoot were domesticated by about 3000–1800 BCE.',
+      ],
+    },
+    {
+      id: 'c2-gobekli',
+      title: 'Göbekli Tepe',
+      body: [
+        'On a hilltop near Şanlıurfa in south-eastern Türkiye, people of the tenth and ninth millennia BCE raised circles of T-shaped limestone pillars, the largest about 5.5 metres tall and weighing several tonnes, carved with animals and, on some, human arms and hands.',
+        'Klaus Schmidt, who excavated from 1995 until his death in 2014, argued that hunter-gatherers gathered here for rituals and feasts, and that feeding them may have encouraged cultivation. His book\'s title put it plainly: "They Built the First Temples" (2006).',
+        'Since then the German Archaeological Institute\'s team has found rainwater cisterns, buildings that look domestic and very large numbers of grinding tools. Many now see a settlement with monumental communal buildings. Nearby sites such as Karahan Tepe show it was not unique.',
+        'The lesson is about samples: only a small part of the site has been excavated, and each new trench has shifted the interpretation.',
+      ],
+    },
+    {
+      id: 'c2-catal',
+      title: 'Çatalhöyük',
+      body: [
+        'On the Konya Plain of central Türkiye, Çatalhöyük was occupied from about 7100 to 5950 BCE by perhaps 3,500–8,000 people. Its mud-brick houses were packed together without streets and entered by ladders through the roofs.',
+        'James Mellaart, excavating in 1961–65, found wall paintings, plastered bulls\' horns and female figurines, and proposed a Mother Goddess cult. From 1993 to 2017 Ian Hodder\'s project re-excavated with new methods and read Mellaart\'s "shrines" as houses rich in ritual.',
+        'Isotopes, tooth wear and skeletons suggest that men and women ate similar diets and shared much of the daily work — part of why Hodder argued for limited inequality. Skeletal studies published in 2019 also found crowding, infection and many healed head injuries.',
+      ],
+    },
+    {
+      id: 'c2-bodies',
+      title: 'Bodies and Genes',
+      body: [
+        'In 1984 Mark Nathan Cohen and George Armelagos gathered studies from many regions showing that the shift to farming was often accompanied by more dental decay, enamel defects, infection and anaemia. The pattern is widespread but not universal.',
+        'Fertility rose. Jean-Pierre Bocquet-Appel called this the Neolithic demographic transition: cemeteries of early farmers hold more young people relative to adults, implying more births — and, in time, far more people.',
+        'Ancient DNA shows that the earliest farmers of the Levant, Anatolia and the Zagros were genetically distinct populations. Within south-west Asia, farming spread largely as knowledge and practice passed between different peoples.',
+        'Into Europe, by contrast, farming came largely with migrants of Anatolian and Aegean ancestry from about 6500 BCE, who mixed with local hunter-gatherers to varying degrees. In Britain, around 4000 BCE, farming arrived with an almost complete turnover of ancestry.',
+      ],
+    },
+    {
+      id: 'c2-herds',
+      title: 'Herds, Milk and Wool',
+      body: [
+        'Sheep, goats, cattle and pigs were domesticated in south-west Asia from around 8500 BCE. Elsewhere others followed: zebu cattle in South Asia, pigs again in East Asia, llamas and alpacas in the Andes, and possibly cattle in north-east Africa.',
+        'In 1981 Andrew Sherratt proposed a "secondary products revolution": a later shift, from the fourth millennium BCE, to using living animals for milk, wool and traction, alongside the plough and the wheel.',
+        'Science has complicated the timing. Milk fats in pottery show dairying in north-west Anatolia by the seventh millennium BCE, and at Takarkori in the Libyan Sahara by the fifth — long before most adults could digest fresh milk. Cheese and yoghurt contain less lactose.',
+        'Pastoralism was not a "stage" before farming but a parallel, often mobile, way of life. In the Sahara, herders left rock art and stone monuments long before crops were domesticated there.',
+      ],
+    },
+    {
+      id: 'c2-revolution',
+      title: 'The "Neolithic Revolution" Debate',
+      body: [
+        'V. Gordon Childe popularised the term "Neolithic Revolution" in Man Makes Himself (1936), modelled on the Industrial Revolution: a decisive shift producing surplus, population growth and, eventually, cities.',
+        'Radiocarbon dating, archaeobotany and bioarchaeology broke the idea apart: domestication proved slow, multi-centred and costly. Jared Diamond\'s 1987 essay turned the costs into a provocation; James C. Scott\'s Against the Grain (2017) into a history of why people kept grain at arm\'s length.',
+        'Graeber and Wengrow\'s The Dawn of Everything (2021) argued for conscious, reversible experiments in farming and social life. Critics such as Walter Scheidel accept much of the evidence but dispute how freely societies could choose. Tempo, cause and consequence are now debated separately.',
+      ],
+    },
+  ],
+
+  cards: [
+    { id: 'd2-k1', q: 'What is a "tough rachis", and why does it matter?', a: 'A cereal ear that keeps its grains until harvest instead of shattering — the key sign of domestication in wheat and barley.' },
+    { id: 'd2-k2', q: 'When were the pillars of Göbekli Tepe raised?', a: 'In the tenth and ninth millennia BCE (c. 9500–8000 BCE), before domesticated crops appear there.' },
+    { id: 'd2-k3', q: 'Who began excavating Göbekli Tepe in 1995, and how did he interpret it?', a: 'Klaus Schmidt, who saw it as a ritual centre built by hunter-gatherers — a "temple" before farming.' },
+    { id: 'd2-k4', q: 'What was grown at Kuk Swamp in New Guinea, and how do we know?', a: 'Taro, bananas and yams — identified from starch grains and phytoliths, since these crops leave few seeds.' },
+    { id: 'd2-k5', q: 'From which wild plant was maize domesticated, and where?', a: 'From teosinte, in the Balsas River valley of south-western Mexico, beginning about 9,000 years ago.' },
+    { id: 'd2-k6', q: 'When was Çatalhöyük occupied, and by roughly how many people?', a: 'About 7100–5950 BCE, by perhaps 3,500–8,000 people.' },
+    { id: 'd2-k7', q: 'What did Cohen and Armelagos\'s 1984 volume show?', a: 'That the shift to farming was often accompanied by worse dental health, more childhood stress and more infection.' },
+    { id: 'd2-k8', q: 'What is the "Neolithic demographic transition"?', a: 'Bocquet-Appel\'s term for the rise in births with farming, inferred from more young people in early farmers\' cemeteries.' },
+    { id: 'd2-k9', q: 'What does ancient DNA show about how farming reached Europe?', a: 'It came largely with migrants of Anatolian and Aegean ancestry from c. 6500 BCE, who mixed with local hunter-gatherers.' },
+    { id: 'd2-k10', q: 'What did Andrew Sherratt mean by the "secondary products revolution" (1981)?', a: 'A later shift to using living animals for milk, wool and traction — now known to have begun earlier, at least for milk.' },
+    { id: 'd2-k11', q: 'Who popularised the term "Neolithic Revolution", and in which book?', a: 'V. Gordon Childe, in Man Makes Himself (1936).' },
+    { id: 'd2-k12', q: 'What did Jared Diamond call agriculture in his 1987 essay, and why?', a: '"The worst mistake in the history of the human race" — he argued it brought disease, inequality and harder work.' },
+  ],
+
+  readings: [
+    { author: 'Steven Mithen', title: 'After the Ice: A Global Human History, 20,000–5000 BC', year: 2003, level: 'start', note: 'An imaginative tour of the world as farming began, built on evidence from every continent.' },
+    { author: 'David Graeber & David Wengrow', title: 'The Dawn of Everything: A New History of Humanity', year: 2021, level: 'start', note: 'Provocative and contested; read it with its critics.' },
+    { author: 'James C. Scott', title: 'Against the Grain: A Deep History of the Earliest States', year: 2017, level: 'core', note: 'A political scientist\'s synthesis on settled life, grain and the delayed rise of states.' },
+    { author: 'Graeme Barker', title: 'The Agricultural Revolution in Prehistory: Why Did Foragers Become Farmers?', year: 2006, level: 'core', note: 'A global, region-by-region archaeological survey.' },
+    { author: 'Peter Bellwood', title: 'First Farmers: The Origins of Agricultural Societies', year: 2005, level: 'core', note: 'Links the spread of farming to migration and language families — an influential, debated model.' },
+    { author: 'Ian Hodder', title: 'The Leopard\'s Tale: Revealing the Mysteries of Çatalhöyük', year: 2006, level: 'core', note: 'The excavation director\'s own account of the site and its interpretation.' },
+    { author: 'Mark Nathan Cohen & George J. Armelagos (eds.)', title: 'Paleopathology at the Origins of Agriculture', year: 1984, level: 'deep', note: 'The founding comparative study of farming\'s health costs.' },
+    { author: 'Andrew Sherratt', title: '"Plough and Pastoralism: Aspects of the Secondary Products Revolution", in Pattern of the Past', year: 1981, level: 'deep', note: 'The classic model of changing animal use, much tested since.' },
+  ],
+};

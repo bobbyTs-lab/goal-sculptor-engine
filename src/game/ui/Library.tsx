@@ -1,0 +1,458 @@
+import { useMemo, useState } from 'react';
+import { AGES } from '../content';
+import { SKILLS, SkillId, Age } from '../content/types';
+import { Game, ALL_CARDS, roman, CardRef } from '../Game';
+import { SCENES } from '../world/scenes';
+import { audio } from '../engine/audio';
+import { buildQueue, review, intervalFor, Grade, DAY } from '../state/srs';
+import { rankOf, resetSave } from '../state/save';
+import { Panel } from './Shell';
+import { useKeys } from './hooks';
+
+type Done = (completed: boolean) => void;
+
+function fmtDays(d: number) {
+  if (d < 1 / 24) return '<1h';
+  if (d < 1) return `${Math.round(d * 24)}h`;
+  if (d < 30) return `${Math.round(d)}d`;
+  if (d < 365) return `${Math.round(d / 30)}mo`;
+  return `${(d / 365).toFixed(1)}y`;
+}
+
+/* ---------------------------------- Review ---------------------------------- */
+
+export function ReviewOverlay({ game, mode, age, done }: { game: Game; mode: 'gate' | 'archive'; age?: Age; done: Done }) {
+  const now = useMemo(() => Date.now(), []);
+  const [ahead, setAhead] = useState(false);
+  const queue0 = useMemo<CardRef[]>(() => {
+    if (mode === 'gate' && age) return buildQueue(ALL_CARDS, game.save.srs, now, 5, { includeNew: true, maxAge: age.num - 1 });
+    const due = buildQueue(ALL_CARDS, game.save.srs, now, 20, { includeNew: false });
+    return due.filter((c) => game.save.srs[c.id] && (ahead || game.save.srs[c.id].due <= now));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, age, ahead]);
+  const [queue, setQueue] = useState<CardRef[]>(queue0);
+  const [i, setI] = useState(0);
+  const [shown, setShown] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [graded, setGraded] = useState<Grade[]>([]);
+  if (queue !== queue0 && i === 0 && graded.length === 0) setQueue(queue0);
+  const card = queue[i];
+  const finished = i >= queue.length;
+
+  const grade = (g: Grade) => {
+    if (!card || !shown) return;
+    game.gradeCard(card.id, g);
+    audio.sfx(g === 1 ? 'cancel' : 'confirm');
+    setGraded([...graded, g]);
+    if (g === 1) setQueue([...queue, card]); // see it again this session
+    setI(i + 1);
+    setShown(false);
+    setTyped('');
+  };
+  useKeys(
+    {
+      Enter: (e) => {
+        if (finished) return;
+        if (!shown) {
+          e.preventDefault();
+          setShown(true);
+          audio.sfx('page');
+        }
+      },
+      '1': () => grade(1),
+      '2': () => grade(2),
+      '3': () => grade(3),
+      '4': () => grade(4),
+    },
+    [card, shown, i, queue, graded, finished],
+  );
+
+  const preview = (g: Grade) => {
+    if (!card) return '';
+    const st = review(game.save.srs[card.id], g, Date.now());
+    return fmtDays(intervalFor(st.s));
+  };
+
+  const accent = age ? SCENES[age.scene].ui : '#a8c8ff';
+  const title = mode === 'gate' ? 'The Memory Gate' : 'The Archive · Review';
+  const kicker = mode === 'gate' ? `Before Age ${roman(age!.num)}` : 'Spaced retrieval';
+
+  if (queue.length === 0) {
+    return (
+      <Panel accent={accent} kicker={kicker} title={title} onClose={() => done(true)} foot={<button className="cx-btn primary" onClick={() => done(true)} autoFocus>Continue</button>}>
+        {mode === 'gate' ? (
+          <p>Nothing to recall yet. Enter freely.</p>
+        ) : (
+          <>
+            <p>No cards are due. Your memory is ahead of schedule.</p>
+            <p className="cx-muted">Cards join the Archive when you complete an Age, and return just as you are about to forget them.</p>
+            {Object.keys(game.save.srs).length > 0 && (
+              <button className="cx-btn" onClick={() => setAhead(true)}>
+                Practise ahead anyway
+              </button>
+            )}
+          </>
+        )}
+      </Panel>
+    );
+  }
+
+  return (
+    <Panel
+      accent={accent}
+      kicker={kicker}
+      title={title}
+      onClose={() => done(mode === 'gate' ? false : true)}
+      closeLabel={mode === 'gate' ? 'Skip' : 'Close'}
+      foot={
+        finished ? (
+          <button className="cx-btn primary" onClick={() => done(true)} autoFocus>
+            {mode === 'gate' ? 'Enter the Age' : 'Done'}
+          </button>
+        ) : !shown ? (
+          <button className="cx-btn primary" onClick={() => (setShown(true), audio.sfx('page'))}>
+            Reveal answer <span className="cx-muted">↵</span>
+          </button>
+        ) : (
+          <>
+            <span className="cx-muted" style={{ marginRight: 'auto', fontSize: 15 }}>
+              How well did you recall it?
+            </span>
+            {([1, 2, 3, 4] as Grade[]).map((g) => (
+              <button key={g} className={`cx-btn ${g === 3 ? 'primary' : ''}`} onClick={() => grade(g)}>
+                <span className="cx-key">{g}</span>
+                {['Forgot', 'Hard', 'Good', 'Easy'][g - 1]} <span className="cx-muted">· {preview(g)}</span>
+              </button>
+            ))}
+          </>
+        )
+      }
+    >
+      {mode === 'gate' && i === 0 && !shown && (
+        <p className="cx-muted" style={{ fontSize: 16 }}>
+          Before a new Age, recall the old ones. Trying to retrieve a memory strengthens it far more than rereading (the “testing effect”).
+        </p>
+      )}
+      {!finished ? (
+        <>
+          <div className="cx-muted" style={{ textAlign: 'center', fontSize: 15 }}>
+            Card {Math.min(i + 1, queue.length)} of {queue.length} · Age {roman(card.age)} · {card.ageTitle}
+          </div>
+          <div className="cx-card">
+            <div className="q">{card.q}</div>
+            {!shown && (
+              <input
+                className="cx-input"
+                placeholder="Type your answer first (optional), then press Enter"
+                value={typed}
+                onChange={(e) => setTyped(e.target.value)}
+                autoFocus
+              />
+            )}
+            {shown && (
+              <div className="a">
+                {card.a}
+                {typed && (
+                  <div className="cx-muted" style={{ fontSize: 16, marginTop: 8 }}>
+                    You wrote: “{typed}”
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </>
+      ) : (
+        <div style={{ textAlign: 'center' }}>
+          <div className="cx-title cx-gold">Recall complete</div>
+          <p>
+            {graded.filter((g) => g >= 3).length} of {graded.length} recalled well. Each card will return when you are about to forget it — the interval grows every time you
+            remember.
+          </p>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+/* ----------------------------------- Codex ---------------------------------- */
+
+export function CodexOverlay({ game, done, initialTab }: { game: Game; done: Done; initialTab?: 'codex' | 'readings' }) {
+  const [tab, setTab] = useState<'codex' | 'readings'>(initialTab || 'codex');
+  const firstUnlocked = AGES.flatMap((a) => a.codex).find((c) => game.save.codex[c.id]);
+  const [sel, setSel] = useState<string | null>(firstUnlocked?.id ?? null);
+  const entry = AGES.flatMap((a) => a.codex.map((c) => ({ ...c, age: a }))).find((c) => c.id === sel);
+  const unlockedCount = Object.values(game.save.codex).filter(Boolean).length;
+  const totalCount = AGES.reduce((n, a) => n + a.codex.length, 0);
+  return (
+    <Panel
+      wide
+      accent="#a8c8ff"
+      kicker={`${unlockedCount} of ${totalCount} entries unlocked`}
+      title={
+        <span style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
+          <button className={`cx-btn small ${tab === 'codex' ? 'primary' : ''}`} onClick={() => setTab('codex')}>
+            Codex
+          </button>
+          <button className={`cx-btn small ${tab === 'readings' ? 'primary' : ''}`} onClick={() => setTab('readings')}>
+            Reading list
+          </button>
+        </span>
+      }
+      onClose={() => done(true)}
+    >
+      {tab === 'codex' ? (
+        <div className="cx-grid2">
+          <div className="cx-nav">
+            {AGES.map((a) => (
+              <div key={a.id}>
+                <div className="cx-kicker" style={{ color: SCENES[a.scene].ui, marginTop: 8 }}>
+                  {roman(a.num)} · {a.title}
+                </div>
+                {a.codex.map((c) => {
+                  const open = !!game.save.codex[c.id];
+                  return (
+                    <button key={c.id} className={`cx-btn small ${sel === c.id ? 'primary' : ''}`} disabled={!open} onClick={() => (setSel(c.id), audio.sfx('page'))} style={{ width: '100%', margin: '3px 0' }}>
+                      {open ? c.title : '— sealed —'}
+                    </button>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
+          <div className="cx-prose">
+            {entry ? (
+              <>
+                <div className="cx-kicker" style={{ color: SCENES[entry.age.scene].ui }}>
+                  Age {roman(entry.age.num)} · {entry.age.span}
+                </div>
+                <h3 className="cx-title" style={{ marginBottom: 10 }}>
+                  {entry.title}
+                </h3>
+                {entry.body.map((p, i) => (
+                  <p key={i}>{p}</p>
+                ))}
+              </>
+            ) : (
+              <p className="cx-muted">Entries unlock as you speak with echoes, interrogate sources and pass the Historian's Gates.</p>
+            )}
+          </div>
+        </div>
+      ) : (
+        <Readings />
+      )}
+    </Panel>
+  );
+}
+
+function Readings() {
+  const lv = { start: 'Start here', core: 'Core', deep: 'Specialist' } as const;
+  return (
+    <div className="cx-prose">
+      <p className="cx-muted">
+        A game can give you a map; only reading gives you the territory. A doctoral comprehensive examination typically covers 60–100 works in a major field and 30–50 in each
+        minor field. These lists are a start — begin with <i>Start here</i>, then <i>Core</i>, then <i>Specialist</i>.
+      </p>
+      {AGES.map((a) => (
+        <div key={a.id} style={{ marginBottom: 14 }}>
+          <div className="cx-kicker" style={{ color: SCENES[a.scene].ui }}>
+            Age {roman(a.num)} · {a.title}
+          </div>
+          {a.readings.map((r) => (
+            <div key={r.title} style={{ margin: '6px 0 6px 10px' }}>
+              <span className="cx-tag">{lv[r.level]}</span>
+              <b>{r.author}</b>, <i>{r.title}</i> ({r.year}) <span className="cx-muted">— {r.note}</span>
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/* ---------------------------------- Toolkit --------------------------------- */
+
+const HEURISTICS = [
+  ['Sourcing', 'Before reading, ask who made it, when, where, for whom and why. Predict what it can and cannot tell you.'],
+  ['Contextualising', 'Place the source in its own world: what else was happening, what words meant then, what was thinkable.'],
+  ['Close reading', 'Attend to word choice, genre, translation, silences and anachronisms.'],
+  ['Corroborating', 'Compare accounts. Where do they agree, disagree, and why might each say what it says?'],
+  ['Arguing', 'State a specific, contestable thesis; marshal the strongest evidence; meet the best objection.'],
+] as const;
+
+export function ToolkitOverlay({ game, done }: { game: Game; done: Done }) {
+  const stats = game.skillStats();
+  const agesDone = AGES.filter((a) => game.save.ageDone[a.id]).length;
+  const learned = Object.keys(game.save.srs).length;
+  return (
+    <Panel accent="#ffe08a" kicker={rankOf(game.save)} title="The Historian's Toolkit" onClose={() => done(true)}>
+      <div style={{ display: 'flex', gap: 18, flexWrap: 'wrap', marginBottom: 10 }}>
+        <span>
+          <b className="cx-gold">{agesDone}</b>/{AGES.length} Ages
+        </span>
+        <span>
+          <b className="cx-gold">{learned}</b> cards in memory
+        </span>
+        <span>
+          <b className="cx-gold">{game.save.days.length}</b> days of study
+        </span>
+        <span>
+          <b className="cx-gold">{game.save.insight}</b> insight
+        </span>
+      </div>
+      <div className="cx-kicker">Skills — first-attempt accuracy</div>
+      {(Object.keys(SKILLS) as SkillId[]).map((k) => {
+        const s = stats[k];
+        const pct = s.total ? Math.round((s.right / s.total) * 100) : 0;
+        const learnedAt = AGES.find((a) => a.skill === k);
+        return (
+          <div key={k} style={{ margin: '8px 0' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+              <span>
+                <b>{SKILLS[k].name}</b> <span className="cx-muted" style={{ fontSize: 15 }}>{learnedAt ? `· Age ${roman(learnedAt.num)}` : ''}</span>
+              </span>
+              <span className="cx-muted">{s.total ? `${pct}% of ${s.total}` : 'not yet practised'}</span>
+            </div>
+            <div className="cx-bar">
+              <div style={{ width: `${pct}%` }} />
+            </div>
+            <div className="cx-muted" style={{ fontSize: 15 }}>
+              {SKILLS[k].blurb}
+            </div>
+          </div>
+        );
+      })}
+      <div className="cx-sep" />
+      <div className="cx-kicker">Reading like a historian</div>
+      {HEURISTICS.map(([h, d]) => (
+        <p key={h} style={{ margin: '6px 0' }}>
+          <b className="cx-gold">{h}.</b> {d}
+        </p>
+      ))}
+    </Panel>
+  );
+}
+
+/* --------------------------------- Settings --------------------------------- */
+
+export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
+  const [s, setS] = useState({ ...game.save.settings });
+  const [confirm, setConfirm] = useState(false);
+  const upd = (patch: Partial<typeof s>) => {
+    const n = { ...s, ...patch };
+    setS(n);
+    game.save.settings = n;
+    audio.setVolumes(n.music, n.sfx);
+    game.persist();
+  };
+  const row = (label: string, el: React.ReactNode) => (
+    <label style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '10px 0' }}>
+      <span style={{ width: 170 }}>{label}</span>
+      {el}
+    </label>
+  );
+  return (
+    <Panel accent="#c8d0e0" kicker="Settings" title="The Archive's Lamps" onClose={() => done(true)}>
+      {row('Music', <input type="range" min={0} max={1} step={0.05} value={s.music} onChange={(e) => upd({ music: +e.target.value })} />)}
+      {row('Sound effects', <input type="range" min={0} max={1} step={0.05} value={s.sfx} onChange={(e) => upd({ sfx: +e.target.value })} />)}
+      {row('Text speed', <input type="range" min={15} max={120} step={5} value={s.textSpeed} onChange={(e) => upd({ textSpeed: +e.target.value })} />)}
+      {row('Readable serif font', <input type="checkbox" checked={s.readableFont} onChange={(e) => upd({ readableFont: e.target.checked })} />)}
+      {row('CRT scanlines', <input type="checkbox" checked={s.scanlines} onChange={(e) => upd({ scanlines: e.target.checked })} />)}
+      <div className="cx-sep" />
+      {!confirm ? (
+        <button className="cx-btn" onClick={() => setConfirm(true)}>
+          Erase all progress…
+        </button>
+      ) : (
+        <div>
+          <p>This erases every Age, card and codex entry. It cannot be undone.</p>
+          <button
+            className="cx-btn"
+            onClick={() => {
+              resetSave();
+              location.reload();
+            }}
+          >
+            Yes, erase everything
+          </button>{' '}
+          <button className="cx-btn primary" onClick={() => setConfirm(false)}>
+            Keep my progress
+          </button>
+        </div>
+      )}
+    </Panel>
+  );
+}
+
+/* ----------------------------------- Menu ----------------------------------- */
+
+export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review') => void }) {
+  const inWorld = game.mode === 'world';
+  const due = game.dueCount();
+  const items: [string, () => void][] = [
+    ['Resume', () => done(true)],
+    [`Review the Archive${due ? ` (${due} due)` : ''}`, () => open('review')],
+    ['Codex', () => open('codex')],
+    ['Reading list', () => open('readings')],
+    ["Historian's Toolkit", () => open('toolkit')],
+    ['Settings', () => open('settings')],
+    ['About & evidence base', () => open('about')],
+  ];
+  if (inWorld) items.push(['Return to the globe', () => (done(true), game.leaveToMap())]);
+  items.push(['Leave to TELOS', () => (location.href = '/')]);
+  return (
+    <Panel accent="#ffe08a" kicker={rankOf(game.save)} title="Paused" onClose={() => done(true)}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 380 }}>
+        {items.map(([l, f], i) => (
+          <button key={l} className={`cx-btn ${i === 0 ? 'primary' : ''}`} onClick={() => (audio.sfx('select'), f())} autoFocus={i === 0}>
+            {l}
+          </button>
+        ))}
+      </div>
+    </Panel>
+  );
+}
+
+/* ----------------------------------- About ---------------------------------- */
+
+export function AboutOverlay({ done }: { done: Done }) {
+  return (
+    <Panel accent="#a8c8ff" kicker="About CHRONICLE" title="How this game teaches — and its limits" onClose={() => done(true)}>
+      <div className="cx-prose">
+        <p>
+          CHRONICLE walks you through twelve “memories” of the world, from the first symbols to the present. Each Age teaches one expert habit of mind and asks you to practise
+          it on real evidence and real historiographical debates.
+        </p>
+        <div className="cx-kicker">Design choices grounded in research</div>
+        <ul>
+          <li>
+            <b>Expert heuristics.</b> Sourcing, contextualisation and corroboration distinguish historians from novices (Wineburg, 1991, <i>J. Educ. Psych.</i>); document-based
+            curricula improve historical thinking and reading (Reisman, 2012, <i>Cognition and Instruction</i>). Sources therefore make you <i>source first</i>.
+          </li>
+          <li>
+            <b>Elaborated feedback.</b> Every option explains why it is right or wrong; explanatory feedback beats right/wrong feedback (Van der Kleij et al., 2015; Butler,
+            Godbole &amp; Marsh, 2013), and feedback removes the risk of learning a wrong option (Butler &amp; Roediger, 2008).
+          </li>
+          <li>
+            <b>Retrieval and spacing.</b> The Archive and Memory Gates use recall-first, interleaved, spaced review (Roediger &amp; Karpicke, 2006; Cepeda et al., 2006, 2008;
+            Brunmair &amp; Richter, 2019). The scheduler is FSRS-inspired; its parameters are hand-tuned rather than fitted to data.
+          </li>
+          <li>
+            <b>Thin story, beautiful art, calm text.</b> Games help most with multiple sessions and scaffolding, while heavy narrative adds little (Clark, Tanner-Smith &amp;
+            Killingsworth, 2016). Animation pauses while you read, to avoid “seductive detail” costs (Sundararajan &amp; Adesope, 2020).
+          </li>
+          <li>
+            <b>Honest imagination.</b> Every imagined voice is labelled. Quotations are verbatim from named translations or marked as paraphrase.
+          </li>
+        </ul>
+        <div className="cx-kicker">What a game cannot do</div>
+        <p>
+          A history doctorate takes most people seven or more years: comprehensive examinations on hundreds of books, research languages, archival work, and an original
+          contribution judged by peers. No game can confer that. What CHRONICLE can offer is a durable map of world history, the major historiographical debates, and practised
+          expert habits — roughly the foundation of a strong history graduate. The reading lists are the bridge to the rest.
+        </p>
+      </div>
+    </Panel>
+  );
+}
+
+export { DAY };

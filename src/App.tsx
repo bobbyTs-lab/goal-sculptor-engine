@@ -3,6 +3,7 @@ import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
+import { lazy, Suspense } from "react";
 import { AnimatePresence } from "framer-motion";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { PageTransition } from "@/components/PageTransition";
@@ -13,6 +14,9 @@ import Program from "./pages/Program";
 import People from "./pages/People";
 import Settings from "./pages/Settings";
 import NotFound from "./pages/NotFound";
+
+// The history game owns the whole screen and is loaded on demand.
+const Chronicle = lazy(() => import("./pages/Chronicle"));
 
 const queryClient = new QueryClient();
 
@@ -41,9 +45,24 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
-        <AppLayout>
-          <AnimatedRoutes />
-        </AppLayout>
+        <Routes>
+          <Route
+            path="/chronicle"
+            element={
+              <Suspense fallback={<div style={{ position: "fixed", inset: 0, background: "#05040e" }} />}>
+                <Chronicle />
+              </Suspense>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <AppLayout>
+                <AnimatedRoutes />
+              </AppLayout>
+            }
+          />
+        </Routes>
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

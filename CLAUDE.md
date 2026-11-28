@@ -64,3 +64,7 @@ The project uses loose TypeScript (`noImplicitAny: false`, `strictNullChecks: fa
 ### Testing
 
 Tests use Vitest + jsdom + Testing Library. Config is in `vitest.config.ts`; setup in `src/test/setup.ts`. Test coverage is currently minimal.
+
+### CHRONICLE (history game)
+
+`/chronicle` is a full-screen, lazy-loaded 16-bit history game under `src/game/` (rendered outside `AppLayout`). Canvas engine and procedural art live in `src/game/engine` and `src/game/world`; React overlays in `src/game/ui`; curriculum content in `src/game/content/ages/*.ts` (auto-discovered via `import.meta.glob`). Save key: `telos_chronicle`. Content must follow `src/game/content/CONTENT_GUIDE.md` and pass `npx vitest run src/game/content`. Design and evidence base: `docs/CHRONICLE.md`. Dev-only QA shortcut: `/chronicle?age=N&x=PX`.

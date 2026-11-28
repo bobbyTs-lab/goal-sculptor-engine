@@ -1,0 +1,417 @@
+import type { Age } from '../types';
+
+export const age03: Age = {
+  id: 'rivers-kings',
+  num: 3,
+  title: 'Rivers and Kings',
+  subtitle: 'Cities, scribes and the first states',
+  span: 'c. 3500 – 1150 BCE',
+  focus: { lon: 31.13, lat: 29.98, label: 'Giza, Lower Egypt' },
+  scene: 'nile-sunset',
+  skill: 'sourcing',
+
+  intro: [
+    { who: 'Minerva', text: 'Welcome to the river valleys, Apprentice: the Tigris and Euphrates, the Nile, the Indus, the Yellow River — and a desert coast in Peru where monuments rose with no great river kingdom at all.' },
+    { who: 'Minerva', text: 'Here people begin to write. That changes everything for a historian: now the sources speak — and every one of them was made by someone, for someone, for a reason.' },
+    { who: 'Minerva', text: 'Your skill is sourcing: before you believe a text, ask who made it, when, for whom and why.' },
+  ],
+
+  lesson: {
+    title: 'Sourcing: Interrogate Before You Read',
+    lines: [
+      { who: 'Minerva', text: 'With writing comes a new danger: texts that tell you what to think. Sourcing means questioning a document before you believe a word of it.' },
+      { who: 'Minerva', text: 'Ask who made it. A king, a scribe, a temple, a merchant? Most early writing was made by and for institutions — the palace and the temple.' },
+      { who: 'Minerva', text: 'Ask when and where, and how close the maker stood to the events. An inscription carved two generations later is not an eyewitness.' },
+      { who: 'Minerva', text: 'Ask for whom and why. A victory stele addresses gods, subjects and posterity; an account tablet addresses an auditor. Each audience bends a text differently.' },
+      { who: 'Minerva', text: 'Ask what kind of text it is. A law collection says what should happen — it is prescriptive. A receipt or a court record shows what did happen.' },
+      { who: 'Minerva', text: 'Finally, ask what the source could not know, or would not say. Silence is part of a source\'s testimony too.' },
+    ],
+  },
+
+  stations: [
+    {
+      kind: 'npc',
+      id: 'd3-scribe',
+      name: 'Temple accountant',
+      role: 'Imagined echo · Uruk, southern Mesopotamia · c. 3200 BCE',
+      imagined: true,
+      look: { skin: '#b07a52', robe: '#d8cfb8', trim: '#7a5a3a', hair: '#1a1410', hat: 'none', prop: 'tablet' },
+      lines: [
+        { text: 'I press a reed into damp clay: a sign for barley, marks for how much, a sign for the workers who received it. The great temple household of Uruk feeds many mouths, and someone must keep count.' },
+        { text: 'Many of my signs are pictures — a jar, an ox head, a sheaf of grain. But my tablets are not stories. They are receipts, rations, lists of fields and herds.' },
+        { text: 'Young scribes learn by copying lists — of officials, of vessels, of animals — the same lists, generation after generation.' },
+        { who: 'Minerva', text: 'About five thousand archaic tablets survive from Uruk, from c. 3300–3000 BCE. Most — on usual counts some 85 per cent — are administrative; most of the rest are lexical lists like the ones the scribe describes.' },
+        { who: 'Minerva', text: 'Note what is missing: no royal boasts, no myths, no letters. In Mesopotamia writing began as a tool of institutions; literature came centuries later. A source\'s genre tells you which questions it can answer.' },
+      ],
+      question: {
+        id: 'd3-scribe-q',
+        prompt: 'Most of the earliest Mesopotamian writing is accounts. What does that suggest about why writing appeared there?',
+        options: [
+          { text: 'It was developed first as a tool for large institutions to track goods, land and labour.', correct: true, feedback: 'Yes. In Mesopotamia, at least, writing grew out of administration. Literature and royal propaganda followed later.' },
+          { text: 'It was invented to record myths and poems.', feedback: 'Literary texts appear centuries later, around 2600 BCE. The earliest tablets are lists and accounts.' },
+          { text: 'It was invented to publish laws for the people.', feedback: 'Law collections come a thousand years after the first tablets — and, as you will see, were not simple rulebooks.' },
+          { text: 'It was developed so that ordinary people could write letters.', feedback: 'Very few people could write. Scribal training was long, and early writing served temples and palaces, not private correspondence.' },
+        ],
+        explanation: 'The genre of the earliest surviving texts reveals the purposes of the people who made them — and warns you what those texts cannot tell you.',
+        skill: 'sourcing',
+      },
+      unlocks: ['c3-writing'],
+    },
+    {
+      kind: 'source',
+      id: 'd3-hammurabi',
+      source: {
+        title: 'The Laws of Hammurabi: from the prologue and the laws',
+        creator: 'Scribes of Hammurabi, king of Babylon',
+        date: 'c. 1755–1750 BCE, late in his reign',
+        origin: 'Babylonia; the surviving stele probably first stood at Sippar',
+        kind: 'Law stele (basalt), with a relief of the king before the sun god Shamash',
+        translation: 'L. W. King (1910)',
+        excerpt:
+          '… then Anu and Bel called by name me, Hammurabi, the exalted prince, who feared God, to bring about the rule of righteousness in the land, to destroy the wicked and the evil-doers; so that the strong should not harm the weak; so that I should rule over the black-headed people like Shamash, and enlighten the land, to further the well-being of mankind. … 196. If a man put out the eye of another man, his eye shall be put out. … 199. If he put out the eye of a man\'s slave, or break the bone of a man\'s slave, he shall pay one-half of its value.',
+        provenance:
+          'Found at Susa in south-western Iran in 1901–02 by a French expedition under Jacques de Morgan. The Elamite king Shutruk-Nahhunte had carried it there as booty in the 12th century BCE. Now in the Louvre, Paris. Scribes copied the laws onto clay tablets for over a thousand years.',
+        context:
+          'Hammurabi (r. c. 1792–1750 BCE) made Babylon the centre of a large kingdom. The stele carries about 282 laws between a prologue and an epilogue praising the king. The laws distinguish the awīlum (full free person), the muškēnum (commoner or dependant) and the wardum (slave).',
+      },
+      questions: [
+        {
+          id: 'd3-hammurabi-q1',
+          prompt: 'Who is the prologue written for, and what does it want them to believe?',
+          options: [
+            { text: 'Gods, subjects and future kings: it presents Hammurabi as chosen by the gods to bring justice and protect the weak.', correct: true, feedback: 'Yes. It is royal self-presentation. The stele legitimates his rule — evidence of what he claimed, not proof that the claims were true.' },
+            { text: 'Judges, as a neutral technical manual.', feedback: 'A technical manual would not open with the king\'s divine election. The framing reveals a political purpose.' },
+            { text: 'Ordinary farmers, explaining their rights in their own words.', feedback: 'Few could read, and the text speaks in the king\'s voice, not theirs.' },
+            { text: 'Historians, as a record of the events of his reign.', feedback: 'It mentions cities and conquests only to glorify the king. It was addressed to gods and posterity, not to us.' },
+          ],
+          explanation: 'Royal inscriptions are arguments for royal power. Read them as evidence of what rulers claimed and wanted believed.',
+          skill: 'sourcing',
+        },
+        {
+          id: 'd3-hammurabi-q2',
+          prompt: 'No surviving Babylonian court record cites these laws. What follows for using them as evidence?',
+          options: [
+            { text: 'They show norms and ideals — what the king wished to be seen upholding — not proof of how cases were decided.', correct: true, feedback: 'Yes. A law collection is prescriptive. To learn practice, historians turn to contracts, letters and records of lawsuits.' },
+            { text: 'The laws were secret and known to no one.', feedback: 'The stele was public, and scribes copied the text for centuries. It was known — it just was not cited in court records.' },
+            { text: 'They prove Babylon had no working legal system.', feedback: 'Thousands of contracts and lawsuit records show a working legal system. It simply did not quote this text.' },
+            { text: 'They must be a later forgery.', feedback: 'Nothing supports this. Copies on clay from Hammurabi\'s era and later match the stele.' },
+          ],
+          explanation: 'Prescriptive sources — laws, rules, sermons — say what someone thought should happen. Look for descriptive sources to learn what did.',
+          skill: 'sourcing',
+        },
+        {
+          id: 'd3-hammurabi-q3',
+          prompt: 'Compare laws 196 and 199. What does the difference reveal?',
+          options: [
+            { text: 'Penalties depended on the victim\'s status: injuring a free man brought retaliation; injuring a slave, payment to the owner.', correct: true, feedback: 'Yes. The compensation goes to the owner. The enslaved person is treated as property whose value has been damaged.' },
+            { text: 'Slaves were better protected than free men.', feedback: 'The reverse. The slave\'s injury is compensated as a loss to the owner, at half the slave\'s value.' },
+            { text: 'The laws applied equally to everyone.', feedback: 'Babylonian law openly distinguished free persons, commoners and slaves. Equality before the law was not an ancient assumption.' },
+            { text: 'Law 199 was added by the modern translator.', feedback: 'It is on the stele. Translations differ in wording, not in whether the law exists.' },
+          ],
+          explanation: 'Read laws for the society they assume. Who counts as a person, who as property, and who receives compensation?',
+          skill: 'contextualization',
+        },
+      ],
+      unlocks: ['c3-mesopotamia'],
+    },
+    {
+      kind: 'npc',
+      id: 'd3-merer',
+      name: 'Merer',
+      role: 'Inspector of a work crew · Tura and Giza · c. 2560 BCE',
+      look: { skin: '#8a5a3a', robe: '#ece6d6', trim: '#c9a44a', hair: '#141010', hat: 'none', prop: 'scroll' },
+      lines: [
+        { text: 'I am Merer, an inspector. Through the months of high water my crew and I ferry limestone blocks from the quarries of Tura to Giza, to Akhet-Khufu, the "Horizon of Khufu".' },
+        { text: 'I keep a daily log: where we loaded, where we sailed, where we spent the night. One crossing after another, until the flood recedes.' },
+        { text: 'Our work answers to the noble Ankhhaf, who oversees the harbour basin near the pyramid.' },
+        { who: 'Minerva', text: 'Merer\'s logbook was found in 2013 at Wadi al-Jarf on the Red Sea coast by Pierre Tallet\'s team. Dated to about the 26th or 27th year of Khufu\'s reign, it is among the oldest inscribed papyri ever found.' },
+        { who: 'Minerva', text: 'These lines paraphrase his entries; the voice is ours. His log is no royal boast but a working record, kept to account for a crew\'s time — and it shows organised state labour, not slave gangs.' },
+      ],
+      question: {
+        id: 'd3-merer-q',
+        prompt: 'Why is Merer\'s logbook especially valuable for understanding how the pyramids were built?',
+        options: [
+          { text: 'It is an everyday administrative record, made to account for work, not to impress gods or subjects.', correct: true, feedback: 'Yes. Documents with a mundane purpose have less reason to exaggerate — though they record only what an official needed to know.' },
+          { text: 'It describes in detail how the blocks were lifted onto the pyramid.', feedback: 'It does not. It records transport by water from Tura to Giza. How the blocks were raised is still debated.' },
+          { text: 'It was written by the pharaoh himself.', feedback: 'Merer was a middle-ranking inspector. That is precisely what makes his record unusual.' },
+          { text: 'It proves the workers were well paid and content.', feedback: 'It shows organisation, not feelings. Labour was owed to the state; "well paid" and "content" go far beyond the evidence.' },
+        ],
+        explanation: 'Weigh a source by its purpose. Routine records made for internal use are often more reliable on details than texts made to persuade.',
+        skill: 'sourcing',
+      },
+      unlocks: ['c3-egypt'],
+    },
+    {
+      kind: 'challenge',
+      id: 'd3-myth',
+      challenge: {
+        type: 'myth',
+        title: 'Myth or History? The River Kingdoms',
+        prompt: 'Judge each claim: a myth, supported by the evidence, or genuinely contested among specialists?',
+        claims: [
+          { text: 'The Giza pyramids were built by slaves.', verdict: 'myth', note: 'Builders\' settlements, bakeries and tombs near the pyramids, and records like Merer\'s, point to organised crews and compulsory rotating labour — hard and obligatory, but not chattel slavery.' },
+          { text: 'Writing in Mesopotamia began chiefly as a tool for keeping accounts.', verdict: 'supported', note: 'The great majority of the earliest Uruk tablets record goods, land and labour; most of the others are word lists for training scribes.' },
+          { text: 'Hammurabi\'s laws are the oldest known law collection.', verdict: 'myth', note: 'The laws of Ur-Namma (c. 2100 BCE) and of Lipit-Ishtar (c. 1930 BCE) are older. Hammurabi\'s is the best preserved, not the first.' },
+          { text: 'The Indus script records a spoken language.', verdict: 'contested', note: 'Most specialists assume so, but the inscriptions are short and undeciphered. In 2004 Farmer, Sproat and Witzel argued the signs were not writing; statistical rebuttals followed from 2009.' },
+          { text: 'Invading Aryans massacred the people of the Indus cities.', verdict: 'myth', note: 'Mortimer Wheeler\'s 1940s theory. George Dales (1964) showed the "massacre" skeletons were not from one event; the cities declined gradually from c. 1900 BCE.' },
+          { text: 'Drought was the main cause of the Late Bronze Age collapse.', verdict: 'contested', note: 'Pollen and sediment cores show a dry period around 1200 BCE. Whether it was decisive, or one stress among many in a "systems collapse", is debated.' },
+          { text: 'The Americas had no monumental centres until long after Egypt\'s pyramids.', verdict: 'myth', note: 'At Caral, in Peru\'s Supe valley, people were raising platform mounds by around 2600 BCE — roughly when Khufu\'s pyramid was built.' },
+          { text: 'Cleopatra lived closer in time to the Moon landing than to the building of the Great Pyramid.', verdict: 'supported', note: 'Cleopatra VII died in 30 BCE: about 2,500 years after the Great Pyramid, and about 2,000 years before 1969.' },
+        ],
+        explanation:
+          'Sort claims by evidence, not by how familiar they sound. "Contested" is an honest verdict: it means informed specialists still disagree, for good reasons.',
+        skill: 'sourcing',
+      },
+      unlocks: ['c3-collapse'],
+    },
+    {
+      kind: 'npc',
+      id: 'd3-indus',
+      name: 'Seal-carver',
+      role: 'Imagined echo · Mohenjo-daro, Indus valley · c. 2300 BCE',
+      imagined: true,
+      look: { skin: '#7a4a2c', robe: '#e0d4b8', trim: '#b5473a', hair: '#141010', hat: 'none', prop: 'none' },
+      lines: [
+        { text: 'I carve small square seals from soft stone: a bull with a single horn, a short row of signs above it. Then I fire the seal until it is hard and white.' },
+        { text: 'Traders press these seals into clay to mark bundles of goods. Some of our seals have travelled far to the west, to the cities between the two rivers.' },
+        { text: 'Our streets run straight, our baked bricks share the same proportions, and our cubic stone weights follow one standard from the mountains to the sea.' },
+        { who: 'Minerva', text: 'All attested for the Mature Harappan cities, c. 2600–1900 BCE. Mesopotamian texts speak of a land called Meluhha, very probably the Indus region — so we know these people partly through others\' words.' },
+        { who: 'Minerva', text: 'No one can read the signs. The inscriptions are short, usually around five signs, and no bilingual text has been found. We cannot source a single Harappan text: we do not know who wrote, or in what language.' },
+        { who: 'Minerva', text: 'Nor have archaeologists identified palaces, royal tombs or images of conquering kings. That does not prove there were no rulers — only that power, if concentrated, was not displayed as in Egypt or Mesopotamia.' },
+      ],
+      question: {
+        id: 'd3-indus-q',
+        prompt: 'No palaces or royal monuments have been identified in the Indus cities. What is the most careful conclusion?',
+        options: [
+          { text: 'Power may have been organised or displayed differently; the absence of royal display does not prove there were no rulers.', correct: true, feedback: 'Yes. Weigh absence against what we would expect to find — and against the texts we cannot yet read.' },
+          { text: 'The Indus cities were peaceful democracies.', feedback: 'That projects a modern ideal onto silent evidence. We have no basis for naming their political system.' },
+          { text: 'A powerful king\'s palace must lie undiscovered.', feedback: 'Possible, but it assumes Egyptian or Mesopotamian patterns were universal. Decades of excavation have not supported it.' },
+          { text: 'The cities had no government at all.', feedback: 'Standard weights, bricks and town planning imply coordination. The question is what form it took.' },
+        ],
+        explanation: 'When a society cannot speak for itself, do not fill the silence with models from elsewhere. State what the evidence shows, and what it leaves open.',
+        skill: 'evidence',
+      },
+      unlocks: ['c3-indus-caral'],
+    },
+    {
+      kind: 'source',
+      id: 'd3-oracle',
+      source: {
+        title: 'Divination about Lady Hao\'s childbirth',
+        creator: 'Diviners and scribes of the Shang king Wu Ding',
+        date: 'Reign of Wu Ding, c. 1250–1190 BCE (dates approximate)',
+        origin: 'Anyang (Yinxu), the late Shang capital, Henan, China',
+        kind: 'Oracle-bone inscription on a turtle plastron',
+        translation: 'Paraphrased after the translation in David N. Keightley, Sources of Shang History (1978)',
+        isParaphrase: true,
+        excerpt:
+          'Crack-making on day jiashen, Que divined: "Lady Hao will give birth; it will be good." The king read the cracks and said: "If she gives birth on a ding day, it will be good; if on a geng day, it will be greatly auspicious." On the thirty-first day, jiayin, she gave birth. It was not good: it was a girl.',
+        provenance:
+          'Excavated in 1936 from storage pit YH127 at Xiaotun, Anyang, by the Institute of History and Philology of the Academia Sinica, and now in the Institute\'s museum in Taipei. Catalogued as Bingbian 247.',
+        context:
+          'Shang kings asked ancestors and spirits about harvests, war, illness and births. Diviners heated hollows cut in bone or shell and read the cracks; scribes then carved the question, the king\'s forecast and sometimes the outcome. Lady Hao (Fu Hao) was a consort of Wu Ding.',
+      },
+      questions: [
+        {
+          id: 'd3-oracle-q1',
+          prompt: 'Who made this record, and for whom?',
+          options: [
+            { text: 'Royal diviners and scribes, for the king and his ancestors — a ritual archive, not a public monument.', correct: true, feedback: 'Yes. It was stored with thousands of others in pits at the capital. Its audience was the court and the spirits, not the public.' },
+            { text: 'Lady Hao, as her own diary.', feedback: 'The voices are the diviner\'s and the king\'s. Lady Hao is the subject of the record, not its author.' },
+            { text: 'Chinese historians writing a thousand years later.', feedback: 'It is contemporary: carved by Shang scribes on the shell itself, soon after the divination.' },
+            { text: 'Villagers consulting a local fortune-teller.', feedback: 'The inscribed oracle bones of Anyang are overwhelmingly royal. They tell us about the court.' },
+          ],
+          explanation: 'Identify maker and audience first. A record made for a king\'s ritual use reflects royal concerns, not those of society as a whole.',
+          skill: 'sourcing',
+        },
+        {
+          id: 'd3-oracle-q2',
+          prompt: 'The record ends: "It was not good: it was a girl." What can a historian responsibly infer?',
+          options: [
+            { text: 'That at the Shang court a daughter\'s birth could be judged inauspicious — a value of this elite, in its own words.', correct: true, feedback: 'Yes. Unintended evidence — what a source reveals without trying to — is often the most valuable. Keep the inference to the court.' },
+            { text: 'That all Shang families disliked daughters.', feedback: 'The record is royal. It tells us about one court\'s concerns, perhaps about succession, not about every family.' },
+            { text: 'That Lady Hao had no power.', feedback: 'Other inscriptions show Fu Hao leading military campaigns and conducting rituals. One birth record does not define her.' },
+            { text: 'Nothing, because divination is superstition.', feedback: 'Whatever one thinks of divination, the record is real evidence of what the Shang elite feared, hoped and valued.' },
+          ],
+          explanation: 'Sources answer questions their makers never asked. Read for unintended evidence — but keep the inference within the source\'s reach.',
+          skill: 'sourcing',
+        },
+        {
+          id: 'd3-oracle-q3',
+          prompt: 'Hammurabi\'s stele was made to be seen; this shell was made for a king and his spirits. Why read them together?',
+          options: [
+            { text: 'Both are royal products: setting a public text beside an internal one shows how audience shapes what a court records.', correct: true, feedback: 'Yes. Comparing genres from the same kind of maker sharpens sourcing: what is proclaimed in public, and what is kept for insiders.' },
+            { text: 'Because they come from the same civilisation.', feedback: 'They do not: Babylon and Shang China were separate worlds, centuries and thousands of kilometres apart.' },
+            { text: 'Because both are law codes.', feedback: 'Only one is. The oracle bone records a divination, not a rule.' },
+            { text: 'Because internal records are always truthful.', feedback: 'Not always. Specialists note that recorded outcomes are selective: verifications tend to show the king\'s forecasts coming true.' },
+          ],
+          explanation: 'Sourcing is comparative. Put a public and a private document side by side, and each reveals the other\'s purpose.',
+          skill: 'sourcing',
+        },
+      ],
+      unlocks: ['c3-shang'],
+    },
+    {
+      kind: 'debate',
+      id: 'd3-gate',
+      title: 'Why the State?',
+      question: 'Why did the first states form — water, war, surplus, grain, or no single reason at all?',
+      briefing: [
+        'In 1950 V. Gordon Childe described an "Urban Revolution": farming surpluses supported full-time specialists, priests and rulers, writing and monumental building. He set out ten traits of the first cities.',
+        'Karl Wittfogel (1957) argued that great irrigation works demanded managers and so produced despotic "hydraulic" states. Critics such as Robert McC. Adams found that in Mesopotamia large-scale irrigation came after cities and states, not before.',
+        'Robert Carneiro (1970) proposed that where farmland was hemmed in by desert, mountains or sea, warfare forced the defeated into subordination — the circumscription theory.',
+        'Norman Yoffee (2005) attacked the very idea of a single "archaic state" type, and James C. Scott (2017) argued that early states rested on taxable grain and coerced labour — and were fragile.',
+      ],
+      scholars: [
+        { name: 'V. Gordon Childe', work: '"The Urban Revolution", Town Planning Review', year: 1950, position: 'Agricultural surplus supported specialists, rulers, writing and cities; ten criteria distinguished the first cities from villages.' },
+        { name: 'Karl A. Wittfogel', work: 'Oriental Despotism: A Comparative Study of Total Power', year: 1957, position: 'Large-scale irrigation required centralised management, producing bureaucratic despotisms — a "hydraulic" theory sharpened by Cold War politics.' },
+        { name: 'Robert L. Carneiro', work: '"A Theory of the Origin of the State", Science', year: 1970, position: 'States arose where war over circumscribed farmland let victors subordinate the defeated, as in the narrow valleys of coastal Peru.' },
+        { name: 'Norman Yoffee', work: 'Myths of the Archaic State', year: 2005, position: 'There was no single "archaic state" or evolutionary ladder; cities and states formed in diverse ways, with ideology and legitimacy as important as economics.' },
+        { name: 'James C. Scott', work: 'Against the Grain: A Deep History of the Earliest States', year: 2017, position: 'Early states were built on visible, taxable cereals and on coerced labour, including slaves; they were fragile and often collapsed.' },
+      ],
+      questions: [
+        {
+          id: 'd3-gate-q1',
+          prompt: 'What weakened Wittfogel\'s hydraulic theory for Mesopotamia?',
+          options: [
+            { text: 'Survey evidence that large canal systems were built after cities and states had already formed.', correct: true, feedback: 'Yes. If the effect (states) comes before the supposed cause (great irrigation works), that cause cannot explain the origin.' },
+            { text: 'Proof that Mesopotamia had no irrigation.', feedback: 'Irrigation was essential there. The issue was its scale and timing, not its existence.' },
+            { text: 'Wittfogel\'s anti-communism.', feedback: 'A scholar\'s politics can explain why a theory appealed, but it does not refute it. Evidence does that.' },
+            { text: 'The discovery that irrigation began in Egypt.', feedback: 'Where irrigation began is a separate question. The test is whether large works came before states.' },
+          ],
+          explanation: 'Test causal theories by sequence and by cases. A cause must come before its effect — and should work in more than one place.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd3-gate-q2',
+          prompt: 'Why might Childe\'s ten-trait checklist fit Caral or the Indus cities poorly?',
+          options: [
+            { text: 'It was modelled on Mesopotamia; Caral had no pottery or known writing, the Indus cities no clear palaces — yet both were large, planned centres.', correct: true, feedback: 'Yes. A checklist built on one case turns other cases into "incomplete" versions of it. Yoffee\'s critique starts here.' },
+            { text: 'Because Caral and the Indus cities were too small to count.', feedback: 'Caral raised large platform mounds; Mohenjo-daro was among the largest cities of its age. Size is not the problem.' },
+            { text: 'Because both had writing more advanced than Mesopotamia\'s.', feedback: 'Caral has no known writing, and the Indus script is undeciphered. Neither claim can be made.' },
+            { text: 'Because both simply copied Mesopotamia.', feedback: 'Caral was far beyond any contact with Mesopotamia, and the Indus cities had their own distinct traditions.' },
+          ],
+          explanation: 'Definitions carry a home case inside them. Ask where a model was built before applying it elsewhere.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd3-gate-q3',
+          prompt: 'Which is the strongest current position on state origins?',
+          options: [
+            { text: 'Several pathways: surplus, conflict, ideology, trade and coercion combined differently in each region, and early states were often fragile.', correct: true, feedback: 'Yes. Most specialists now compare regional trajectories rather than seek a single prime mover.' },
+            { text: 'Irrigation alone explains every early state.', feedback: 'Single-cause theories have repeatedly failed the test of comparison.' },
+            { text: 'People voluntarily agreed to be ruled.', feedback: 'Social-contract stories have little archaeological support. Coercion and inequality appear in the evidence too.' },
+            { text: 'The question cannot be studied at all.', feedback: 'It can — through comparison, dating and regional survey. It just has no one-line answer.' },
+          ],
+          explanation: 'Historiography has moved from prime movers to pathways. That is not vagueness; it fits more of the evidence.',
+          skill: 'causation',
+        },
+      ],
+      synthesis: [
+        'Theories of state formation have moved from single prime movers — irrigation, war, surplus — towards comparing regional pathways, and towards seeing early states as fragile, contested and often short-lived.',
+        'Notice how each theory reflected its moment: Childe\'s Marxist interest in production, Wittfogel\'s Cold War, Scott\'s sympathy for anarchism. Sourcing applies to scholars too: ask who wrote, when, and why.',
+      ],
+      unlocks: ['c3-states'],
+    },
+  ],
+
+  outro: [
+    { who: 'Minerva', text: 'You have read kings who wrote to be believed and clerks who wrote to be accurate. Neither wrote for you; both can be made to testify.' },
+    { who: 'Minerva', text: 'Around 1200 BCE the palace world of the eastern Mediterranean breaks apart. In the centuries that follow, across Eurasia, teachers begin to ask what a good life and a just ruler should be.' },
+  ],
+
+  codex: [
+    {
+      id: 'c3-writing',
+      title: 'Writing and Its Uses',
+      body: [
+        'Writing was invented independently at least three times: in Mesopotamia (c. 3300–3200 BCE), in China (attested on Shang oracle bones from c. 1250 BCE) and in Mesoamerica (by the later first millennium BCE). Egyptian hieroglyphs, from c. 3250–3100 BCE, were probably a separate invention too.',
+        'At Uruk about five thousand archaic tablets of c. 3300–3000 BCE survive. Most record rations, fields, livestock and labour for temple households; most of the rest are lexical lists, copied by trainee scribes for centuries.',
+        'Denise Schmandt-Besserat argued that writing grew out of clay counting tokens used since the Neolithic. The idea is influential but debated: tokens may have fed numerical notation more than writing as a whole.',
+        'Early writing was the craft of a tiny elite. Every early text is therefore an elite source, made for institutions. Before you read it, ask whose purposes it served.',
+      ],
+    },
+    {
+      id: 'c3-mesopotamia',
+      title: 'Akkad and Babylon',
+      body: [
+        'Around 2300 BCE Sargon of Akkad united the cities of Sumer and beyond under one dynasty — often called the first empire, though the word carries later baggage. His daughter Enheduanna, high priestess at Ur, is credited with hymns that make her one of the earliest named authors.',
+        'His grandson Naram-Sin had himself called a god. Royal inscriptions celebrated conquest; later Mesopotamian tradition remembered the dynasty\'s fall as divine punishment — a reminder that memory is shaped by later purposes.',
+        'Hammurabi of Babylon (r. c. 1792–1750 BCE) built a kingdom across Mesopotamia. His laws followed older collections, such as those of Ur-Namma (c. 2100 BCE) and Lipit-Ishtar (c. 1930 BCE).',
+        'Mesopotamian dates are uncertain: depending on how ancient astronomical records are read, the conventional "middle chronology" may be decades too high or too low. Always check which chronology a book uses.',
+      ],
+    },
+    {
+      id: 'c3-egypt',
+      title: 'Egypt from Narmer to the Pyramids',
+      body: [
+        'The Narmer Palette (c. 3100 BCE), found at Hierakonpolis in 1897–98, shows a king wearing the crowns later linked with Upper and Lower Egypt and smiting an enemy. Long read as a record of unification, it is now often seen as a ritual image of kingship; unification was a longer process.',
+        'In the Old Kingdom (c. 2686–2160 BCE) kings poured resources into pyramids. Khufu\'s at Giza (c. 2560 BCE) stood about 146 metres tall. Its builders lived in a nearby settlement with bakeries and breweries; their tombs, found from 1990, lie close to the pyramids.',
+        'Labour was organised in crews and divisions: rotating, obligatory service alongside permanent skilled workers. Estimates of the peak workforce run from a few thousand to some 20,000–30,000. Herodotus\' figure of 100,000, written two thousand years later, is not evidence.',
+        'Obligatory labour for the state was not freedom: it was owed, enforced and sometimes dangerous. But it was not the chattel slavery of film epics, and the evidence does not support that picture.',
+      ],
+    },
+    {
+      id: 'c3-indus-caral',
+      title: 'Where Are the Kings? The Indus and Caral',
+      body: [
+        'The Mature Harappan civilisation (c. 2600–1900 BCE) extended over a larger area than Egypt and Mesopotamia combined, with cities such as Mohenjo-daro and Harappa, standardised bricks and weights, and drains along planned streets.',
+        'Its script, on seals and tablets, remains undeciphered. Most inscriptions are very short, and there is no bilingual text. Mesopotamian texts refer to trade with Meluhha, probably the Indus region.',
+        'On the Peruvian coast, Caral in the Supe valley (c. 3000–1800 BCE), studied by Ruth Shady Solís since the 1990s, raised platform mounds and sunken circular plazas without pottery. Its economy linked inland crops, including cotton for fishing nets, to coastal fisheries.',
+        'Both cases unsettle models built on Egypt and Mesopotamia. Large, planned, long-lived centres could exist without obvious royal display — or, at Caral, without any known writing.',
+      ],
+    },
+    {
+      id: 'c3-shang',
+      title: 'Shang China and the Oracle Bones',
+      body: [
+        'The late Shang kings ruled from Anyang (c. 1250–1046 BCE). Their diviners heated cattle shoulder blades and turtle shells, read the cracks, and had questions and answers carved on them; well over 100,000 inscribed fragments have been recovered.',
+        'Scholars recognised inscribed "dragon bones", sold as medicine, in 1899; scientific excavation at Anyang began in 1928. The inscriptions confirmed much of the Shang king list in Sima Qian\'s history, written a thousand years later — a famous case of corroboration.',
+        'The inscriptions record war, harvests, illness, childbirth and sacrifice, including the ritual killing of captives, many of them Qiang people; thousands of victims are recorded. The tomb of Lady Hao, found intact in 1976, held hundreds of bronzes and jades, and sacrificed humans.',
+      ],
+    },
+    {
+      id: 'c3-collapse',
+      title: 'The Late Bronze Age Collapse',
+      body: [
+        'In the 14th and 13th centuries BCE the eastern Mediterranean was a connected world of palaces. Egypt, the Hittites, Babylon, Assyria, Mycenaean Greece, Cyprus and cities such as Ugarit traded copper, tin, glass and grain, and their kings wrote to one another as "brothers".',
+        'Between about 1200 and 1150 BCE much of this system broke apart. Hattusa was abandoned, Ugarit destroyed and Mycenaean palaces burned. Ramesses III claimed to have defeated the "Sea Peoples" in his eighth year, around 1177 BCE.',
+        'Eric Cline (1177 B.C., 2014) argues for a "systems collapse": drought, famine, earthquakes, migration, raiding, rebellion and broken trade links interacting. Single causes fit the evidence poorly. Egypt survived, diminished; elsewhere new polities, and the alphabet, spread in the aftermath.',
+      ],
+    },
+    {
+      id: 'c3-states',
+      title: 'Theories of the State',
+      body: [
+        'Childe (1950): surplus produces specialists and cities. Wittfogel (1957): irrigation produces despots. Carneiro (1970): war over circumscribed land produces subordination. Each was tested against regional evidence, and none works everywhere.',
+        'Norman Yoffee\'s Myths of the Archaic State (2005) rejected evolutionary ladders of band, tribe, chiefdom and state. James C. Scott\'s Against the Grain (2017) emphasised taxable grain, coerced labour and fragility. Comparative work now traces many pathways.',
+      ],
+    },
+  ],
+
+  cards: [
+    { id: 'd3-k1', q: 'What were most of the earliest Uruk tablets used for?', a: 'Administration — rations, fields, livestock and labour. Most of the rest are lexical lists for training scribes.' },
+    { id: 'd3-k2', q: 'Where and when was the stele of Hammurabi found?', a: 'At Susa in Iran, in 1901–02, where an Elamite king had carried it as booty in the 12th century BCE.' },
+    { id: 'd3-k3', q: 'Why are Hammurabi\'s laws called prescriptive rather than descriptive?', a: 'They state what should happen; no surviving court record cites them, so they do not show how cases were decided.' },
+    { id: 'd3-k4', q: 'Name two law collections older than Hammurabi\'s.', a: 'The laws of Ur-Namma (c. 2100 BCE) and of Lipit-Ishtar (c. 1930 BCE).' },
+    { id: 'd3-k5', q: 'Who was Merer, and why does his logbook matter?', a: 'An inspector under Khufu whose papyrus log, found in 2013, records ferrying limestone from Tura to Giza — a working record of pyramid building.' },
+    { id: 'd3-k6', q: 'Who built the Giza pyramids?', a: 'Organised crews of skilled workers and obligatory rotating labourers, housed and fed nearby — not slaves.' },
+    { id: 'd3-k7', q: 'What is the Narmer Palette, and how is it now read?', a: 'A carved stone palette (c. 3100 BCE) from Hierakonpolis, once read as a record of unification, now often as ritual royal imagery.' },
+    { id: 'd3-k8', q: 'Why can no Harappan text be sourced?', a: 'The Indus script is undeciphered: we cannot tell who wrote, to whom, or in what language.' },
+    { id: 'd3-k9', q: 'What are oracle bones?', a: 'Late Shang divination records (c. 1250–1046 BCE): questions to ancestors, carved on bone or shell after reading heat-cracks.' },
+    { id: 'd3-k10', q: 'What is distinctive about Caral in Peru?', a: 'A monumental centre of c. 3000–1800 BCE, contemporary with Old Kingdom Egypt, built without pottery or known writing.' },
+    { id: 'd3-k11', q: 'What did Robert Carneiro\'s circumscription theory (1970) propose?', a: 'That states formed where war over land hemmed in by desert, mountains or sea forced the defeated into subordination.' },
+    { id: 'd3-k12', q: 'What does Eric Cline mean by a "systems collapse" around 1200 BCE?', a: 'Many stresses — drought, earthquakes, migration, raiding, rebellion, broken trade — interacting to bring down a connected palace world.' },
+  ],
+
+  readings: [
+    { author: 'Eric H. Cline', title: '1177 B.C.: The Year Civilization Collapsed', year: 2014, level: 'start', note: 'A lively account of the Late Bronze Age world and its fall (revised edition 2021).' },
+    { author: 'Pierre Tallet & Mark Lehner', title: 'The Red Sea Scrolls: How Ancient Papyri Reveal the Secrets of the Pyramids', year: 2021, level: 'start', note: 'Merer\'s logbook and the Giza workforce, by the excavators.' },
+    { author: 'Marc Van De Mieroop', title: 'A History of the Ancient Near East, ca. 3000–323 BC', year: 2004, level: 'core', note: 'The standard textbook, alert to the biases of royal sources.' },
+    { author: 'Bruce G. Trigger', title: 'Understanding Early Civilizations: A Comparative Study', year: 2003, level: 'core', note: 'Compares seven early civilisations, from Egypt and Shang China to the Yoruba and the Inka.' },
+    { author: 'Jonathan Mark Kenoyer', title: 'Ancient Cities of the Indus Valley Civilization', year: 1998, level: 'core', note: 'An illustrated synthesis by a leading excavator of Harappa.' },
+    { author: 'Hans J. Nissen, Peter Damerow & Robert K. Englund', title: 'Archaic Bookkeeping: Early Writing and Techniques of Economic Administration in the Ancient Near East', year: 1993, level: 'deep', note: 'How proto-cuneiform worked, and why accounting came first.' },
+    { author: 'David N. Keightley', title: 'Sources of Shang History: The Oracle-Bone Inscriptions of Bronze Age China', year: 1978, level: 'deep', note: 'The foundational Western guide to reading oracle bones as historical sources.' },
+    { author: 'Martha T. Roth', title: 'Law Collections from Mesopotamia and Asia Minor', year: 1995, level: 'deep', note: 'Modern translations of the law collections, with notes on their nature and use.' },
+  ],
+};

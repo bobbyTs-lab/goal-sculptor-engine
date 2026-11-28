@@ -1,0 +1,407 @@
+import type { Age } from '../types';
+
+export const age08: Age = {
+  id: 'sun-and-stone',
+  num: 8,
+  title: 'Empires of Sun and Stone',
+  subtitle: 'Lake cities, mountain roads and the view from every shore',
+  span: 'c. 1000 – 1550 CE',
+  focus: { lon: -99.13, lat: 19.43, label: 'Tenochtitlan, Lake Texcoco' },
+  scene: 'lake-city',
+  skill: 'perspective',
+
+  intro: [
+    { who: 'Minerva', text: 'Dawn on Lake Texcoco, Apprentice. Before you rises Mexico-Tenochtitlan, island city of the Mexica, founded — by their own tradition — around 1325.' },
+    { who: 'Minerva', text: 'This memory spans five centuries and four continents: Andean roads, West African bronze-casters, a Ming fleet off the Swahili coast, cannon at the walls of Constantinople.' },
+    { who: 'Minerva', text: 'Your skill is perspective. The same event looks different from each shore — and the shore you cannot see may be the one whose voice did not survive.' },
+  ],
+
+  lesson: {
+    title: 'Perspective',
+    lines: [
+      { who: 'Minerva', text: 'Perspective means recovering how people saw their own world, in their own categories — and noticing whose view each source gives you.' },
+      { who: 'Minerva', text: 'Step one: locate the viewer. Who is speaking, from which community, rank and gender, and with what stake in the story?' },
+      { who: 'Minerva', text: 'Step two: name things their way — Mexica, not "Aztecs"; Tawantinsuyu as well as "the Inca Empire". Outsiders\' names often carry outsiders\' frames.' },
+      { who: 'Minerva', text: 'Step three: read across sides. Put an invader\'s letter beside the accounts of the invaded and of their allies. Agreement can be strong evidence; disagreement reveals each frame.' },
+      { who: 'Minerva', text: 'Step four: date the memory. An account recorded thirty years after a conquest, by survivors under a missionary, is a view of the past from a new present.' },
+      { who: 'Minerva', text: 'Step five: understand without excusing. Recovering why the Mexica sacrificed captives, or why Tlaxcala fought beside Cortés, is not approval. It is the precondition for judgement.' },
+    ],
+  },
+
+  stations: [
+    {
+      kind: 'npc',
+      id: 'd8-chinampa',
+      name: 'Chinampa farmer',
+      role: 'Imagined echo · Tenochtitlan · c. 1510',
+      imagined: true,
+      look: { skin: '#9a6640', robe: '#e6dcc4', trim: '#2a7a8a', hair: '#100c0a', hat: 'none', prop: 'basket' },
+      lines: [
+        { text: 'We are Mexica. Our ancestors came from Aztlan in the north and built on this island in the lake where the eagle showed them the place.' },
+        { text: 'I farm a chinampa: a raised bed of lake mud and reeds, anchored by willows in the shallows. It gives maize, beans, squash and flowers in several harvests a year.' },
+        { text: 'Canoes bring tribute into the city — cotton cloaks, cacao, feathers, warriors\' suits — from towns the Triple Alliance has conquered.' },
+        { text: 'At the great temple, captives are given to the sun and to Huitzilopochtli. The gods gave their own blood to make this world move; we must repay the debt.' },
+        { who: 'Minerva', text: 'The details rest on sources: tribute lists in the Codex Mendoza, Nahua accounts recorded after the conquest, and excavation. Since 2015 archaeologists have uncovered the Huei Tzompantli, a skull rack and tower holding hundreds of skulls.' },
+        { who: 'Minerva', text: 'Her words are imagined. Notice that she speaks of sacrifice as a duty. Recovering that view is not approving it; it lets us ask better questions about religion, power and fear.' },
+      ],
+      question: {
+        id: 'd8-chinampa-q',
+        prompt: 'Why does the Archive call her people "Mexica" rather than "Aztecs"?',
+        options: [
+          { text: '"Mexica" is what they called themselves; "Aztec", from their legendary homeland Aztlan, was popularised by later writers.', correct: true, feedback: 'Yes. "Aztec" spread through later scholarship, notably William Prescott\'s history of 1843. Using a people\'s own name is a first step towards their perspective.' },
+          { text: '"Aztec" was an insult invented by the Spanish conquerors.', feedback: 'Not quite. It was not a conquest-era insult but a later scholarly label, built from the Nahuatl place-name Aztlan.' },
+          { text: 'There is no difference; both were names they used for themselves.', feedback: 'Their sources speak of Mexica, Tenochca, Tlatelolca and other city peoples, not "Aztecs". The modern label lumps together many rival altepetl.' },
+          { text: 'Because "Mexica" refers to everyone in modern Mexico.', feedback: 'Reversed. Mexico takes its name from the Mexica, but in 1500 they were one people among many, including their enemies the Tlaxcalans.' },
+        ],
+        explanation: 'Names carry viewpoints. Use a people\'s own name where you can, and explain the labels others gave them.',
+        skill: 'perspective',
+      },
+      unlocks: ['c8-tenochtitlan'],
+    },
+    {
+      kind: 'source',
+      id: 'd8-cortes',
+      source: {
+        title: 'Second Letter to Charles V: Motecuhzoma\'s Speech',
+        creator: 'Hernán Cortés',
+        date: '30 October 1520',
+        origin: 'Segura de la Frontera (Tepeaca), central Mexico; addressed to Charles V, king of Castile and Holy Roman Emperor',
+        kind: 'Letter-report (carta de relación), printed in Seville in 1522',
+        translation: 'Close paraphrase based on Anthony Pagden (trans.), Hernán Cortés: Letters from Mexico (Yale University Press, 1986)',
+        isParaphrase: true,
+        excerpt:
+          'Mutezuma spoke to me thus: "For a long time we have known from the writings of our ancestors that neither I nor any of those who dwell in this land are natives of it, but foreigners who came from very distant parts. We know that a lord brought our people here and then returned to his own land. We have always believed that those descended from him would come to subjugate this land and us as his vassals. Because of the direction from which you say you come, where the sun rises, we believe that your great king is our natural lord. So be assured that we shall obey you and hold you as lord in place of that great lord."',
+        provenance:
+          'Cortés wrote five long letters to Charles V between 1519 and 1526. The second was printed in Seville in 1522 and soon translated into other European languages; it shaped European views of the conquest for centuries.',
+        context:
+          'Cortés had sailed in 1519 in defiance of the governor of Cuba, Diego Velázquez, so in law he was a rebel who needed royal approval. Motecuhzoma had been his captive from November 1519. By the time Cortés wrote, the Spaniards had been driven out of Tenochtitlan (June–July 1520) and Motecuhzoma was dead.',
+      },
+      questions: [
+        {
+          id: 'd8-cortes-q1',
+          prompt: 'Why might Cortés present Motecuhzoma as voluntarily handing his realm to Charles V?',
+          options: [
+            { text: 'A voluntary transfer made his unauthorised expedition look lawful, and turned later Mexica resistance into rebellion against their "natural lord".', correct: true, feedback: 'Exactly. Matthew Restall and others read the speech as a legal device in Castilian terms, aimed at the king who would judge Cortés.' },
+            { text: 'Because he was a neutral reporter recording exactly what was said.', feedback: 'Cortés spoke no Nahuatl. The words passed through interpreters, and he wrote a year later with every reason to shape them.' },
+            { text: 'Because Motecuhzoma really believed Cortés was a god.', feedback: 'Notice that the letter says nothing about gods. Cortés claims political recognition of his king; the returning-god story appears in later sources.' },
+            { text: 'To flatter the Mexica.', feedback: 'The letter was written for Charles V, not for Nahua readers. Always ask who the intended audience was.' },
+          ],
+          explanation: 'A source\'s claims are shaped by what its author needed the audience to believe. Identify the audience and the stakes before you weigh the words.',
+          skill: 'perspective',
+        },
+        {
+          id: 'd8-cortes-q2',
+          prompt: 'The speech passed from Motecuhzoma through the interpreters Malintzin and Jerónimo de Aguilar, then into Castilian prose a year later. What does that chain mean?',
+          options: [
+            { text: 'We hear Motecuhzoma only through interpreters and an interested author; formal Nahua courtesy could easily be recast as surrender.', correct: true, feedback: 'Yes. Elaborate self-abasement was a convention of Nahua elite speech. Rendered into Castilian legal language, politeness can read as abdication.' },
+            { text: 'Translation makes no difference to meaning.', feedback: 'Every interpreter chooses. With two languages between speaker and writer, and a long delay, the room for change is large.' },
+            { text: 'Malintzin must have invented the speech.', feedback: 'There is no evidence for that. Her interpreting was skilled and essential; the shaping we can see is Cortés\'s, in writing.' },
+            { text: 'The speech is therefore worthless.', feedback: 'Not worthless: it is excellent evidence of what Cortés wanted Charles V to believe, and perhaps of a real meeting with real speeches.' },
+          ],
+          explanation: 'Count the links between a speaker and the page. Each interpreter, delay and genre convention is a place where perspective enters.',
+          skill: 'perspective',
+        },
+      ],
+    },
+    {
+      kind: 'npc',
+      id: 'd8-khipu',
+      name: 'Khipukamayuq',
+      role: 'Imagined echo · Cusco, Tawantinsuyu · c. 1500',
+      imagined: true,
+      look: { skin: '#8a5a3a', robe: '#8a2a2a', trim: '#e0c060', hair: '#0e0a0a', hat: 'wrap', prop: 'none' },
+      lines: [
+        { text: 'My cords keep the count of the realm: households, llamas, storehouses, labour owed. The kind of knot, its place on the cord and the colour of the thread all carry meaning.' },
+        { text: 'We call our land Tawantinsuyu, the Four Parts Together. The royal road, the Qhapaq Ñan, joins them, with runners, bridges and storehouses along the way.' },
+        { text: 'No one here pays in coin. Each household owes turns of labour, mit\'a, to the state — in fields, on roads, in war. In return the state feasts its people and fills the storehouses.' },
+        { who: 'Minerva', text: 'Khipu are real, and hundreds survive, mostly in museums. Their base-ten number system was worked out in the twentieth century; whether some khipu also recorded names or narratives is still being researched.' },
+        { who: 'Minerva', text: 'The roads ran some 30,000 km or more. The familiar chronology of Pachacuti\'s conquests from about 1438 comes from Spanish chronicles; some radiocarbon studies suggest imperial expansion began decades earlier.' },
+        { who: 'Minerva', text: 'The khipu-keeper is imagined. Spanish observers often wrote that Andean peoples "had no writing". Khipu ask whether letters are the only way a state can remember.' },
+      ],
+      question: {
+        id: 'd8-khipu-q',
+        prompt: 'Sixteenth-century Spanish writers often said Andean peoples "had no writing". Why is that judgement itself a perspective?',
+        options: [
+          { text: 'It measures Andean record-keeping against alphabetic script; khipu stored census, tribute and calendar data in another medium that early colonial courts themselves accepted.', correct: true, feedback: 'Yes. Colonial officials heard khipu-based testimony in legal disputes. "No writing" says more about the observers\' yardstick than about Andean capacity.' },
+          { text: 'It was simply accurate: the Inca kept no records.', feedback: 'They kept extensive records on khipu. The census, labour and storehouse systems depended on them.' },
+          { text: 'Khipu were decorative jewellery, so the judgement is fair.', feedback: 'No. Cord, knot type and position encode numbers in base ten, and colonial accounts describe khipukamayuq reading them aloud.' },
+          { text: 'The Inca had alphabetic writing that the Spanish destroyed.', feedback: 'There is no evidence of alphabetic writing. Correcting a prejudice with an invention is no better.' },
+        ],
+        explanation: 'Judgements such as "without writing" or "primitive" reveal the observer\'s yardstick. Ask what the society used, on its own terms.',
+        skill: 'perspective',
+      },
+      unlocks: ['c8-tawantinsuyu'],
+    },
+    {
+      kind: 'challenge',
+      id: 'd8-myths',
+      challenge: {
+        type: 'myth',
+        title: 'Myth or History? Sun and Stone',
+        prompt: 'Judge each claim: a myth, supported by the evidence, or contested among specialists.',
+        claims: [
+          { text: 'Motecuhzoma believed that Cortés was the god Quetzalcoatl returning.', verdict: 'myth', note: 'No source from 1519–21, Cortés\'s letters included, says so. The story appears decades later, as in the Florentine Codex; Restall and Townsend treat it as a post-conquest invention.' },
+          { text: 'A few hundred Spaniards conquered the Mexica empire on their own.', verdict: 'myth', note: 'Tens of thousands of Indigenous allies, Tlaxcalans above all, fought the Mexica. The siege of 1521 was largely an Indigenous war with a few hundred Spaniards in it.' },
+          { text: 'The Mexica practised large-scale human sacrifice.', verdict: 'supported', note: 'Nahua and Spanish texts agree and archaeology confirms it: the Huei Tzompantli has yielded hundreds of skulls. Scale and meaning are debated; the practice is not.' },
+          { text: 'At the rededication of the Templo Mayor in 1487, 80,400 people were sacrificed.', verdict: 'contested', note: 'The figure comes from later chroniclers such as Diego Durán. Many scholars think it impossible; the true number is unknown and estimates vary enormously.' },
+          { text: 'The Inca had no way of keeping records.', verdict: 'myth', note: 'Khipu recorded census, tribute and calendar information, and early colonial courts accepted testimony from khipu specialists.' },
+          { text: 'Zheng He\'s largest treasure ships were well over 100 metres long.', verdict: 'contested', note: 'Ming texts give lengths of 44 zhang, over 120 m. Many naval historians doubt wooden ships that large could sail and propose much smaller figures.' },
+          { text: 'Great Zimbabwe was built by Phoenicians or other outsiders.', verdict: 'myth', note: 'Excavations by David Randall-MacIver (1905) and Gertrude Caton-Thompson (1929) showed African builders, ancestors of the Shona. Colonial Rhodesia promoted the myth.' },
+          { text: 'Ottoman forces used giant cannon at the siege of Constantinople in 1453.', verdict: 'supported', note: 'Accounts from both sides describe huge bombards, one cast by a founder named Orban. Guns mattered, but so did numbers, ships and Byzantine weakness.' },
+        ],
+        explanation: 'Myths survive because they flatter a perspective — the conqueror\'s, the coloniser\'s, the nation\'s. Ask whom a story serves before testing it against the evidence.',
+        skill: 'perspective',
+      },
+      unlocks: ['c8-africa', 'c8-ottomans'],
+    },
+    {
+      kind: 'npc',
+      id: 'd8-malindi',
+      name: 'Swahili merchant',
+      role: 'Imagined echo · Malindi, East African coast · c. 1418',
+      imagined: true,
+      look: { skin: '#5a3422', robe: '#f0ead8', trim: '#8a2a3a', hair: '#0e0a08', hat: 'cap', prop: 'scroll' },
+      lines: [
+        { text: 'The great ships of the Ming came to our coast, more and larger than any we had seen. Their admiral, Zheng He, sailed for the emperor in Beijing.' },
+        { text: 'Our ruler sent envoys back with them, and a giraffe as a gift. They tell me that in China the beast was hailed as a qilin, a sign of heaven\'s favour on the emperor.' },
+        { text: 'We of the coast are Swahili: African towns of coral-stone mosques and houses, Muslim and Bantu-speaking, trading ivory and gold from the interior for cloth and porcelain from across the sea.' },
+        { who: 'Minerva', text: 'Zheng He led seven voyages between 1405 and 1433, reaching the Swahili coast on the later ones. Giraffes reached the Ming court in 1414 and 1415, and court artists painted one as a qilin.' },
+        { who: 'Minerva', text: 'Almost everything we know of the exchange comes from Chinese records, which call foreign gifts "tribute". No account from Malindi survives. The merchant\'s view is imagined — and that silence is itself evidence.' },
+        { who: 'Minerva', text: 'Further south, Kilwa minted its own coins and grew rich on gold from the Zimbabwe plateau. Ibn Baṭṭūṭa, visiting around 1331, called it one of the most beautiful towns in the world.' },
+      ],
+      question: {
+        id: 'd8-malindi-q',
+        prompt: 'Ming records list the giraffe as "tribute" from a distant king. What is the careful reading?',
+        options: [
+          { text: '"Tribute" is the Ming court\'s category; for Malindi\'s ruler the gift may have meant diplomacy and trade, not submission.', correct: true, feedback: 'Yes. The tribute system was a Chinese way of describing the world with the emperor at its centre. Its vocabulary gives the court\'s view, not the giver\'s.' },
+          { text: 'Malindi had become a province of China.', feedback: 'No. The Ming never ruled East Africa. Ritual language of submission did not mean administration.' },
+          { text: 'The giraffe really was a qilin.', feedback: 'The qilin was a mythical creature. Identifying the giraffe with it was a courtiers\' flattering interpretation — itself evidence of court culture.' },
+          { text: 'Chinese records are worthless because they are biased.', feedback: 'They are invaluable for dates, routes and gifts. Read their categories critically; do not discard them.' },
+        ],
+        explanation: 'An exchange recorded by only one side is seen through that side\'s categories. Name the category, and imagine the missing view only as a hypothesis.',
+        skill: 'perspective',
+      },
+      unlocks: ['c8-indian-ocean'],
+    },
+    {
+      kind: 'source',
+      id: 'd8-florentine',
+      source: {
+        title: 'Florentine Codex, Book 12: The Meeting on the Causeway',
+        creator: 'Nahua elders of Tlatelolco, with Nahua scholars and the Franciscan Bernardino de Sahagún',
+        date: 'Nahuatl account compiled c. 1555; manuscript completed c. 1575–77',
+        origin: 'Tlatelolco, New Spain (Mexico City)',
+        kind: 'Illustrated manuscript in Nahuatl and Spanish',
+        translation: 'Close paraphrase based on Arthur J. O. Anderson & Charles E. Dibble (trans.), Florentine Codex, Book 12: The Conquest of Mexico (1955; revised 1975)',
+        isParaphrase: true,
+        excerpt:
+          'When the first reports of the strangers reached him, Motecuhzoma thought that it was Topiltzin Quetzalcoatl who had come back to land, and he sent the god\'s finery to the shore. … Later, on the causeway, he hung necklaces of flowers and gold upon the Captain and said: "O our lord, you have suffered fatigue, you have endured weariness. You have come to your city, Mexico; you have come to sit upon your mat, your seat, which I have guarded for you a little while. The rulers who went before me guarded it for you. … So they foretold, that you would come to your city." … Then Motecuhzoma was seized and held, and the people were afraid.',
+        provenance:
+          'From the 1540s Sahagún worked with Nahua elders and with trilingual Nahua scholars trained at the college of Santa Cruz in Tlatelolco. The Nahuatl account of the conquest was compiled around 1555; the illustrated bilingual manuscript, now in the Biblioteca Medicea Laurenziana in Florence, was finished in the late 1570s.',
+        context:
+          'Book 12 gives the memory of Tlatelolco, Tenochtitlan\'s sister city, recorded more than thirty years after the conquest under a missionary\'s direction. It blames Motecuhzoma\'s weakness, praises Tlatelolco\'s resistance and frames events through omens and gods. Miguel León-Portilla\'s Visión de los vencidos (1959) brought it to a wide public.',
+      },
+      questions: [
+        {
+          id: 'd8-florentine-q1',
+          prompt: 'Both Cortés and Book 12 have Motecuhzoma speak as if yielding his throne. Does that agreement prove he surrendered?',
+          options: [
+            { text: 'No. Each had reasons to tell it so — Cortés for legal title, the Tlatelolcan elders to blame Tenochtitlan\'s ruler — and both may recast a formal Nahua welcome.', correct: true, feedback: 'Yes. Agreement counts only when sources are independent and lack a shared motive. Here both perspectives gain from a weak, yielding Motecuhzoma.' },
+            { text: 'Yes: two sources from opposite sides agreeing settles the matter.', feedback: 'Agreement is strong only if the sources are independent and have no shared interest. These overlap in motive, and Book 12 was made decades later under Spanish rule.' },
+            { text: 'No, because Nahua sources cannot be trusted.', feedback: 'That is a prejudice, not a method. Book 12 is invaluable; read it as a perspective, just as you read Cortés.' },
+            { text: 'Yes, because Book 12 is the Indigenous view and must be right.', feedback: 'An Indigenous source is not automatically neutral. Tlatelolco had its own quarrel with Tenochtitlan.' },
+          ],
+          explanation: 'Agreement between sides can rest on shared interests. Before treating it as proof, ask whether each source had its own reason to tell the same story.',
+          skill: 'perspective',
+        },
+        {
+          id: 'd8-florentine-q2',
+          prompt: 'Only Book 12 has Motecuhzoma think the strangers might be Quetzalcoatl. What best explains the difference?',
+          options: [
+            { text: 'Book 12 took shape decades later, amid colonial and Christian reinterpretation, when the story could explain defeat as destiny; Cortés in 1520 never mentions it.', correct: true, feedback: 'Yes. Restall and Townsend argue that the returning-god story grew after the conquest. Its absence from the earliest sources is the key clue.' },
+            { text: 'Cortés hid it because he was embarrassed to be thought a god.', feedback: 'Being thought divine would have strengthened his case, not embarrassed him. His silence is better read as the story\'s absence in 1520.' },
+            { text: 'The Nahua elders remembered it exactly as it happened.', feedback: 'Memory is shaped by later knowledge. Decades on, survivors knew the outcome and lived under Spanish rule and missionary teaching.' },
+            { text: 'It shows the Mexica were credulous.', feedback: 'That is the colonial stereotype the myth served. Motecuhzoma\'s intelligence-gathering and diplomacy suggest a calculating ruler.' },
+          ],
+          explanation: 'When a striking detail appears only in later sources, ask what had changed by then that made the story useful or meaningful.',
+          skill: 'perspective',
+        },
+        {
+          id: 'd8-florentine-q3',
+          prompt: 'Whose perspective on the conquest is least represented in both texts?',
+          options: [
+            { text: 'The many Indigenous allies, such as the Tlaxcalans, who saw the war as their victory over the Mexica — and commoners and women on every side.', correct: true, feedback: 'Yes. Tlaxcala\'s own records, such as the Lienzo de Tlaxcala, present Tlaxcalans as conquerors and loyal partners of the Crown.' },
+            { text: 'The Spanish Crown\'s.', feedback: 'Cortés wrote to the Crown, and Book 12 was produced under Spanish authority. The Crown\'s concerns are everywhere in the background.' },
+            { text: 'The Mexica nobility\'s.', feedback: 'Book 12 records elite Nahua memories, and Cortés reports Motecuhzoma\'s speeches. The nobility are present, if filtered.' },
+            { text: 'No one\'s; together they cover every side.', feedback: 'Two sources never cover every side. Dozens of altepetl, each with its own interests, were drawn into the war of 1519–21.' },
+          ],
+          explanation: 'Even opposed sources leave gaps. List the groups involved and ask which have no voice in what you are reading.',
+          skill: 'perspective',
+        },
+      ],
+    },
+    {
+      kind: 'debate',
+      id: 'd8-gate',
+      title: 'The Fall of Tenochtitlan',
+      question: 'Why did the Mexica empire fall in 1519–21?',
+      briefing: [
+        'For William H. Prescott (1843), the conquest was an epic of Spanish daring and genius: Cortés against an exotic and doomed civilisation.',
+        'In 1959 Miguel León-Portilla\'s Visión de los vencidos (in English, The Broken Spears, 1962) gave a mass readership the Nahua accounts, turning attention to the experience of the defeated.',
+        'Jared Diamond (1997) explained European conquests through proximate causes — guns, steel, horses, epidemic disease, writing — rooted in ultimate geographical advantages.',
+        'Matthew Restall (2003) and Camilla Townsend (2019) shifted the frame again: an Indigenous coalition led by Tlaxcala, with Spanish participants, defeated the Mexica amid smallpox and political divisions, and Nahua people remained actors throughout.',
+      ],
+      scholars: [
+        { name: 'William H. Prescott', work: 'History of the Conquest of Mexico', year: 1843, position: 'A romantic epic: Spanish courage, leadership and civilisation triumphing over a doomed, superstitious empire.' },
+        { name: 'Miguel León-Portilla', work: 'Visión de los vencidos (The Broken Spears)', year: 1959, position: 'Recovered the Nahua accounts, presenting the conquest as trauma and loss from the perspective of the defeated.' },
+        { name: 'Jared Diamond', work: 'Guns, Germs, and Steel', year: 1997, position: 'Steel weapons, horses and Eurasian epidemic diseases, rooted in continental geography and domestication, explain European conquest of the Americas.' },
+        { name: 'Matthew Restall', work: 'Seven Myths of the Spanish Conquest', year: 2003, position: 'The war was fought mainly by Indigenous allies; tales of a handful of geniuses, technological supremacy and native desolation are myths.' },
+        { name: 'Camilla Townsend', work: 'Fifth Sun: A New History of the Aztecs', year: 2019, position: 'Using Nahuatl-language annals, presents the Mexica as political actors whose choices, alliances and divisions shaped the war and its aftermath.' },
+      ],
+      questions: [
+        {
+          id: 'd8-gate-q1',
+          prompt: 'What was the most important shift between Prescott and Restall?',
+          options: [
+            { text: 'From a story of Spanish heroes to one of Indigenous allies and Mexica politics, built from sources on many sides.', correct: true, feedback: 'Yes. The change came largely from reading Nahua, Tlaxcalan and other Indigenous sources beside Spanish ones — a change of perspective as much as of evidence.' },
+            { text: 'Restall showed that the conquest never happened.', feedback: 'No. Restall accepts that Tenochtitlan fell in 1521 and Spanish rule followed. He challenges how, and by whom, the war was won.' },
+            { text: 'Prescott used no sources at all.', feedback: 'Prescott read widely in Spanish documents. His problem was his perspective — romantic and Eurocentric — not a lack of evidence.' },
+            { text: 'Restall argued that only smallpox mattered.', feedback: 'Disease is one factor in his account, not the whole. He stresses allies and Mexica divisions.' },
+          ],
+          explanation: 'Interpretations change when historians ask whose perspective is missing — and go and find the sources that carry it.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd8-gate-q2',
+          prompt: 'How would Restall or Townsend respond to Diamond\'s "guns, germs and steel"?',
+          options: [
+            { text: 'Steel and smallpox mattered, but tens of thousands of Indigenous allies and the Mexica\'s own politics did more to decide this war than technology.', correct: true, feedback: 'Yes. The smallpox of 1520 was devastating, but a few hundred Spaniards could not take a city of well over 100,000. Allies supplied most fighters, food and canoes.' },
+            { text: 'They agree completely: technology explains everything.', feedback: 'Restall counts technological supremacy among the myths. Guns were few, and powder was scarce.' },
+            { text: 'Disease played no part.', feedback: 'Smallpox swept Tenochtitlan in late 1520 and killed the new ruler, Cuitlahuac. Neither historian denies its impact.' },
+            { text: 'Geography is irrelevant to history.', feedback: 'Neither rejects geography. Their point is that a long-run explanation skips the political decisions that decided this particular war.' },
+          ],
+          explanation: 'Long-run structural explanations and close, event-level ones answer different questions. A good account says which question it is answering.',
+          skill: 'causation',
+        },
+        {
+          id: 'd8-gate-q3',
+          prompt: 'Why does Townsend lean on Nahuatl-language annals in particular?',
+          options: [
+            { text: 'They preserve how Nahua communities recorded and argued about events in their own language and genres, rather than through Spanish narratives.', correct: true, feedback: 'Yes. Annals written by Nahua authors in the alphabet they learned after the conquest let her reconstruct Mexica politics from the inside.' },
+            { text: 'Because the Spanish sources are all forgeries.', feedback: 'They are not. Townsend uses Spanish sources too, reading them alongside Nahua ones.' },
+            { text: 'Because the annals were written before 1519.', feedback: 'Most were written after the conquest in the Latin alphabet, often drawing on older pictorial records and oral tradition.' },
+            { text: 'Because they confirm the Quetzalcoatl story.', feedback: 'Townsend argues the returning-god story is a later invention; the annals give a more political picture.' },
+          ],
+          explanation: 'Recovering a perspective means finding sources in that community\'s own language and forms — then reading them as critically as any other.',
+          skill: 'perspective',
+        },
+      ],
+      synthesis: [
+        'Most specialists now see the fall of Tenochtitlan as the outcome of many forces: Tlaxcalan and other allies who saw the Mexica as oppressors, the smallpox epidemic of 1520, Spanish weapons and brigantines, divisions within the Triple Alliance, and decisions on every side. The siege ended on 13 August 1521.',
+        'You have practised perspective by reading one war from Castile, Tlatelolco and Tlaxcala. The lesson is not that every view is equally right, but that the truth of such an event can only be approached through many of them.',
+      ],
+      unlocks: ['c8-conquest'],
+    },
+  ],
+
+  outro: [
+    { who: 'Minerva', text: 'You have seen one meeting on a causeway told from three directions, and stone cities from Zimbabwe to Cusco described by outsiders and remembered by their heirs.' },
+    { who: 'Minerva', text: 'Next, the oceans join. Silver, sugar, microbes and captive people will cross them in vast numbers. To understand that world you must learn to compare without ranking.' },
+  ],
+
+  codex: [
+    {
+      id: 'c8-tenochtitlan',
+      title: 'Mexico-Tenochtitlan and the Triple Alliance',
+      body: [
+        'By their own histories, the Mexica migrated from Aztlan and founded Tenochtitlan on an island in Lake Texcoco around 1325 (a traditional date). In 1428 Tenochtitlan, Texcoco and Tlacopan defeated their overlord Azcapotzalco and formed the Triple Alliance, which dominated much of central Mexico by 1519.',
+        'The Alliance was a tributary empire: conquered altepetl (city-states) kept their own rulers but sent goods, recorded in pictorial lists later copied into the Codex Mendoza (c. 1541). Tenochtitlan and its sister city Tlatelolco, fed partly by chinampa farming, may have held 150,000–200,000 people or more; estimates vary.',
+        'Human sacrifice was central to Mexica religion and politics: the gods had sacrificed themselves to set the Fifth Sun in motion, and human blood repaid that debt. Excavations of the Huei Tzompantli since 2015 have recovered hundreds of skulls, including those of women and children. Chroniclers\' numbers are contested; the practice is not.',
+        'Tlaxcala, a confederation the Alliance never conquered, fought the Mexica in recurrent "flowery wars" and became Cortés\'s indispensable ally.',
+      ],
+    },
+    {
+      id: 'c8-tawantinsuyu',
+      title: 'Tawantinsuyu',
+      body: [
+        'From Cusco, Inca rulers built within about a century the largest state of the pre-Columbian Americas, stretching some 4,000 km from today\'s Ecuador to central Chile. Its name, Tawantinsuyu, means "the four parts together". Spanish chronicles date its expansion from Pachacuti\'s accession around 1438, a date now questioned.',
+        'The state ran without money or markets in the European sense. Households owed rotating labour (mit\'a); whole communities of colonists (mitmaqkuna) were moved across the empire; storehouses held cloth, food and weapons. The Qhapaq Ñan, a road network of some 30,000 km or more, carried armies, officials and relay runners (chaskis).',
+        'Records were kept on khipu, knotted cords using a base-ten system. Specialists still debate whether some khipu encoded words or narratives.',
+        'Civil war between Atahualpa and Huascar, and epidemics that had spread ahead of the Spaniards, had shaken Tawantinsuyu when Francisco Pizarro\'s small force seized Atahualpa at Cajamarca in 1532.',
+      ],
+    },
+    {
+      id: 'c8-north-america',
+      title: 'Mounds, Great Houses and the Great Law',
+      body: [
+        'Cahokia, the largest city north of Mexico, flourished around 1050–1200 and was largely abandoned by about 1350, perhaps after floods, drought and political strife. Its Mississippian world of mound centres extended across the south-east of today\'s United States.',
+        'In Chaco Canyon (New Mexico), Ancestral Puebloan communities built multi-storey "great houses" such as Pueblo Bonito between about 850 and 1150, linked by roads and by exchange reaching Mesoamerica: traces of cacao have been identified in Chaco vessels.',
+        'Around the eastern Great Lakes, five nations — Mohawk, Oneida, Onondaga, Cayuga and Seneca — formed the Haudenosaunee Confederacy under the Great Law of Peace. Its founding date is debated, with proposals ranging from the twelfth to the sixteenth century.',
+      ],
+    },
+    {
+      id: 'c8-africa',
+      title: 'Kingdoms of Bronze, Stone and Rock',
+      body: [
+        'Benin, in the forest of today\'s southern Nigeria, was ruled by obas from a walled capital. Its guild of brass-casters made plaques and heads for royal shrines. In 1897 a British punitive expedition sacked the city and looted thousands of these works, now at the centre of debates over restitution.',
+        'Kongo, south of the Congo river mouth, met Portuguese ships in 1483. Its king Nzinga a Nkuwu was baptised in 1491, and his son Afonso I (r. 1509–42) made Catholicism a royal religion on Kongo\'s own terms.',
+        'Great Zimbabwe (c. 1100–1450) was the stone capital of a gold-trading state on the plateau between the Zambezi and Limpopo. Colonial writers credited Phoenicians or the Queen of Sheba; even in the 1970s the Rhodesian regime pressed archaeologists to deny its African origins.',
+        'In the Ethiopian highlands, churches cut down into solid rock at Lalibela are attributed by tradition to King Lalibela of the Zagwe dynasty (c. 1200); archaeologists debate whether some are earlier. From 1270 the Solomonic dynasty claimed descent from Solomon and the Queen of Sheba.',
+      ],
+    },
+    {
+      id: 'c8-indian-ocean',
+      title: 'The Swahili Coast and the Ming Fleets',
+      body: [
+        'Swahili towns from Mogadishu to Kilwa were African, Muslim and Bantu-speaking, linked by the monsoon to Arabia, India and China. Kilwa minted copper coins and controlled gold exports from the Zimbabwe plateau through Sofala; Ibn Baṭṭūṭa visited around 1331.',
+        'Between 1405 and 1433 the Ming admiral Zheng He, a Muslim eunuch from Yunnan, led seven voyages with tens of thousands of men to South-east Asia, India, Arabia and East Africa. They projected imperial prestige, enrolled "tributaries" and fought rivals; they were not voyages of discovery or colonisation.',
+        'The voyages ended after 1433 for reasons of cost, court politics and northern defence. The old claim that Ming China then "turned its back on the sea" is overstated: private trade, legal and illegal, continued to boom.',
+      ],
+    },
+    {
+      id: 'c8-ottomans',
+      title: 'Constantinople, 1453',
+      body: [
+        'On 29 May 1453 the Ottoman sultan Mehmed II took Constantinople after a siege of nearly two months, using huge bombards and hauling ships overland into the Golden Horn. The last emperor, Constantine XI, died in the fighting.',
+        'Ottoman writers celebrated a long-promised conquest; Greek historians such as Doukas lamented it, while Kritoboulos wrote in praise of Mehmed. The sultan claimed the title Kayser-i Rum, "Caesar of Rome", and made the city his capital.',
+        'The idea that 1453 "ended the Middle Ages" or first sent Greek learning westward is a European periodisation. Greek scholars had been teaching in Italy for decades, and for the Ottomans 1453 was a beginning.',
+      ],
+    },
+    {
+      id: 'c8-conquest',
+      title: 'The War for Tenochtitlan, 1519–21',
+      body: [
+        'Cortés landed in 1519, allied with the Totonacs of Cempoala and, after hard fighting, with Tlaxcala. The Spaniards and their allies massacred many people at Cholula and entered Tenochtitlan in November 1519, where Motecuhzoma was taken captive.',
+        'In May 1520 Pedro de Alvarado\'s men massacred Mexica nobles at the festival of Toxcatl. Motecuhzoma died soon after, and the Spaniards were driven out in the "Night of Sorrows" (June–July 1520). Smallpox then swept the region; the new ruler Cuitlahuac died of it.',
+        'In 1521 a coalition of Tlaxcalans, Texcocans and others, with several hundred Spaniards and thirteen brigantines, besieged Tenochtitlan for about three months. Cuauhtemoc was captured on 13 August 1521. The city was razed and rebuilt as Spanish Mexico City.',
+        'The sources — Cortés\'s letters, Bernal Díaz\'s memoir written decades later, Book 12 of the Florentine Codex, Tlaxcalan petitions and the Lienzo de Tlaxcala — tell different stories. Reading them together is the only way to approach the war.',
+      ],
+    },
+  ],
+
+  cards: [
+    { id: 'd8-k1', q: 'When was the Triple Alliance formed, and by which cities?', a: 'In 1428, by Tenochtitlan, Texcoco and Tlacopan.' },
+    { id: 'd8-k2', q: 'What is a chinampa?', a: 'A raised field built from lake mud and vegetation in shallow water, giving several harvests a year.' },
+    { id: 'd8-k3', q: 'What is the Huei Tzompantli?', a: 'A Mexica skull rack and tower near the Templo Mayor, excavated since 2015, holding hundreds of human skulls.' },
+    { id: 'd8-k4', q: 'What does "Tawantinsuyu" mean?', a: '"The four parts together" — the Inca name for their state.' },
+    { id: 'd8-k5', q: 'What was mit\'a in Tawantinsuyu?', a: 'Rotating labour service owed by households to the state.' },
+    { id: 'd8-k6', q: 'What did Cortés claim Motecuhzoma said, in his Second Letter (1520)?', a: 'That the Mexica descended from newcomers and accepted Charles V as their "natural lord" — a claim that served Cortés\'s legal needs.' },
+    { id: 'd8-k7', q: 'Who produced Book 12 of the Florentine Codex, and when?', a: 'Nahua elders and scholars of Tlatelolco working with the Franciscan Bernardino de Sahagún, c. 1555–77.' },
+    { id: 'd8-k8', q: 'Why do Restall and Townsend reject the "Cortés as Quetzalcoatl" story?', a: 'No source from 1519–21 mentions it; it appears in post-conquest accounts written decades later.' },
+    { id: 'd8-k9', q: 'When did Tenochtitlan fall?', a: 'On 13 August 1521, when Cuauhtemoc was captured after a siege of about three months.' },
+    { id: 'd8-k10', q: 'How many voyages did Zheng He lead, and between which years?', a: 'Seven, between 1405 and 1433.' },
+    { id: 'd8-k11', q: 'Who built Great Zimbabwe?', a: 'Ancestors of the Shona-speaking peoples, c. 1100–1450; theories of outside builders were colonial myths.' },
+    { id: 'd8-k12', q: 'When did Constantinople fall to the Ottomans, and to whom?', a: 'On 29 May 1453, to Sultan Mehmed II.' },
+  ],
+
+  readings: [
+    { author: 'Camilla Townsend', title: 'Fifth Sun: A New History of the Aztecs', year: 2019, level: 'start', note: 'The Mexica told through their own annals.' },
+    { author: 'Miguel León-Portilla (ed.)', title: 'The Broken Spears: The Aztec Account of the Conquest of Mexico', year: 1962, level: 'start', note: 'The Nahua accounts in English; a landmark of "history from the other side".' },
+    { author: 'Charles C. Mann', title: '1491: New Revelations of the Americas Before Columbus', year: 2005, level: 'start', note: 'A journalist\'s lively survey of recent scholarship on the pre-1492 Americas.' },
+    { author: 'Matthew Restall', title: 'Seven Myths of the Spanish Conquest', year: 2003, level: 'core', note: 'The essential myth-busting account.' },
+    { author: 'Ross Hassig', title: 'Mexico and the Spanish Conquest', year: 1994, level: 'core', note: 'A military historian on Mesoamerican warfare and the alliances that decided the war.' },
+    { author: 'Terence N. D\'Altroy', title: 'The Incas', year: 2002, level: 'core', note: 'A standard archaeological and historical synthesis of Tawantinsuyu.' },
+    { author: 'James Lockhart', title: 'The Nahuas After the Conquest', year: 1992, level: 'deep', note: 'Nahuatl-language documents and the social history of colonial central Mexico.' },
+    { author: 'Peter S. Garlake', title: 'Great Zimbabwe', year: 1973, level: 'deep', note: 'The archaeologist whose work the Rhodesian regime tried to silence.' },
+  ],
+};

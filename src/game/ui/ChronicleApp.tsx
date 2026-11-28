@@ -1,0 +1,116 @@
+import { useEffect, useReducer, useRef, useState } from 'react';
+import { Game, OverlayReq } from '../Game';
+import { W, H } from '../world/scenes';
+import type { Action } from '../engine/input';
+import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay } from './Learning';
+import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay } from './Library';
+import { VivaOverlay, DiplomaOverlay } from './Viva';
+import './chronicle.css';
+
+export default function ChronicleApp() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const gameRef = useRef<Game | null>(null);
+  const [overlay, setOverlay] = useState<OverlayReq | null>(null);
+  const [, force] = useReducer((x: number) => x + 1, 0);
+  const [scale, setScale] = useState(3);
+  const [touch] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches);
+  const [portrait, setPortrait] = useState(false);
+
+  useEffect(() => {
+    const g = new Game(canvasRef.current!);
+    gameRef.current = g;
+    g.onOverlay = (r) => setOverlay(r);
+    g.onChange = () => force();
+    g.start();
+    const prevTitle = document.title;
+    document.title = 'CHRONICLE — A History of the World';
+    return () => {
+      g.destroy();
+      document.title = prevTitle;
+    };
+  }, []);
+
+  useEffect(() => {
+    const fit = () => {
+      const s = Math.min(window.innerWidth / W, window.innerHeight / H);
+      setScale(s >= 2 ? Math.floor(s) : s);
+      setPortrait(window.innerHeight > window.innerWidth);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+
+  const game = gameRef.current;
+  const close = (completed: boolean) => game?.closeOverlay({ completed });
+  const switchTo = (r: OverlayReq) => setOverlay(r);
+  const settings = game?.save.settings;
+
+  const hold = (a: Action) => ({
+    onPointerDown: (e: React.PointerEvent) => {
+      e.preventDefault();
+      game?.input.press(a);
+    },
+    onPointerUp: () => game?.input.release(a),
+    onPointerLeave: () => game?.input.release(a),
+    onPointerCancel: () => game?.input.release(a),
+  });
+
+  return (
+    <div className={`cx-root ${settings?.readableFont ? 'cx-readable' : ''}`}>
+      <canvas ref={canvasRef} className="cx-canvas" style={{ width: W * scale, height: H * scale }} aria-label="CHRONICLE game screen" />
+      {settings?.scanlines && <div className="cx-scanlines" style={{ width: W * scale, height: H * scale }} />}
+      {touch && portrait && !overlay && <div className="cx-rotate">Turn your phone sideways for a bigger view</div>}
+      {touch && !overlay && (
+        <div className="cx-touch">
+          <div>
+            <button {...hold('left')} aria-label="Walk left">◀</button>
+            <button {...hold('right')} aria-label="Walk right">▶</button>
+          </div>
+          <div>
+            <button {...hold('menu')} aria-label="Menu">≡</button>
+            <button {...hold('confirm')} aria-label="Act">A</button>
+          </div>
+        </div>
+      )}
+      {game && overlay && <OverlayView game={game} req={overlay} close={close} switchTo={switchTo} />}
+    </div>
+  );
+}
+
+function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayReq; close: (c: boolean) => void; switchTo: (r: OverlayReq) => void }) {
+  switch (req.kind) {
+    case 'question':
+      return <QuestionOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'source':
+      return <SourceOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'challenge':
+      return <ChallengeOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'debate':
+      return <DebateOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'review':
+      return <ReviewOverlay game={game} mode={req.mode} age={req.age} done={close} />;
+    case 'codex':
+      return <CodexOverlay game={game} done={close} />;
+    case 'readings':
+      return <CodexOverlay game={game} done={close} initialTab="readings" />;
+    case 'toolkit':
+      return <ToolkitOverlay game={game} done={close} />;
+    case 'settings':
+      return <SettingsOverlay game={game} done={close} />;
+    case 'about':
+      return <AboutOverlay done={close} />;
+    case 'viva':
+      return <VivaOverlay game={game} done={close} onPass={() => switchTo({ kind: 'diploma' })} />;
+    case 'diploma':
+      return <DiplomaOverlay game={game} done={close} />;
+    case 'menu':
+      return (
+        <MenuOverlay
+          game={game}
+          done={close}
+          open={(k) => switchTo(k === 'review' ? { kind: 'review', mode: 'archive' } : ({ kind: k } as OverlayReq))}
+        />
+      );
+  }
+}

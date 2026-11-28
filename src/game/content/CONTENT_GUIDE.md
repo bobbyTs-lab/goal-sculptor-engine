@@ -1,0 +1,98 @@
+# CHRONICLE — Content Guide
+
+This is the contract for every Age file in `src/game/content/ages/`. The schema
+is `types.ts`; the reference implementation is `ages/age01-deep-past.ts` —
+**match its tone, density, structure and rigour.** Run
+`npx vitest run src/game/content` and
+`npx tsc --noEmit -p tsconfig.app.json 2>&1 | grep src/game` before you finish;
+the test must pass and the grep must print nothing (the repo has unrelated
+pre-existing type errors outside `src/game`).
+
+## The twelve Ages
+
+| # | id | Title | Span | Scene | Skill | Focus (lon, lat) |
+|---|----|-------|------|-------|-------|------------------|
+| 1 | deep-past | The Deep Past | c. 300,000–12,000 BP | coast-cave | chronology | 21.2, -34.4 Blombos |
+| 2 | first-farmers | Seeds and Settlements | c. 10,000–3500 BCE | neolithic-hills | evidence | 38.92, 37.22 Göbekli Tepe |
+| 3 | rivers-kings | Rivers and Kings | c. 3500–1150 BCE | nile-sunset | sourcing | 31.13, 29.98 Giza |
+| 4 | axial | The Axial Age | c. 800–200 BCE | misty-mountains | contextualization | 116.99, 35.6 Qufu |
+| 5 | classical-empires | Empires of the Classical World | c. 300 BCE–650 CE | mediterranean | corroboration | 12.5, 41.9 Rome |
+| 6 | crossroads | Crossroads of Faith and Trade | c. 600–1200 | desert-night | close-reading | 44.36, 33.31 Baghdad |
+| 7 | mongol-storm | The Mongol Storm and the Great Mortality | c. 1200–1400 | steppe-storm | causation | 102.83, 47.2 Karakorum |
+| 8 | sun-and-stone | Empires of Sun and Stone | c. 1000–1550 | lake-city | perspective | -99.13, 19.43 Tenochtitlan |
+| 9 | convergence | The Great Convergence | c. 1450–1750 | harbor | comparison | 120.98, 14.6 Manila |
+| 10 | revolutions | Revolutions | c. 1750–1914 | industrial-night | historiography | -2.24, 53.48 Manchester |
+| 11 | extremes | The Age of Extremes | 1914–1991 | winter-ruins | ethics | 13.4, 52.52 Berlin |
+| 12 | present | The Present as History | 1991–today | archive | argument | 29.91, 31.21 Alexandria |
+
+Coverage must be **global**: every Age gives real weight to Africa, Asia, the
+Americas, Oceania and Europe as the period allows. NPCs are "echoes" gathered
+in a dream-archive, so a Song merchant and a Swahili trader can share a scene.
+
+## Station pattern (7 stations, in this order)
+
+1. `npc` — sets the scene; ends with a `question`
+2. `source` — primary source, 2–3 `questions` (at least one on the Age's skill)
+3. `npc` — a different region; ends with a `question`
+4. `challenge` — one of `timeline`, `causes`, `match`, `anachronism`, `myth`
+5. `npc` — a third region or perspective (often a modern scholar composite); ends with a `question`
+6. `source` — second primary source, ideally *in tension* with the first
+7. `debate` — the Historian's Gate: a real historiographical controversy, 3–5 real scholars, 3 questions, 2-paragraph synthesis
+
+Across Ages 2–12, use each challenge type at least twice. Myth challenges
+must include at least one `contested` verdict.
+
+## Lengths
+
+- Dialogue `lines`: 4–6 per NPC, each ≤ 240 characters (hard max 300). At least one line from `Minerva` that separates evidence from imagination.
+- Options: 3–4 per question, each with `feedback` ≤ 200 characters. Lures must be *plausible* (common misconceptions are ideal) — never silly.
+- `explanation`: ≤ 220 characters; states the transferable lesson.
+- `lesson`: 5–6 Minerva lines teaching the Age's skill as a *procedure* the player can use.
+- `intro` 2–3 lines; `outro` 2 lines (the outro of Age N foreshadows Age N+1).
+- Codex: 5–7 entries, 2–4 paragraphs each, each paragraph ≤ 600 characters.
+- Cards: 10–12, `q` ≤ 140 chars, `a` ≤ 180 chars. Recall-style questions (who/what/when/why), not yes/no.
+- Readings: 6–8 real works mixing `start` (accessible), `core` (field standard), `deep` (specialist/historiographical).
+
+## Accuracy rules (non-negotiable)
+
+1. **No invented quotations.** A `source.excerpt` is verbatim from a named translation *only* if you are certain of the wording (prefer public-domain translations: L. W. King's Hammurabi 1910, Legge's Confucius 1861, Crawley's Thucydides 1874, Church & Brodribb's Tacitus, Dhammika's Ashoka edicts, etc.). Otherwise write a faithful close paraphrase and set `isParaphrase: true`, naming the translation you paraphrased in `translation`.
+2. **No invented scholars, works or years.** Every scholar, title and year must be real. Verify with WebSearch when unsure.
+3. **Numbers:** use the current scholarly consensus, with `c.` and ranges. Where estimates vary widely (population, mortality), give the range and say it is debated.
+4. **Real historical figures** may appear as NPCs only if their lines paraphrase their own documented words or deeds; otherwise use composites ("Silk merchant · Samarkand · c. 750") flagged `imagined: true`.
+5. Treat violence, slavery and genocide with gravity and precision; no gore, no "both sides" on atrocities, no euphemism.
+6. Avoid exoticism and caricature. Name people's own terms (Tawantinsuyu, Mexica) and explain exonyms.
+7. Avoid Whiggish "progress" framings, single-cause stories and tech-tree thinking. Show contingency and connection.
+8. Use British spelling (as Age 1 does).
+
+## Characters
+
+Only characters the bitmap font supports (see `validate.ts`): printable ASCII,
+Latin letters with common diacritics (é, ü, ç, ā, ḥ, ṣ …), em/en dashes, curly
+quotes, `…`, `·`, `×`, `−`, `°`, `ʿ`, `ʾ`. **No CJK, Arabic, Devanagari or other
+scripts** — use standard romanisations (pinyin without tone marks).
+
+## IDs
+
+Prefix every id with the Age number: stations `d{n}-slug`, question ids
+`d{n}-slug-q1`, codex `c{n}-slug`, cards `d{n}-k1 … d{n}-k12`. All ids must be
+globally unique. `unlocks` may only reference codex ids in the same Age
+(any codex entry not unlocked by a station unlocks when the Age is completed).
+
+## Looks (NPC sprites)
+
+`look: { skin, robe, trim, hair, hat, prop, elder? }` — hex colours; `hat` and
+`prop` from the unions in `types.ts`. Choose plausible clothing colours for the
+person's world (undyed wool, indigo, madder red, etc.) and a full range of skin
+tones appropriate to the region.
+
+## Pedagogy (evidence base)
+
+- Every option's feedback explains *why* (elaborated feedback beats right/wrong; Van der Kleij et al. 2015; Butler & Roediger 2008).
+- Each Age models one heuristic, then practises it (Reisman 2012; Nokes et al. 2007).
+- Sources should conflict or be read against each other (multiple-document instruction).
+- Debates test **historiography** — who argued what, why it changed — which is what doctoral comprehensive exams actually examine.
+- Narrative stays thin: the sources are the story (Clark et al. 2016).
+
+## Useful "Myth or History?" material (verify before use)
+
+"Dark Ages" (Petrarch's pejorative); medieval flat Earth (19th-c. myth; Russell 1991); Columbus vs. the size, not shape, of the Earth; Norse at L'Anse aux Meadows, wood cut 1021 CE (Kuitems et al., Nature 2021); horned Viking helmets (Doepler's 1876 Wagner costumes); pyramids built by paid/rotating labour, not slaves; Library of Alexandria's gradual decline; Aztecs believing Cortés was Quetzalcoatl (post-conquest story — Restall, Townsend); "pristine" pre-1492 Americas (Denevan 1992); Great Zimbabwe built by ancestors of the Shona (Rhodesian suppression); Ming "closing" after 1433; witch-hunts as early modern, c. 40–60,000 executions; Napoleon's height; "let them eat cake"; Nero fiddling; the 300 at Thermopylae; Rome "falling" in 476; Easter Island ecocide (**contested**).

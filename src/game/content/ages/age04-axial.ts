@@ -1,0 +1,415 @@
+import type { Age } from '../types';
+
+export const age04: Age = {
+  id: 'axial',
+  num: 4,
+  title: 'The Axial Age',
+  subtitle: 'Teachers, empires and the making of a period',
+  span: 'c. 800 – 200 BCE',
+  focus: { lon: 116.99, lat: 35.6, label: 'Qufu, state of Lu' },
+  scene: 'misty-mountains',
+  skill: 'contextualization',
+
+  intro: [
+    { who: 'Minerva', text: 'Between about 800 and 200 BCE, teachers from the Yellow River to the Aegean asked what makes a person good and a ruler just. Some of their words are still recited every day.' },
+    { who: 'Minerva', text: 'In 1949 the philosopher Karl Jaspers called this the "Axial Age", a turning point for humanity. Whether there was such an age is one of the arguments of this memory.' },
+    { who: 'Minerva', text: 'Your skill is contextualisation: reading every text in the world that made it, not the world that reads it.' },
+  ],
+
+  lesson: {
+    title: 'Context: The World Around the Words',
+    lines: [
+      { who: 'Minerva', text: 'A text is an answer to a question asked in its own time. Contextualising means recovering that question.' },
+      { who: 'Minerva', text: 'First, the immediate occasion. Who was speaking, to whom, at what event — a lesson, a funeral, a royal court, a victory?' },
+      { who: 'Minerva', text: 'Next, the wider world. Was there war, a new empire, growing cities, new money? Ideas respond to pressures like these, though rarely in simple ways.' },
+      { who: 'Minerva', text: 'Then, the meaning of words at the time. "Democracy", "virtue", "law" and "the people" did not mean then what they mean to you now.' },
+      { who: 'Minerva', text: 'Beware anachronism. Never credit the past with our institutions, inventions or values — or condemn it for lacking them without first asking why.' },
+      { who: 'Minerva', text: 'Lastly, contextualise the frame. "The Axial Age" was itself built in a particular moment, in 1949. The historian\'s present is part of the context too.' },
+    ],
+  },
+
+  stations: [
+    {
+      kind: 'npc',
+      id: 'd4-follower',
+      name: 'Follower of Kongzi',
+      role: 'Imagined echo · State of Lu, Shandong · c. 479 BCE',
+      imagined: true,
+      look: { skin: '#d9b48c', robe: '#4a5a6a', trim: '#b89a5a', hair: '#141010', hat: 'topknot', prop: 'scroll' },
+      lines: [
+        { text: 'Our teacher, Kong Qiu, has died. He spent years travelling from state to state, seeking a ruler who would put his teaching into practice, and was mostly disappointed.' },
+        { text: 'He taught that order begins with conduct: ren, humaneness, and li, the rites that give each relationship its proper form — ruler and minister, father and son.' },
+        { text: 'He looked back to the founders of the Zhou, more than five centuries ago, when he believed the rites were whole. Now the Zhou king is a figurehead, and great families fight over the states.' },
+        { who: 'Minerva', text: 'We call him Confucius, a Latin form spread by Jesuit missionaries from the late 16th century. The Analects, sayings of Kongzi and his circle, were compiled by later followers over several generations.' },
+        { who: 'Minerva', text: 'So each saying is evidence of what a tradition remembered and valued, not a recording. And a teacher who praises the past is usually judging the present: nostalgia is often an argument.' },
+      ],
+      question: {
+        id: 'd4-follower-q',
+        prompt: 'Kongzi praised the early Zhou kings. What context best explains a teacher idealising the past around 500 BCE?',
+        options: [
+          { text: 'Zhou royal power had fragmented among rival states; invoking the founders was a way to judge present rulers.', correct: true, feedback: 'Yes. Appeals to a golden age are usually about the present. Context reveals the target of the praise.' },
+          { text: 'Life under the early Zhou really had been perfect.', feedback: 'Early Zhou rule rested on conquest and warfare too. The ideal tells us more about the teacher\'s present than about the past.' },
+          { text: 'The Zhou king ordered him to praise the dynasty.', feedback: 'By then the Zhou king had little real power. Kongzi\'s praise was not royal propaganda.' },
+          { text: 'Everyone in antiquity thought the past was better, so it means nothing.', feedback: 'Even if nostalgia was common, its content — rites, roles, virtuous rulers — shows what this teacher valued and what he attacked.' },
+        ],
+        explanation: 'Ask what problem a text was answering in its own time. Praise of the past is often criticism of the present.',
+        skill: 'contextualization',
+      },
+      unlocks: ['c4-china'],
+    },
+    {
+      kind: 'source',
+      id: 'd4-analects',
+      source: {
+        title: 'The Analects (Lunyu), 2.3 and 12.11',
+        creator: 'Followers of Kongzi (Confucius)',
+        date: 'Compiled over the 5th–2nd centuries BCE (dating debated)',
+        origin: 'Lu and neighbouring states, north China',
+        kind: 'Collection of sayings and dialogues',
+        translation: 'James Legge, The Chinese Classics, vol. 1 (1861; revised 1893)',
+        excerpt:
+          'The Master said, "If the people be led by laws, and uniformity sought to be given them by punishments, they will try to avoid the punishment, but have no sense of shame. If they be led by virtue, and uniformity sought to be given them by the rules of propriety, they will have the sense of shame, and moreover will become good." … Confucius replied, "There is government, when the prince is prince, and the minister is minister; when the father is father, and the son is son."',
+        provenance:
+          'Transmitted in manuscript and print for over two thousand years; the earliest surviving manuscript copies date from the Han dynasty. Legge, a Scottish missionary who later became Oxford\'s first professor of Chinese, published this translation in Hong Kong.',
+        context:
+          'Kongzi (trad. 551–479 BCE) lived as Zhou royal authority dissolved into competing states, some of whose rulers began to govern through written penal laws: Zheng had its penal laws cast in bronze in 536 BCE. In 12.11 he answers Duke Jing of Qi, a state where powerful ministerial families were gaining ground on the ruler.',
+      },
+      questions: [
+        {
+          id: 'd4-analects-q1',
+          prompt: 'Read 2.3 in its context. What is Kongzi arguing against?',
+          options: [
+            { text: 'Rulers who govern mainly through written laws and punishments, as some states were beginning to do.', correct: true, feedback: 'Yes. In context, 2.3 is a position in a live debate about how to govern — one that later Legalist thinkers would answer.' },
+            { text: 'The idea of having any laws at all.', feedback: 'Too strong. He ranks virtue and ritual above punishment; he does not abolish law. The comparison is about emphasis.' },
+            { text: 'Democracy.', feedback: 'Anachronism. There was no democratic movement in the Chinese states to oppose; the debate was about ways of ruling subjects.' },
+            { text: 'Buddhist monks who renounced the family.', feedback: 'Buddhism reached China only around the 1st century CE, long after the Analects took shape.' },
+          ],
+          explanation: 'A text\'s claims sharpen when you know its opponents. Reconstruct the debate a source was taking part in.',
+          skill: 'contextualization',
+        },
+        {
+          id: 'd4-analects-q2',
+          prompt: 'Saying 12.11 — "when the prince is prince … the son is son" — is often called conservative. What does context add?',
+          options: [
+            { text: 'At a court overshadowed by ambitious ministers, insisting that a ruler act as a ruler was also a demand on the powerful.', correct: true, feedback: 'Yes. The saying binds ruler as well as ruled. Context restores an edge that a modern label can blunt.' },
+            { text: 'It shows Kongzi wanted equality between ruler and minister.', feedback: 'No — it assumes hierarchy. The point is that each role carries duties, not that the roles are equal.' },
+            { text: 'It is a timeless truth and needs no context.', feedback: 'Claims of timelessness are themselves historical. The saying answered a particular duke in a particular situation.' },
+            { text: 'It proves Chinese culture has always been authoritarian.', feedback: 'One saying cannot carry a civilisation, and Chinese thinkers argued fiercely about hierarchy and resistance.' },
+          ],
+          explanation: 'Labels like "conservative" or "radical" belong to our politics. Ask what a statement meant to its first audience.',
+          skill: 'contextualization',
+        },
+        {
+          id: 'd4-analects-q3',
+          prompt: 'Legge renders li as "the rules of propriety". Why should that matter to a reader?',
+          options: [
+            { text: 'A translation is also an interpretation from its own time; "propriety" can make li sound like Victorian etiquette rather than ritual order.', correct: true, feedback: 'Yes. Translations have contexts too. Many modern translators prefer "ritual" or "the rites".' },
+            { text: 'It does not matter: translations are neutral.', feedback: 'No translation is neutral. Word choices import the translator\'s world.' },
+            { text: 'Because Legge invented the passage.', feedback: 'The passage is genuine. The issue is how its key terms are rendered.' },
+            { text: 'Because li really means "law".', feedback: 'In this passage li is contrasted with law and punishment. It means the rites, or ritual propriety.' },
+          ],
+          explanation: 'Contextualise the translation as well as the text. The words you read passed through another world on their way to you.',
+          skill: 'contextualization',
+        },
+      ],
+    },
+    {
+      kind: 'npc',
+      id: 'd4-renouncer',
+      name: 'Wandering renouncer',
+      role: 'Imagined echo · Kingdom of Magadha, Ganges valley · c. 420 BCE',
+      imagined: true,
+      look: { skin: '#7a4a2c', robe: '#c8762e', trim: '#a35a22', hair: '#141010', hat: 'none', prop: 'staff', elder: true },
+      lines: [
+        { text: 'I left my household to seek release. On the roads between the new walled cities — Rajagriha, Shravasti, Kaushambi — you meet many like me.' },
+        { text: 'Some follow the sage of the Shakyas, called the Buddha, the awakened one. Others follow Mahavira, revered by the Jains, who taught that no living being may be harmed. The Ajivikas say that all is fated.' },
+        { text: 'Brahmin teachers speak of atman, the self, and brahman, the reality behind all things. We all argue about karma, rebirth and how to escape the cycle. Kings patronise us; merchants feed us.' },
+        { who: 'Minerva', text: 'The texts about these teachers were written down long afterwards: the Pali Buddhist canon in Sri Lanka in the 1st century BCE, Jain scriptures later still. Even the Buddha\'s dates are uncertain.' },
+        { who: 'Minerva', text: 'Tradition placed his death in 483 or 486 BCE; many specialists now prefer about 400 BCE, give or take a few decades. Shift that date, and his supposed "contemporaries" in other lands shift too.' },
+      ],
+      question: {
+        id: 'd4-renouncer-q',
+        prompt: 'Why does the dating debate over the Buddha matter for the idea of an "Axial Age"?',
+        options: [
+          { text: 'The Axial Age rests partly on teachers living at the same time; uncertain dates can create or dissolve that synchronism.', correct: true, feedback: 'Yes. A pattern built on dates is only as solid as the dates. Chronology is part of context.' },
+          { text: 'It does not matter: the Buddha\'s ideas were the same whenever he lived.', feedback: 'Ideas respond to conditions — cities, states, money. When he lived changes what he was responding to.' },
+          { text: 'Because the Buddha met Confucius, and the date tells us when.', feedback: 'There is no evidence they met, or knew of each other. The parallel is drawn by modern scholars.' },
+          { text: 'Because the Buddha wrote his teachings down himself.', feedback: 'He did not. The teachings were transmitted orally and written down centuries after his death.' },
+        ],
+        explanation: 'Grand patterns are built from small dates. Before admiring a synchronism, check how firm each date is.',
+        skill: 'contextualization',
+      },
+      unlocks: ['c4-india'],
+    },
+    {
+      kind: 'challenge',
+      id: 'd4-anachronism',
+      challenge: {
+        type: 'anachronism',
+        title: 'A Traveller\'s Tale, c. 500 BCE',
+        prompt: 'This imagined journey is set around 500 BCE. The route is fanciful, but most details fit the period. Find the anachronisms: details that could not be true at that date.',
+        segments: [
+          { text: 'In the year we call 500 BCE, a Greek merchant leaves Miletus, a city then ruled by the Persian king Darius. ' },
+          { text: 'At Sardis he pays a toll in stamped coins, an invention of the Lydians about a century before. ' },
+          { text: 'Along the royal roads towards Persepolis, officials record his travel rations on clay tablets in the Elamite language. ' },
+          { text: 'In Gandhara, a province of the empire, he visits a great stone stupa raised by the emperor Ashoka. ', flaw: 'Ashoka ruled c. 268–232 BCE, more than two centuries later.' },
+          { text: 'He then joins a caravan heading east along the Silk Road. ', flaw: '"Silk Road" was coined by Ferdinand von Richthofen in 1877, and the Han-era routes it names took shape only after Zhang Qian\'s journeys in the 2nd century BCE.' },
+          { text: 'In the state of Lu he listens to a teacher named Kong Qiu, said to have held office under the duke. ' },
+          { text: 'That night he writes up his journey on sheets of paper. ', flaw: 'The earliest known paper, from China, dates to the 2nd century BCE. Around 500 BCE Chinese texts were written on bamboo, wood or silk.' },
+          { text: 'News reaches him that the king of Qin has united all the Chinese states. ', flaw: 'Qin completed its conquest of the other states in 221 BCE.' },
+          { text: 'Home in Miletus, he tells the whole tale to the philosopher Socrates.', flaw: 'Socrates was born in Athens c. 470 BCE, decades after this journey.' },
+        ],
+        explanation:
+          'Contextualising means checking that every detail belongs to its moment. Coins, Elamite ration tablets and Kong Qiu fit c. 500 BCE; Ashoka, the "Silk Road", paper, Qin\'s empire and Socrates do not.',
+        skill: 'contextualization',
+      },
+      unlocks: ['c4-coins'],
+    },
+    {
+      kind: 'npc',
+      id: 'd4-curator',
+      name: 'Museum curator',
+      role: 'Imagined echo · A museum gallery, London · 2010s',
+      imagined: true,
+      look: { skin: '#8a5a3c', robe: '#2e3a4a', trim: '#c9b27a', hair: '#3a2a20', hat: 'none', prop: 'tablet' },
+      lines: [
+        { text: 'This clay barrel is the Cyrus Cylinder. Hormuzd Rassam excavated it at Babylon in 1879. It is written in Akkadian cuneiform, the language of Babylonian scribes.' },
+        { text: 'It was made after Cyrus of Persia took Babylon in 539 BCE. It says the god Marduk chose Cyrus to replace the impious king Nabonidus, and that Cyrus returned displaced gods and peoples to their homes.' },
+        { text: 'In 1971 the Shah of Iran hailed it as the first charter of human rights, and a replica was presented to the United Nations. You will still see it described that way.' },
+        { who: 'Minerva', text: 'Context tells another story. The cylinder follows the conventions of Mesopotamian royal building inscriptions — it even names an earlier Assyrian king, Ashurbanipal. Conquerors had long claimed to be the chosen of a city\'s god.' },
+        { who: 'Minerva', text: 'The Hebrew Bible separately remembers Cyrus as the king who let exiles return to Jerusalem; the Book of Isaiah calls him the Lord\'s "anointed". The cylinder itself does not mention the Judeans.' },
+      ],
+      question: {
+        id: 'd4-curator-q',
+        prompt: 'Why is it anachronistic to call the Cyrus Cylinder "the first charter of human rights"?',
+        options: [
+          { text: 'It belongs to a genre of royal propaganda in which a conqueror claims divine favour; "human rights" is a concept from a much later world.', correct: true, feedback: 'Yes. The policies it describes may have been real and even humane, but universal individual rights belong to modern history.' },
+          { text: 'Because Cyrus never took Babylon.', feedback: 'He did, in 539 BCE; Babylonian chronicles record it. The problem is the label, not the event.' },
+          { text: 'Because the cylinder is a modern forgery.', feedback: 'It is genuine; parts of its text have also been identified on clay tablets. Its interpretation is the issue.' },
+          { text: 'Because the Persians had no writing.', feedback: 'Persian kings used Elamite, Akkadian and Aramaic, and Old Persian cuneiform from Darius\' time. This text is Akkadian, for a Babylonian audience.' },
+        ],
+        explanation: 'Modern uses of an old text are part of its story, but they are not its context. Read a source within its genre and its world first.',
+        skill: 'contextualization',
+      },
+      unlocks: ['c4-persia'],
+    },
+    {
+      kind: 'source',
+      id: 'd4-pericles',
+      source: {
+        title: 'The Funeral Oration of Pericles',
+        creator: 'Thucydides, reporting a speech by Pericles',
+        date: 'Speech of winter 431/430 BCE; written down c. 430–400 BCE',
+        origin: 'Athens',
+        kind: 'Speech within a history',
+        translation: 'Richard Crawley (1874)',
+        excerpt:
+          'Our constitution does not copy the laws of neighbouring states; we are rather a pattern to others than imitators ourselves. Its administration favours the many instead of the few; this is why it is called a democracy. If we look to the laws, they afford equal justice to all in their private differences … On the other hand if I must say anything on the subject of female excellence to those of you who will now be in widowhood, it will be all comprised in this brief exhortation. Great will be your glory in not falling short of your natural character; and greatest will be hers who is least talked of among the men whether for good or for bad.',
+        provenance:
+          'Thucydides\' History of the Peloponnesian War survives in medieval Greek manuscripts. He states that he composed speeches as he thought the occasion demanded, keeping as close as he could to the general sense of what was actually said.',
+        context:
+          'Delivered at the public funeral for Athenians killed in the first year of war with Sparta. Only adult male citizens voted — perhaps 30,000–60,000 men, on varying estimates — in a population including women, resident foreigners and tens of thousands of enslaved people. Since 451/450 BCE citizenship required two Athenian parents.',
+      },
+      questions: [
+        {
+          id: 'd4-pericles-q1',
+          prompt: 'Pericles says power lies with "the many". Who were "the many" in 431 BCE?',
+          options: [
+            { text: 'Adult male citizens with two Athenian parents — not women, resident foreigners or the enslaved.', correct: true, feedback: 'Yes. Athenian democracy was radical for its time and exclusive by ours. Context makes both statements true.' },
+            { text: 'Everyone who lived in Athens.', feedback: 'Women, metics (resident foreigners) and enslaved people — most of the population — had no vote.' },
+            { text: 'Only wealthy landowners.', feedback: 'Poorer citizens voted, sat on juries and, from Pericles\' time, were paid for jury service. That is what critics of democracy disliked.' },
+            { text: 'Everyone in the Athenian empire.', feedback: 'Athens ruled allied cities whose people had no say in Athenian decisions — a point its critics made at the time.' },
+          ],
+          explanation: 'Words like "democracy" and "the many" must be filled with their period meaning. Ask who was included, and who was not.',
+          skill: 'contextualization',
+        },
+        {
+          id: 'd4-pericles-q2',
+          prompt: 'This is praise of Athens at a wartime funeral, written up by Thucydides. What follows?',
+          options: [
+            { text: 'It is a deliberately idealised portrait for a patriotic occasion, filtered through a historian who says he shaped his speeches.', correct: true, feedback: 'Yes. Genre (funeral oration), occasion (the war dead) and transmission (Thucydides) all push towards idealisation.' },
+            { text: 'It is a neutral description of how Athens worked.', feedback: 'A funeral speech exists to praise. Thucydides himself goes straight on to describe the plague and the city\'s later failures.' },
+            { text: 'It is a word-for-word transcript.', feedback: 'There were no stenographers. Thucydides says he gave speakers what the occasion seemed to demand.' },
+            { text: 'It is worthless as evidence.', feedback: 'It is powerful evidence of Athenian ideals and self-image — exactly what such a speech was meant to project.' },
+          ],
+          explanation: 'Occasion and genre are context. A eulogy is evidence of ideals; to learn practice, look elsewhere.',
+          skill: 'contextualization',
+        },
+        {
+          id: 'd4-pericles-q3',
+          prompt: 'Kongzi grounds order in hierarchy; Pericles boasts of rule by the many. What does reading them together show?',
+          options: [
+            { text: 'Both speak for male elites and assume excluded groups; "hierarchy" and "democracy" each meant something other than modern readers expect.', correct: true, feedback: 'Yes. The Athenian ideal excluded most residents; the Confucian one bound rulers to duties. Context unsettles both easy labels.' },
+            { text: 'That Greece was free and China was not.', feedback: 'That is a Eurocentric contrast. Both societies were hierarchical, and both had internal critics.' },
+            { text: 'That the two thinkers influenced each other.', feedback: 'There is no evidence of contact. Comparison is a historian\'s tool, not a claim of connection.' },
+            { text: 'That neither text has anything to teach us.', feedback: 'Both remain powerful. Context does not dismiss them; it lets us see what they meant.' },
+          ],
+          explanation: 'Comparing contexts protects against flattering one tradition and flattening another.',
+          skill: 'contextualization',
+        },
+      ],
+      unlocks: ['c4-greece'],
+    },
+    {
+      kind: 'debate',
+      id: 'd4-gate',
+      title: 'Was There an Axial Age?',
+      question: 'Did a single "axial" breakthrough transform thought across Eurasia between 800 and 200 BCE — or is it a pattern that scholars imposed?',
+      briefing: [
+        'In 1949, in the aftermath of the Second World War, Karl Jaspers argued that between about 800 and 200 BCE thinkers in China, India, Iran, Israel and Greece independently laid the spiritual foundations on which humanity still stands. He called it the Achsenzeit, the Axial Age.',
+        'Sociologists such as Shmuel Eisenstadt (1986) and Robert Bellah (2011) refined the idea: a new tension between a transcendent order and the everyday world, voiced by intellectuals who could criticise rulers.',
+        'Critics asked why Egypt, Mesopotamia, Africa and the Americas were left out; whether the dates of Zarathustra and the Buddha really fit; and whether "axiality" is a modern European philosophical ideal projected backwards.',
+        'Recent work tests the idea with data. Baumard and colleagues (2015) linked moralising religions to rising affluence; Mullins and colleagues (2018), using the Seshat databank, found "axial" features spread over a longer period and wider area than the theory claims.',
+      ],
+      scholars: [
+        { name: 'Karl Jaspers', work: 'Vom Ursprung und Ziel der Geschichte (The Origin and Goal of History)', year: 1949, position: 'Between c. 800 and 200 BCE, parallel breakthroughs in several regions created the reflective, universal thought on which humanity still draws.' },
+        { name: 'S. N. Eisenstadt (ed.)', work: 'The Origins and Diversity of Axial Age Civilizations', year: 1986, position: 'Axial civilisations institutionalised a tension between transcendental and mundane orders, carried by autonomous intellectual elites — with diverse outcomes.' },
+        { name: 'Robert N. Bellah', work: 'Religion in Human Evolution: From the Paleolithic to the Axial Age', year: 2011, position: 'The Axial Age saw "theoretic" culture — reflection on myth and ritual — emerge in four cases: ancient Israel, Greece, China and India.' },
+        { name: 'Nicolas Baumard, Alexandre Hyafil, Ian Morris & Pascal Boyer', work: '"Increased Affluence Explains the Emergence of Ascetic Wisdoms and Moralizing Religions", Current Biology', year: 2015, position: 'Ascetic, moralising doctrines appeared where energy capture per person passed a threshold, as rising affluence shifted human motivations.' },
+        { name: 'Daniel Austin Mullins et al.', work: '"A Systematic Assessment of \'Axial Age\' Proposals Using Global Comparative Historical Evidence", American Sociological Review', year: 2018, position: 'Seshat data show "axial" traits arising at different times, some well before 800 BCE, tracking growing social scale rather than a single age.' },
+      ],
+      questions: [
+        {
+          id: 'd4-gate-q1',
+          prompt: 'Why might the Axial Age idea have appealed so strongly to Jaspers in 1949?',
+          options: [
+            { text: 'After world war and genocide, it offered humanity a shared moral origin that was neither Christian nor purely Western.', correct: true, feedback: 'Yes. Jaspers sought a universal history that could unite humanity. Context explains a theory\'s appeal — not its truth.' },
+            { text: 'New excavations had just revealed links between the five traditions.', feedback: 'No such discoveries prompted it. The idea came from comparing texts long known to scholars.' },
+            { text: 'He was a specialist in Chinese and Indian languages.', feedback: 'He was a psychiatrist turned philosopher who relied on translations — one reason specialists later probed his claims.' },
+            { text: 'He wanted to prove European superiority.', feedback: 'Rather the opposite: he set China and India beside Greece and Israel. Critics still found European assumptions in his criteria.' },
+          ],
+          explanation: 'Contextualise the scholar as well as the source. Ideas about the past answer questions from the historian\'s present.',
+          skill: 'contextualization',
+        },
+        {
+          id: 'd4-gate-q2',
+          prompt: 'Which finding most directly challenges a distinct Axial Age?',
+          options: [
+            { text: 'Comparative data showing "axial" traits — such as moralising religion and limits on rulers — appearing earlier, later and elsewhere, in step with social scale.', correct: true, feedback: 'Yes. If the traits track social complexity rather than a period, the "age" may be an artefact of the cases chosen.' },
+            { text: 'The fact that the thinkers never met.', feedback: 'Jaspers stressed independent, parallel development, so lack of contact is part of his theory, not a challenge to it.' },
+            { text: 'Evidence that Kongzi was a real person.', feedback: 'His historicity is broadly accepted and is not what the debate is about.' },
+            { text: 'The popularity of Axial Age books today.', feedback: 'Popularity is not evidence either way.' },
+          ],
+          explanation: 'A pattern drawn from chosen cases must survive a test against all cases. Systematic comparison is how historians check a grand synthesis.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd4-gate-q3',
+          prompt: 'What move do the affluence hypothesis and the Seshat study share?',
+          options: [
+            { text: 'Both explain changes in thought through material and social conditions, not a mysterious simultaneous awakening.', correct: true, feedback: 'Yes. Both contextualise ideas in economies and societies — while disagreeing about which conditions mattered.' },
+            { text: 'Both accept Jaspers\'s dates exactly.', feedback: 'Neither does. The Seshat study in particular finds traits well outside 800–200 BCE.' },
+            { text: 'Both rely only on close reading of ancient texts.', feedback: 'Both use large comparative datasets, which raises its own questions about how texts and societies are coded.' },
+            { text: 'Both prove that religion has no effect on society.', feedback: 'Neither claims that. They ask which conditions made certain ideas likely to take hold.' },
+          ],
+          explanation: 'Explanations shift between ideas, material conditions and data. Each method brings new evidence — and new blind spots.',
+          skill: 'historiography',
+        },
+      ],
+      synthesis: [
+        'Few specialists now accept a single, simultaneous Axial breakthrough. Many still find the concept useful as a comparative question: why did reflective, universalising and ethically demanding traditions take hold in several societies as cities, states and money grew?',
+        'The debate is a lesson in context at two levels: the texts belong to their worlds, and the frame that groups them belongs to Jaspers\'s 1949. Every period label is an argument.',
+      ],
+      unlocks: ['c4-axial', 'c4-beyond'],
+    },
+  ],
+
+  outro: [
+    { who: 'Minerva', text: 'You have read sages and statesmen in their own worlds. Context does not shrink them; it lets you hear what they were actually saying.' },
+    { who: 'Minerva', text: 'In 221 BCE Qin unites the Chinese states, and across Afro-Eurasia great empires take shape. Their histories, inscriptions and coins will often disagree — and you must learn to weigh one witness against another.' },
+  ],
+
+  codex: [
+    {
+      id: 'c4-china',
+      title: 'The Hundred Schools and the Warring States',
+      body: [
+        'As Zhou royal power faded, rival states fought through the Spring and Autumn (770–476 BCE) and Warring States (475–221 BCE) periods. Rulers recruited advisers, and competing teachings — later called the Hundred Schools — offered recipes for order.',
+        'Kongzi (trad. 551–479 BCE) stressed ritual and humaneness; Mozi argued for impartial care and against wars of aggression; Mencius and Xunzi debated whether human nature is good or bad.',
+        'Texts later grouped as Daoist, the Daodejing and the Zhuangzi, questioned striving and convention. The earliest known Daodejing material, on bamboo slips from a tomb at Guodian sealed around 300 BCE, was excavated in 1993.',
+        'Legalist statesmen such as Shang Yang reshaped Qin around law, rewards and punishments, and households of farmers and soldiers. In 221 BCE Qin conquered its rivals; its First Emperor standardised script, weights, measures and coinage. The dynasty fell in 206 BCE.',
+      ],
+    },
+    {
+      id: 'c4-india',
+      title: 'Renouncers of the Ganges',
+      body: [
+        'From around the 6th century BCE new cities and kingdoms grew in the Ganges valley, and Magadha became the most powerful of them. In this world, renouncers left their households to seek release from the cycle of rebirth.',
+        'The oldest Upanishads, probably composed before the Buddha, explored the identity of atman, the self, with brahman, ultimate reality. The Buddha taught the Middle Way and the Four Noble Truths; Mahavira, revered by Jains, taught strict non-harm (ahimsa) and asceticism.',
+        'Our sources are late: Buddhist teachings were transmitted orally and written down in Sri Lanka in the 1st century BCE. The traditional dates for the Buddha\'s death (483 or 486 BCE) have been widely revised to about 400 BCE, though the question remains open.',
+      ],
+    },
+    {
+      id: 'c4-persia',
+      title: 'Persia, Exile and Return',
+      body: [
+        'Cyrus II founded the Achaemenid Persian empire, taking Media, Lydia and, in 539 BCE, Babylon. Under Darius I (r. 522–486 BCE) it stretched from the Aegean and Egypt to the Indus — the largest state the world had yet seen. Thousands of Elamite tablets from Persepolis record its rations and travel.',
+        'Achaemenid kings invoked Ahuramazda, the Wise Lord of Zoroastrian tradition. When Zarathustra lived is fiercely debated: estimates run from about 1500 to about 500 BCE, and many specialists favour the earlier range because the language of his hymns, the Gathas, is close to that of the Rigveda.',
+        'Prophets such as Amos and Isaiah in the 8th century BCE condemned injustice in Israel and Judah. Assyria destroyed the kingdom of Israel in 722 BCE; Babylon destroyed Jerusalem and its temple in 587/586 BCE and deported much of Judah\'s elite.',
+        'In and after the exile much of the Hebrew Bible was edited into the forms we know, and the worship of one God without images took clearer shape. Like the Analects and the Buddhist canon, these are layered texts: ask when each layer was written and what crisis it answered.',
+      ],
+    },
+    {
+      id: 'c4-greece',
+      title: 'Athens: Philosophy and Democracy',
+      body: [
+        'Greek thinkers from Thales (6th century BCE) to Aristotle (384–322 BCE) sought natural explanations and argued about ethics and politics. Socrates (c. 470–399 BCE) wrote nothing; we know him through Plato, Xenophon and the comic playwright Aristophanes.',
+        'Athenian democracy, from the reforms of Cleisthenes in 508/507 BCE, let adult male citizens vote in the Assembly and serve on large juries chosen by lot. Pericles\' law of 451/450 BCE restricted citizenship to those with two Athenian parents.',
+        'Women, resident foreigners and enslaved people were excluded; tens of thousands of the enslaved worked in households, workshops and the silver mines at Laurion. The same democracy ruled allied cities, and in 416 BCE it killed the men of Melos and enslaved the women and children.',
+      ],
+    },
+    {
+      id: 'c4-coins',
+      title: 'Coins and Cities',
+      body: [
+        'Coins — pieces of metal of standard weight stamped by an authority — appeared in Lydia in western Anatolia in the late 7th century BCE, struck in electrum, an alloy of gold and silver. Greek cities and the Persian kings soon issued their own.',
+        'In China, bronze money shaped like spades and knives circulated from around the 6th–5th centuries BCE. In South Asia, punch-marked silver coins are dated variously from the 6th to the 4th century BCE.',
+        'Money, markets and cities spread together. Some scholars, such as Richard Seaford, link coinage to new kinds of abstract thought; others warn that such links are suggestive, not proven — a context, not a cause.',
+      ],
+    },
+    {
+      id: 'c4-beyond',
+      title: 'Beyond the "Axis"',
+      body: [
+        'Jaspers\'s map left out much of the world. In north-east Africa, kings of Kush ruled Egypt as its 25th Dynasty (c. 744–656 BCE). Later, at Meroë, Kushites worked iron and wrote in Meroitic, a script whose signs can be read but whose language is still poorly understood.',
+        'In West Africa the Nok culture of central Nigeria made striking terracotta sculptures and worked iron in the first millennium BCE. In the Andes, Chavín de Huántar, at its height in the first millennium BCE, drew pilgrims to stone galleries carved with powerful hybrid beings. In Mesoamerica, Olmec and early Maya centres built monuments, and writing appeared.',
+        'Leaving these out was partly a matter of sources: Jaspers drew on texts that European scholars had long studied. Whether any of these societies showed "axial" features is a fair question; assuming they could not is not.',
+      ],
+    },
+    {
+      id: 'c4-axial',
+      title: 'The Axial Age Debate',
+      body: [
+        'Karl Jaspers proposed the Axial Age in Vom Ursprung und Ziel der Geschichte (1949). Nineteenth-century writers had already noticed the synchronism; Jaspers turned it into a theory of world history.',
+        'Eisenstadt and Bellah gave it sociological form. Critics, including the Egyptologist Jan Assmann, objected that it overlooks earlier "axial" features, in Egypt for example, and treats a long process as a single event.',
+        'Data-driven studies — Baumard and colleagues (2015) on affluence, Mullins and colleagues (2018) on Seshat\'s global sample — moved the argument from philosophy to testing. The concept survives best as a question rather than an answer.',
+      ],
+    },
+  ],
+
+  cards: [
+    { id: 'd4-k1', q: 'Who coined the term "Axial Age", and when?', a: 'The philosopher Karl Jaspers, in 1949, for roughly 800–200 BCE.' },
+    { id: 'd4-k2', q: 'What did Kongzi mean by li and ren?', a: 'Li: the rites and ritual propriety that shape relationships. Ren: humaneness, the virtue of the good person.' },
+    { id: 'd4-k3', q: 'Name two societies of this period left out of Jaspers\'s Axial Age.', a: 'For example Kush, whose kings ruled Egypt c. 744–656 BCE, and the Andean pilgrimage centre of Chavín de Huántar.' },
+    { id: 'd4-k4', q: 'Why are the Buddha\'s dates uncertain?', a: 'His teachings were written down centuries later; many specialists now place his death c. 400 BCE rather than 483/486 BCE.' },
+    { id: 'd4-k5', q: 'What did Mahavira teach?', a: 'Revered by Jains, he taught strict non-harm (ahimsa) and ascetic discipline to free the soul from karma.' },
+    { id: 'd4-k6', q: 'What does the Cyrus Cylinder say about Cyrus?', a: 'In Babylonian royal style: that Marduk chose him to replace Nabonidus, and that he restored gods and peoples to their homes.' },
+    { id: 'd4-k7', q: 'Why is calling the Cyrus Cylinder a "charter of human rights" anachronistic?', a: 'It is royal propaganda in an old Mesopotamian genre; "human rights" is a modern concept, and the label dates from 1971.' },
+    { id: 'd4-k8', q: 'When did Babylon destroy Jerusalem, and what followed?', a: 'In 587/586 BCE. Judah\'s elite were deported, and much of the Hebrew Bible took shape during and after the exile.' },
+    { id: 'd4-k9', q: 'Who could vote in Pericles\' Athens?', a: 'Only adult male citizens with two Athenian parents — not women, resident foreigners or enslaved people.' },
+    { id: 'd4-k10', q: 'Where and when did coins first appear?', a: 'In Lydia, western Anatolia, in the late 7th century BCE, struck in electrum.' },
+    { id: 'd4-k11', q: 'What happened in 221 BCE?', a: 'Qin conquered the last rival states, unifying China under its First Emperor.' },
+    { id: 'd4-k12', q: 'What did Mullins and colleagues (2018) find about the Axial Age?', a: 'Using Seshat data, that "axial" traits appeared over a longer period and wider area, tracking social scale.' },
+  ],
+
+  readings: [
+    { author: 'Karen Armstrong', title: 'The Great Transformation: The Beginning of Our Religious Traditions', year: 2006, level: 'start', note: 'A readable narrative built on Jaspers\'s idea; read it alongside the critics.' },
+    { author: 'Paul Cartledge', title: 'Democracy: A Life', year: 2016, level: 'start', note: 'Ancient democracy in its own terms, exclusions included.' },
+    { author: 'Benjamin I. Schwartz', title: 'The World of Thought in Ancient China', year: 1985, level: 'core', note: 'A classic study of early Chinese thought in its political setting.' },
+    { author: 'Pierre Briant', title: 'From Cyrus to Alexander: A History of the Persian Empire', year: 2002, level: 'core', note: 'The authoritative history of the Achaemenids (French original 1996).' },
+    { author: 'Robert N. Bellah & Hans Joas (eds.)', title: 'The Axial Age and Its Consequences', year: 2012, level: 'core', note: 'Specialists for and against the concept, region by region.' },
+    { author: 'Johannes Bronkhorst', title: 'Greater Magadha: Studies in the Culture of Early India', year: 2007, level: 'deep', note: 'Argues that the renouncer traditions arose in a distinct eastern Gangetic culture.' },
+    { author: 'E. Bruce Brooks & A. Taeko Brooks', title: 'The Original Analects: Sayings of Confucius and His Successors', year: 1998, level: 'deep', note: 'A bold, much-debated theory that the Analects grew layer by layer over two centuries.' },
+    { author: 'Irving Finkel (ed.)', title: 'The Cyrus Cylinder: The King of Persia\'s Proclamation from Ancient Babylon', year: 2013, level: 'deep', note: 'Text, translation, and the cylinder\'s ancient and modern contexts.' },
+  ],
+};

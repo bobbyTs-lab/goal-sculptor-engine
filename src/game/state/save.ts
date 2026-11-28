@@ -1,0 +1,108 @@
+import type { SkillId } from '../content/types';
+import type { CardState } from './srs';
+
+/** Persisted under `telos_chronicle`, following the app's telos_ key convention. */
+export const SAVE_KEY = 'telos_chronicle';
+
+export interface Settings {
+  music: number;
+  sfx: number;
+  textSpeed: number; // chars per second
+  readableFont: boolean;
+  scanlines: boolean;
+  reduceMotion: boolean;
+}
+
+export interface AnswerRecord {
+  attempts: number;
+  firstCorrect: boolean;
+  correct: boolean;
+  skill: SkillId;
+}
+
+export interface SaveData {
+  version: 1;
+  created: number;
+  unlocked: number; // highest Age number the player may enter
+  ageDone: Record<string, boolean>;
+  stationsDone: Record<string, boolean>;
+  introSeen: Record<string, boolean>;
+  gateSeen: Record<string, boolean>; // memory-gate review completed before an Age
+  codex: Record<string, boolean>;
+  answers: Record<string, AnswerRecord>;
+  srs: Record<string, CardState>;
+  insight: number;
+  viva?: { passed: boolean; score: number; at: number };
+  settings: Settings;
+  lastAge?: string;
+  days: string[]; // ISO dates the player studied
+}
+
+export const DEFAULT_SETTINGS: Settings = {
+  music: 0.5,
+  sfx: 0.6,
+  textSpeed: 45,
+  readableFont: false,
+  scanlines: false,
+  reduceMotion: false,
+};
+
+export function freshSave(): SaveData {
+  return {
+    version: 1,
+    created: Date.now(),
+    unlocked: 1,
+    ageDone: {},
+    stationsDone: {},
+    introSeen: {},
+    gateSeen: {},
+    codex: {},
+    answers: {},
+    srs: {},
+    insight: 0,
+    settings: { ...DEFAULT_SETTINGS },
+    days: [],
+  };
+}
+
+export function loadSave(): SaveData {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return freshSave();
+    const d = JSON.parse(raw);
+    return { ...freshSave(), ...d, settings: { ...DEFAULT_SETTINGS, ...(d.settings || {}) } };
+  } catch {
+    return freshSave();
+  }
+}
+
+export function writeSave(d: SaveData) {
+  try {
+    localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+  } catch {
+    /* storage may be unavailable (private mode); the game still runs */
+  }
+}
+
+export function resetSave() {
+  try {
+    localStorage.removeItem(SAVE_KEY);
+  } catch {
+    /* ignore */
+  }
+}
+
+export const RANKS = [
+  { min: 0, title: 'Apprentice' },
+  { min: 3, title: 'Bachelor of the Archive' },
+  { min: 6, title: 'Master of the Archive' },
+  { min: 9, title: 'Doctoral Candidate' },
+];
+
+export function rankOf(d: SaveData): string {
+  if (d.viva?.passed) return 'Doctor of the Archive';
+  const done = Object.values(d.ageDone).filter(Boolean).length;
+  let t = RANKS[0].title;
+  for (const r of RANKS) if (done >= r.min) t = r.title;
+  return t;
+}

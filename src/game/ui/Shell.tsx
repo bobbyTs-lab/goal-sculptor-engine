@@ -1,0 +1,176 @@
+import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import { useKeys, shuffled } from './hooks';
+import type { Question } from '../content/types';
+import type { Game } from '../Game';
+import { audio } from '../engine/audio';
+
+export function Panel(props: {
+  accent?: string;
+  kicker?: string;
+  title: ReactNode;
+  onClose?: () => void;
+  closeLabel?: string;
+  children: ReactNode;
+  foot?: ReactNode;
+  wide?: boolean;
+}) {
+  useKeys({ Escape: () => props.onClose?.() }, [props.onClose]);
+  return (
+    <div className="cx-overlay" role="dialog" aria-modal="true" aria-label={typeof props.title === 'string' ? props.title : undefined}>
+      <div className="cx-panel" style={{ ['--accent' as string]: props.accent || '#e8c060', width: props.wide ? 'min(980px, 100%)' : undefined }}>
+        <div className="cx-head">
+          <div>
+            {props.kicker && <div className="cx-kicker">{props.kicker}</div>}
+            <div className="cx-title">{props.title}</div>
+          </div>
+          {props.onClose && (
+            <button className="cx-btn small cx-close" onClick={props.onClose} aria-label="Close">
+              {props.closeLabel || 'Close'} <span className="cx-muted">Esc</span>
+            </button>
+          )}
+        </div>
+        <div className="cx-body">{props.children}</div>
+        {props.foot && <div className="cx-foot">{props.foot}</div>}
+      </div>
+    </div>
+  );
+}
+
+/**
+ * One multiple-choice item with elaborated feedback on every option.
+ * `exam` mode: a single attempt, no retries (used in the Viva).
+ */
+export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Question; game: Game; onSolved: () => void; exam?: boolean; onExamAnswer?: (ok: boolean) => void }) {
+  const order = useMemo(() => shuffled(q.options.map((_, i) => i), q.id), [q]);
+  const [picks, setPicks] = useState<number[]>([]);
+  const [multiSel, setMultiSel] = useState<Set<number>>(new Set());
+  const [checked, setChecked] = useState(false);
+  const [solved, setSolved] = useState(false);
+  const [showAll, setShowAll] = useState(false);
+  const recorded = useRef(false);
+
+  useEffect(() => {
+    setPicks([]);
+    setMultiSel(new Set());
+    setChecked(false);
+    setSolved(false);
+    setShowAll(false);
+    recorded.current = false;
+  }, [q]);
+
+  const finish = solved || (exam && picks.length > 0) || (exam && checked);
+
+  const pick = (oi: number) => {
+    if (finish) return;
+    if (q.multi) {
+      const s = new Set(multiSel);
+      if (s.has(oi)) s.delete(oi);
+      else s.add(oi);
+      setMultiSel(s);
+      setChecked(false);
+      audio.sfx('select');
+      return;
+    }
+    if (picks.includes(oi)) return;
+    const ok = !!q.options[oi].correct;
+    if (!recorded.current) {
+      recorded.current = true;
+      game.recordAnswer(q.id, ok, q.skill);
+      onExamAnswer?.(ok);
+    } else game.recordAnswer(q.id, ok, q.skill);
+    setPicks([...picks, oi]);
+    audio.sfx(ok ? 'correct' : 'wrong');
+    if (ok) setSolved(true);
+  };
+
+  const checkMulti = () => {
+    const ok = q.options.every((o, i) => !!o.correct === multiSel.has(i));
+    game.recordAnswer(q.id, ok, q.skill);
+    if (!recorded.current) {
+      recorded.current = true;
+      onExamAnswer?.(ok);
+    }
+    setChecked(true);
+    audio.sfx(ok ? 'correct' : 'wrong');
+    if (ok) setSolved(true);
+  };
+
+  useKeys(
+    {
+      '1': () => order[0] !== undefined && pick(order[0]),
+      '2': () => order[1] !== undefined && pick(order[1]),
+      '3': () => order[2] !== undefined && pick(order[2]),
+      '4': () => order[3] !== undefined && pick(order[3]),
+      '5': () => order[4] !== undefined && pick(order[4]),
+      Enter: (e) => {
+        if (finish) {
+          e.preventDefault();
+          onSolved();
+        }
+      },
+    },
+    [order, picks, multiSel, finish],
+  );
+
+  return (
+    <div>
+      <div className="cx-prompt">{q.prompt}</div>
+      {q.multi && <div className="cx-muted" style={{ fontSize: 15, marginBottom: 6 }}>Select all that apply, then check.</div>}
+      {order.map((oi, k) => {
+        const o = q.options[oi];
+        const picked = q.multi ? multiSel.has(oi) : picks.includes(oi);
+        const reveal = q.multi ? checked : picked;
+        const cls = reveal ? (o.correct ? (q.multi && !picked ? 'wrong' : 'right') : picked ? 'wrong' : '') : '';
+        const showFb = (q.multi ? checked && (picked || o.correct) : picked) || showAll;
+        return (
+          <div key={oi}>
+            <button className={`cx-btn cx-option ${cls} ${picked ? 'picked' : ''}`} onClick={() => pick(oi)} aria-pressed={picked}>
+              <span className="cx-key">{q.multi ? (picked ? '■' : '□') : k + 1}</span>
+              <span>{o.text}</span>
+            </button>
+            {showFb && <div className={`cx-feedback ${o.correct ? 'right' : picked ? 'wrong' : 'neutral'}`}>{o.feedback}</div>}
+          </div>
+        );
+      })}
+      {q.multi && !finish && (
+        <button className="cx-btn" onClick={checkMulti} disabled={multiSel.size === 0}>
+          Check
+        </button>
+      )}
+      {(finish || (!exam && picks.length > 0 && !solved)) && (
+        <div className="cx-lesson" aria-live="polite">
+          {finish ? (
+            <>
+              <strong className="cx-gold">{solved ? 'Well reasoned. ' : 'Noted. '}</strong>
+              {q.explanation}
+            </>
+          ) : (
+            <span>Not quite — read the feedback, then try another option.</span>
+          )}
+        </div>
+      )}
+      {finish && (
+        <div style={{ display: 'flex', gap: 10, marginTop: 12, flexWrap: 'wrap' }}>
+          {!showAll && (
+            <button className="cx-btn small" onClick={() => setShowAll(true)}>
+              Why the other options fail
+            </button>
+          )}
+          <button className="cx-btn primary" onClick={onSolved} autoFocus>
+            Continue <span className="cx-muted">↵</span>
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Steps({ n, i }: { n: number; i: number }) {
+  return (
+    <div className="cx-steps" aria-hidden>
+      {Array.from({ length: n }, (_, k) => (
+        <span key={k} className={k <= i ? 'on' : ''} />
+      ))}
+    </div>
+  );
+}

@@ -1,0 +1,416 @@
+import type { Age } from '../types';
+
+export const age10: Age = {
+  id: 'revolutions',
+  num: 10,
+  title: 'Revolutions',
+  subtitle: 'Rights, machines and empires',
+  span: 'c. 1750 – 1914',
+  focus: { lon: -2.24, lat: 53.48, label: 'Manchester, Lancashire' },
+  scene: 'industrial-night',
+  skill: 'historiography',
+
+  intro: [
+    { who: 'Minerva', text: 'Manchester, a winter night in 1842. Hundreds of chimneys, the thud of steam engines, gaslight on wet streets. Contemporaries called it Cottonopolis.' },
+    { who: 'Minerva', text: 'This memory spans c. 1750 to 1914: revolutions in politics, in production and in empire, from Paris and Saint-Domingue to Canton, Delhi and the Congo.' },
+    { who: 'Minerva', text: 'Your skill here is historiography. Every event in this Age has been fought over by historians — and the fights themselves have a history.' },
+  ],
+
+  lesson: {
+    title: 'Historiography: Reading the Readers',
+    lines: [
+      { who: 'Minerva', text: 'Historiography is the history of interpretation: who argued what, when, from which evidence — and why the argument later changed.' },
+      { who: 'Minerva', text: 'Step one: date the interpretation. Georges Lefebvre published his classic on 1789 in 1939, as France faced fascism; François Furet wrote in 1978, as French intellectuals turned against Soviet communism.' },
+      { who: 'Minerva', text: 'Step two: find the question. "Why did Europe industrialise?" and "Why did China fail to?" are different questions, and the second assumes Europe was the norm.' },
+      { who: 'Minerva', text: 'Step three: find the evidence base. New sources — wage series, plantation records, Haitian and Indian archives — have repeatedly overturned settled views.' },
+      { who: 'Minerva', text: 'Step four: map the field as a conversation — classic thesis, revision, counter-revision — and ask what evidence could decide between the positions.' },
+      { who: 'Minerva', text: 'Last: a revision is not right because it is new, nor an old view wrong because it is old. Judge interpretations by how much of the evidence they explain.' },
+    ],
+  },
+
+  stations: [
+    {
+      kind: 'npc',
+      id: 'd10-weaver',
+      name: 'Power-loom weaver',
+      role: 'Imagined echo · Ancoats, Manchester · c. 1842',
+      imagined: true,
+      look: { skin: '#e6c09c', robe: '#5d5866', trim: '#d9d2c3', hair: '#4a3020', hat: 'scarf', prop: 'none' },
+      lines: [
+        { text: 'The bell rings at half past five. I mind four power looms, and the noise is such that we talk with our lips and our hands.' },
+        { text: 'The raw cotton comes from the slave plantations of the American South. The cloth we weave goes out through Liverpool to India, China and South America.' },
+        { who: 'Minerva', text: 'A reversal. Around 1700 Indian calicoes were so prized in Britain that Parliament passed laws against them in 1700 and 1721. By the 1840s Lancashire cloth was flooding Indian markets.' },
+        { who: 'Minerva', text: 'In 1845 Friedrich Engels, who worked for his family\'s cotton firm here, described this city in The Condition of the Working Class in England. Factory inspectors, doctors and workers wrote about it too — each with an angle.' },
+        { who: 'Minerva', text: 'This weaver is a composite. Her hours, the cotton\'s route and the city\'s markets are documented; her voice is my imagining, built from inspectors\' reports and workers\' memoirs.' },
+      ],
+      question: {
+        id: 'd10-weaver-q',
+        prompt: 'Arnold Toynbee\'s lectures (published 1884) popularised "the Industrial Revolution". Since the 1980s, estimates by Nick Crafts and Knick Harley have shown British growth was slower and steadier than once thought. What follows?',
+        options: [
+          { text: 'The term survives, but most historians now see a long, uneven transformation concentrated in particular sectors and regions.', correct: true, feedback: 'Yes. Revised estimates changed the shape of the story — gradual at national level, dramatic in cotton, iron and steam — without abolishing it.' },
+          { text: 'There was no Industrial Revolution; the term should be dropped.', feedback: 'Too far. Slow national averages hide rapid change in key industries, and output per head did eventually break with all earlier history.' },
+          { text: 'Toynbee was right: change was sudden and everywhere at once.', feedback: 'The new estimates contradict this. Much of the British economy — farming, services, small workshops — changed slowly.' },
+          { text: 'Only statistics matter; contemporaries\' sense of upheaval was an illusion.', feedback: 'Contemporaries\' experience is evidence too — of what change meant in places like Manchester, where it was rapid.' },
+        ],
+        explanation: 'Big labels are interpretations. When new evidence changes the shape of a story, historians often keep the label but redefine what it means.',
+        skill: 'historiography',
+      },
+      unlocks: ['c10-industrial'],
+    },
+    {
+      kind: 'source',
+      id: 'd10-rights',
+      source: {
+        title: 'Declaration of the Rights of Man and of the Citizen',
+        creator: 'National Constituent Assembly of France',
+        date: 'Adopted 26 August 1789',
+        origin: 'Versailles, France',
+        kind: 'Constitutional declaration (17 articles)',
+        translation: 'Frank Maloy Anderson, The Constitutions and Other Select Documents Illustrative of the History of France, 1789–1907 (2nd edn, 1908)',
+        excerpt:
+          '1. Men are born and remain free and equal in rights. Social distinctions can be based only upon public utility. 2. The aim of every political association is the preservation of the natural and imprescriptible rights of man. These rights are liberty, property, security, and resistance to oppression. 3. The source of all sovereignty is essentially in the nation; no body, no individual can exercise authority that does not proceed from it in plain terms. … 6. Law is the expression of the general will. All citizens have the right to take part personally, or by their representatives, in its formation. … 17. Property being a sacred and inviolable right, no one can be deprived of it, unless a legally established public necessity evidently demands it, under the condition of a just and prior indemnity.',
+        provenance:
+          'Debated article by article in August 1789, six weeks after the fall of the Bastille, and later placed at the head of the Constitution of 1791. Printed copies circulated across France and the Atlantic world.',
+        context:
+          'Drafted by an assembly dominated by lawyers, office-holders and liberal nobles and clergy; Lafayette consulted Thomas Jefferson. Its language is universal, but its authors disagreed sharply about who counted as a full citizen.',
+      },
+      questions: [
+        {
+          id: 'd10-rights-q1',
+          prompt: 'Article 1 says men are born free and equal in rights. Who was still denied full political rights in 1791?',
+          options: [
+            { text: 'Women, poorer "passive" citizens below a tax threshold, and the enslaved people of France\'s colonies.', correct: true, feedback: 'Yes. Olympe de Gouges answered with a Declaration of the Rights of Woman (1791); slavery was abolished in 1794, restored in 1802 and ended only in 1848.' },
+            { text: 'No one — the Declaration applied to everyone at once.', feedback: 'The Constitution of 1791 limited voting to "active" citizens who paid a set amount of tax, and excluded women entirely.' },
+            { text: 'Only the former nobility.', feedback: 'Hereditary nobility was abolished in 1790, but former nobles could still be citizens. The exclusions lay elsewhere.' },
+            { text: 'Only Protestants and Jews.', feedback: 'Protestants gained civil rights in 1789 and Jews in 1790–91 after real struggles — but these were not the main exclusions by 1791.' },
+          ],
+          explanation: 'Universal language does not tell you how a text was applied. Ask who wrote it, whom it was meant to include, and who fought to be included.',
+          skill: 'contextualization',
+        },
+        {
+          id: 'd10-rights-q2',
+          prompt: 'A Marxist historian such as Georges Lefebvre and a revisionist such as François Furet both read this Declaration. Which pairing fits their approaches?',
+          options: [
+            { text: 'Lefebvre: a rising bourgeoisie, allied with peasants and crowds, claiming power — note Article 17 on property. Furet: a new discourse of popular sovereignty whose logic drove the Revolution on.', correct: true, feedback: 'Right. One reads the text through social classes, the other through political language and culture.' },
+            { text: 'Lefebvre: a timeless statement of human rights. Furet: a document of class struggle.', feedback: 'Reversed, and both caricatured. Lefebvre\'s interpretation was social and Marxist; Furet rejected that framework.' },
+            { text: 'Both: proof that the Revolution was caused by Enlightenment books alone.', feedback: 'Neither held a single-cause view. Lefebvre stressed social groups; Furet stressed political culture, not reading alone.' },
+            { text: 'Both: an unimportant text, since only economics mattered.', feedback: 'Furet put language and ideas at the centre; even Lefebvre treated the Declaration as a key statement of the bourgeois programme.' },
+          ],
+          explanation: 'The same source supports different readings depending on the historian\'s question. Historiography tracks those questions — and what each reading can and cannot explain.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd10-rights-q3',
+          prompt: 'Free men of colour from Saint-Domingue, such as Julien Raimond and Vincent Ogé, invoked the Declaration to demand equal rights; planters\' lobbies insisted on property. What should a historian conclude?',
+          options: [
+            { text: 'A text\'s meaning is made in use: the same Declaration armed opposing claims, so its reception matters as much as its drafters\' intent.', correct: true, feedback: 'Yes. Ogé led an armed revolt in 1790 and was executed in 1791; arguments over the Declaration\'s reach fed straight into the colonial crisis.' },
+            { text: 'The Declaration had nothing to do with the colonies.', feedback: 'Its application to the colonies was debated intensely, in Paris and in Saint-Domingue.' },
+            { text: 'The drafters\' intentions settle what it really meant.', feedback: 'Intent is one question. Historians also study how people took up a text — often in ways its authors never imagined.' },
+          ],
+          explanation: 'Read for reception as well as composition: who used a text, for what, and against whom.',
+          skill: 'contextualization',
+        },
+      ],
+      unlocks: ['c10-atlantic'],
+    },
+    {
+      kind: 'npc',
+      id: 'd10-haiti',
+      name: 'Insurgent soldier',
+      role: 'Imagined echo · Northern Plain, Saint-Domingue · 1802',
+      imagined: true,
+      look: { skin: '#3d2417', robe: '#2e3d6a', trim: '#b8342a', hair: '#110c0a', hat: 'wrap', prop: 'spear' },
+      lines: [
+        { text: 'In August 1791 the cane fields of the Northern Plain burned. We rose in our thousands — many of us born in Africa, many from West Central Africa and the Kongo.' },
+        { text: 'In 1793 the French commissioner Sonthonax proclaimed freedom in the North. In February 1794 Paris abolished slavery in every colony. We had forced their hand.' },
+        { text: 'Now, in 1802, Bonaparte\'s army has landed under Leclerc. In Guadeloupe they are restoring slavery. We will not go back.' },
+        { who: 'Minerva', text: 'On 1 January 1804 Jean-Jacques Dessalines declared Haiti independent: the first state born of a successful revolution by enslaved people. In 1825 France made recognition conditional on an indemnity of 150 million francs.' },
+        { who: 'Minerva', text: 'In 1938 C. L. R. James\'s The Black Jacobins made the enslaved the makers of their own revolution. In 1995 Michel-Rolph Trouillot showed how it had been silenced: "unthinkable even as it happened."' },
+        { who: 'Minerva', text: 'This soldier is a composite. Few insurgents left writing; we know them mostly through planters\' letters, officials\' reports and court records — sources written in fear or hostility, to be read against the grain.' },
+      ],
+      question: {
+        id: 'd10-haiti-q',
+        prompt: 'Trouillot wrote that the Haitian Revolution was "unthinkable even as it happened". What did he mean?',
+        options: [
+          { text: 'Contemporaries\' assumptions about race made a revolution by enslaved Africans hard to conceive, so it was explained away then and minimised in later histories.', correct: true, feedback: 'Yes. For Trouillot the silence was built into the categories of thought — and then into archives and narratives.' },
+          { text: 'News of it never reached Europe or the United States.', feedback: 'It was widely reported and deeply feared; governments from Washington to Madrid reacted to it.' },
+          { text: 'No documents about it survive.', feedback: 'There are abundant documents. The problem was how they were produced, arranged and narrated.' },
+          { text: 'It was too violent for historians to write about.', feedback: 'Violence did not stop historians writing about the French Revolution. Trouillot\'s point concerns power and categories, not squeamishness.' },
+        ],
+        explanation: 'Silences are produced: in what is recorded, archived, narrated and deemed significant. Ask who could imagine an event — and who wrote it down.',
+        skill: 'historiography',
+      },
+      unlocks: ['c10-haiti'],
+    },
+    {
+      kind: 'challenge',
+      id: 'd10-match',
+      challenge: {
+        type: 'match',
+        title: 'Who Argued What?',
+        prompt: 'Match each historian and work to the argument it made.',
+        pairs: [
+          { left: 'Georges Lefebvre, Quatre-vingt-neuf (1939)', right: 'Four converging revolutions in 1789 — aristocratic, bourgeois, popular and peasant' },
+          { left: 'Alfred Cobban, The Social Interpretation of the French Revolution (1964)', right: 'The revolutionary "bourgeoisie" were mostly lawyers and office-holders, not capitalists' },
+          { left: 'François Furet, Penser la Révolution française (1978)', right: 'Revolutionary political culture, not class conflict, drove the Revolution towards the Terror' },
+          { left: 'C. L. R. James, The Black Jacobins (1938)', right: 'The enslaved of Saint-Domingue made the most radical revolution of the age' },
+          { left: 'Eric Williams, Capitalism and Slavery (1944)', right: 'Slavery\'s profits aided British industry; economic interest, more than humanitarianism, ended it' },
+          { left: 'Robert C. Allen, The British Industrial Revolution in Global Perspective (2009)', right: 'High wages and cheap coal made labour-saving machinery pay first in Britain' },
+          { left: 'Joel Mokyr, The Enlightened Economy (2009)', right: 'An "Industrial Enlightenment" of useful knowledge made sustained invention possible' },
+        ],
+        explanation: 'Every interpretation has an author, a date and a question. Knowing who argued what, and when, is the first step to judging whether they were right.',
+        skill: 'historiography',
+      },
+    },
+    {
+      kind: 'npc',
+      id: 'd10-famine',
+      name: 'Telegraph clerk',
+      role: 'Imagined echo · Madras (Chennai) · 1877',
+      imagined: true,
+      look: { skin: '#76472b', robe: '#eee7d8', trim: '#3a5d88', hair: '#151010', hat: 'turban', prop: 'scroll' },
+      lines: [
+        { text: 'The wires bring two kinds of news. From Delhi: on the first day of 1877 the Viceroy, Lord Lytton, held a vast assembly to proclaim Queen Victoria Empress of India.' },
+        { text: 'From the districts: the monsoon has failed again. Grain still moves by rail — towards the ports and the towns that can pay for it.' },
+        { who: 'Minerva', text: 'Droughts linked to El Niño in 1876–79 and 1896–1902 struck India, northern China, north-eastern Brazil and other regions. Mike Davis\'s Late Victorian Holocausts (2001) estimated roughly 30 to 60 million deaths.' },
+        { who: 'Minerva', text: 'Davis argued that imperial policy, laissez-faire relief and new world markets turned drought into mass death. Economic historians such as Tirthankar Roy dispute parts of his case; the debate is live.' },
+        { who: 'Minerva', text: 'Amartya Sen\'s Poverty and Famines (1981) changed the question: people starve when they lose the means to obtain food — wages, crops, relief — not only when food runs out.' },
+        { who: 'Minerva', text: 'The clerk is invented. The mortality figures come largely from colonial censuses and famine reports, compiled by the government whose policies are on trial. Read them with and against their makers.' },
+      ],
+      question: {
+        id: 'd10-famine-q',
+        prompt: 'Victorian officials often called these "natural" famines. Which best describes how historians\' interpretations have changed?',
+        options: [
+          { text: 'From drought as the cause to asking who lost access to food and why — bringing in prices, policy, markets and power alongside climate.', correct: true, feedback: 'Yes. Sen\'s entitlement approach and Davis\'s political ecology moved the debate from rainfall alone to the social distribution of hunger.' },
+          { text: 'Historians now agree that climate played no role.', feedback: 'No. El Niño droughts were real triggers; the debate is about how states and markets turned drought into famine.' },
+          { text: 'Historians now agree that the famines were deliberately planned.', feedback: 'Davis stressed culpable ideology and policy, but historians — critics and many admirers alike — distinguish this from a plan to kill.' },
+          { text: 'The famines have been shown to be exaggerated in the records.', feedback: 'Exact numbers are uncertain, but the scale of mortality is not seriously in doubt.' },
+        ],
+        explanation: 'Interpretations change when historians change the question — here, from "how much food was there?" to "who could get it, and why not?"',
+        skill: 'historiography',
+      },
+      unlocks: ['c10-asia', 'c10-empire'],
+    },
+    {
+      kind: 'source',
+      id: 'd10-equiano',
+      source: {
+        title: 'The Interesting Narrative of the Life of Olaudah Equiano, or Gustavus Vassa, the African',
+        creator: 'Olaudah Equiano (Gustavus Vassa), c. 1745–1797',
+        date: 'First published 1789',
+        origin: 'London',
+        kind: 'Autobiography, published by subscription',
+        translation: 'Original English; text of the ninth edition (London, 1794)',
+        excerpt:
+          'This kingdom is divided into many provinces or districts: in one of the most remote and fertile of which I was born, in the year 1745, situated in a charming fruitful vale, named Essaka. … The first object which saluted my eyes when I arrived on the coast was the sea, and a slave-ship, which was then riding at anchor, and waiting for its cargo. These filled me with astonishment, which was soon converted into terror… … A commercial intercourse with Africa opens an inexhaustible source of wealth to the manufacturing interest of Great Britain, and to all which the slave-trade is an objection.',
+        provenance:
+          'Published in London in 1789 and sold by subscription; Equiano revised it through nine British editions in his lifetime. Historians identify the region he describes with Igbo-speaking country in present-day south-eastern Nigeria.',
+        context:
+          'Equiano, enslaved as a child, bought his freedom in 1766 and became a leading Black abolitionist in London. His book appeared as Parliament first debated the slave trade. In 2005 Vincent Carretta reported a 1759 baptismal record and a 1773 naval muster roll giving his birthplace as Carolina.',
+      },
+      questions: [
+        {
+          id: 'd10-equiano-q1',
+          prompt: 'Carretta\'s two records name Carolina; the Narrative names Essaka. What is the most careful response?',
+          options: [
+            { text: 'Weigh both: the records are significant but not conclusive — a clerk may have written what he was told or assumed — so the birthplace remains genuinely disputed.', correct: true, feedback: 'Yes. Carretta argued for reasonable doubt, not proof; Paul Lovejoy and others defend an African birth. Say what each side rests on.' },
+            { text: 'The official records settle it: he was born in Carolina.', feedback: 'Official records can be wrong or strategic. A boy\'s answer to a clerk, or a clerk\'s assumption, is not automatically better than the man\'s account.' },
+            { text: 'His own account settles it: he was born in Africa.', feedback: 'Autobiographers also shape their stories, especially in a political campaign. The records still need explaining.' },
+            { text: 'The dispute makes the whole book worthless as evidence.', feedback: 'No. Much of the Narrative is well corroborated, and even contested chapters are evidence of abolitionist argument and of shared memory.' },
+          ],
+          explanation: 'When sources conflict, explain how each was produced before choosing. Sometimes the honest conclusion is a reasoned uncertainty.',
+          skill: 'corroboration',
+        },
+        {
+          id: 'd10-equiano-q2',
+          prompt: 'Why did the birthplace debate matter so much to historians after 2005?',
+          options: [
+            { text: 'Equiano\'s account of Igbo life and the Middle Passage had been taught as a rare first-hand African testimony; the debate was about what kind of evidence the text is.', correct: true, feedback: 'Exactly. If he was Carolina-born, the Africa chapters become memory gathered from others and from reading — still evidence, but of a different kind.' },
+            { text: 'Because it proved the slave trade had been exaggerated.', feedback: 'No. The scale and horror of the trade rest on vast independent evidence, such as the voyage records of the Trans-Atlantic Slave Trade Database.' },
+            { text: 'Because his later life in Britain turned out to be invented.', feedback: 'His life in Britain — his voyages, marriage and campaigning — is well documented. The dispute concerns his early years.' },
+          ],
+          explanation: 'Historiography asks not only "is it true?" but "what kind of evidence is this, and what has the field built on it?"',
+          skill: 'historiography',
+        },
+        {
+          id: 'd10-equiano-q3',
+          prompt: 'The final sentence argues that abolition would enrich British manufacturers. Why make this argument in 1789?',
+          options: [
+            { text: 'To persuade a commercial nation weighing abolition, he joined moral outrage to economic interest — a link Eric Williams would reopen in 1944.', correct: true, feedback: 'Yes. Abolitionists often paired Christian and humanitarian appeals with promises of profitable "legitimate" trade.' },
+            { text: 'Because Equiano did not really oppose slavery.', feedback: 'His book is a sustained attack on slavery. The economic argument is a tactic of persuasion.' },
+            { text: 'Because manufacturers already supported abolition unanimously.', feedback: 'They were divided, and Liverpool and Bristol interests fought abolition hard. Equiano was trying to win them over.' },
+          ],
+          explanation: 'A source is an act aimed at an audience. Ask what its author was trying to achieve, and why that argument suited that moment.',
+          skill: 'contextualization',
+        },
+      ],
+      unlocks: ['c10-slavery'],
+    },
+    {
+      kind: 'debate',
+      id: 'd10-gate',
+      title: 'The Great Divergence',
+      question: 'Why did north-western Europe\'s economies pull away from the rest of the world in the nineteenth century — and when did the gap really open?',
+      briefing: [
+        'For generations the answer was Europe\'s special qualities: Max Weber\'s Protestant ethic, secure property, science, competing states — Eric Jones\'s "European miracle" (1981). David Landes restated the case in 1998: culture and institutions made the difference.',
+        'The "California school" turned the question round. R. Bin Wong (1997) compared China and Europe in both directions. Kenneth Pomeranz (2000) argued that around 1750 the Yangzi delta and England were broadly comparable, and that Britain escaped shared ecological limits through accessible coal and the land and resources of the Americas.',
+        'Prasannan Parthasarathi (2011) brought India in: competition from Indian cotton cloth, shortages of wood and protective state policy pushed Britain to mechanise.',
+        'Economic historians have since rebuilt wage and output series. Robert Allen\'s and Stephen Broadberry\'s teams found the leading European economies ahead of China and India before 1800 — earlier than Pomeranz argued, but far later than the old Eurocentric story. The data are themselves debated.',
+      ],
+      scholars: [
+        { name: 'David S. Landes', work: 'The Wealth and Poverty of Nations', year: 1998, position: 'Europe\'s culture of work, inquiry and secure property, and its institutions, explain its lead; cultural explanation is unfashionable but necessary.' },
+        { name: 'R. Bin Wong', work: 'China Transformed: Historical Change and the Limits of European Experience', year: 1997, position: 'Compare reciprocally — judge Europe by Chinese standards as well as China by European ones; both shared market-driven growth before industry.' },
+        { name: 'Kenneth Pomeranz', work: 'The Great Divergence: China, Europe, and the Making of the Modern World Economy', year: 2000, position: 'The core regions of China and Europe were similar until c. 1750–1800; coal and colonial "ghost acres" let Britain break out of ecological constraints.' },
+        { name: 'Prasannan Parthasarathi', work: 'Why Europe Grew Rich and Asia Did Not: Global Economic Divergence, 1600–1850', year: 2011, position: 'Advanced Asia and Europe were alike; Indian competition in cottons and wood scarcity, met by British state policy, drove divergence.' },
+        { name: 'Stephen Broadberry, Hanhui Guan & David Daokui Li', work: '"China, Europe, and the Great Divergence", Journal of Economic History', year: 2018, position: 'Historical national accounts show China falling behind Europe\'s leaders before 1800 — earlier than the California school claims, later than Eurocentric accounts.' },
+      ],
+      questions: [
+        {
+          id: 'd10-gate-q1',
+          prompt: 'What did the "California school" change about the question itself?',
+          options: [
+            { text: 'It stopped treating Europe as the norm and asking what others "lacked", and compared advanced regions on equal terms.', correct: true, feedback: 'Yes. "Why not China?" assumes China\'s path was a failure to become Europe; reciprocal comparison removes that assumption.' },
+            { text: 'It proved that Europe had never been richer than Asia.', feedback: 'No one claims that. After c. 1800 the gap became enormous; the dispute is about when and why it opened.' },
+            { text: 'It replaced economics with cultural history.', feedback: 'Rather the reverse: these scholars stressed ecology, resources and markets, against cultural explanations like Landes\'s.' },
+            { text: 'It studied China alone and ignored Europe.', feedback: 'Its method was comparative by design — and later brought in India, Japan and the Ottoman world.' },
+          ],
+          explanation: 'The framing of a question carries assumptions. Changing the question can change the answer before any new data arrive.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd10-gate-q2',
+          prompt: 'Which evidence would most directly test Pomeranz\'s claim of rough parity around 1750?',
+          options: [
+            { text: 'Comparable series of real wages, prices and output per head for the Yangzi delta, England and other regions.', correct: true, feedback: 'Yes — which is what Allen, Broadberry and others then built. A claim of parity is a quantitative claim.' },
+            { text: 'European travellers\' praise of Chinese wealth and refinement.', feedback: 'Impressions are evidence of perception, but they cannot measure living standards.' },
+            { text: 'The number of Chinese inventions before 1500.', feedback: 'Earlier inventions tell us about earlier periods; the claim concerns c. 1750.' },
+            { text: 'Maps of the British Empire in 1900.', feedback: 'That is the outcome to be explained, not evidence about conditions in 1750.' },
+          ],
+          explanation: 'Match the test to the claim. A quantitative claim needs comparable quantitative evidence — and scrutiny of how those numbers were made.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd10-gate-q3',
+          prompt: 'New national-accounts estimates put Europe\'s lead earlier than Pomeranz did. What is the best description of the debate now?',
+          options: [
+            { text: 'Not settled, but narrowed: the gap probably opened before 1800, while coal, colonies and world trade remain central to explaining why it widened so fast.', correct: true, feedback: 'A fair summary. Numbers have moved the date; they have not removed the questions of energy, empire and markets.' },
+            { text: 'Pomeranz has been proven entirely wrong.', feedback: 'Too strong. His reframing — reciprocal comparison, ecology, coal and colonies — shaped the whole field, including his critics\' work.' },
+            { text: 'Landes has been proven entirely right.', feedback: 'No. Most specialists reject explanations resting on a fixed European culture, even when they date divergence earlier.' },
+            { text: 'Numbers can never answer historical questions.', feedback: 'Reconstructed figures carry real uncertainty, but they have sharpened this debate a great deal.' },
+          ],
+          explanation: 'Debates rarely end with a winner. Ask what has been narrowed, what remains open, and what evidence would move it further.',
+          skill: 'historiography',
+        },
+      ],
+      synthesis: [
+        'Most historians now see the Great Divergence as a question of both timing and mechanism. North-western Europe probably led in wages and output per head before 1800, but the explosive widening after 1800 depended on fossil energy, colonial land and labour, and global markets — including the coerced labour of the Atlantic world.',
+        'You have practised historiography: dating interpretations, uncovering the questions they assumed, and testing each against the evidence it would require. Asking why we came to believe an account is the habit this Age was built to teach.',
+      ],
+      unlocks: ['c10-divergence'],
+    },
+  ],
+
+  outro: [
+    { who: 'Minerva', text: 'By 1914 European empires ruled most of Africa and much of Asia; railways, steamships and telegraphs bound the world together, and the nation had become the measure of politics.' },
+    { who: 'Minerva', text: 'That August the great powers went to war with one another. The next memory is a century of extremes — and of the hardest judgements a historian must make.' },
+  ],
+
+  codex: [
+    {
+      id: 'c10-atlantic',
+      title: 'The Atlantic Revolutions and Their Interpreters',
+      body: [
+        'Between the 1770s and the 1820s revolutions ran around the Atlantic: in British North America (1775–83), France (from 1789), Saint-Domingue (1791–1804) and Spanish America (c. 1808–26), with Brazil independent in 1822. R. R. Palmer and Jacques Godechot spoke of an "Atlantic" or "democratic" revolution; Eric Hobsbawm\'s The Age of Revolution (1962) paired French politics and British industry as a "dual revolution".',
+        'For much of the 20th century the French Revolution was read through a Marxist "social interpretation": Georges Lefebvre and Albert Soboul saw a bourgeois revolution, driven also by peasants and the Parisian sans-culottes. From 1954 Alfred Cobban attacked this as a "myth", showing that many revolutionary "bourgeois" were lawyers and office-holders rather than capitalists.',
+        'François Furet\'s Penser la Révolution française (1978) shifted attention to political culture: the language of popular sovereignty, conspiracy and "the people" as a motor of radicalisation. Since the 1980s historians such as Lynn Hunt have studied symbols, festivals and gender, and recent work places France within its empire and the Atlantic world.',
+        'Spanish American independence followed Napoleon\'s invasion of Spain in 1808, which broke the monarchy\'s authority: from Miguel Hidalgo\'s rising in New Spain (1810) to the campaigns of Simón Bolívar and José de San Martín. Benedict Anderson\'s Imagined Communities (1983) argued that American "creole pioneers" imagined nations before Europe did; Partha Chatterjee objected that anticolonial nationalists did not simply copy such models.',
+      ],
+    },
+    {
+      id: 'c10-haiti',
+      title: 'Haiti and the Silences of History',
+      body: [
+        'Saint-Domingue was the most profitable colony in the Americas, the world\'s leading producer of sugar and coffee, worked by roughly half a million enslaved people, many born in Africa. The insurrection that began on the Northern Plain in August 1791 became a revolution that outlasted British and Spanish invasions and defeated Napoleon\'s expedition of 1802–03.',
+        'Its leaders — Toussaint Louverture, Jean-Jacques Dessalines, Henri Christophe and many others — navigated shifting alliances. Slavery was abolished in the colony in 1793–94; Napoleon\'s attempt to restore control led to a war of independence, declared on 1 January 1804. In 1804, on Dessalines\'s orders, thousands of the remaining French colonists were killed.',
+        'Haiti\'s revolution unsettled slaveholding societies everywhere. France recognised its independence only in 1825, in exchange for an indemnity of 150 million francs (later reduced to 90 million) — compensation to former slaveholders that burdened Haiti for generations. The United States withheld recognition until 1862.',
+        'C. L. R. James\'s The Black Jacobins (1938) put the enslaved at the centre of the age of revolution. Michel-Rolph Trouillot\'s Silencing the Past (1995) explained its marginality: silences enter history as sources are made, archives assembled, narratives told and significance assigned. Laurent Dubois, David Geggus, Ada Ferrer and others have since transformed the field.',
+      ],
+    },
+    {
+      id: 'c10-industrial',
+      title: 'The Industrial Revolution and Its Revisions',
+      body: [
+        'Arnold Toynbee\'s Lectures on the Industrial Revolution in England (1884) fixed the phrase in English. Classic accounts stressed a burst of inventions — Hargreaves\'s spinning jenny, Arkwright\'s water frame, Crompton\'s mule, Watt\'s improved steam engine — and the rise of the factory.',
+        'From the 1980s N. F. R. Crafts and C. Knick Harley showed that national growth was slower and more gradual than once thought, concentrated in cotton, iron, coal and transport. Maxine Berg and Pat Hudson replied that national averages hide rapid regional and sectoral change; E. A. Wrigley stressed the escape from an "organic economy" limited by land to one powered by coal.',
+        'Why Britain? Robert Allen (2009) points to high wages relative to the cost of capital and very cheap coal, which made labour-saving, energy-using machines profitable there first. Joel Mokyr (2009) stresses an "Industrial Enlightenment" linking science, craft skill and a culture of improvement. Jane Humphries and others question how high British wages really were.',
+        'Cotton was global from the start. Indian calicoes set the standard British makers imitated; raw cotton came increasingly from plantations worked by enslaved people in the American South; finished cloth flooded markets from India to Latin America. Sven Beckert\'s Empire of Cotton (2014) calls the coercive foundation of this system "war capitalism".',
+      ],
+    },
+    {
+      id: 'c10-slavery',
+      title: 'Slavery, Abolition and Capitalism',
+      body: [
+        'On the estimates of the Trans-Atlantic Slave Trade Database, some 12.5 million Africans were forced aboard slave ships between the 16th and 19th centuries, and about 10.7 million survived the crossing. In the 18th century Britain was the leading carrier.',
+        'Abolition came piecemeal: in Haiti through revolution; the British slave trade in 1807 and slavery in most British colonies by an Act of 1833 (effective 1834, with "apprenticeship" to 1838 and £20 million paid to slave-owners, not to the enslaved); France finally in 1848; the United States in 1865; Cuba in 1886; Brazil, the last in the Americas, in 1888. Russia freed its serfs in 1861.',
+        'Eric Williams\'s Capitalism and Slavery (1944) argued that slavery\'s profits aided British industrialisation and that abolition followed slavery\'s economic decline. Seymour Drescher\'s Econocide (1977) showed the British slave economy was still expanding when the trade was abolished, stressing popular mobilisation. Recent work on compensation and on cotton has renewed Williams\'s questions.',
+        'Black abolitionists shaped the campaign: Olaudah Equiano and Ottobah Cugoano in London, later Frederick Douglass in the United States. In Africa and Asia slavery often persisted long after 1888 — and European powers cited "anti-slavery" to justify conquest.',
+      ],
+    },
+    {
+      id: 'c10-asia',
+      title: 'Opium, Rebellion and Restoration in Asia',
+      body: [
+        'Britain balanced its trade with Qing China by selling opium grown in British India. When the commissioner Lin Zexu destroyed more than 20,000 chests of it at Humen in 1839, Britain went to war. The Treaty of Nanjing (1842) opened treaty ports and ceded Hong Kong; a second war (1856–60) ended with Anglo-French looting and the British burning of the Summer Palace near Beijing.',
+        'The Taiping war (1850–64), led by Hong Xiuquan, who believed himself the younger brother of Jesus, was among the deadliest conflicts of the century. Estimates commonly run from 20 to 30 million deaths, with some far higher, most from famine and disease. No census allows precision.',
+        'In India the uprising that began at Meerut in May 1857 spread across the north. The British called it a "Mutiny"; V. D. Savarkar\'s banned book of 1909 called it a "War of Independence"; many historians now prefer "rebellion" or "uprising", recognising peasants, landholders and princes as well as sepoys. In 1858 the Crown took over from the East India Company.',
+        'Japan, forced open by American warships in 1853–54, took another path. After the Meiji Restoration of 1868 a new elite abolished the domains, built a conscript army and railways and adopted a constitution (1889); by 1910 Japan ruled Taiwan and Korea. Whether Meiji was a "bourgeois revolution" divided Japanese Marxist historians in the 1920s and 1930s.',
+      ],
+    },
+    {
+      id: 'c10-empire',
+      title: 'The New Imperialism: Africa, the Congo and Famine',
+      body: [
+        'In 1870 most of Africa was ruled by Africans; by 1914 only Ethiopia and Liberia remained independent. The Berlin Conference (November 1884 – February 1885) did not itself carve up the continent: it set rules for European claims, such as "effective occupation" of coasts, and recognised King Leopold II\'s Congo Free State. Most borders were drawn later, in bilateral treaties.',
+        'In the Congo Free State (1885–1908) Leopold\'s agents and concession companies forced people to gather wild rubber through hostage-taking, mutilation and killing. George Washington Williams, Roger Casement, E. D. Morel and Congolese witnesses exposed it. The death toll is disputed: Adam Hochschild\'s estimate of some 10 million lies at the high end, and no reliable census exists.',
+        'Africans resisted in many ways. Ethiopia under Menelik II defeated Italy at Adwa in 1896. In German South West Africa (1904–08) German forces waged a war of annihilation against the Herero and Nama; most historians estimate that around 80 per cent of the Herero and half of the Nama died. Germany acknowledged the killings as genocide in 2021.',
+        'Empire also shaped famine. Mike Davis\'s Late Victorian Holocausts (2001) linked the El Niño droughts of 1876–79 and 1896–1902 to colonial policy and world markets, estimating roughly 30–60 million deaths in India, China, Brazil and elsewhere. Critics such as Tirthankar Roy dispute his causal claims; Amartya Sen\'s entitlement approach (1981) underlies much of the debate.',
+      ],
+    },
+    {
+      id: 'c10-divergence',
+      title: 'The Great Divergence Debate',
+      body: [
+        'The phrase "Great Divergence" was popularised by Kenneth Pomeranz\'s book of 2000. It names the widening gap in income per head between north-western Europe (with its settler offshoots) and the rest of the world, which became enormous after 1800.',
+        'Explanations fall into families: culture and institutions (Weber, Eric Jones, David Landes, later Daron Acemoglu and James Robinson); ecology and energy (Pomeranz, E. A. Wrigley); trade, empire and coercion (Eric Williams, Prasannan Parthasarathi, Sven Beckert); relative prices (Robert Allen); and knowledge (Joel Mokyr). Most serious accounts combine several.',
+        'The "California school" — Pomeranz, R. Bin Wong, Jack Goldstone and others — insisted on comparing like with like: the Yangzi delta or Gujarat with England, not "China" with "Europe". Andre Gunder Frank\'s ReOrient (1998) went further, putting Asia at the centre of the early modern world economy.',
+        'Quantitative work since the 2000s — real wages (Allen and colleagues), historical national accounts (Broadberry and colleagues) — suggests a "Little Divergence" within Europe from the 16th century and an earlier lead over China than Pomeranz proposed. Critics question how comparable such reconstructions are. The debate continues.',
+      ],
+    },
+  ],
+
+  cards: [
+    { id: 'd10-k1', q: 'Who wrote The Black Jacobins (1938), and what did it argue?', a: 'C. L. R. James: the enslaved of Saint-Domingue made their own revolution, the most radical of the age.' },
+    { id: 'd10-k2', q: 'What did Trouillot mean by calling the Haitian Revolution "unthinkable even as it happened"?', a: 'Contemporaries\' racial categories made it hard to conceive, so it was explained away and later silenced in histories.' },
+    { id: 'd10-k3', q: 'When did Haiti declare independence, and what did France demand in 1825?', a: '1 January 1804; in 1825 France demanded an indemnity of 150 million francs (later reduced) for recognition.' },
+    { id: 'd10-k4', q: 'What did Alfred Cobban argue in The Social Interpretation of the French Revolution (1964)?', a: 'That the revolutionary "bourgeoisie" were mostly lawyers and office-holders, not capitalists — the Marxist model was a myth.' },
+    { id: 'd10-k5', q: 'Where did François Furet\'s Penser la Révolution française (1978) shift attention?', a: 'From class struggle to political culture: the discourse of popular sovereignty that drove radicalisation.' },
+    { id: 'd10-k6', q: 'Which two factors does Robert Allen (2009) stress for Britain\'s industrial lead?', a: 'High wages and cheap coal, which made labour-saving, energy-using machines profitable there first.' },
+    { id: 'd10-k7', q: 'What was Eric Williams\'s two-part thesis in Capitalism and Slavery (1944)?', a: 'Slavery\'s profits aided British industrialisation, and economic change more than humanitarianism ended slavery.' },
+    { id: 'd10-k8', q: 'What did Kenneth Pomeranz argue in The Great Divergence (2000)?', a: 'Core regions of China and Europe were comparable c. 1750; coal and the Americas let Britain escape ecological limits.' },
+    { id: 'd10-k9', q: 'What did Vincent Carretta report about Equiano in 2005?', a: 'A 1759 baptismal record and a 1773 muster roll giving his birthplace as Carolina — reopening where he was born.' },
+    { id: 'd10-k10', q: 'What did the Berlin Conference of 1884–85 actually do?', a: 'Set rules for European claims, such as effective occupation of coasts, and recognised Leopold\'s Congo; it drew few borders itself.' },
+    { id: 'd10-k11', q: 'Who called the 1857 uprising "The Indian War of Independence", and when?', a: 'V. D. Savarkar, in a book of 1909 that the British banned.' },
+    { id: 'd10-k12', q: 'What does Mike Davis\'s Late Victorian Holocausts (2001) argue?', a: 'That colonial policy and world markets turned El Niño droughts into famines killing roughly 30–60 million people.' },
+  ],
+
+  readings: [
+    { author: 'Laurent Dubois', title: 'Avengers of the New World: The Story of the Haitian Revolution', year: 2004, level: 'start', note: 'The best modern narrative of the Haitian Revolution.' },
+    { author: 'Sven Beckert', title: 'Empire of Cotton: A Global History', year: 2014, level: 'start', note: 'Industrialisation seen through one commodity, from Indian looms to Mississippi plantations.' },
+    { author: 'C. A. Bayly', title: 'The Birth of the Modern World, 1780–1914: Global Connections and Comparisons', year: 2004, level: 'core', note: 'A landmark global history of the long nineteenth century.' },
+    { author: 'C. L. R. James', title: 'The Black Jacobins: Toussaint L\'Ouverture and the San Domingo Revolution', year: 1938, level: 'core', note: 'A classic that put the enslaved at the centre of the age of revolution.' },
+    { author: 'Robert C. Allen', title: 'The British Industrial Revolution in Global Perspective', year: 2009, level: 'core', note: 'The high-wage, cheap-energy explanation, argued with comparative data.' },
+    { author: 'Kenneth Pomeranz', title: 'The Great Divergence: China, Europe, and the Making of the Modern World Economy', year: 2000, level: 'deep', note: 'The book that reframed the debate on why Europe pulled ahead.' },
+    { author: 'Michel-Rolph Trouillot', title: 'Silencing the Past: Power and the Production of History', year: 1995, level: 'deep', note: 'How power shapes what becomes history; essential historiographical theory.' },
+    { author: 'Jürgen Osterhammel', title: 'The Transformation of the World: A Global History of the Nineteenth Century', year: 2014, level: 'deep', note: 'A vast synthesis (German original 2009) organised by themes rather than nations.' },
+  ],
+};

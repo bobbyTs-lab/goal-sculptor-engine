@@ -1,0 +1,1013 @@
+import { AGES, VIVA } from './content';
+import type { Age, Station, Line, Look, SkillId, NpcStation, SourceStation, ChallengeStation, DebateStation } from './content/types';
+import { SKILLS } from './content/types';
+import { SCENES, W, H } from './world/scenes';
+import { buildScene, BuiltScene } from './world/build';
+import { SceneRuntime } from './world/runtime';
+import { drawGlobe } from './world/globe';
+import { paintApprentice, paintNpc, paintPortrait, paintOwl, paintOwlPortrait, paintGate, paintRelic, paintPlinth } from './engine/sprites';
+import { drawText, drawTitle, wrap, LINE_H, cellCount, measure, ellipsize } from './engine/font';
+import { frame, button, keycap, Hit } from './engine/ui';
+import { hex, shade, mix, css } from './engine/color';
+import { Input } from './engine/input';
+import { audio } from './engine/audio';
+import { rng } from './engine/rng';
+import { loadSave, writeSave, SaveData, rankOf } from './state/save';
+import { review as srsReview, Grade, countDue } from './state/srs';
+
+export type OverlayReq =
+  | { kind: 'question'; age: Age; station: NpcStation }
+  | { kind: 'source'; age: Age; station: SourceStation }
+  | { kind: 'challenge'; age: Age; station: ChallengeStation }
+  | { kind: 'debate'; age: Age; station: DebateStation }
+  | { kind: 'review'; mode: 'gate' | 'archive'; age?: Age }
+  | { kind: 'menu' }
+  | { kind: 'codex'; focus?: string }
+  | { kind: 'toolkit' }
+  | { kind: 'readings' }
+  | { kind: 'settings' }
+  | { kind: 'viva' }
+  | { kind: 'diploma' }
+  | { kind: 'about' };
+
+type Mode = 'title' | 'map' | 'world';
+
+interface Dialogue {
+  lines: { who: string; role?: string; text: string; look?: Look | 'owl'; imagined?: boolean }[];
+  i: number;
+  page: number;
+  chars: number;
+  pages: string[][];
+  onDone?: () => void;
+}
+
+const STATION_GAP = 150;
+const FIRST_X = 170;
+const FEET = 160;
+
+export interface CardRef {
+  id: string;
+  age: number;
+  q: string;
+  a: string;
+  ageTitle: string;
+}
+
+export const ALL_CARDS: CardRef[] = AGES.flatMap((a) => a.cards.map((c) => ({ ...c, age: a.num, ageTitle: a.title })));
+
+export class Game {
+  canvas: HTMLCanvasElement;
+  ctx: CanvasRenderingContext2D;
+  input = new Input();
+  save: SaveData;
+  mode: Mode = 'title';
+  t = 0;
+  raf = 0;
+  last = 0;
+  overlayOpen = false;
+  onOverlay: (req: OverlayReq | null) => void = () => {};
+  onChange: () => void = () => {};
+  hits: Hit[] = [];
+  hot = '';
+
+  // map
+  sel = 0;
+  globeLon = 20;
+  globeLat = 10;
+  stars: { x: number; y: number; b: number; ph: number }[] = [];
+
+  // world
+  age: Age | null = null;
+  built: BuiltScene | null = null;
+  rt: SceneRuntime | null = null;
+  px = 60;
+  facing = 1;
+  walkDist = 0;
+  cam = 0;
+  targetX: number | null = null;
+  pendingInteract: number | null = null;
+  owl = { x: 40, y: 128 };
+  dlg: Dialogue | null = null;
+  sprites = new Map<string, HTMLCanvasElement>();
+  toasts: { text: string; t: number; color: string }[] = [];
+  iris: { t: number; dir: 1 | -1; then?: () => void } | null = null;
+  started = false;
+
+  constructor(canvas: HTMLCanvasElement) {
+    this.canvas = canvas;
+    canvas.width = W;
+    canvas.height = H;
+    this.ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    this.ctx.imageSmoothingEnabled = false;
+    this.save = loadSave();
+    audio.setVolumes(this.save.settings.music, this.save.settings.sfx);
+    const R = rng(77);
+    for (let i = 0; i < 160; i++) this.stars.push({ x: R.next() * W, y: R.next() * H, b: R.range(0.2, 1), ph: R.range(0, 6.3) });
+    const lastIdx = AGES.findIndex((a) => a.id === this.save.lastAge);
+    this.sel = lastIdx >= 0 ? lastIdx : Math.max(0, Math.min(AGES.length - 1, this.save.unlocked - 1));
+    const focus = AGES[this.sel]?.focus;
+    if (focus) {
+      this.globeLon = focus.lon - 40;
+      this.globeLat = 15;
+    }
+    this.markDay();
+  }
+
+  /* ----------------------------- lifecycle ----------------------------- */
+
+  start() {
+    this.input.attach();
+    this.canvas.addEventListener('pointerdown', this.onPointerDown);
+    this.canvas.addEventListener('pointermove', this.onPointerMove);
+    this.last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - this.last) / 1000);
+      this.last = now;
+      this.update(dt);
+      this.draw();
+      this.input.endFrame();
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+    // Dev-only QA shortcut: /chronicle?age=7&x=600 jumps straight into an Age.
+    if (import.meta.env.DEV) {
+      const q = new URLSearchParams(location.search);
+      const n = Number(q.get('age'));
+      const age = AGES.find((a) => a.num === n);
+      if (age) {
+        this.save.introSeen[age.id] = true;
+        this.save.unlocked = Math.max(this.save.unlocked, n);
+        this.loadAge(age);
+        this.px = Number(q.get('x') || 70);
+        this.cam = Math.max(0, Math.min(this.built!.worldW - W, this.px - W * 0.42));
+      }
+    }
+  }
+
+  destroy() {
+    cancelAnimationFrame(this.raf);
+    this.input.detach();
+    this.canvas.removeEventListener('pointerdown', this.onPointerDown);
+    this.canvas.removeEventListener('pointermove', this.onPointerMove);
+    audio.stop();
+  }
+
+  private toInternal(e: PointerEvent) {
+    const r = this.canvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) / r.width) * W, y: ((e.clientY - r.top) / r.height) * H };
+  }
+
+  private onPointerMove = (e: PointerEvent) => {
+    const p = this.toInternal(e);
+    this.input.pointer.x = p.x;
+    this.input.pointer.y = p.y;
+  };
+
+  private onPointerDown = (e: PointerEvent) => {
+    const p = this.toInternal(e);
+    this.input.pointer.x = p.x;
+    this.input.pointer.y = p.y;
+    this.input.pointer.clicked = true;
+    this.input.anyPressed = true;
+  };
+
+  persist() {
+    writeSave(this.save);
+    this.onChange();
+  }
+
+  private markDay() {
+    const d = new Date().toISOString().slice(0, 10);
+    if (!this.save.days.includes(d)) {
+      this.save.days.push(d);
+      if (this.save.days.length > 400) this.save.days.shift();
+      writeSave(this.save);
+    }
+  }
+
+  /* ------------------------------ overlays ------------------------------ */
+
+  openOverlay(req: OverlayReq) {
+    this.overlayOpen = true;
+    this.input.clear();
+    this.input.enabled = false;
+    this.onOverlay(req);
+  }
+
+  closeOverlay(result?: { completed?: boolean; stationId?: string }) {
+    this.overlayOpen = false;
+    this.input.clear();
+    this.input.enabled = true;
+    this.onOverlay(null);
+    const cb = this.afterOverlay;
+    this.afterOverlay = null;
+    if (cb) cb(!!result?.completed);
+  }
+
+  afterOverlay: ((completed: boolean) => void) | null = null;
+
+  /* ---------------------------- progress API ---------------------------- */
+
+  recordAnswer(qid: string, correct: boolean, skill: SkillId) {
+    const prev = this.save.answers[qid];
+    if (!prev) {
+      this.save.answers[qid] = { attempts: 1, firstCorrect: correct, correct, skill };
+      if (correct) this.save.insight += 10;
+    } else {
+      prev.attempts++;
+      prev.correct = prev.correct || correct;
+    }
+    this.persist();
+  }
+
+  skillStats(): Record<SkillId, { right: number; total: number }> {
+    const out = {} as Record<SkillId, { right: number; total: number }>;
+    for (const k of Object.keys(SKILLS) as SkillId[]) out[k] = { right: 0, total: 0 };
+    for (const a of Object.values(this.save.answers)) {
+      if (!out[a.skill]) continue;
+      out[a.skill].total++;
+      if (a.firstCorrect) out[a.skill].right++;
+    }
+    return out;
+  }
+
+  gradeCard(id: string, g: Grade) {
+    this.save.srs[id] = srsReview(this.save.srs[id], g, Date.now());
+    this.persist();
+  }
+
+  dueCount(): number {
+    return countDue(this.save.srs, ALL_CARDS.map((c) => c.id), Date.now());
+  }
+
+  stationDone(id: string) {
+    return !!this.save.stationsDone[id];
+  }
+
+  private completeStation(age: Age, st: Station) {
+    const first = !this.save.stationsDone[st.id];
+    this.save.stationsDone[st.id] = true;
+    if (first) {
+      this.save.insight += 5;
+      for (const u of st.unlocks || []) {
+        if (!this.save.codex[u]) {
+          this.save.codex[u] = true;
+          const e = age.codex.find((c) => c.id === u);
+          if (e) this.toast(`Codex unlocked · ${e.title}`, '#a8d8ff');
+        }
+      }
+      audio.sfx('discover');
+    }
+    this.persist();
+  }
+
+  private completeAge(age: Age) {
+    const first = !this.save.ageDone[age.id];
+    this.save.ageDone[age.id] = true;
+    for (const c of age.codex) this.save.codex[c.id] = true;
+    // seed the review deck with this Age's cards, due tomorrow-ish
+    const now = Date.now();
+    for (const c of age.cards) if (!this.save.srs[c.id]) this.save.srs[c.id] = { s: 1, d: 5, last: now, due: now + 20 * 3600_000, reps: 0, lapses: 0 };
+    if (first) {
+      this.save.unlocked = Math.max(this.save.unlocked, age.num + 1);
+      this.save.insight += 50;
+    }
+    this.persist();
+    return first;
+  }
+
+  /* ------------------------------- flow -------------------------------- */
+
+  private iriswipe(then: () => void) {
+    this.iris = { t: 0, dir: -1, then };
+  }
+
+  enterAge(age: Age) {
+    const prevAgesWithCards = ALL_CARDS.some((c) => c.age < age.num);
+    const go = () =>
+      this.iriswipe(() => {
+        this.loadAge(age);
+        if (!this.save.introSeen[age.id]) {
+          this.say(age.intro.map((l) => this.lineFor(l)), () => {
+            this.say(
+              age.lesson.lines.map((l) => ({ ...this.lineFor(l), role: `Lesson · ${age.lesson.title}` })),
+              () => {
+                this.save.introSeen[age.id] = true;
+                this.persist();
+                this.toast(`New skill · ${SKILLS[age.skill].name}`, '#ffe08a');
+                audio.sfx('unlock');
+              },
+            );
+          });
+        }
+      });
+    if (age.num > 1 && prevAgesWithCards && !this.save.gateSeen[age.id]) {
+      this.afterOverlay = () => {
+        this.save.gateSeen[age.id] = true;
+        this.persist();
+        go();
+      };
+      this.openOverlay({ kind: 'review', mode: 'gate', age });
+    } else go();
+  }
+
+  private loadAge(age: Age) {
+    this.age = age;
+    this.save.lastAge = age.id;
+    this.persist();
+    const def = SCENES[age.scene];
+    const worldW = FIRST_X + (age.stations.length - 1) * STATION_GAP + 170;
+    this.built = buildScene(def, worldW);
+    this.rt = new SceneRuntime(this.built);
+    this.px = 70;
+    this.cam = 0;
+    this.facing = 1;
+    this.owl = { x: 50, y: 126 };
+    this.targetX = null;
+    this.mode = 'world';
+    audio.play(def.music, def.seed);
+  }
+
+  leaveToMap() {
+    this.iriswipe(() => {
+      this.mode = 'map';
+      this.dlg = null;
+      if (this.age) this.sel = AGES.indexOf(this.age);
+      audio.play(SCENES.archive.music, 999);
+    });
+  }
+
+  private lineFor(l: Line, st?: NpcStation): Dialogue['lines'][number] {
+    if (l.who === 'Minerva') return { who: 'Minerva', role: 'Owl of the Archive', text: l.text, look: 'owl' };
+    if (st) return { who: l.who || st.name, role: st.role, text: l.text, look: st.look, imagined: st.imagined };
+    return { who: l.who || 'Minerva', text: l.text, look: 'owl' };
+  }
+
+  say(lines: Dialogue['lines'], onDone?: () => void) {
+    const pages = lines.map((l) => {
+      const ls = wrap(l.text, 252);
+      const out: string[] = [];
+      for (let i = 0; i < ls.length; i += 4) out.push(ls.slice(i, i + 4).join('\n'));
+      return out;
+    });
+    this.dlg = { lines, i: 0, page: 0, chars: 0, pages, onDone };
+  }
+
+  toast(text: string, color = '#ffe08a') {
+    this.toasts.push({ text, t: 0, color });
+  }
+
+  stationX(i: number) {
+    return FIRST_X + i * STATION_GAP;
+  }
+
+  private interact(i: number) {
+    const age = this.age!;
+    const st = age.stations[i];
+    audio.sfx('confirm');
+    if (st.kind === 'npc') {
+      this.say(st.lines.map((l) => this.lineFor(l, st)), () => {
+        if (st.question) {
+          this.afterOverlay = (ok) => ok && this.completeStation(age, st);
+          this.openOverlay({ kind: 'question', age, station: st });
+        } else this.completeStation(age, st);
+      });
+    } else if (st.kind === 'source') {
+      this.afterOverlay = (ok) => ok && this.completeStation(age, st);
+      this.openOverlay({ kind: 'source', age, station: st });
+    } else if (st.kind === 'challenge') {
+      this.afterOverlay = (ok) => ok && this.completeStation(age, st);
+      this.openOverlay({ kind: 'challenge', age, station: st });
+    } else if (st.kind === 'debate') {
+      const remaining = age.stations.filter((s) => s.kind !== 'debate' && !this.save.stationsDone[s.id]).length;
+      if (remaining > 0) {
+        this.say([{ who: 'Minerva', role: 'Owl of the Archive', look: 'owl', text: `The Historian's Gate is sealed. ${remaining} ${remaining === 1 ? 'station remains' : 'stations remain'} in this memory. A historian reads widely before judging.` }]);
+        return;
+      }
+      audio.sfx('portal');
+      this.afterOverlay = (ok) => {
+        if (!ok) return;
+        this.completeStation(age, st);
+        const first = this.completeAge(age);
+        this.say(age.outro.map((l) => this.lineFor(l)), () => {
+          if (first) {
+            audio.sfx('unlock');
+            const next = AGES[age.num];
+            this.toast(next ? `Age ${roman(next.num)} unlocked · ${next.title}` : 'The Viva awaits', '#ffe08a');
+          }
+          this.leaveToMap();
+          if (first) this.sel = Math.min(AGES.length - 1, age.num);
+        });
+      };
+      this.openOverlay({ kind: 'debate', age, station: st });
+    }
+  }
+
+  /* ------------------------------ update ------------------------------- */
+
+  update(dt: number) {
+    this.t += dt;
+    this.toasts.forEach((tt) => (tt.t += dt));
+    this.toasts = this.toasts.filter((tt) => tt.t < 3.6);
+    if (this.iris) {
+      this.iris.t += dt * 2.2;
+      if (this.iris.t >= 1) {
+        if (this.iris.dir === -1) {
+          const then = this.iris.then;
+          this.iris = { t: 0, dir: 1 };
+          then?.();
+        } else this.iris = null;
+      }
+    }
+    if (this.input.hit('mute')) {
+      const m = audio.toggleMute();
+      this.toast(m ? 'Sound off' : 'Sound on', '#c8d0e0');
+    }
+    if (this.overlayOpen) {
+      this.rt?.update(dt, this.cam, 1);
+      return;
+    }
+    if (this.mode === 'title') this.updateTitle();
+    else if (this.mode === 'map') this.updateMap(dt);
+    else this.updateWorld(dt);
+  }
+
+  private updateTitle() {
+    if (this.input.anyPressed || this.input.pointer.clicked) {
+      audio.ensure();
+      audio.sfx('confirm');
+      audio.play(SCENES.archive.music, 999);
+      this.started = true;
+      this.iriswipe(() => (this.mode = 'map'));
+    }
+  }
+
+  private updateMap(dt: number) {
+    const n = AGES.length + (VIVA ? 1 : 0);
+    if (this.input.hit('left')) {
+      this.sel = (this.sel + n - 1) % n;
+      audio.sfx('select');
+    }
+    if (this.input.hit('right')) {
+      this.sel = (this.sel + 1) % n;
+      audio.sfx('select');
+    }
+    const focus = AGES[this.sel]?.focus ?? { lon: 30, lat: 30 };
+    // ease globe toward the focus
+    let dl = focus.lon - this.globeLon;
+    dl = ((dl + 540) % 360) - 180;
+    this.globeLon += dl * Math.min(1, dt * 2.5) + dt * (Math.abs(dl) < 1 ? 3 : 0);
+    this.globeLat += (Math.max(-35, Math.min(45, focus.lat * 0.7)) - this.globeLat) * Math.min(1, dt * 2.5);
+
+    const click = this.input.pointer.clicked ? this.hitAt(this.input.pointer.x, this.input.pointer.y) : null;
+    this.hot = this.hitAt(this.input.pointer.x, this.input.pointer.y) || '';
+    if (click?.startsWith('node:')) {
+      const i = +click.slice(5);
+      if (i === this.sel) this.tryEnter();
+      else {
+        this.sel = i;
+        audio.sfx('select');
+      }
+    } else if (click === 'enter') this.tryEnter();
+    else if (click === 'review') this.openOverlay({ kind: 'review', mode: 'archive' });
+    else if (click === 'codex') this.openOverlay({ kind: 'codex' });
+    else if (click === 'menu') this.openOverlay({ kind: 'menu' });
+    if (this.input.hit('confirm')) this.tryEnter();
+    if (this.input.hit('review')) this.openOverlay({ kind: 'review', mode: 'archive' });
+    if (this.input.hit('codex')) this.openOverlay({ kind: 'codex' });
+    if (this.input.hit('menu') || this.input.hit('cancel')) this.openOverlay({ kind: 'menu' });
+  }
+
+  private tryEnter() {
+    if (this.sel === AGES.length) {
+      if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id]) {
+        audio.sfx('portal');
+        this.openOverlay({ kind: 'viva' });
+      } else {
+        audio.sfx('cancel');
+        this.toast('The Viva opens after the twelfth Age', '#c8c0e0');
+      }
+      return;
+    }
+    const age = AGES[this.sel];
+    if (!age) return;
+    if (age.num > this.save.unlocked) {
+      audio.sfx('cancel');
+      this.toast(`Complete Age ${roman(age.num - 1)} first`, '#c8c0e0');
+      return;
+    }
+    audio.sfx('portal');
+    this.enterAge(age);
+  }
+
+  private hitAt(x: number, y: number): string | null {
+    for (let i = this.hits.length - 1; i >= 0; i--) {
+      const h = this.hits[i];
+      if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) return h.id;
+    }
+    return null;
+  }
+
+  private nearest(): number {
+    if (!this.age) return -1;
+    let best = -1;
+    let bd = 18;
+    this.age.stations.forEach((_, i) => {
+      const d = Math.abs(this.stationX(i) - this.px);
+      if (d < bd) {
+        bd = d;
+        best = i;
+      }
+    });
+    return best;
+  }
+
+  private updateWorld(dt: number) {
+    const rt = this.rt!;
+    const built = this.built!;
+    if (this.dlg) {
+      this.updateDialogue(dt);
+      rt.update(dt, this.cam, 1);
+      return;
+    }
+    if (this.input.hit('menu')) {
+      this.openOverlay({ kind: 'menu' });
+      return;
+    }
+    if (this.input.hit('codex')) {
+      this.openOverlay({ kind: 'codex' });
+      return;
+    }
+    if (this.input.hit('review')) {
+      this.openOverlay({ kind: 'review', mode: 'archive' });
+      return;
+    }
+    let vx = 0;
+    if (this.input.held('left')) vx -= 1;
+    if (this.input.held('right')) vx += 1;
+    if (vx !== 0) this.targetX = null;
+    // pointer: HUD buttons or click-to-walk
+    const ptrHit = this.input.pointer.clicked ? this.hitAt(this.input.pointer.x, this.input.pointer.y) : null;
+    this.hot = this.hitAt(this.input.pointer.x, this.input.pointer.y) || '';
+    if (ptrHit === 'menu') {
+      this.openOverlay({ kind: 'menu' });
+      return;
+    }
+    if (ptrHit === 'globe') {
+      this.leaveToMap();
+      return;
+    }
+    if (this.input.pointer.clicked && !ptrHit && this.input.pointer.y > 40) {
+      const wx = this.input.pointer.x + this.cam;
+      this.targetX = Math.max(20, Math.min(built.worldW - 20, wx));
+      // clicking on a station walks there and interacts
+      this.pendingInteract = null;
+      this.age!.stations.forEach((_, i) => {
+        if (Math.abs(this.stationX(i) - wx) < 14) {
+          this.pendingInteract = i;
+          this.targetX = this.stationX(i) - 12 * Math.sign(this.stationX(i) - this.px || 1);
+        }
+      });
+    }
+    if (this.targetX !== null) {
+      const d = this.targetX - this.px;
+      if (Math.abs(d) < 2) {
+        this.targetX = null;
+        if (this.pendingInteract !== null) {
+          const i = this.pendingInteract;
+          this.pendingInteract = null;
+          this.facing = this.stationX(i) > this.px ? 1 : -1;
+          this.interact(i);
+          return;
+        }
+      } else vx = Math.sign(d);
+    }
+    const speed = 72;
+    if (vx !== 0) {
+      this.facing = vx > 0 ? 1 : -1;
+      const nx = Math.max(16, Math.min(built.worldW - 16, this.px + vx * speed * dt));
+      this.walkDist += Math.abs(nx - this.px);
+      this.px = nx;
+    }
+    const camTarget = Math.max(0, Math.min(built.worldW - W, this.px - W * 0.42));
+    this.cam += (camTarget - this.cam) * Math.min(1, dt * 5);
+    // owl follows over the shoulder
+    const ox = this.px - this.facing * 14;
+    const oy = 124 + Math.sin(this.t * 3) * 2;
+    this.owl.x += (ox - this.owl.x) * Math.min(1, dt * 3);
+    this.owl.y += (oy - this.owl.y) * Math.min(1, dt * 3);
+    if (this.input.hit('confirm')) {
+      const i = this.nearest();
+      if (i >= 0) this.interact(i);
+    }
+    rt.update(dt, this.cam, 0);
+  }
+
+  private updateDialogue(dt: number) {
+    const d = this.dlg!;
+    const page = d.pages[d.i][d.page];
+    const total = cellCount(page.replace(/\n/g, ''));
+    const speed = this.save.settings.textSpeed;
+    if (d.chars < total) {
+      const before = Math.floor(d.chars);
+      d.chars = Math.min(total, d.chars + dt * speed);
+      if (Math.floor(d.chars) !== before && Math.floor(d.chars) % 3 === 0) audio.sfx('blip');
+    }
+    const adv = this.input.hit('confirm') || this.input.pointer.clicked;
+    if (this.input.hit('cancel')) {
+      // skip to end of the current page
+      d.chars = total;
+    }
+    if (adv) {
+      if (d.chars < total) d.chars = total;
+      else if (d.page + 1 < d.pages[d.i].length) {
+        d.page++;
+        d.chars = 0;
+        audio.sfx('page');
+      } else if (d.i + 1 < d.lines.length) {
+        d.i++;
+        d.page = 0;
+        d.chars = 0;
+        audio.sfx('page');
+      } else {
+        const cb = d.onDone;
+        this.dlg = null;
+        cb?.();
+      }
+    }
+  }
+
+  /* ------------------------------- draw -------------------------------- */
+
+  draw() {
+    const ctx = this.ctx;
+    this.hits = [];
+    ctx.imageSmoothingEnabled = false;
+    if (this.mode === 'title') this.drawTitle();
+    else if (this.mode === 'map') this.drawMap();
+    else this.drawWorld();
+    this.drawToasts();
+    if (this.iris) this.drawIris();
+  }
+
+  private starfield(ctx: CanvasRenderingContext2D) {
+    const g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#05040e');
+    g.addColorStop(0.6, '#0e0c26');
+    g.addColorStop(1, '#1c1840');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, W, H);
+    for (const s of this.stars) {
+      const a = s.b * (0.6 + 0.4 * Math.sin(this.t * (1 + s.b) + s.ph));
+      ctx.fillStyle = `rgba(255,250,235,${a.toFixed(2)})`;
+      ctx.fillRect(Math.round(s.x), Math.round(s.y), 1, 1);
+    }
+  }
+
+  private drawTitle() {
+    const ctx = this.ctx;
+    this.starfield(ctx);
+    drawGlobe(ctx, 160, 196, 98, this.t * 6 - 20, 18, this.t);
+    const bob = Math.round(Math.sin(this.t * 1.2) * 1.5);
+    drawTitle(ctx, 'CHRONICLE', 160, 30 + bob, 4, ['#fff6d0', '#ffe08a', '#f8b850', '#e0803a'], '#3a1a2a', '#0e0814');
+    drawText(ctx, 'A HISTORY OF THE WORLD IN TWELVE AGES', 160, 66, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
+    if (Math.floor(this.t * 1.6) % 2 === 0 || !this.started) {
+      const msg = this.save.unlocked > 1 || Object.keys(this.save.introSeen).length ? 'PRESS ANY KEY TO CONTINUE' : 'PRESS ANY KEY TO BEGIN';
+      if (Math.floor(this.t * 1.6) % 2 === 0) drawText(ctx, msg, 160, 82, '#fff4c8', { shadow: '#0a0814', align: 'center' });
+    }
+    drawText(ctx, 'Arrows move · Z / Enter act · Esc menu · M sound', 160, 168, '#8a84b0', { shadow: '#0a0814', align: 'center' });
+  }
+
+  private drawMap() {
+    const ctx = this.ctx;
+    this.starfield(ctx);
+    const age = AGES[this.sel];
+    const isViva = this.sel === AGES.length;
+    const modern = age ? age.num >= 10 : true;
+    drawGlobe(ctx, 88, 86, 58, this.globeLon, this.globeLat, this.t, age ? { lon: age.focus.lon, lat: age.focus.lat, color: SCENES[age.scene].ui } : null, modern);
+    // header
+    drawText(ctx, rankOf(this.save).toUpperCase(), 6, 3, '#ffe08a', { shadow: '#0a0814' });
+    const ins = `INSIGHT ${this.save.insight}`;
+    drawText(ctx, ins, W - 6, 3, '#c8c0e8', { shadow: '#0a0814', align: 'right' });
+    // info panel
+    const px = 158;
+    const py = 18;
+    const pw = 156;
+    const ph = 116;
+    const accent = age ? SCENES[age.scene].ui : '#e8c060';
+    frame(ctx, px, py, pw, ph, accent);
+    if (age) {
+      const locked = age.num > this.save.unlocked;
+      const done = !!this.save.ageDone[age.id];
+      drawText(ctx, `AGE ${roman(age.num)}`, px + 8, py + 5, accent, { shadow: '#0a0814' });
+      if (done) drawText(ctx, '* COMPLETE', px + pw - 8, py + 5, '#ffe08a', { shadow: '#0a0814', align: 'right' });
+      let y = py + 17;
+      for (const l of wrap(age.title, pw - 16)) {
+        drawText(ctx, l, px + 8, y, '#fff8e8', { shadow: '#0a0814' });
+        y += LINE_H;
+      }
+      drawText(ctx, ellipsize(age.span, pw - 16), px + 8, y, '#a8a0c8', { shadow: '#0a0814' });
+      y += LINE_H + 3;
+      for (const l of wrap(age.subtitle, pw - 16).slice(0, 2)) {
+        drawText(ctx, l, px + 8, y, '#d8d0f0', { shadow: '#0a0814' });
+        y += LINE_H;
+      }
+      y += 3;
+      drawText(ctx, `SKILL · ${SKILLS[age.skill].name.toUpperCase()}`, px + 8, y, '#ffe08a', { shadow: '#0a0814' });
+      y += LINE_H;
+      drawText(ctx, ellipsize(age.focus.label, pw - 16), px + 8, y, '#8a84b0', { shadow: '#0a0814' });
+      const stationsDone = age.stations.filter((s) => this.save.stationsDone[s.id]).length;
+      // stations pips
+      for (let i = 0; i < age.stations.length; i++) {
+        ctx.fillStyle = this.save.stationsDone[age.stations[i].id] ? '#ffe08a' : '#3a3460';
+        ctx.fillRect(px + 8 + i * 7, py + ph - 26, 5, 5);
+      }
+      drawText(ctx, `${stationsDone}/${age.stations.length}`, px + 12 + age.stations.length * 7, py + ph - 29, '#8a84b0');
+      button(ctx, this.hits, 'enter', locked ? 'LOCKED' : done ? 'REVISIT' : stationsDone ? 'CONTINUE' : 'ENTER', px + 8, py + ph - 19, { w: pw - 16, hot: this.hot === 'enter', accent, dim: locked });
+    } else if (isViva) {
+      const open = AGES.length > 0 && !!this.save.ageDone[AGES[AGES.length - 1].id];
+      drawText(ctx, 'THE VIVA', px + 8, py + 5, '#ffe08a', { shadow: '#0a0814' });
+      let y = py + 19;
+      for (const l of wrap('A doctoral examination before a committee of three, drawing on all twelve Ages — and a dissertation argument of your own.', pw - 16)) {
+        drawText(ctx, l, px + 8, y, '#d8d0f0', { shadow: '#0a0814' });
+        y += LINE_H;
+      }
+      if (this.save.viva?.passed) drawText(ctx, `PASSED · ${this.save.viva.score}%`, px + 8, y + 4, '#ffe08a', { shadow: '#0a0814' });
+      button(ctx, this.hits, 'enter', open ? 'BEGIN THE VIVA' : 'SEALED', px + 8, py + ph - 19, { w: pw - 16, hot: this.hot === 'enter', dim: !open });
+    }
+    // timeline ribbon
+    const n = AGES.length + (VIVA ? 1 : 0);
+    const x0 = 16;
+    const x1 = W - 16;
+    const ry = 156;
+    ctx.fillStyle = '#3a3460';
+    ctx.fillRect(x0, ry, x1 - x0, 1);
+    for (let i = 0; i < n; i++) {
+      const x = Math.round(x0 + ((x1 - x0) * i) / Math.max(1, n - 1));
+      const a = AGES[i];
+      const done = a ? !!this.save.ageDone[a.id] : !!this.save.viva?.passed;
+      const open = a ? a.num <= this.save.unlocked : AGES.length > 0 && !!this.save.ageDone[AGES[AGES.length - 1].id];
+      const col = done ? '#ffe08a' : open ? (a ? SCENES[a.scene].ui : '#ffe08a') : '#4a4470';
+      const s = i === this.sel ? 3 : 2;
+      ctx.fillStyle = '#0a0814';
+      ctx.fillRect(x - s - 1, ry - s - 1, s * 2 + 3, s * 2 + 3);
+      ctx.fillStyle = col;
+      ctx.fillRect(x - s, ry - s, s * 2 + 1, s * 2 + 1);
+      if (i === this.sel) {
+        const b = Math.round(Math.sin(this.t * 6));
+        ctx.fillStyle = '#fff4c8';
+        ctx.fillRect(x - 6 - b, ry - 6, 2, 13);
+        ctx.fillRect(x + 5 + b, ry - 6, 2, 13);
+      }
+      drawText(ctx, a ? roman(a.num) : 'V', x, ry + 5, i === this.sel ? '#fff4c8' : '#6a6490', { align: 'center' });
+      this.hits.push({ x: x - 9, y: ry - 9, w: 18, h: 26, id: `node:${i}` });
+    }
+    // bottom actions
+    const due = this.dueCount();
+    let bx = 6;
+    bx += button(ctx, this.hits, 'review', due ? `REVIEW (${due} DUE)` : 'REVIEW', bx, 136, { hot: this.hot === 'review', accent: due ? '#ff9a6a' : undefined }) + 4;
+    bx += button(ctx, this.hits, 'codex', 'CODEX', bx, 136, { hot: this.hot === 'codex' }) + 4;
+    button(ctx, this.hits, 'menu', 'MENU', bx, 136, { hot: this.hot === 'menu' });
+    if (due && Math.floor(this.t * 2) % 2 === 0) {
+      ctx.fillStyle = '#ff9a6a';
+      ctx.fillRect(4, 138, 2, 2);
+    }
+  }
+
+  private sprite(key: string, make: () => HTMLCanvasElement) {
+    let s = this.sprites.get(key);
+    if (!s) {
+      s = make();
+      this.sprites.set(key, s);
+    }
+    return s;
+  }
+
+  private drawWorld() {
+    const ctx = this.ctx;
+    const rt = this.rt!;
+    const age = this.age!;
+    const def = this.built!.def;
+    const cam = Math.round(this.cam);
+    rt.drawBack(ctx, cam);
+    const stone = mix(hex('#8a7e8e'), hex(def.haze), 0.25);
+    const accent = def.ui;
+    const allDone = age.stations.every((s) => s.kind === 'debate' || this.save.stationsDone[s.id]);
+    const near = this.dlg ? -1 : this.nearest();
+    // stations
+    age.stations.forEach((st, i) => {
+      const x = this.stationX(i) - cam;
+      if (x < -50 || x > W + 50) return;
+      const done = !!this.save.stationsDone[st.id];
+      // shadow
+      ctx.fillStyle = 'rgba(10,6,20,0.3)';
+      ctx.fillRect(x - 7, FEET - 1, 14, 2);
+      ctx.fillRect(x - 5, FEET, 10, 1);
+      if (st.kind === 'npc') {
+        const blink = Math.sin(this.t * 0.7 + i * 2.1) > 0.985;
+        const f = blink ? 2 : Math.floor(this.t * 1.4 + i) % 2;
+        const spr = this.sprite(`${st.id}:${f}`, () => paintNpc(st.look, f).toCanvas());
+        ctx.drawImage(spr, x - 10, FEET - spr.height + 1);
+      } else if (st.kind === 'source' || st.kind === 'challenge') {
+        const pl = this.sprite(`plinth`, () => paintPlinth(stone).toCanvas());
+        ctx.drawImage(pl, x - 9, FEET - 13);
+        const glowA = done ? 0.18 : 0.35 + 0.15 * Math.sin(this.t * 3 + i);
+        const g = ctx.createRadialGradient(x, FEET - 22, 1, x, FEET - 22, 16);
+        g.addColorStop(0, css(hex(accent), glowA));
+        g.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.fillStyle = g;
+        ctx.fillRect(x - 16, FEET - 38, 32, 32);
+        ctx.globalCompositeOperation = 'source-over';
+        const rel = this.sprite(`relic:${st.kind}`, () => paintRelic(st.kind as 'source' | 'challenge').toCanvas());
+        const bob = Math.round(Math.sin(this.t * 2 + i) * 1.5);
+        ctx.drawImage(rel, x - 7, FEET - 30 + bob);
+      } else if (st.kind === 'debate') {
+        const open = allDone;
+        const gate = this.sprite(`gate:${open}:${def.id}`, () => paintGate(stone, open, mix(hex(accent), hex('#ffffff'), 0.2)).toCanvas());
+        if (open) {
+          const g = ctx.createRadialGradient(x, FEET - 24, 2, x, FEET - 24, 40);
+          g.addColorStop(0, css(hex(accent), 0.35 + 0.1 * Math.sin(this.t * 2)));
+          g.addColorStop(1, 'rgba(0,0,0,0)');
+          ctx.globalCompositeOperation = 'lighter';
+          ctx.fillStyle = g;
+          ctx.fillRect(x - 40, FEET - 64, 80, 80);
+          ctx.globalCompositeOperation = 'source-over';
+        }
+        ctx.drawImage(gate, x - 20, FEET - 56 + 2);
+      }
+      if (done && st.kind !== 'debate') {
+        // a small gold seal
+        const sx = x + 8;
+        const sy = FEET - (st.kind === 'npc' ? 32 : 34);
+        ctx.fillStyle = '#0a0814';
+        ctx.fillRect(sx - 1, sy - 1, 5, 5);
+        ctx.fillStyle = '#ffe08a';
+        ctx.fillRect(sx, sy, 3, 3);
+      }
+    });
+    // player
+    const moving = this.input.held('left') || this.input.held('right') || this.targetX !== null;
+    const frameIdx = moving && !this.dlg ? Math.floor(this.walkDist / 7) % 4 : 0;
+    const flutter = Math.floor(this.t * 8) % 8;
+    const pl = this.sprite(`pl:${frameIdx}:${flutter}:${moving}`, () => paintApprentice(frameIdx, flutter * 0.8, moving).toCanvas());
+    ctx.fillStyle = 'rgba(10,6,20,0.32)';
+    ctx.fillRect(Math.round(this.px - cam) - 6, FEET - 1, 12, 2);
+    if (this.facing < 0) {
+      ctx.save();
+      ctx.translate(Math.round(this.px - cam) + 11, 0);
+      ctx.scale(-1, 1);
+      ctx.drawImage(pl, 0, FEET - pl.height + 2);
+      ctx.restore();
+    } else ctx.drawImage(pl, Math.round(this.px - cam) - 11, FEET - pl.height + 2);
+    // owl
+    const of = moving ? Math.floor(this.t * 8) % 2 : 0;
+    const owl = this.sprite(`owl:${of}`, () => paintOwl(of).toCanvas());
+    ctx.drawImage(owl, Math.round(this.owl.x - cam) - 7, Math.round(this.owl.y) - 7);
+    rt.drawFront(ctx, cam);
+    // prompt
+    if (near >= 0 && !this.overlayOpen) {
+      const st = age.stations[near];
+      const x = this.stationX(near) - cam;
+      const verb = st.kind === 'npc' ? 'Talk' : st.kind === 'source' ? 'Examine' : st.kind === 'challenge' ? 'Solve' : allDone ? 'Enter the Gate' : 'Sealed';
+      const name =
+        st.kind === 'npc' ? st.name : st.kind === 'source' ? st.source.title : st.kind === 'challenge' ? st.challenge.title : st.title;
+      const label = `${verb} · ${name}`;
+      const w = Math.min(220, measure(label) + 22);
+      const bx = Math.round(Math.max(4, Math.min(W - w - 4, x - w / 2)));
+      const by = st.kind === 'debate' ? 88 : 112;
+      frame(ctx, bx, by, w, 15, accent);
+      keycap(ctx, 'Z', bx + 4, by + 3);
+      const shown = ellipsize(label, w - 20);
+      drawText(ctx, shown, bx + 16, by + 2, '#fff4c8', { shadow: '#0a0814' });
+    }
+    // HUD
+    const pips = age.stations.length;
+    const pw = pips * 7 + 6;
+    const hudTitle = ellipsize(`${roman(age.num)} · ${age.title}`, W - pw - 60 - 30);
+    frame(ctx, 4, 4, measure(hudTitle) + 14, 15, accent, 0.75);
+    drawText(ctx, hudTitle, 11, 6, '#fff4c8', { shadow: '#0a0814' });
+    // progress pips + globe/menu buttons
+    frame(ctx, W - pw - 60, 4, pw, 15, accent, 0.75);
+    age.stations.forEach((s, i) => {
+      ctx.fillStyle = this.save.stationsDone[s.id] ? '#ffe08a' : s.kind === 'debate' ? (allDone ? accent : '#3a3460') : '#3a3460';
+      ctx.fillRect(W - pw - 60 + 4 + i * 7, 9, 5, 5);
+    });
+    button(ctx, this.hits, 'globe', 'MAP', W - 56, 4, { w: 26, hot: this.hot === 'globe', accent });
+    button(ctx, this.hits, 'menu', 'ESC', W - 28, 4, { w: 24, hot: this.hot === 'menu', accent });
+    if (this.dlg) this.drawDialogue();
+  }
+
+  private drawDialogue() {
+    const ctx = this.ctx;
+    const d = this.dlg!;
+    const line = d.lines[d.i];
+    ctx.fillStyle = 'rgba(8,6,18,0.38)';
+    ctx.fillRect(0, 0, W, H);
+    const accent = this.built ? this.built.def.ui : '#e8c060';
+    const bx = 6;
+    const by = 118;
+    const bw = W - 12;
+    const bh = 57;
+    // name tab
+    const tag = line.imagined ? 'IMAGINED ECHO' : '';
+    const nameW = Math.min(bw - 10, Math.max(measure(line.who) + 14, line.role ? measure(line.role) + 14 : 0) + (tag ? measure(tag) + 10 : 0));
+    frame(ctx, bx + 4, by - 23, nameW, 26, accent);
+    drawText(ctx, line.who, bx + 11, by - 21, '#ffe08a', { shadow: '#0a0814' });
+    if (tag) {
+      const tw = measure(tag) + 6;
+      ctx.fillStyle = '#5a3a6a';
+      ctx.fillRect(bx + 4 + nameW - tw - 5, by - 20, tw, 9);
+      drawText(ctx, tag, bx + 4 + nameW - tw - 2, by - 22, '#f0c8ff');
+    }
+    if (line.role) drawText(ctx, wrap(line.role, nameW - 14)[0], bx + 11, by - 11, '#a8a0c8', { shadow: '#0a0814' });
+    frame(ctx, bx, by, bw, bh, accent);
+    // portrait
+    frame(ctx, bx + 5, by + 6, 40, 40, accent, 1);
+    const portrait = line.look === 'owl' || !line.look
+      ? this.sprite('owlp', () => paintOwlPortrait().toCanvas())
+      : this.sprite(`p:${JSON.stringify(line.look)}`, () => paintPortrait(line.look as Look).toCanvas());
+    ctx.drawImage(portrait, bx + 9, by + 10);
+    // text
+    const page = d.pages[d.i][d.page];
+    const rows = page.split('\n');
+    let remaining = Math.floor(d.chars);
+    rows.forEach((r, k) => {
+      const n = cellCount(r);
+      drawText(ctx, r, bx + 52, by + 5 + k * LINE_H + 1, '#f4f0ff', { shadow: '#0a0814', limit: Math.max(0, remaining) });
+      remaining -= n;
+    });
+    const total = cellCount(page.replace(/\n/g, ''));
+    if (d.chars >= total && Math.floor(this.t * 3) % 2 === 0) {
+      const last = d.i === d.lines.length - 1 && d.page === d.pages[d.i].length - 1;
+      ctx.fillStyle = '#ffe08a';
+      if (last) ctx.fillRect(bx + bw - 12, by + bh - 9, 4, 4);
+      else {
+        ctx.fillRect(bx + bw - 13, by + bh - 10, 5, 1);
+        ctx.fillRect(bx + bw - 12, by + bh - 9, 3, 1);
+        ctx.fillRect(bx + bw - 11, by + bh - 8, 1, 1);
+      }
+    }
+    // line counter
+    drawText(ctx, `${d.i + 1}/${d.lines.length}`, bx + bw - 8, by + bh - 12, '#6a6490', { align: 'right' });
+  }
+
+  private drawToasts() {
+    const ctx = this.ctx;
+    this.toasts.forEach((tt, k) => {
+      const a = tt.t < 0.25 ? tt.t / 0.25 : tt.t > 3.1 ? (3.6 - tt.t) / 0.5 : 1;
+      const w = Math.min(W - 20, measure(tt.text) + 16);
+      const y = 24 + k * 18 - Math.round((1 - a) * 6);
+      ctx.globalAlpha = Math.max(0, a);
+      frame(ctx, (W - w) / 2, y, w, 15, tt.color);
+      drawText(ctx, tt.text, W / 2, y + 2, tt.color, { shadow: '#0a0814', align: 'center' });
+      ctx.globalAlpha = 1;
+    });
+  }
+
+  private drawIris() {
+    const ctx = this.ctx;
+    const ir = this.iris!;
+    const t = ir.dir === -1 ? ir.t : 1 - ir.t;
+    const ease = t * t * (3 - 2 * t);
+    const maxR = Math.hypot(W, H) * 0.6;
+    const r = Math.max(0, maxR * (1 - ease));
+    const cx = this.mode === 'world' ? Math.round(this.px - this.cam) : W / 2;
+    const cy = this.mode === 'world' ? FEET - 12 : H / 2;
+    ctx.fillStyle = '#05040e';
+    ctx.beginPath();
+    ctx.rect(0, 0, W, H);
+    // pixelated circle via a polygon with many steps
+    const steps = 48;
+    for (let i = steps; i >= 0; i--) {
+      const a = (i / steps) * Math.PI * 2;
+      const x = Math.round(cx + Math.cos(a) * r);
+      const y = Math.round(cy + Math.sin(a) * r);
+      if (i === steps) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.closePath();
+    ctx.fill('evenodd');
+  }
+}
+
+export function roman(n: number): string {
+  const map: [number, string][] = [
+    [10, 'X'],
+    [9, 'IX'],
+    [5, 'V'],
+    [4, 'IV'],
+    [1, 'I'],
+  ];
+  let s = '';
+  for (const [v, r] of map)
+    while (n >= v) {
+      s += r;
+      n -= v;
+    }
+  return s;
+}
+
+export function shadeHex(h: string, k: number) {
+  return css(shade(hex(h), k));
+}
