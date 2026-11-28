@@ -9,6 +9,7 @@ import { CasebookOverlay } from './Casebook';
 import { AskOverlay } from './Ask';
 import { CompsOverlay } from './Comps';
 import { MistakesOverlay } from './Mistakes';
+import { AgeSummary } from './Summary';
 import { connectCloudSave } from '../state/cloud';
 import { isStandalone } from './env';
 import './chronicle.css';
@@ -114,6 +115,8 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <ChallengeOverlay game={game} age={req.age} station={req.station} done={close} />;
     case 'debate':
       return <DebateOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'summary':
+      return <AgeSummary game={game} age={req.age} first={req.first} done={close} />;
     case 'seminar':
       return <SeminarOverlay game={game} age={req.age} station={req.station} done={close} />;
     case 'review':

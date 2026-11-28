@@ -22,6 +22,7 @@ export type OverlayReq =
   | { kind: 'challenge'; age: Age; station: ChallengeStation }
   | { kind: 'debate'; age: Age; station: DebateStation }
   | { kind: 'seminar'; age: Age; station: SeminarStation }
+  | { kind: 'summary'; age: Age; first: boolean }
   | { kind: 'review'; mode: 'gate' | 'archive'; age?: Age }
   | { kind: 'menu' }
   | { kind: 'codex'; focus?: string }
@@ -169,6 +170,8 @@ export class Game {
     this.raf = requestAnimationFrame(loop);
     // Dev-only QA shortcut: /chronicle?age=7&x=600 jumps straight into an Age.
     if (import.meta.env.DEV) {
+      // dev-only handle for QA scripts
+      (window as unknown as { __chronicle: Game }).__chronicle = this;
       const q = new URLSearchParams(location.search);
       const n = Number(q.get('age'));
       const age = AGES.find((a) => a.num === n);
@@ -510,13 +513,16 @@ export class Game {
         this.completeStation(age, st);
         const first = this.completeAge(age);
         this.say(age.outro.map((l) => this.lineFor(l)), () => {
-          if (first) {
-            audio.sfx('unlock');
-            const next = AGES[age.num];
-            this.toast(next ? `Age ${roman(next.num)} unlocked · ${next.title}` : 'The Viva awaits', '#ffe08a');
-          }
-          this.leaveToMap();
-          if (first) this.sel = Math.min(AGES.length - 1, age.num);
+          this.afterOverlay = () => {
+            if (first) {
+              audio.sfx('unlock');
+              const next = AGES[age.num];
+              this.toast(next ? `Age ${roman(next.num)} unlocked · ${next.title}` : 'The Viva awaits', '#ffe08a');
+            }
+            this.leaveToMap();
+            if (first) this.sel = Math.min(AGES.length - 1, age.num);
+          };
+          this.openOverlay({ kind: 'summary', age, first });
         });
       };
       this.openOverlay({ kind: 'debate', age, station: st });
