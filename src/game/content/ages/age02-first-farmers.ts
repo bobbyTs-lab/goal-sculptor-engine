@@ -56,6 +56,9 @@ export const age02: Age = {
         skill: 'evidence',
       },
       unlocks: ['c2-domestication'],
+      evidence: [
+        { id: 'e2-rachis', title: 'Slowly changing cereal ears', kind: 'data', origin: 'South-west Asian sites · from c. 9500 BCE', text: 'Counts of charred remains, site by site, show non-shattering (tough-rachis) wheat and barley taking a thousand years or more to dominate cultivated fields.', caveat: 'Records a change in the plants, not why people sowed them: climate, feasting and population have all been proposed.' },
+      ],
     },
     {
       kind: 'source',
@@ -113,6 +116,10 @@ export const age02: Age = {
         },
       ],
       unlocks: ['c2-gobekli'],
+      evidence: [
+        { id: 'e2-pillars', title: 'Carved pillars before farming', kind: 'site', origin: 'Göbekli Tepe, Türkiye · c. 9500–8000 BCE', text: 'Circles of carved T-shaped pillars, the largest about 5.5 m tall, raised by people whose food remains are of wild gazelle, aurochs and boar, and mostly wild cereals.', caveat: 'Shows monuments came before domestic crops here; sequence alone does not show that ritual caused farming.' },
+        { id: 'e2-cisterns', title: 'Cisterns and grinding stones', kind: 'site', origin: 'Göbekli Tepe, Türkiye · c. 9500–8000 BCE', text: 'Later fieldwork found rainwater cisterns, house-like buildings and very large numbers of grinding tools, suggesting that people lived and processed food at the site.', caveat: 'Only a small part of the site has been dug, and each new trench has shifted the interpretation.' },
+      ],
     },
     {
       kind: 'npc',
@@ -141,6 +148,9 @@ export const age02: Age = {
         skill: 'evidence',
       },
       unlocks: ['c2-centres'],
+      evidence: [
+        { id: 'e2-kuk', title: 'Gardens at Kuk Swamp', kind: 'site', origin: 'Kuk Swamp, New Guinea highlands · c. 10,000–4,000 years ago', text: 'Early features, garden mounds of c. 7,000–6,500 years ago and later drainage ditches, with banana phytoliths and starch grains on tools: an independent centre of farming.', caveat: 'Taro, bananas and yams leave few seeds; the record is microscopic, and blanks elsewhere may be gaps in preservation.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -163,6 +173,10 @@ export const age02: Age = {
         skill: 'evidence',
       },
       unlocks: ['c2-herds'],
+      evidence: [
+        { id: 'e2-rice', title: 'Rice that changed slowly', kind: 'data', origin: 'Lower Yangzi, China · cultivation by c. 7000–6000 BCE', text: 'The share of non-shattering rice rose slowly over centuries: in a second, independent centre, a cereal was domesticated gradually.', caveat: 'Depends on sorting wild from domestic types among charred remains, and samples vary from site to site.' },
+        { id: 'e2-milk', title: 'Milk fats in Saharan pots', kind: 'data', origin: 'Takarkori rock shelter, Libya · fifth millennium BCE', text: 'Milk fats absorbed into pottery show herders dairying in a then-green Sahara, before crops such as sorghum and pearl millet were domesticated in Africa.', caveat: 'Shows milk was processed, not whether adults drank it fresh; cheese and yoghurt contain less lactose.' },
+      ],
     },
     {
       kind: 'npc',
@@ -192,6 +206,10 @@ export const age02: Age = {
         skill: 'evidence',
       },
       unlocks: ['c2-bodies'],
+      evidence: [
+        { id: 'e2-skeletons', title: 'The price in farmers\' bones', kind: 'scholarship', origin: 'Cohen & Armelagos (eds.), many regions · 1984', text: 'Skeletal studies from many regions found the shift to farming often accompanied by more tooth decay, enamel defects from childhood stress, infection and anaemia.', caveat: 'Widespread but not universal: effects varied by region, period, sex and status.' },
+        { id: 'e2-births', title: 'Cemeteries full of the young', kind: 'data', origin: 'Early farmers\' cemeteries · Neolithic', text: 'Early farmers\' cemeteries hold more young people relative to adults, implying more births: Bocquet-Appel\'s "Neolithic demographic transition".', caveat: 'Ages at death are estimated from bones; the rise in births is inferred, not counted.' },
+      ],
     },
     {
       kind: 'source',
@@ -249,6 +267,10 @@ export const age02: Age = {
         },
       ],
       unlocks: ['c2-catal'],
+      evidence: [
+        { id: 'e2-catal-houses', title: 'Houses alike, no palace', kind: 'site', origin: 'Çatalhöyük, Türkiye · c. 7100–5950 BCE', text: 'In a town of perhaps 3,500–8,000 farmers and herders, most houses were of similar size, no building stands out as a palace, and isotopes suggest men and women ate similar diets.', caveat: 'Some houses held more burials and decoration, and roles by age or gender need not show in floor plans.' },
+        { id: 'e2-catal-bones', title: 'Wounds and infection', kind: 'data', origin: 'Çatalhöyük, Türkiye · skeletal study published 2019', text: 'Skeletons from the crowded town, its houses packed wall to wall, show tooth decay, infection and many healed head injuries.', caveat: 'One town cannot speak for the whole Neolithic, and healed wounds do not say who struck whom, or why.' },
+      ],
     },
     {
       kind: 'debate',
@@ -304,6 +326,40 @@ export const age02: Age = {
           ],
           explanation: 'Big narratives often smuggle in a single actor — "humanity" — making a single choice. Ask who actually decided, where, and over how long.',
           skill: 'historiography',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'V. Gordon Childe',
+          claim: 'Farming was a revolution: once people began to sow cereals, domestic crops swiftly replaced the wild ones.',
+          mode: 'rebut',
+          accept: ['e2-rachis', 'e2-rice'],
+          win: 'In south-west Asia non-shattering wheat and barley took a thousand years or more to dominate; in the lower Yangzi domestic rice spread slowly over centuries. Cultivation long preceded full domestication.',
+          miss: 'Look for evidence that measures how fast the plants themselves changed.',
+        },
+        {
+          scholar: 'Jared Diamond',
+          claim: 'The skeletons tell the story: farming brought disease and poorer health to the people who took it up.',
+          mode: 'support',
+          accept: ['e2-skeletons', 'e2-catal-bones'],
+          win: 'Studies from many regions found more decay, enamel defects, infection and anaemia with farming, and Çatalhöyük\'s skeletons show decay and infection too. The pattern is widespread, though not universal.',
+          miss: 'Which evidence records the health of early farmers?',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'People without domesticated crops or animals could never have settled down or raised great monuments.',
+          mode: 'rebut',
+          accept: ['e2-pillars', 'e2-cisterns'],
+          win: 'At Göbekli Tepe, people whose food remains are wild raised carved pillars up to 5.5 m tall, and cisterns, house-like buildings and grinding tools suggest they lived there too.',
+          miss: 'Find a place where monuments or settled life came before domestication.',
+        },
+        {
+          scholar: 'Walter Scheidel',
+          claim: 'Scale, farming and competition pushed early societies strongly towards hierarchy.',
+          mode: 'rebut',
+          accept: ['e2-catal-houses'],
+          win: 'Çatalhöyük housed perhaps 3,500–8,000 farmers and herders, yet most houses were alike, no palace stands out and men and women ate similar diets. Here scale did not bring visible rank, though one town is one case.',
+          miss: 'You need a large farming community that shows little sign of rank.',
         },
       ],
       synthesis: [
@@ -402,6 +458,12 @@ export const age02: Age = {
     { id: 'd2-k10', q: 'What did Andrew Sherratt mean by the "secondary products revolution" (1981)?', a: 'A later shift to using living animals for milk, wool and traction — now known to have begun earlier, at least for milk.' },
     { id: 'd2-k11', q: 'Who popularised the term "Neolithic Revolution", and in which book?', a: 'V. Gordon Childe, in Man Makes Himself (1936).' },
     { id: 'd2-k12', q: 'What did Jared Diamond call agriculture in his 1987 essay, and why?', a: '"The worst mistake in the history of the human race" — he argued it brought disease, inequality and harder work.' },
+  ],
+
+  curiosities: [
+    { id: 'q2-jiahu-flutes', title: 'Flutes of crane bone', text: 'At Jiahu in Henan, China, villagers of c. 7000–5700 BCE carved flutes from the wing bones of red-crowned cranes, with five to eight finger-holes. The best preserved can still be played.' },
+    { id: 'q2-chinchorro', title: 'The first mummy-makers', text: 'By c. 5000 BCE the Chinchorro, fishing people of the Atacama coast in today\'s Chile and Peru, were taking bodies apart, rebuilding them with sticks, reeds and clay, and painting them: the oldest known deliberate mummies.' },
+    { id: 'q2-budj-bim', title: 'The eel traps of Budj Bim', text: 'In south-western Victoria, Australia, Gunditjmara people built stone channels, weirs and ponds to trap and hold eels. One channel has been dated to about 6,600 years ago: probably one of the oldest aquaculture systems on Earth.' },
   ],
 
   readings: [

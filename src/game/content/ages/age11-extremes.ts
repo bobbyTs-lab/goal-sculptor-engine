@@ -57,6 +57,10 @@ export const age11: Age = {
         skill: 'ethics',
       },
       unlocks: ['c11-great-war'],
+      evidence: [
+        { id: 'e11-censor', title: 'Censored Indian letters', kind: 'text', origin: 'Censor of Indian mails, France · 1914–18', text: 'The censor copied and translated extracts from Indian soldiers\' letters to watch morale. The translations survive in London and are among the best sources for these men.', caveat: 'Filtered twice: by the comrade who wrote for men who could not, and by the censor every writer knew would read it.' },
+        { id: 'e11-empire', title: 'An imperial war effort', kind: 'data', origin: 'Western Front and East Africa · 1914–18', text: 'Well over a million Indians served as soldiers and labourers; roughly 200,000 West Africans were recruited into France\'s army; some 140,000 Chinese labourers worked behind the Western Front.', caveat: 'Counts of service from imperial records: they cannot say what the war meant to these men, or how freely each one went.' },
+      ],
     },
     {
       kind: 'source',
@@ -113,6 +117,10 @@ export const age11: Age = {
         },
       ],
       unlocks: ['c11-holocaust'],
+      evidence: [
+        { id: 'e11-wannsee', title: 'The Wannsee minutes', kind: 'text', origin: 'Am Großen Wannsee, Berlin · 20 January 1942', text: 'Fifteen senior SS, Party and ministry officials met; Heydrich said he had been charged with the "final solution". The minutes, drafted by Eichmann and sent to the ministries, disguise murder as "evacuation".', caveat: 'Euphemistic by design and edited for circulation. Only copy no. 16 of thirty survives, found among Foreign Office files in 1947.' },
+        { id: 'e11-before', title: 'Killing before Wannsee', kind: 'site', origin: 'Occupied Soviet Union; Chełmno, occupied Poland · 1941', text: 'Mass shootings of Jews in the occupied Soviet Union began in June 1941, and gassing at Chełmno in December 1941 — before the officials met at Wannsee.', caveat: 'Shows the genocide was under way before the meeting; it does not by itself date when or how the decision for total murder took shape.' },
+      ],
     },
     {
       kind: 'npc',
@@ -142,6 +150,9 @@ export const age11: Age = {
         skill: 'ethics',
       },
       unlocks: ['c11-decolonisation'],
+      evidence: [
+        { id: 'e11-migrated', title: 'The migrated archives', kind: 'text', origin: 'Hanslope Park, England · revealed 2011', text: 'A lawsuit by Kenyan survivors of the Mau Mau Emergency forced Britain to release colonial files secretly kept at Hanslope Park. They tended to confirm survivors\' accounts of systematic abuse in detention.', caveat: 'Other files were destroyed at independence, so even the released archive is a selection made by the officials it records.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -164,6 +175,9 @@ export const age11: Age = {
         explanation: 'Causes are not blame. Fischer (1961) stressed German aims; Clark (2012) spread responsibility across capitals. Sorting causes is an argument; judging guilt is a further step.',
         skill: 'ethics',
       },
+      evidence: [
+        { id: 'e11-july', title: 'Choices in July 1914', kind: 'scholarship', origin: 'The July Crisis, Europe · 1914', text: 'Alliances and war plans were structures, but war came through choices: Germany\'s "blank cheque", Vienna\'s ultimatum, Russia\'s general mobilisation. Italy, Germany\'s ally, stayed out in 1914.', caveat: 'Sorting causes is an argument, and causes are not blame: Fischer stressed Berlin\'s aims, Clark spread responsibility across capitals.' },
+      ],
     },
     {
       kind: 'npc',
@@ -193,6 +207,9 @@ export const age11: Age = {
         skill: 'ethics',
       },
       unlocks: ['c11-memory'],
+      evidence: [
+        { id: 'e11-partition', title: 'Partition testimony', kind: 'testimony', origin: 'India and Pakistan · recorded decades after 1947', text: 'Oral historians such as Urvashi Butalia, Ritu Menon and Kamla Bhasin recorded survivors, many of whom had never told their own children, recovering women\'s experiences that the files left out.', caveat: 'Testimony given fifty years on is evidence of memory as well as of events: corroborate the facts, and respect the meanings.' },
+      ],
     },
     {
       kind: 'source',
@@ -247,6 +264,9 @@ export const age11: Age = {
           skill: 'evidence',
         },
       ],
+      evidence: [
+        { id: 'e11-oyneg', title: 'The Oyneg Shabes archive', kind: 'text', origin: 'Warsaw ghetto · 1940–43', text: 'Ringelblum\'s secret group gathered diaries, essays, surveys and children\'s writing to record the ghetto through many eyes as it was being destroyed, aiming at comprehensiveness and objectivity.', caveat: 'Buried in boxes and milk cans: two caches were recovered, parts damaged by water, and a third has never been found.' },
+      ],
     },
     {
       kind: 'debate',
@@ -300,6 +320,40 @@ export const age11: Age = {
           ],
           explanation: 'Distinguish disagreement over interpretation, which is the life of history, from denial of established fact, which is its negation.',
           skill: 'ethics',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'Raul Hilberg',
+          claim: 'The destruction was carried out by a bureaucratic machine, in which officials across many agencies each performed a part.',
+          mode: 'support',
+          accept: ['e11-wannsee'],
+          win: 'Senior SS, Party and ministry officials met to coordinate deportations from across Europe, and the minutes went back to their ministries. The division of labour Hilberg described is visible on the page.',
+          miss: 'Find a document produced by officials of several agencies working together.',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'The Holocaust was ordered at the Wannsee Conference: that is where the decision to murder Europe\'s Jews was taken.',
+          mode: 'rebut',
+          accept: ['e11-before', 'e11-wannsee'],
+          win: 'Mass shootings began in June 1941 and gassing at Chełmno in December, before the meeting, and Heydrich spoke of a task already entrusted to him. Wannsee coordinated a genocide already under way.',
+          miss: 'Check the dates: what was already happening before January 1942?',
+        },
+        {
+          scholar: 'Saul Friedländer',
+          claim: 'A history of the Holocaust built only from the perpetrators\' paperwork repeats their point of view; the victims\' own voices belong in it.',
+          mode: 'support',
+          accept: ['e11-oyneg'],
+          win: 'Ringelblum\'s archive recorded the ghetto through the eyes of workers, intellectuals and children as it was destroyed. It holds the experience and meaning that the perpetrators\' euphemistic files leave out.',
+          miss: 'Which record did the Holocaust\'s victims create themselves, as it happened?',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'Testimony given years after the events is too unreliable to build a history on.',
+          mode: 'rebut',
+          accept: ['e11-partition', 'e11-migrated'],
+          win: 'Released Kenyan files confirmed much of what survivors had said, and Partition testimony recovered what the files left out. Late testimony is corroborated and interpreted, not discarded, as Browning\'s sources demanded.',
+          miss: 'Find a case where later testimony was checked against other evidence.',
         },
       ],
       synthesis: [
@@ -398,6 +452,12 @@ export const age11: Age = {
     { id: 'd11-k10', q: 'What ranges are estimated for deaths and displacement in the Partition of 1947?', a: 'About 200,000 to 2 million dead; perhaps 10–20 million displaced.' },
     { id: 'd11-k11', q: 'What range of excess deaths is estimated for the Great Leap famine of 1959–61?', a: 'From under 20 million to 45 million or more; many demographic reconstructions cluster around 30 million.' },
     { id: 'd11-k12', q: 'What is a lieu de mémoire, in Pierre Nora\'s sense?', a: 'A "site of memory" — monument, ritual, text or place — where a group fixes its memory of the past.' },
+  ],
+
+  curiosities: [
+    { id: 'q11-youth-pledge', title: 'The Youth Pledge', text: 'On 28 October 1928, at a youth congress in Batavia (now Jakarta), young nationalists pledged one motherland, one nation and one language: Indonesian. Based on Malay, a lingua franca of trade, it was chosen over Javanese, the largest group\'s language.' },
+    { id: 'q11-costa-rica', title: 'A country without an army', text: 'On 1 December 1948, after a short civil war, José Figueres struck a wall of the Bellavista barracks in San José to mark the abolition of Costa Rica\'s army. The 1949 constitution barred a permanent army; the barracks became the National Museum.' },
+    { id: 'q11-referendum', title: 'Counted at last', text: 'In 1967 almost 91 per cent of Australian voters approved changing the constitution so that Aboriginal people would be counted in the census and the Commonwealth could make laws for them. Contrary to a common belief, it did not grant citizenship or the vote.' },
   ],
 
   readings: [

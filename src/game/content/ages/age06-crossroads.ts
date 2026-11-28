@@ -57,6 +57,10 @@ export const age06: Age = {
         skill: 'close-reading',
       },
       unlocks: ['c6-caliphates', 'c6-translation'],
+      evidence: [
+        { id: 'e6-hunayn', title: 'Ḥunayn\'s own account', kind: 'testimony', origin: 'Baghdad · 9th century', text: 'Ḥunayn ibn Isḥāq (809–873), a Christian of the Church of the East, describes in his own letter how he collated Greek manuscripts of Galen. Many works passed from Greek into Syriac, then Arabic.', caveat: 'One translator describing his own method: it shows how he worked, not how every translator did.' },
+        { id: 'e6-house-wisdom', title: 'The "House of Wisdom"', kind: 'scholarship', origin: 'Dimitri Gutas, Greek Thought, Arabic Culture · 1998', text: 'No surviving report of a Greek-to-Arabic translation mentions the bayt al-ḥikma. The sources point to a palace library; the "translation academy" is a modern image.', caveat: 'Argued from the reports that survive; much was lost in 1258, though many texts survive in copies made elsewhere.' },
+      ],
     },
     {
       kind: 'source',
@@ -114,6 +118,10 @@ export const age06: Age = {
           skill: 'close-reading',
         },
       ],
+      evidence: [
+        { id: 'e6-ibn-fadlan', title: 'Ibn Faḍlān among the Rūs', kind: 'text', origin: 'The Volga, for the ʿAbbāsid court · after 922', text: 'An envoy who met the Rūs admires their bodies, "like palm trees", then calls them "the filthiest of God\'s creatures". Every example he gives is a breach of Islamic ritual washing.', caveat: 'Close observation framed by his own norms; the full text survives in a single manuscript, found at Mashhad in 1923.' },
+        { id: 'e6-rus', title: 'The name "Rūs"', kind: 'text', origin: 'Ibn Faḍlān\'s Risāla · 921–22', text: 'The source\'s own word for river traders in furs and enslaved people, most likely of Scandinavian origin. An outsiders\' name, it shifted over time and later named the people of Kyivan Rus\'.', caveat: 'Their origin is argued, not known: the "Normanist" controversy over it has run since the eighteenth century.' },
+      ],
     },
     {
       kind: 'npc',
@@ -143,6 +151,9 @@ export const age06: Age = {
         skill: 'close-reading',
       },
       unlocks: ['c6-song'],
+      evidence: [
+        { id: 'e6-elvin', title: '"Medieval economic revolution"', kind: 'scholarship', origin: 'Historians of Song China · from 1973', text: 'Mark Elvin (1973) called Song growth a "medieval economic revolution"; some books put Song China "on the brink" of an industrial revolution. Both phrases measure it with European yardsticks.', caveat: 'The growth itself is attested in Song sources: trade offices, printing, paper money, the compass. What is at issue is the frame.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -165,6 +176,9 @@ export const age06: Age = {
         skill: 'close-reading',
       },
       unlocks: ['c6-north'],
+      evidence: [
+        { id: 'e6-donation', title: 'The Donation\'s telltale words', kind: 'text', origin: 'Latin West · probably c. 750–850', text: 'Claiming to be Constantine\'s own grant, it calls his officials "satraps", a Persian title, and ranks Constantinople among the great sees before the city was built. Valla exposed it in 1440.', caveat: 'Its words show a later author, not exactly when or where; Johannes Fried (2007) argued it was written in the Frankish realm.' },
+      ],
     },
     {
       kind: 'npc',
@@ -194,6 +208,10 @@ export const age06: Age = {
         skill: 'close-reading',
       },
       unlocks: ['c6-forest-cities'],
+      evidence: [
+        { id: 'e6-maya-texts', title: 'Maya inscriptions read', kind: 'scholarship', origin: 'Classic Maya cities · read from the 1950s', text: 'For decades scholars pictured the Classic Maya as peaceful astronomer-priests. Once read, after Knorozov (1952) and Proskouriakoff (1960), the texts proved to record royal births, wars and captives.', caveat: 'Royal monuments give the view of kings and their scribes, not of everyone in the kingdom.' },
+        { id: 'e6-maya-drought', title: 'Drought in the lake cores', kind: 'data', origin: 'Maya lowlands · 9th–10th centuries', text: 'Lake sediments record severe droughts; Evans et al. (2018) estimated falls in rainfall of about 41–54 per cent. Many southern cities emptied as drought, war and political strain combined.', caveat: 'Shows the climate stress, not how people met it; northern cities such as Chichén Itzá flourished, and the Maya did not vanish.' },
+      ],
     },
     {
       kind: 'source',
@@ -252,6 +270,10 @@ export const age06: Age = {
         },
       ],
       unlocks: ['c6-ghana'],
+      evidence: [
+        { id: 'e6-al-bakri', title: 'Al-Bakrī\'s Ghana', kind: 'text', origin: 'Al-Andalus, describing the Sahel · 1068', text: 'Twin towns: a Muslim town with twelve mosques, and the king\'s town among groves, idols and royal tombs. Muslims serve as ministers, and the king "adorns himself like a woman" in gold.', caveat: 'A compiler who, as far as we know, never crossed the Sahara; he drew on earlier writings and merchants\' reports.' },
+        { id: 'e6-ghana-title', title: '"Ghāna": a title, not a land', kind: 'text', origin: 'Al-Bakrī, Book of Routes and Realms · 1068', text: 'Al-Bakrī says Ghāna was the kings\' title and Awkār the name of their land; Soninke tradition remembers Wagadu. In 1957 the Gold Coast took the name Ghana for a state far to the south-east.', caveat: 'Outsiders\' names dominate the written record; the Soninke traditions of Wagadu were recorded much later.' },
+      ],
     },
     {
       kind: 'debate',
@@ -306,6 +328,40 @@ export const age06: Age = {
           ],
           explanation: 'Historians argue through definitions. When a famous term is contested, define it, say whose definition you use, and test it.',
           skill: 'historiography',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'A sceptic',
+          claim: 'The envoys and geographers who described distant peoples simply recorded what was there, without judging by their own standards.',
+          mode: 'rebut',
+          accept: ['e6-ibn-fadlan', 'e6-al-bakri'],
+          win: 'Ibn Faḍlān\'s "filthiest" measures the Rūs against Islamic ritual washing; al-Bakrī\'s king who "adorns himself like a woman" is judged by Andalusian norms. Each verdict reveals its writer.',
+          miss: 'Look for loaded words that reveal the writer\'s own norms.',
+        },
+        {
+          scholar: 'Elizabeth A. R. Brown',
+          claim: 'A grand label distorts research: it pushes historians to force varied evidence into one ready-made model, instead of describing specific relationships in specific places.',
+          mode: 'support',
+          accept: ['e6-house-wisdom', 'e6-elvin', 'e6-maya-texts'],
+          win: 'An "academy" no translation report mentions; Song China bent into a European story; Maya kings recast as peaceful priests. Each time a ready-made picture told scholars what to see.',
+          miss: 'Find a famous label or image that made people see what the sources do not show.',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'A solemn old charter that names its own author and date can be taken at its word.',
+          mode: 'rebut',
+          accept: ['e6-donation'],
+          win: 'The Donation claims to be Constantine\'s grant, yet calls his officials "satraps" and names a Constantinople not yet built. Its own vocabulary betrays a much later author.',
+          miss: 'Find a document whose own words give away its real date.',
+        },
+        {
+          scholar: 'Susan Reynolds',
+          claim: 'Key words shift their meaning across places and centuries, so a later definition misleads when it is read back into earlier documents.',
+          mode: 'support',
+          accept: ['e6-house-wisdom', 'e6-rus', 'e6-ghana-title'],
+          win: 'Bayt al-ḥikma named a library, not an academy; Rūs moved from river traders to the name of a later people; Ghāna moved from a royal title to a kingdom, then a modern state.',
+          miss: 'Find a word whose meaning moved between the source and its later readers.',
         },
       ],
       synthesis: [
@@ -406,6 +462,12 @@ export const age06: Age = {
     { id: 'd6-k10', q: 'How did decipherment change the picture of the Classic Maya?', a: 'Knorozov (1952) and Proskouriakoff (1960) showed the texts record sounds and dynastic history, including war — not just calendars.' },
     { id: 'd6-k11', q: 'What did Elizabeth A. R. Brown call "feudalism" in 1974?', a: 'A construct whose "tyranny" forced varied medieval evidence into one misleading model.' },
     { id: 'd6-k12', q: 'What did the "Byzantines" call themselves?', a: 'Romans (Rhōmaioi). "Byzantine" is a later label, popularised by Hieronymus Wolf in 1557.' },
+  ],
+
+  curiosities: [
+    { id: 'q6-baqt', title: 'A treaty that lasted six centuries', text: 'After Nubian archers held Dongola against an Arab army in 652, Christian Makuria and Muslim Egypt agreed the baqt. As later Arabic sources describe it, Makuria sent enslaved people north each year and Egypt sent grain, cloth and wine.' },
+    { id: 'q6-genji', title: 'A novel from the Heian court', text: 'In the early 1000s Murasaki Shikibu, a lady-in-waiting at the Heian court in Japan, wrote The Tale of Genji in kana, the script then thought proper for women; men wrote official prose in Chinese. It is often called one of the first novels.' },
+    { id: 'q6-tiwanaku', title: 'Fields that fought the frost', text: 'Near Lake Titicaca, some 3,800 metres up, the city of Tiwanaku flourished c. 500–1000. Its farmers built raised fields between water-filled canals; the water stored the day\'s heat and probably helped protect crops from night frost.' },
   ],
 
   readings: [

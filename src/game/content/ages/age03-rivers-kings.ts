@@ -56,6 +56,9 @@ export const age03: Age = {
         skill: 'sourcing',
       },
       unlocks: ['c3-writing'],
+      evidence: [
+        { id: 'e3-uruk', title: 'Archaic tablets of Uruk', kind: 'text', origin: 'Uruk, southern Mesopotamia · c. 3300–3000 BCE', text: 'About five thousand early tablets survive. Most, some 85% on usual counts, record rations, fields, herds and labour for temple households; most of the rest are word lists for trainee scribes.', caveat: 'Made by and for institutions: they show what a temple needed to count, not what anyone believed or felt.' },
+      ],
     },
     {
       kind: 'source',
@@ -113,6 +116,10 @@ export const age03: Age = {
         },
       ],
       unlocks: ['c3-mesopotamia'],
+      evidence: [
+        { id: 'e3-prologue', title: 'Hammurabi\'s prologue', kind: 'text', origin: 'Babylonia · c. 1755–1750 BCE', text: 'The king says the gods called him "to bring about the rule of righteousness in the land … so that the strong should not harm the weak."', caveat: 'Royal self-presentation for gods, subjects and posterity: evidence of what he claimed, not that justice was done.' },
+        { id: 'e3-laws', title: 'Laws 196 and 199', kind: 'text', origin: 'Babylonia · c. 1755–1750 BCE', text: 'Putting out a free man\'s eye is punished by putting out an eye; injuring a slave brings payment of half the slave\'s value, as compensation for the owner\'s loss.', caveat: 'Prescriptive: no surviving court record cites these laws, so they show norms, not how cases were decided.' },
+      ],
     },
     {
       kind: 'npc',
@@ -140,6 +147,10 @@ export const age03: Age = {
         skill: 'sourcing',
       },
       unlocks: ['c3-egypt'],
+      evidence: [
+        { id: 'e3-merer', title: 'Merer\'s logbook', kind: 'text', origin: 'Wadi al-Jarf, Egypt · Khufu\'s 26th or 27th year, c. 2560 BCE', text: 'An inspector\'s daily log of ferrying limestone from Tura to Giza with his crew: among the oldest inscribed papyri, and a working record of organised state labour.', caveat: 'Records what an official needed to account for; silent on how the blocks were raised or how the workers felt.' },
+        { id: 'e3-giza-town', title: 'The builders\' town at Giza', kind: 'site', origin: 'Giza, Egypt · c. 2560 BCE', text: 'Near the pyramids lie a builders\' settlement with bakeries and, found from 1990, the workers\' own tombs: crews housed, fed and buried close to the king\'s monument.', caveat: 'Shows organised, provisioned labour; service was still obligatory and owed to the state, not freely chosen.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -163,6 +174,10 @@ export const age03: Age = {
         skill: 'sourcing',
       },
       unlocks: ['c3-collapse'],
+      evidence: [
+        { id: 'e3-caral', title: 'Platform mounds at Caral', kind: 'site', origin: 'Supe valley, Peru · by c. 2600 BCE', text: 'A large planned centre of platform mounds and sunken circular plazas, raised roughly when Khufu\'s pyramid was built, without pottery or any known writing.', caveat: 'Without texts, how Caral was governed and who directed the building remain open questions.' },
+        { id: 'e3-collapse', title: 'The palace world breaks apart', kind: 'site', origin: 'Eastern Mediterranean · c. 1200–1150 BCE', text: 'Hattusa was abandoned, Ugarit destroyed and Mycenaean palaces burned, while pollen and sediment cores show a dry period around 1200 BCE.', caveat: 'Destruction layers show that palaces fell, not why; whether drought was decisive or one stress among many is debated.' },
+      ],
     },
     {
       kind: 'npc',
@@ -192,6 +207,9 @@ export const age03: Age = {
         skill: 'evidence',
       },
       unlocks: ['c3-indus-caral'],
+      evidence: [
+        { id: 'e3-indus', title: 'Cities without royal display', kind: 'site', origin: 'Mohenjo-daro and Harappa · c. 2600–1900 BCE', text: 'Planned streets, baked bricks of shared proportions and cubic stone weights on one standard, yet no identified palaces, royal tombs or images of conquering kings.', caveat: 'Absence of display does not prove there were no rulers, and the undeciphered script cannot tell us who governed.' },
+      ],
     },
     {
       kind: 'source',
@@ -250,6 +268,9 @@ export const age03: Age = {
         },
       ],
       unlocks: ['c3-shang'],
+      evidence: [
+        { id: 'e3-oracle', title: 'The king reads the cracks', kind: 'text', origin: 'Anyang, China · reign of Wu Ding, c. 1250–1190 BCE', text: 'A diviner puts Lady Hao\'s childbirth to the spirits, the king himself reads the cracks and forecasts, and scribes carve the outcome: "It was not good: it was a girl."', caveat: 'A royal ritual archive for the court and its ancestors; recorded outcomes are selective and tend to favour the king.' },
+      ],
     },
     {
       kind: 'debate',
@@ -305,6 +326,40 @@ export const age03: Age = {
           ],
           explanation: 'Historiography has moved from prime movers to pathways. That is not vagueness; it fits more of the evidence.',
           skill: 'causation',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'A sceptic',
+          claim: 'The pyramids were built by gangs of slaves: the Egyptian state ran on chattel slavery.',
+          mode: 'rebut',
+          accept: ['e3-merer', 'e3-giza-town'],
+          win: 'Merer\'s log shows organised crews ferrying stone in state service, and the builders\' town had bakeries and its own tombs beside the pyramids. The labour was obligatory, but it was not chattel slavery.',
+          miss: 'Find a record or a site left by the pyramid builders themselves.',
+        },
+        {
+          scholar: 'V. Gordon Childe',
+          claim: 'The first cities share one checklist of traits, writing and a ruling class among them.',
+          mode: 'rebut',
+          accept: ['e3-caral', 'e3-indus'],
+          win: 'Caral raised monumental mounds without pottery or known writing, and the Indus cities were planned and standardised without identified palaces or royal monuments. A checklist built on Mesopotamia fits them poorly.',
+          miss: 'Look for large, planned centres that lack one of the "required" traits.',
+        },
+        {
+          scholar: 'Norman Yoffee',
+          claim: 'Ideology and legitimacy mattered as much as economics: rulers claimed the backing of gods and ancestors.',
+          mode: 'support',
+          accept: ['e3-prologue', 'e3-oracle'],
+          win: 'Hammurabi presents his rule as a divine calling, and the Shang king reads the cracks himself, speaking with the spirits. Power was claimed through gods and ancestors, not through grain alone.',
+          miss: 'Which sources show a king presenting his power as sacred?',
+        },
+        {
+          scholar: 'James C. Scott',
+          claim: 'Early states were fragile creations that often fell apart.',
+          mode: 'support',
+          accept: ['e3-collapse'],
+          win: 'Between about 1200 and 1150 BCE Hattusa was abandoned, Ugarit destroyed and Mycenaean palaces burned. Even a connected world of palaces could unravel within half a century.',
+          miss: 'Find evidence of states and palaces that did not last.',
         },
       ],
       synthesis: [
@@ -402,6 +457,12 @@ export const age03: Age = {
     { id: 'd3-k10', q: 'What is distinctive about Caral in Peru?', a: 'A monumental centre of c. 3000–1800 BCE, contemporary with Old Kingdom Egypt, built without pottery or known writing.' },
     { id: 'd3-k11', q: 'What did Robert Carneiro\'s circumscription theory (1970) propose?', a: 'That states formed where war over land hemmed in by desert, mountains or sea forced the defeated into subordination.' },
     { id: 'd3-k12', q: 'What does Eric Cline mean by a "systems collapse" around 1200 BCE?', a: 'Many stresses — drought, earthquakes, migration, raiding, rebellion, broken trade — interacting to bring down a connected palace world.' },
+  ],
+
+  curiosities: [
+    { id: 'q3-kerma', title: 'The great deffufa of Kerma', text: 'At Kerma in northern Sudan, capital of the kingdom of Kush from c. 2500 BCE, a mud-brick temple called the Western Deffufa still stands about 18 m high. Kush rivalled Egypt until Egyptian armies conquered it c. 1500 BCE.' },
+    { id: 'q3-poverty-point', title: 'Earthworks without farms', text: 'At Poverty Point in Louisiana, c. 1700–1100 BCE, hunter-fisher-gatherers heaped up large mounds and six concentric earthen ridges, and drew stone and other goods from as far as some 1,600 km away.' },
+    { id: 'q3-xiaohe-cheese', title: 'Cheese for the afterlife', text: 'At the Xiaohe cemetery in the Tarim Basin, north-west China, people of c. 1600 BCE were buried with lumps of cheese on their necks and chests. Ancient DNA shows a kefir-type culture: probably the oldest cheese yet found.' },
   ],
 
   readings: [

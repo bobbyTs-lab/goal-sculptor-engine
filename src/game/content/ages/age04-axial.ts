@@ -56,6 +56,9 @@ export const age04: Age = {
         skill: 'contextualization',
       },
       unlocks: ['c4-china'],
+      evidence: [
+        { id: 'e4-zhou-ideal', title: 'Praising the Zhou founders', kind: 'testimony', origin: 'State of Lu · Kongzi, trad. 551–479 BCE', text: 'Kongzi travelled between states seeking a ruler who would adopt his teaching, and held up the early Zhou founders as a model: a way of judging the rulers of his own fractured day.', caveat: 'Known through sayings his followers compiled over generations: what a tradition remembered, not a recording.' },
+      ],
     },
     {
       kind: 'source',
@@ -112,6 +115,9 @@ export const age04: Age = {
           skill: 'contextualization',
         },
       ],
+      evidence: [
+        { id: 'e4-analects', title: 'Virtue above punishment', kind: 'text', origin: 'Lu, north China · compiled 5th–2nd c. BCE', text: '"If they be led by virtue … they will have the sense of shame": Kongzi ranks ritual and virtue above laws and punishments, as states such as Zheng cast penal laws in bronze (536 BCE).', caveat: 'A compilation by later followers, read here through Legge\'s Victorian rendering of li as "the rules of propriety".' },
+      ],
     },
     {
       kind: 'npc',
@@ -140,6 +146,10 @@ export const age04: Age = {
         skill: 'contextualization',
       },
       unlocks: ['c4-india'],
+      evidence: [
+        { id: 'e4-buddha-dates', title: 'The Buddha\'s moving dates', kind: 'scholarship', origin: 'Ganges valley · d. 483/486 BCE (trad.) or c. 400 BCE', text: 'Tradition placed the Buddha\'s death in 483 or 486 BCE; many specialists now prefer about 400 BCE. His teachings were first written down in Sri Lanka in the 1st century BCE.', caveat: 'The question remains open; shift his date and his supposed "contemporaries" in other lands shift too.' },
+        { id: 'e4-renouncers', title: 'Renouncers among new cities', kind: 'scholarship', origin: 'Ganges valley · from c. 6th century BCE', text: 'As new walled cities and kingdoms grew and Magadha rose to power, Buddhist, Jain and Ajivika renouncers left their households to seek release from the cycle of rebirth.', caveat: 'The texts about them were written down centuries later; they show what traditions remembered.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -164,6 +174,9 @@ export const age04: Age = {
         skill: 'contextualization',
       },
       unlocks: ['c4-coins'],
+      evidence: [
+        { id: 'e4-coins', title: 'Coins across Eurasia', kind: 'artefact', origin: 'Lydia, China and South Asia · 7th–4th c. BCE', text: 'Electrum coins in Lydia from the late 7th century BCE; bronze spade and knife money in China from the 6th–5th; punch-marked silver in South Asia from the 6th–4th. Money, markets and cities spread together.', caveat: 'Links between coinage and new kinds of thought are suggestive, not proven: a context, not a cause.' },
+      ],
     },
     {
       kind: 'npc',
@@ -192,6 +205,10 @@ export const age04: Age = {
         skill: 'contextualization',
       },
       unlocks: ['c4-persia'],
+      evidence: [
+        { id: 'e4-cyrus', title: 'The Cyrus Cylinder', kind: 'artefact', origin: 'Babylon · after 539 BCE (excavated 1879)', text: 'In Akkadian and in Babylonian royal style, it says Marduk chose Cyrus to replace the impious Nabonidus, and that Cyrus returned displaced gods and peoples to their homes.', caveat: 'A conqueror\'s propaganda in an old genre; it never mentions the Judeans, and "human rights" is a label from 1971.' },
+        { id: 'e4-zarathustra', title: 'Zarathustra\'s disputed date', kind: 'scholarship', origin: 'Iran · estimates c. 1500–500 BCE', text: 'Estimates for when Zarathustra lived run from about 1500 to about 500 BCE; many specialists favour the earlier range, because the language of his hymns, the Gathas, is close to the Rigveda\'s.', caveat: 'Dated by language, not by inscriptions or datable events, and the range spans a thousand years.' },
+      ],
     },
     {
       kind: 'source',
@@ -249,6 +266,10 @@ export const age04: Age = {
         },
       ],
       unlocks: ['c4-greece'],
+      evidence: [
+        { id: 'e4-pericles', title: 'Pericles\' funeral speech', kind: 'text', origin: 'Athens · 431/430 BCE, written up by Thucydides', text: 'Athens is "a pattern to others", its administration favouring "the many instead of the few"; yet war widows are told their glory lies in being least talked of among men.', caveat: 'An idealised wartime eulogy, composed by Thucydides as he thought the occasion demanded.' },
+        { id: 'e4-citizens', title: 'Who counted as "the many"', kind: 'data', origin: 'Athens · 5th century BCE', text: 'Only adult male citizens voted, perhaps 30,000–60,000 men, and from 451/450 BCE they needed two Athenian parents. Women, resident foreigners and tens of thousands of enslaved people had no vote.', caveat: 'Population figures are estimates and vary widely.' },
+      ],
     },
     {
       kind: 'debate',
@@ -304,6 +325,40 @@ export const age04: Age = {
           ],
           explanation: 'Explanations shift between ideas, material conditions and data. Each method brings new evidence — and new blind spots.',
           skill: 'historiography',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'Karl Jaspers',
+          claim: 'Sages in several lands were contemporaries: their parallel breakthroughs fall together between 800 and 200 BCE.',
+          mode: 'rebut',
+          accept: ['e4-buddha-dates', 'e4-zarathustra'],
+          win: 'The Buddha may have died in 486 or about 400 BCE, which changes who his "contemporaries" were, and Zarathustra may have lived as early as 1500 BCE. A synchronism is only as firm as the dates beneath it.',
+          miss: 'Test the dates that the synchronism rests on.',
+        },
+        {
+          scholar: 'S. N. Eisenstadt (ed.)',
+          claim: 'A new kind of intellectual arose who could judge rulers against a higher order.',
+          mode: 'support',
+          accept: ['e4-zhou-ideal', 'e4-analects'],
+          win: 'Kongzi measured the rulers of his day against the Zhou founders, and ranked virtue and ritual above government by punishment just as states began casting penal laws in bronze.',
+          miss: 'Which teacher held rulers to a standard above their own commands?',
+        },
+        {
+          scholar: 'Nicolas Baumard, Alexandre Hyafil, Ian Morris & Pascal Boyer',
+          claim: 'Ascetic, moralising teachings took hold where societies were growing richer.',
+          mode: 'support',
+          accept: ['e4-coins', 'e4-renouncers'],
+          win: 'Coins, markets and cities spread across Eurasia, and the Ganges renouncers arose amid new walled cities and kingdoms. The timing fits, though a context is not yet proof of a cause.',
+          miss: 'Look for signs of new wealth around the new teachings.',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'Pericles\' Athens was a democracy in our sense: power lay with all its people.',
+          mode: 'rebut',
+          accept: ['e4-pericles', 'e4-citizens'],
+          win: 'Only adult male citizens with two Athenian parents voted, amid women, resident foreigners and tens of thousands of enslaved people. Pericles himself tells widows to be least talked of among men.',
+          miss: 'Ask who was included in "the many", and who was not.',
         },
       ],
       synthesis: [
@@ -400,6 +455,12 @@ export const age04: Age = {
     { id: 'd4-k10', q: 'Where and when did coins first appear?', a: 'In Lydia, western Anatolia, in the late 7th century BCE, struck in electrum.' },
     { id: 'd4-k11', q: 'What happened in 221 BCE?', a: 'Qin conquered the last rival states, unifying China under its First Emperor.' },
     { id: 'd4-k12', q: 'What did Mullins and colleagues (2018) find about the Axial Age?', a: 'Using Seshat data, that traits claimed as "axial" often appeared centuries or millennia before 800 BCE, undercutting a single "age".' },
+  ],
+
+  curiosities: [
+    { id: 'q4-pazyryk', title: 'A carpet kept by the ice', text: 'In a frozen burial mound at Pazyryk in the Altai mountains of Siberia, excavated by Sergei Rudenko in 1949, lay the oldest known knotted-pile carpet, probably made c. 4th century BCE. Where it was woven is still debated.' },
+    { id: 'q4-jenne-jeno', title: 'A city on the inland Niger', text: 'Jenné-jeno, on the inland Niger delta in Mali, was settled from c. 250 BCE and grew into one of West Africa\'s oldest known cities. Excavations by Susan and Roderick McIntosh from 1977 showed it grew before Arab traders crossed the Sahara.' },
+    { id: 'q4-lapita', title: 'Into the empty ocean', text: 'By c. 850 BCE, seafarers who made finely stamped Lapita pottery had sailed east from island Melanesia across open ocean to Fiji and Tonga, then Samoa: islands no humans had reached. Polynesian culture took shape among their descendants.' },
   ],
 
   readings: [

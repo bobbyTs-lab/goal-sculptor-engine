@@ -57,6 +57,10 @@ export const age07: Age = {
         skill: 'causation',
       },
       unlocks: ['c7-chinggis'],
+      evidence: [
+        { id: 'e7-tree-rings', title: 'Tree rings of a wet spell', kind: 'data', origin: 'Siberian pines, central Mongolia · early 13th century', text: 'Ancient tree rings record an unusually wet spell of about fifteen years during the Mongol rise, wetter than anything else in over a millennium of record (Pederson et al., 2014).', caveat: 'The scientists called it a contributing factor, not the cause: the rain fell on every herder, but only one built an empire.' },
+        { id: 'e7-decimal', title: 'Clans broken into tens', kind: 'scholarship', origin: 'Mongolian plateau · from 1206', text: 'Proclaimed Chinggis Khan in 1206, Temüjin reorganised his followers into units of tens, hundreds and thousands, led by commanders loyal to him rather than to their lineage.', caveat: 'A deliberate choice that built on older steppe precedent: an adaptation as much as an invention.' },
+      ],
     },
     {
       kind: 'source',
@@ -114,6 +118,9 @@ export const age07: Age = {
           skill: 'sourcing',
         },
       ],
+      evidence: [
+        { id: 'e7-juvayni', title: 'Juvaynī on Otrar and Bukhara', kind: 'text', origin: 'Persian court history · c. 1252–60', text: 'The governor of Otrar kills a Mongol caravan\'s merchants and seizes their goods (1218); at Bukhara, Chinggis tells the people that he is the punishment of God for their great sins.', caveat: 'Written decades later by an official in Mongol service, born after Bukhara fell: a shaped narrative to check against others.' },
+      ],
     },
     {
       kind: 'npc',
@@ -143,6 +150,10 @@ export const age07: Age = {
         skill: 'causation',
       },
       unlocks: ['c7-africa', 'c7-travellers'],
+      evidence: [
+        { id: 'e7-sunjata', title: 'The Sunjata epic', kind: 'testimony', origin: 'Mande oral tradition · written down 1960', text: 'Handed down orally by jeliw for centuries, the epic tells how Sunjata came back from exile, defeated Sumanguru of Sosso at Kirina, and founded the power of Mali.', caveat: 'Oral tradition keeps meaning and legitimacy more surely than chronology; Kirina\'s usual date, c. 1235, is a reconstruction.' },
+        { id: 'e7-musa-gold', title: 'Mansa Musa\'s gold in Cairo', kind: 'text', origin: 'Al-ʿUmarī, writing in Cairo · after 1324', text: 'Mansa Musa\'s pilgrimage passed through Cairo in 1324. Al-ʿUmarī, writing there some years later, reported that the gold spent and given away lowered its value for years.', caveat: 'Mali\'s wealth seen from Cairo: an outsider\'s report of an effect, written after the event.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -166,6 +177,9 @@ export const age07: Age = {
         skill: 'causation',
       },
       unlocks: ['c7-pax'],
+      evidence: [
+        { id: 'e7-armies', title: 'Smaller armies, sharper methods', kind: 'scholarship', origin: 'Mongol campaigns · 1206–60', text: 'Mongol field armies were often smaller than their opponents\' forces. Their edge lay in mobility, discipline, intelligence and the conquered engineers they employed.', caveat: 'Medieval numbers are often impossible, so army sizes are estimates; "often smaller" is a pattern, not a rule.' },
+      ],
     },
     {
       kind: 'npc',
@@ -195,6 +209,10 @@ export const age07: Age = {
         skill: 'causation',
       },
       unlocks: ['c7-plague'],
+      evidence: [
+        { id: 'e7-ypestis', title: 'Plague DNA in the victims', kind: 'data', origin: 'Black Death burials in Europe · from 2010', text: 'From 2010 teams recovered Yersinia pestis DNA from Black Death burials across Europe, and in 2011 reconstructed its genome from victims buried in London.', caveat: 'Identifies the agent, not how fast it spread, through which hosts, or why death tolls differed from town to town.' },
+        { id: 'e7-issyk-kul', title: 'The Issyk-Kul graves', kind: 'site', origin: 'Near Lake Issyk-Kul, Kyrgyzstan · 1338–39', text: 'Gravestones name "pestilence" as the cause of death. Plague DNA from these burials sits at the root of the Black Death lineages (Spyrou et al., 2022), pointing to the Tian Shan.', caveat: 'Some scientists caution that the outbreak could have begun elsewhere in the wider region.' },
+      ],
     },
     {
       kind: 'source',
@@ -252,6 +270,10 @@ export const age07: Age = {
         },
       ],
       unlocks: ['c7-aftermath'],
+      evidence: [
+        { id: 'e7-ordinance', title: 'The Ordinance of Labourers', kind: 'text', origin: 'Westminster, England · 18 June 1349', text: 'After the pestilence, the king\'s council complains of a "great scarcity of servants" who "will not serve unless they may receive excessive wages", and binds the able-bodied to serve at pre-plague wages.', caveat: 'The employers\' causal story: labourers are heard only through the words of those trying to control them.' },
+        { id: 'e7-wages', title: 'Wages up, rents down', kind: 'data', origin: 'England · c. 1350–1450', text: 'In the century after the plague, real wages in England rose and rents fell. Many survivors gained.', caveat: 'One kingdom\'s trend: it shows what happened in England, not why outcomes differed elsewhere in Europe.' },
+      ],
     },
     {
       kind: 'debate',
@@ -307,6 +329,40 @@ export const age07: Age = {
           ],
           explanation: 'Mature causal explanations describe interactions. The question becomes not "which cause?" but "how did the causes act on one another?"',
           skill: 'causation',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'A sceptic',
+          claim: 'The Black Death cannot have been plague: it spread too fast, and killed too many, for a disease of rodents and fleas.',
+          mode: 'rebut',
+          accept: ['e7-ypestis', 'e7-issyk-kul'],
+          win: 'Ancient DNA recovered Yersinia pestis from victims across Europe and from graves near Issyk-Kul marked "pestilence". The killer is identified; how it spread so fast is the question that remains.',
+          miss: 'What could identify the killer inside the victims themselves?',
+        },
+        {
+          scholar: 'Bruce M. S. Campbell',
+          claim: 'Climate was an active agent, not a backdrop: a shift in the weather could change what a society was able to do.',
+          mode: 'support',
+          accept: ['e7-tree-rings'],
+          win: 'Tree rings show a rare wet spell during the Mongol rise: more grass, more horses, more riders. Climate raised the steppe\'s capacity, though people decided what to do with it.',
+          miss: 'Look for evidence of the weather itself.',
+        },
+        {
+          scholar: 'M. M. Postan',
+          claim: 'When plague cut the number of workers, labour grew scarce and dear: wages and rents followed the number of people on the land.',
+          mode: 'support',
+          accept: ['e7-ordinance', 'e7-wages'],
+          win: 'The ordinance itself admits a "great scarcity of servants" demanding higher pay, and over the next century English wages rose and rents fell. Fewer people did shift the balance.',
+          miss: 'Find evidence of what happened to labour and wages after 1348.',
+        },
+        {
+          scholar: 'Robert Brenner',
+          claim: 'Population alone decided nothing: lords used their power to hold labourers to the old terms, and that struggle shaped the outcome.',
+          mode: 'support',
+          accept: ['e7-ordinance'],
+          win: 'Faced with scarcity, a landholding council made it law that the able-bodied must serve at pre-plague wages, and many were prosecuted. The outcome was fought over, not automatic.',
+          miss: 'Find lords using law or force against the effects of scarcity.',
         },
       ],
       synthesis: [
@@ -403,6 +459,12 @@ export const age07: Age = {
     { id: 'd7-k10', q: 'Where did Spyrou et al. (2022) find an ancestral Black Death strain?', a: 'In burials of 1338–39 near Lake Issyk-Kul in the Tian Shan, in today\'s Kyrgyzstan.' },
     { id: 'd7-k11', q: 'What did the Ordinance of Labourers (1349) try to do?', a: 'Hold wages to pre-plague levels and compel able-bodied people under sixty to work for whoever required them.' },
     { id: 'd7-k12', q: 'What was Robert Brenner\'s central argument (1976)?', a: 'Class relations, not population alone, explain why serfdom declined in the west but intensified in the east after the plague.' },
+  ],
+
+  curiosities: [
+    { id: 'q7-tripitaka', title: 'Eighty thousand printing blocks', text: 'After Mongol raiders burned Korea\'s first set of Buddhist-canon printing blocks in 1232, the Goryeo court had a new set carved, c. 1236–51, partly as a plea for protection. More than 80,000 woodblocks survive at Haeinsa temple.' },
+    { id: 'q7-bar-sauma', title: 'Marco Polo in reverse', text: 'In 1287–88 Rabban Bar Sauma, a Christian monk from near Khanbaliq (Beijing), travelled west as envoy of the Ilkhan Arghun, seeking allies against the Mamluks. He met the kings of France and England and the new pope; no alliance followed.' },
+    { id: 'q7-majapahit', title: 'The invasion that made an empire', text: 'In 1293 a Mongol fleet landed in Java to punish King Kertanagara, who had insulted Qubilai\'s envoy, but he was already dead. His son-in-law Raden Wijaya used the invaders to defeat the usurper, then drove them out and founded Majapahit.' },
   ],
 
   readings: [

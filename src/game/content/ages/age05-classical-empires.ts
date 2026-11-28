@@ -56,6 +56,10 @@ export const age05: Age = {
         skill: 'corroboration',
       },
       unlocks: ['c5-rome'],
+      evidence: [
+        { id: 'e5-dio', title: 'Cassius Dio on the edict', kind: 'text', origin: 'Rome · early 3rd century CE', text: 'The senator Cassius Dio says Caracalla made almost all free inhabitants citizens to raise revenue, since only citizens paid certain taxes.', caveat: 'A contemporary who loathed Caracalla: a hostile witness is not automatically wrong, or right.' },
+        { id: 'e5-giessen', title: 'A papyrus copy of the edict', kind: 'text', origin: 'Papyrus now in Giessen · copy of an edict of 212 CE', text: 'A damaged papyrus, probably a copy of Caracalla\'s edict, presents the grant of citizenship as thanks to the gods.', caveat: 'Damaged, and the emperor\'s own self-presentation: evidence of a claimed motive, not proof of a real one.' },
+      ],
     },
     {
       kind: 'source',
@@ -113,6 +117,9 @@ export const age05: Age = {
         },
       ],
       unlocks: ['c5-maurya'],
+      evidence: [
+        { id: 'e5-edict13', title: 'Rock Edict XIII', kind: 'text', origin: 'Maurya empire, e.g. Kalsi · mid-3rd century BCE', text: 'Ashoka proclaims remorse for conquering Kalinga, where he says 100,000 were killed and 150,000 deported, and names five Greek kings whom Greek sources date independently.', caveat: 'Left out at the two sites inside Kalinga, and no other source records the war or its figures.' },
+      ],
     },
     {
       kind: 'npc',
@@ -141,6 +148,10 @@ export const age05: Age = {
         skill: 'corroboration',
       },
       unlocks: ['c5-han', 'c5-silk'],
+      evidence: [
+        { id: 'e5-envoys', title: 'Envoys from Da Qin, 166 CE', kind: 'text', origin: 'Hou Hanshu, compiled 5th century CE · records 166 CE', text: 'Men arriving by sea through Rinan said they came from Andun, king of Da Qin (usually read as Marcus Aurelius and Rome), bringing ivory, rhinoceros horn and tortoiseshell.', caveat: 'No Roman source mentions it, and the gifts could be bought in southern seas; many suspect merchants posing as envoys.' },
+        { id: 'e5-aksum', title: 'Aksum turns to the cross', kind: 'artefact', origin: 'Aksum, north-east Africa · 4th century CE', text: 'Aksum controlled Red Sea trade through Adulis and minted its own coins. Under King Ezana it adopted Christianity, and his coins replaced the crescent and disc with the cross.', caveat: 'Coins show the symbols a king chose to display, not how far his subjects shared the new faith.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -164,6 +175,10 @@ export const age05: Age = {
         skill: 'causation',
       },
       unlocks: ['c5-fall'],
+      evidence: [
+        { id: 'e5-east', title: 'Why the east survived', kind: 'scholarship', origin: 'Eastern Roman empire · 5th century CE to 1453', text: 'The eastern provinces were richer, more urban and easier to defend, with Constantinople behind walls and water. At least as Christian as the west, the eastern empire endured until 1453.', caveat: 'A structural contrast explains resilience; it cannot by itself say which events broke the west.' },
+        { id: 'e5-blows', title: 'Adrianople and Carthage', kind: 'scholarship', origin: 'Adrianople and Carthage · 378 and 439 CE', text: 'Goths admitted across the Danube in 376 killed the emperor Valens and much of his army at Adrianople in 378. In 439 the Vandals took Carthage, cutting the west off from African taxes and grain.', caveat: 'Contingent events that could have gone otherwise: they show how the west broke, not that its fall was inevitable.' },
+      ],
     },
     {
       kind: 'npc',
@@ -192,6 +207,10 @@ export const age05: Age = {
         skill: 'corroboration',
       },
       unlocks: ['c5-americas'],
+      evidence: [
+        { id: 'e5-stela31', title: 'Stela 31 and its witnesses', kind: 'text', origin: 'Tikal, Maya lowlands · dedicated 445 CE', text: 'Records that in 378 Sihyaj K\'ahk\' arrived from the west and Tikal\'s king died that day. Monuments at Uaxactun also record him, and Teotihuacan-style objects and green obsidian back the story.', caveat: 'Carved two generations later by a descendant of the newcomers; nearly all the texts are Maya, so Teotihuacan\'s view is missing.' },
+        { id: 'e5-maya', title: 'Classic Maya kingdoms', kind: 'site', origin: 'Maya lowlands · c. 250–900 CE', text: 'Kingdoms such as Tikal, Calakmul, Copán and Palenque raised dated monuments recording wars and alliances, in a script largely deciphered between the 1950s and the 1990s.', caveat: 'Royal monuments record what kings wished remembered; their claims must be checked across rival cities.' },
+      ],
     },
     {
       kind: 'source',
@@ -248,6 +267,9 @@ export const age05: Age = {
           skill: 'perspective',
         },
       ],
+      evidence: [
+        { id: 'e5-calgacus', title: 'The speech of Calgacus', kind: 'text', origin: 'Tacitus, Rome · written c. 98 CE', text: 'A Caledonian leader denounces Rome before battle: "they make a solitude and call it peace." The words were composed by a Roman senator for an enemy.', caveat: 'Calgacus appears in no other source; the speech shows a Roman\'s view of empire, not a Caledonian\'s.' },
+      ],
     },
     {
       kind: 'debate',
@@ -303,6 +325,40 @@ export const age05: Age = {
           ],
           explanation: 'New kinds of evidence join the conversation as further witnesses. Corroborate them — and source them too.',
           skill: 'corroboration',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'Edward Gibbon',
+          claim: 'Christianity sapped the empire\'s martial spirit and helped bring on its fall.',
+          mode: 'rebut',
+          accept: ['e5-east'],
+          win: 'The eastern empire was at least as Christian as the west, yet it endured until 1453. A factor shared by east and west cannot by itself explain why only the west broke apart.',
+          miss: 'Compare the half of the empire that survived.',
+        },
+        {
+          scholar: 'Peter Brown',
+          claim: 'Late antiquity was an age of religious creativity and transformation, not just of decay.',
+          mode: 'support',
+          accept: ['e5-aksum'],
+          win: 'In the 4th century Aksum, a Red Sea trading power, adopted Christianity under Ezana and put the cross on its coins. New religious worlds were taking shape well beyond Rome.',
+          miss: 'Find a society taking up a new faith in these centuries.',
+        },
+        {
+          scholar: 'Bryan Ward-Perkins',
+          claim: 'The end of the western empire was violent and real: a fall, not a gentle transformation.',
+          mode: 'support',
+          accept: ['e5-blows'],
+          win: 'An emperor and much of his army died at Adrianople, and the Vandal capture of Carthage cut the western court off from its African taxes and grain. These were violent blows with real costs.',
+          miss: 'Which evidence shows force and loss in the western empire\'s last century?',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'The fall of Rome in 476 was a turning point for the whole world.',
+          mode: 'rebut',
+          accept: ['e5-east', 'e5-maya'],
+          win: 'The eastern Roman empire endured until 1453, and Classic Maya kingdoms went on raising dated monuments until about 900. 476 is a western date, not a global one.',
+          miss: 'Look for worlds, Roman and otherwise, that carried on long after 476.',
         },
       ],
       synthesis: [
@@ -400,6 +456,12 @@ export const age05: Age = {
     { id: 'd5-k10', q: 'What caused the Justinianic Plague, and how do we know?', a: 'Yersinia pestis — identified in ancient DNA from 6th-century burials.' },
     { id: 'd5-k11', q: 'What happened in 536 CE?', a: 'Volcanic eruptions dimmed the sun and began a cold period, recorded in texts, ice cores and tree rings.' },
     { id: 'd5-k12', q: 'What did Bryan Ward-Perkins argue in 2005?', a: 'That archaeology shows a real, violent collapse of the western Roman economy and living standards — not a gentle transformation.' },
+  ],
+
+  curiosities: [
+    { id: 'q5-rhapta', title: 'The lost port of Rhapta', text: 'The Periplus of the Erythraean Sea, a Greek sailing guide of the 1st century CE, names Rhapta as the last market town of the East African coast, exporting ivory and tortoiseshell. Its site, probably in Tanzania, is still unconfirmed.' },
+    { id: 'q5-daisen', title: 'A tomb shaped like a keyhole', text: 'Near Osaka, the Daisen Kofun, built c. 5th century CE and traditionally assigned to the emperor Nintoku, is a keyhole-shaped mound about 486 m long, among the largest tombs on Earth. Access is restricted, so who lies there is uncertain.' },
+    { id: 'q5-hopewell', title: 'Obsidian from Yellowstone', text: 'Between c. 1 and 400 CE, Hopewell communities in the Ohio valley built vast geometric earthworks and buried offerings from across the continent: obsidian from the Yellowstone region, copper from the Great Lakes, shells from the Gulf coast.' },
   ],
 
   readings: [

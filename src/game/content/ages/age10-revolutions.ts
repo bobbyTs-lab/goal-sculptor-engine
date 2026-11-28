@@ -56,6 +56,10 @@ export const age10: Age = {
         skill: 'historiography',
       },
       unlocks: ['c10-industrial'],
+      evidence: [
+        { id: 'e10-cotton', title: 'Cotton\'s world route', kind: 'data', origin: 'Manchester and Liverpool · 1840s', text: 'Lancashire\'s raw cotton came from slave plantations in the American South; the finished cloth went out through Liverpool to India, China and South America.', caveat: 'The route is documented, though the weaver is a composite; a trade route alone cannot measure how much Britain\'s growth depended on it.' },
+        { id: 'e10-calico', title: 'Laws against Indian calicoes', kind: 'text', origin: 'Parliament, Westminster · 1700 and 1721', text: 'Indian calicoes set the standard British makers imitated, and were so prized that Parliament passed laws against them in 1700 and 1721. By the 1840s Lancashire cloth was flooding Indian markets.', caveat: 'Shows Indian competition and state protection; it cannot by itself show how far they pushed Britain to mechanise.' },
+      ],
     },
     {
       kind: 'source',
@@ -112,6 +116,9 @@ export const age10: Age = {
         },
       ],
       unlocks: ['c10-atlantic'],
+      evidence: [
+        { id: 'e10-declaration', title: 'Declaration of the Rights of Man', kind: 'text', origin: 'Versailles, France · 26 August 1789', text: 'Men are born and remain free and equal in rights; sovereignty lies in the nation; property is "a sacred and inviolable right". Free men of colour such as Raimond and Ogé invoked it to claim equal rights.', caveat: 'Universal words, limited reach: the 1791 constitution excluded women and poorer "passive" citizens, and colonial slavery went on until 1794.' },
+      ],
     },
     {
       kind: 'npc',
@@ -141,6 +148,10 @@ export const age10: Age = {
         skill: 'historiography',
       },
       unlocks: ['c10-haiti'],
+      evidence: [
+        { id: 'e10-haiti', title: 'Haiti\'s revolution', kind: 'site', origin: 'Northern Plain, Saint-Domingue · 1791–1804', text: 'The rising of the enslaved in August 1791 became a revolution: slavery was abolished in 1793–94, Napoleon\'s army was defeated, and on 1 January 1804 Dessalines declared Haiti independent.', caveat: 'Few insurgents left writing; most records are planters\' letters, officials\' reports and court papers, written in fear or hostility.' },
+        { id: 'e10-silencing', title: 'Silencing the Past', kind: 'scholarship', origin: 'Michel-Rolph Trouillot · 1995', text: 'Trouillot argued that the Haitian Revolution was "unthinkable even as it happened": racial assumptions made it hard to conceive, so it was explained away then and minimised in later histories.', caveat: 'An argument about how sources, archives and narratives are made; it tells historians where to look, not what happened.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -161,6 +172,10 @@ export const age10: Age = {
         explanation: 'Every interpretation has an author, a date and a question. Knowing who argued what, and when, is the first step to judging whether they were right.',
         skill: 'historiography',
       },
+      evidence: [
+        { id: 'e10-allen', title: 'High wages, cheap coal', kind: 'scholarship', origin: 'Robert C. Allen · 2009', text: 'Allen argues that British wages were high relative to the cost of capital and coal very cheap, so labour-saving, energy-using machines paid in Britain first.', caveat: 'A comparative argument from prices; Jane Humphries and others question how high British wages really were.' },
+        { id: 'e10-mokyr', title: 'The Industrial Enlightenment', kind: 'scholarship', origin: 'Joel Mokyr · 2009', text: 'Mokyr argues that an "Industrial Enlightenment" linking science, craft skill and a culture of improvement made sustained invention possible.', caveat: 'Shows that ideas could matter; it is hard to measure how much they mattered beside prices, coal and empire.' },
+      ],
     },
     {
       kind: 'npc',
@@ -190,6 +205,10 @@ export const age10: Age = {
         skill: 'historiography',
       },
       unlocks: ['c10-asia', 'c10-empire'],
+      evidence: [
+        { id: 'e10-famine', title: 'The El Niño famines', kind: 'data', origin: 'India, northern China, north-eastern Brazil · 1876–79 and 1896–1902', text: 'Droughts struck several continents. Mike Davis estimated roughly 30–60 million deaths and argued that imperial policy, laissez-faire relief and world markets turned drought into mass death.', caveat: 'The figures rest largely on colonial censuses and famine reports; Tirthankar Roy and others dispute parts of Davis\'s causal case.' },
+        { id: 'e10-sen', title: 'Entitlement to food', kind: 'scholarship', origin: 'Amartya Sen, Poverty and Famines · 1981', text: 'Sen showed that people starve when they lose the means to obtain food — wages, crops, relief — not only when food runs out. Who could get grain mattered as much as how much there was.', caveat: 'A framework for explaining famine, not a measurement; each case must be tested against prices, wages and relief records.' },
+      ],
     },
     {
       kind: 'source',
@@ -245,6 +264,9 @@ export const age10: Age = {
         },
       ],
       unlocks: ['c10-slavery'],
+      evidence: [
+        { id: 'e10-equiano', title: 'Equiano\'s Narrative', kind: 'testimony', origin: 'London · 1789', text: 'A leading Black abolitionist describes his birth in Essaka, in Igbo-speaking country, and the terror of the slave ship, and argues that free trade with Africa would enrich British manufacturers.', caveat: 'Carretta found a 1759 baptism and a 1773 muster roll naming Carolina as his birthplace; whether the Africa chapters are his own memory is disputed.' },
+      ],
     },
     {
       kind: 'debate',
@@ -300,6 +322,40 @@ export const age10: Age = {
           ],
           explanation: 'Debates rarely end with a winner. Ask what has been narrowed, what remains open, and what evidence would move it further.',
           skill: 'historiography',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'A sceptic',
+          claim: 'Asia\'s economies were backward all along: before the machines, Britain had nothing to fear from them.',
+          mode: 'rebut',
+          accept: ['e10-calico'],
+          win: 'Indian calicoes set the standard, and Parliament legislated against them in 1700 and 1721 while British makers imitated them. In cotton Britain began as the follower; the reversal came later.',
+          miss: 'Look for a time when Britain had to shield itself from Asian goods.',
+        },
+        {
+          scholar: 'Kenneth Pomeranz',
+          claim: 'Accessible coal and the land and resources of the Americas let Britain escape ecological limits it shared with the Yangzi delta.',
+          mode: 'support',
+          accept: ['e10-cotton', 'e10-allen'],
+          win: 'Lancashire spun cotton grown on American slave plantations, not on English fields, and Allen shows how very cheap coal made energy-hungry machines pay. Both fit an escape from limits set by land.',
+          miss: 'What did Britain burn, and what did it spin, that its own fields could not supply?',
+        },
+        {
+          scholar: 'David S. Landes',
+          claim: 'Cultural explanation is unfashionable but necessary: Europe\'s habits of work and inquiry help explain its lead.',
+          mode: 'support',
+          accept: ['e10-mokyr'],
+          win: 'Mokyr\'s "Industrial Enlightenment" of science, craft skill and improvement is a serious modern case that ideas mattered. Backing a cultural factor is not backing a fixed European culture, which most specialists reject.',
+          miss: 'Which historian in your Casebook puts knowledge and culture at the centre?',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'The great famines of India and China in the 1870s and 1890s were simply natural disasters: the rains failed, so people died.',
+          mode: 'rebut',
+          accept: ['e10-famine', 'e10-sen'],
+          win: 'Drought was the trigger. But Sen showed that people starve when they lose the means to obtain food, and Davis tied the toll to imperial policy, relief and markets. His case is disputed; "simply" is not tenable.',
+          miss: 'Find evidence that asks who could obtain food, not only whether the rain fell.',
         },
       ],
       synthesis: [
@@ -401,6 +457,12 @@ export const age10: Age = {
     { id: 'd10-k10', q: 'What did the Berlin Conference of 1884–85 actually do?', a: 'Set rules for European claims, such as effective occupation of coasts, and recognised Leopold\'s Congo; it drew few borders itself.' },
     { id: 'd10-k11', q: 'Who called the 1857 uprising "The Indian War of Independence", and when?', a: 'V. D. Savarkar, in a book of 1909 that the British banned.' },
     { id: 'd10-k12', q: 'What does Mike Davis\'s Late Victorian Holocausts (2001) argue?', a: 'That colonial policy and world markets turned El Niño droughts into famines killing roughly 30–60 million people.' },
+  ],
+
+  curiosities: [
+    { id: 'q10-asmau', title: 'A scholar-poet of Sokoto', text: 'Nana Asmaʾu (1793–1864), daughter of Usman dan Fodio, founder of the Sokoto Caliphate in what is now northern Nigeria, wrote poems in Arabic, Fulfulde and Hausa. From c. 1830 she trained women teachers who taught her verse to women at home.' },
+    { id: 'q10-waitangi', title: 'One treaty, two texts', text: 'In 1840 some 540 Māori chiefs signed the Treaty of Waitangi with the British Crown, all but 39 on the Māori text. It granted kāwanatanga, governorship, and promised chiefs tino rangatiratanga, full chieftainship; the English text cedes sovereignty.' },
+    { id: 'q10-sequoyah', title: 'Sequoyah\'s syllabary', text: 'Sequoyah, a Cherokee silversmith who could not read English, completed a syllabary of more than 80 signs c. 1821. It spread fast, and from 1828 the Cherokee Phoenix newspaper printed in Cherokee and English side by side.' },
   ],
 
   readings: [

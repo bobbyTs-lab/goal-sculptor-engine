@@ -57,6 +57,9 @@ export const age09: Age = {
         skill: 'comparison',
       },
       unlocks: ['c9-silver'],
+      evidence: [
+        { id: 'e9-silver', title: 'Silver flows to China', kind: 'scholarship', origin: 'Manila · from 1571', text: 'Galleons from Acapulco met junks from Fujian. Silver was worth more in China than in Europe; Flynn and Giráldez saw Chinese demand as the motor, with Europeans as intermediaries in an Asian-centred trade.', caveat: 'A story of markets: it leaves out the Indigenous men forced under the mita to mine Potosí\'s silver in lethal conditions.' },
+      ],
     },
     {
       kind: 'source',
@@ -115,6 +118,10 @@ export const age09: Age = {
         },
       ],
       unlocks: ['c9-atlantic'],
+      evidence: [
+        { id: 'e9-afonso', title: 'Afonso I writes to Lisbon', kind: 'text', origin: 'Mbanza Kongo · 1526', text: 'Writing as a Christian king to a fellow monarch, Afonso complains that uncontrolled Portuguese merchants undermine his authority and enslave free subjects, even his kin; he asks for priests and teachers.', caveat: 'Composed by royal secretaries for a Portuguese reader; Afonso sought to regulate the slave trade, not to end slavery.' },
+        { id: 'e9-middle-passage', title: 'The Middle Passage in numbers', kind: 'data', origin: 'SlaveVoyages database · 1501–1866', text: 'About 12.5 million Africans were forced aboard ships bound for the Americas, and about 10.7 million survived the Middle Passage to disembark. Most were transported after 1700.', caveat: 'Estimates from voyage records: they count people carried, not the lives, resistance and loss behind each number.' },
+      ],
     },
     {
       kind: 'npc',
@@ -144,6 +151,10 @@ export const age09: Age = {
         skill: 'comparison',
       },
       unlocks: ['c9-gunpowder'],
+      evidence: [
+        { id: 'e9-panipat', title: 'Guns at Chaldiran and Panipat', kind: 'text', origin: 'Chaldiran and Panipat · 1514–26', text: 'Ottoman guns defeated the Safavids at Chaldiran in 1514. At Panipat in 1526 Babur won Hindustan with cannon and matchlocks behind a line of carts, a method learned from the Ottomans.', caveat: 'Known through Mughal sources such as Babur\'s own memoirs: the victor\'s telling of his victory.' },
+        { id: 'e9-mughal-revenue', title: 'Akbar\'s survey and ranks', kind: 'text', origin: 'Mughal India · c. 1580', text: 'Fields were measured, yields averaged over ten years and revenue fixed in cash. Every officer held a numbered rank, a mansab, obliging him to keep a set number of horsemen.', caveat: 'Known from court sources such as Abu\'l-Fazl\'s Akbarnāma: the view from the throne, not from the villages surveyed.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -165,6 +176,10 @@ export const age09: Age = {
         skill: 'comparison',
       },
       unlocks: ['c9-east-asia'],
+      evidence: [
+        { id: 'e9-solutions', title: 'Same problems, different solutions', kind: 'scholarship', origin: 'Early modern states · c. 1450–1750', text: 'To bind elites, raise revenue and secure loyalty, states built distinct institutions: the Ottoman devşirme, Mughal mansab ranks, the Ming "Single Whip" in silver, Tokugawa alternate attendance.', caveat: 'A comparison of designs: it shows shared pressures and real choices, not which state was "best".' },
+        { id: 'e9-japan', title: 'Japan sets the terms', kind: 'scholarship', origin: 'Tokugawa Japan · 1614–1630s', text: 'The shogunate banned Christianity in 1614 and in the 1630s expelled the Portuguese, keeping regulated trade: Dutch and Chinese at Nagasaki, Korea via Tsushima, Ryukyu via Satsuma.', caveat: '"Closed country" (sakoku) is a label coined only in 1801: Japan regulated contact rather than ending it.' },
+      ],
     },
     {
       kind: 'npc',
@@ -193,6 +208,10 @@ export const age09: Age = {
         skill: 'comparison',
       },
       unlocks: ['c9-exchange'],
+      evidence: [
+        { id: 'e9-great-dying', title: 'The Great Dying', kind: 'data', origin: 'The Americas · 1492–1600', text: 'Smallpox, measles and influenza, compounded by war, enslavement, forced labour and famine: many estimates suggest Indigenous populations fell by some 80–90 per cent in the century after 1492.', caveat: 'The 1492 figure is fiercely debated, from about 8 million to over 100 million; Koch et al. (2019) proposed about 60 million.' },
+        { id: 'e9-other-slavery', title: '"The other slavery"', kind: 'scholarship', origin: 'Andrés Reséndez · 2016', text: 'Reséndez estimated that between 2.5 and 5 million Indigenous people were enslaved in the Americas between 1492 and 1900, by colonists of several empires and by Native slavers.', caveat: 'A broad range for enslavement that was both legal and illegal, carried out by many hands over four centuries.' },
+      ],
     },
     {
       kind: 'source',
@@ -249,6 +268,9 @@ export const age09: Age = {
           skill: 'comparison',
         },
       ],
+      evidence: [
+        { id: 'e9-busbecq', title: 'Busbecq on merit and birth', kind: 'text', origin: 'Constantinople and Amasya · c. 1555–62', text: 'The Habsburg envoy writes that among the Turks "no distinction is attached to birth": the highest officers are mostly "sons of shepherds or herdsmen", while at home "birth is the standard for everything".', caveat: 'A rival\'s envoy praising Ottoman merit to shame Christian Europe; he leaves out the coerced devşirme behind many careers.' },
+      ],
     },
     {
       kind: 'debate',
@@ -304,6 +326,40 @@ export const age09: Age = {
           ],
           explanation: 'A strong conclusion combines what each side established. Comparative debates advance by narrowing claims, not by declaring winners.',
           skill: 'comparison',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'A sceptic',
+          claim: 'Gunpowder was Europe\'s secret: firearms gave the West an edge that the great Asian empires lacked.',
+          mode: 'rebut',
+          accept: ['e9-panipat'],
+          win: 'Ottoman guns won at Chaldiran in 1514, and Babur\'s cannon and matchlocks, used on an Ottoman model, won Panipat in 1526. The Ottomans were among the leading gun-founders of the age.',
+          miss: 'Find gunpowder weapons in Asian hands.',
+        },
+        {
+          scholar: 'Jeremy Black',
+          claim: 'Military power grew out of state capacity: how states raised revenue and bound their elites mattered more than any single weapon.',
+          mode: 'support',
+          accept: ['e9-mughal-revenue', 'e9-solutions'],
+          win: 'Akbar\'s land survey paid for mansab ranks that kept horsemen in the field; the devşirme and the Single Whip met the same needs of loyalty and revenue. Armies rested on administration.',
+          miss: 'Look for how a state paid and bound its soldiers.',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'In the Americas, at least, European weapons alone explain the conquests.',
+          mode: 'rebut',
+          accept: ['e9-great-dying'],
+          win: 'Smallpox, measles and influenza, with war, enslavement and famine, cut Indigenous populations by perhaps 80–90 per cent. Conquest moved through a demographic catastrophe, not on weapons alone.',
+          miss: 'What else devastated the peoples of the Americas after 1492?',
+        },
+        {
+          scholar: 'J. C. Sharman',
+          claim: 'In Asia, Europeans were usually weaker than the great states and prospered by deference, trading on those states\' terms.',
+          mode: 'support',
+          accept: ['e9-japan', 'e9-silver'],
+          win: 'Tokugawa Japan expelled the Portuguese and let the Dutch trade only at Nagasaki; at Manila, Europeans served Chinese demand for silver as intermediaries in an Asian-centred trade.',
+          miss: 'Find a case where an Asian state, or Asian demand, set the terms.',
         },
       ],
       synthesis: [
@@ -400,6 +456,12 @@ export const age09: Age = {
     { id: 'd9-k10', q: 'How does Steven Shapin\'s The Scientific Revolution (1996) begin?', a: '"There was no such thing as the Scientific Revolution, and this is a book about it."' },
     { id: 'd9-k11', q: 'Who coined the "military revolution", and for which period?', a: 'Michael Roberts, in a lecture of 1955 published in 1956, for Europe c. 1560–1660.' },
     { id: 'd9-k12', q: 'What did J. C. Sharman argue in Empires of the Weak (2019)?', a: 'That early European expansion relied on deference to strong Asian states and on local alliances, not on military superiority.' },
+  ],
+
+  curiosities: [
+    { id: 'q9-ahmad-baba', title: 'A library carried off', text: 'In 1591 a Moroccan army armed with firearms crushed Songhay at Tondibi. In 1593–94 leading scholars of Timbuktu were deported to Marrakesh, among them the jurist Ahmad Baba, who reportedly lost some 1,600 books. He returned home in 1608.' },
+    { id: 'q9-trepang', title: 'Sea cucumbers for China', text: 'Probably by the early 1700s, fleets from Makassar in Sulawesi sailed each year to Arnhem Land in northern Australia to gather and cure trepang (sea cucumber) for Chinese markets. Yolngu people traded with them, and Makassarese words entered their languages.' },
+    { id: 'q9-sor-juana', title: 'A nun defends learning', text: 'In 1691 Sor Juana Inés de la Cruz, a nun and poet in Mexico City, answered a bishop\'s rebuke with her Reply to Sister Filotea, defending women\'s right to study. Largely self-taught, she had gathered a large library, which she later gave up.' },
   ],
 
   readings: [

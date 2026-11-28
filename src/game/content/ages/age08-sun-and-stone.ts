@@ -57,6 +57,10 @@ export const age08: Age = {
         skill: 'perspective',
       },
       unlocks: ['c8-tenochtitlan'],
+      evidence: [
+        { id: 'e8-tzompantli', title: 'The Huei Tzompantli', kind: 'site', origin: 'Tenochtitlan, by the Templo Mayor · excavated since 2015', text: 'A skull rack and tower that has yielded hundreds of human skulls, including those of women and children. With Nahua and Spanish texts, it confirms that Mexica sacrifice was large-scale.', caveat: 'It confirms the practice, not the contested totals of later chroniclers, such as 80,400 victims in 1487.' },
+        { id: 'e8-tribute', title: 'Tribute of the Triple Alliance', kind: 'text', origin: 'Codex Mendoza · c. 1541', text: 'Copies of pictorial tribute lists: conquered altepetl kept their own rulers but sent goods such as cotton cloaks, cacao, feathers and warriors\' suits to the Alliance.', caveat: 'A copy made some twenty years after the conquest; it records what was demanded, not how subject towns felt about paying.' },
+      ],
     },
     {
       kind: 'source',
@@ -102,6 +106,9 @@ export const age08: Age = {
           skill: 'perspective',
         },
       ],
+      evidence: [
+        { id: 'e8-cortes', title: 'Cortés\'s Second Letter', kind: 'text', origin: 'Segura de la Frontera, to Charles V · 1520', text: 'Cortés has Motecuhzoma accept Charles V as the Mexica\'s "natural lord" and promise obedience. The letter, printed in 1522, says nothing of Cortés being taken for a god.', caveat: 'A rebel needing royal approval, writing a year later through two interpreters: it shows what Cortés wanted the king to believe.' },
+      ],
     },
     {
       kind: 'npc',
@@ -131,6 +138,10 @@ export const age08: Age = {
         skill: 'perspective',
       },
       unlocks: ['c8-tawantinsuyu'],
+      evidence: [
+        { id: 'e8-khipu', title: 'Khipu: knotted records', kind: 'artefact', origin: 'Tawantinsuyu · before 1532', text: 'Hundreds survive. Knot type, position and thread colour encode base-ten numbers for census, tribute and labour, and early colonial courts heard testimony read from khipu.', caveat: 'Whether some khipu also recorded names or narratives is still being researched.' },
+        { id: 'e8-cajamarca', title: 'A realm already shaken', kind: 'scholarship', origin: 'Tawantinsuyu · 1532', text: 'When Pizarro\'s small force seized Atahualpa at Cajamarca in 1532, civil war between Atahualpa and Huascar, and probably epidemics that had spread ahead of the Spaniards, had shaken the state.', caveat: 'The epidemics are only probable, and the card cannot weigh disease against civil war.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -153,6 +164,10 @@ export const age08: Age = {
         skill: 'perspective',
       },
       unlocks: ['c8-africa', 'c8-ottomans'],
+      evidence: [
+        { id: 'e8-allies', title: 'An Indigenous war', kind: 'scholarship', origin: 'Central Mexico · 1519–21', text: 'Tens of thousands of Indigenous allies, Tlaxcalans above all, fought the Mexica. The siege of 1521 was largely an Indigenous war in which Spaniards were a small minority.', caveat: '"Tens of thousands" is an estimate, and the allies were many altepetl, each with its own interests.' },
+        { id: 'e8-quetzalcoatl', title: 'Quetzalcoatl: a late story', kind: 'scholarship', origin: 'Sources of 1519–21 and after', text: 'No source from 1519–21, Cortés\'s letters included, says Motecuhzoma took Cortés for the returning god Quetzalcoatl. The story appears decades later, as in the Florentine Codex.', caveat: 'An argument from silence, but a strong one: Cortés would have gained from saying he was thought divine.' },
+      ],
     },
     {
       kind: 'npc',
@@ -182,6 +197,9 @@ export const age08: Age = {
         skill: 'perspective',
       },
       unlocks: ['c8-indian-ocean'],
+      evidence: [
+        { id: 'e8-giraffe', title: 'A giraffe as "tribute"', kind: 'text', origin: 'Ming court records · 1414–15', text: 'Giraffes reached the Ming court in 1414 (the first via Bengal) and 1415. Court artists painted one as a qilin, a sign of heaven\'s favour, and Ming records list such gifts as "tribute".', caveat: 'Only Chinese records survive: "tribute" is the court\'s category, and Malindi\'s own view is lost.' },
+      ],
     },
     {
       kind: 'source',
@@ -239,6 +257,10 @@ export const age08: Age = {
           skill: 'perspective',
         },
       ],
+      evidence: [
+        { id: 'e8-book12', title: 'Tlatelolco remembers', kind: 'text', origin: 'Florentine Codex, Book 12 · compiled c. 1555', text: 'Tlatelolcan elders, working with Sahagún, recall Motecuhzoma welcoming Cortés to the seat he had guarded for him; then he is seized, and the people are afraid. They blame his weakness.', caveat: 'Recorded more than thirty years after the conquest, under a missionary\'s direction; it also praises Tlatelolco\'s own resistance.' },
+        { id: 'e8-lienzo', title: 'The Tlaxcalan view', kind: 'artefact', origin: 'Tlaxcala · after 1521', text: 'Tlaxcala\'s own records, such as the Lienzo de Tlaxcala, present Tlaxcalans as conquerors of the Mexica and loyal partners of the Spanish Crown.', caveat: 'It casts Tlaxcala as the Crown\'s loyal partner, so it argues Tlaxcala\'s case as surely as Cortés argued his.' },
+      ],
     },
     {
       kind: 'debate',
@@ -294,6 +316,40 @@ export const age08: Age = {
           ],
           explanation: 'Recovering a perspective means finding sources in that community\'s own language and forms — then reading them as critically as any other.',
           skill: 'perspective',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'William H. Prescott',
+          claim: 'A superstitious empire was doomed: bound by omens and prophecy, Motecuhzoma took the Spaniards for returning gods and gave way.',
+          mode: 'rebut',
+          accept: ['e8-quetzalcoatl', 'e8-cortes'],
+          win: 'Cortés\'s letter of 1520 claims a political submission and never mentions a god, though divinity would have helped his case. The returning-god story appears only decades later.',
+          miss: 'Check what the earliest sources say, and what they leave out.',
+        },
+        {
+          scholar: 'Miguel León-Portilla',
+          claim: 'The Nahua accounts let us see the conquest as the defeated experienced it: as trauma and loss.',
+          mode: 'support',
+          accept: ['e8-book12'],
+          win: 'Book 12 keeps the memory of Tlatelolco\'s elders: a ruler seized, a people afraid. It is the view from the defeated side, though recorded decades later under Spanish rule.',
+          miss: 'Find an account told by the conquered themselves.',
+        },
+        {
+          scholar: 'Jared Diamond',
+          claim: 'Epidemic diseases from Eurasia, rooted in geography and domestication, smoothed the way for European conquest in the Americas.',
+          mode: 'support',
+          accept: ['e8-cajamarca'],
+          win: 'Before Pizarro seized Atahualpa in 1532, epidemics had probably spread ahead of the Spaniards and shaken Tawantinsuyu. Disease mattered, though the same card shows a civil war at work.',
+          miss: 'Look for disease at work before the conquerors arrived.',
+        },
+        {
+          scholar: 'Matthew Restall',
+          claim: 'The war was fought mainly by Indigenous allies; the tale of a handful of Spanish geniuses is a myth.',
+          mode: 'support',
+          accept: ['e8-allies', 'e8-lienzo'],
+          win: 'Tens of thousands of allies, Tlaxcalans above all, fought the Mexica, and Tlaxcala remembered itself as a conqueror. The siege of 1521 was largely an Indigenous war.',
+          miss: 'Who else fought against the Mexica, and in what numbers?',
         },
       ],
       synthesis: [
@@ -392,6 +448,12 @@ export const age08: Age = {
     { id: 'd8-k10', q: 'How many voyages did Zheng He lead, and between which years?', a: 'Seven, between 1405 and 1433.' },
     { id: 'd8-k11', q: 'Who built Great Zimbabwe?', a: 'Ancestors of the Shona-speaking peoples, c. 1100–1450; theories of outside builders were colonial myths.' },
     { id: 'd8-k12', q: 'When did Constantinople fall to the Ottomans, and to whom?', a: 'On 29 May 1453, to Sultan Mehmed II.' },
+  ],
+
+  curiosities: [
+    { id: 'q8-nan-madol', title: 'A city of basalt islets', text: 'Off Pohnpei in Micronesia lie the ruins of Nan Madol: nearly a hundred artificial islets walled with stacked basalt columns. Dating suggests monumental building began c. 1180–1200; by local tradition it was the seat of the Saudeleur rulers.' },
+    { id: 'q8-vijayanagara', title: 'As large as Rome', text: 'Vijayanagara, capital of a south Indian empire founded c. 1336, was probably one of the largest cities in the world around 1500. Domingo Paes, a Portuguese visitor c. 1520, wrote that it was as large as Rome and very beautiful to the sight.' },
+    { id: 'q8-hangul', title: 'An alphabet for everyone', text: 'In 1446 King Sejong of Joseon promulgated a new alphabet, now called Hangul, so that ordinary people, who struggled with Chinese characters, could write Korean. Its commentary explains that the basic consonants picture the mouth making each sound.' },
   ],
 
   readings: [

@@ -56,6 +56,10 @@ export const age12: Age = {
         skill: 'argument',
       },
       unlocks: ['c12-digital'],
+      evidence: [
+        { id: 'e12-khaled', title: '"We Are All Khaled Said"', kind: 'text', origin: 'Alexandria and online · 2010–11', text: 'After police beat Khaled Said to death in June 2010, a Facebook page in his name helped call the protests of 25 January 2011. On 11 February Mubarak resigned.', caveat: 'Shows that social media helped mobilise; it cannot show that it caused the uprising, since grievances and offline networks mattered too.' },
+        { id: 'e12-link-rot', title: 'A vanishing web', kind: 'data', origin: 'The World Wide Web · 2009–2014', text: 'GeoCities, home to millions of early personal websites, shut in 2009, and a 2014 study found about half the links cited in US Supreme Court opinions no longer led to the material.', caveat: 'Particular losses, not a census of the whole web; archives such as the Wayback Machine save some of what platforms delete.' },
+      ],
     },
     {
       kind: 'source',
@@ -113,6 +117,9 @@ export const age12: Age = {
         },
       ],
       unlocks: ['c12-after-1991'],
+      evidence: [
+        { id: 'e12-fukuyama', title: '"The End of History?"', kind: 'text', origin: 'The National Interest, Washington · 1989', text: 'Written as communism was collapsing, the essay argued that liberal democracy had no serious rival as a universal idea of legitimate government. It said explicitly that events would go on happening.', caveat: 'Its moment explains why it seemed so plausible; context alone cannot decide whether the thesis is true.' },
+      ],
     },
     {
       kind: 'npc',
@@ -142,6 +149,9 @@ export const age12: Age = {
         skill: 'argument',
       },
       unlocks: ['c12-globalisation'],
+      evidence: [
+        { id: 'e12-poverty', title: 'Leaving extreme poverty', kind: 'data', origin: 'World Bank estimates · China, since 1978', text: 'The World Bank counts close to 800 million people in China lifted out of extreme poverty since 1978, as reforms drew rural migrants into factories, many without city rights under the hukou.', caveat: 'One headline number: it leaves out the sharp inequality, labour abuses and environmental damage that came with the growth.' },
+      ],
     },
     {
       kind: 'challenge',
@@ -163,6 +173,9 @@ export const age12: Age = {
         explanation: 'A myth is a story that does work for someone. Test claims against evidence, and keep "contested" for questions where the evidence genuinely divides specialists.',
         skill: 'argument',
       },
+      evidence: [
+        { id: 'e12-mabo', title: 'Mabo and terra nullius', kind: 'text', origin: 'High Court of Australia · 1992', text: 'In Mabo v Queensland (No. 2) the High Court rejected the doctrine that Australia had been terra nullius, "no one\'s land", when Britain claimed it, and recognised native title.', caveat: 'A court weighs history for legal ends and by legal rules; Australia\'s "History Wars" show that the argument did not end in 1992.' },
+      ],
     },
     {
       kind: 'npc',
@@ -192,6 +205,10 @@ export const age12: Age = {
         skill: 'argument',
       },
       unlocks: ['c12-rwanda'],
+      evidence: [
+        { id: 'e12-rwanda', title: 'The organisation of genocide', kind: 'testimony', origin: 'Rwanda · April–July 1994', text: 'Militias trained in advance, RTLM radio urged listeners to kill, administrators directed killing in their communes: documented by survivors, gacaca confessions, the Arusha tribunal and UN archives.', caveat: 'Each record was made for a purpose — a trial, a confession, a report; their agreement, more than any one alone, carries the weight.' },
+        { id: 'e12-id-cards', title: 'Colonial identity cards', kind: 'artefact', origin: 'Rwanda under Belgian rule · 1930s', text: 'Belgian rule fixed "Hutu", "Tutsi" and "Twa" on identity cards in the 1930s, hardening categories that had been historically fluid.', caveat: 'Shows that the categories had a colonial history; it cannot by itself explain who planned the killing in 1994, or why then.' },
+      ],
     },
     {
       kind: 'source',
@@ -247,6 +264,10 @@ export const age12: Age = {
         },
       ],
       unlocks: ['c12-anthropocene'],
+      evidence: [
+        { id: 'e12-anthropocene', title: 'Where does the Anthropocene begin?', kind: 'scholarship', origin: 'Crutzen and Stoermer, and later proposals · from 2000', text: 'Crutzen and Stoermer dated it from the late 18th century, when polar ice shows rising greenhouse gases; a working group chose c. 1950; others argue for 1610 or for farming. Each date tells a different story.', caveat: 'All rest on the same evidence of human impact; the dispute is over which marker defines a boundary, not whether the impact is real.' },
+        { id: 'e12-vote', title: 'The 2024 vote', kind: 'text', origin: 'Geologists\' subcommission and the IUGS · March 2024', text: 'Geologists voted down a formal Anthropocene epoch beginning c. 1950, marked by plutonium fallout at Crawford Lake in Canada, and the International Union of Geological Sciences upheld the decision.', caveat: 'A ruling on a formal unit of the geological time scale, not on whether humans have become a planetary force.' },
+      ],
     },
     {
       kind: 'debate',
@@ -300,6 +321,40 @@ export const age12: Age = {
           ],
           explanation: 'The test of objectivity is practical: can others check a claim against the sources? Where they can, some accounts fail.',
           skill: 'argument',
+        },
+      ],
+      duel: [
+        {
+          scholar: 'A sceptic',
+          claim: 'Our age saves everything online, so its future historians will have a complete record from which to read the truth.',
+          mode: 'rebut',
+          accept: ['e12-link-rot'],
+          win: 'GeoCities closed in 2009, and by 2014 half the links in US Supreme Court opinions led nowhere. The digital record is shaped by loss, as every archive is: abundance is not completeness.',
+          miss: 'Find evidence of what happens to the web over time.',
+        },
+        {
+          scholar: 'E. H. Carr',
+          claim: 'Study the historian before the facts: every interpretation bears the stamp of the present in which it was made.',
+          mode: 'support',
+          accept: ['e12-fukuyama'],
+          win: 'Fukuyama wrote as communism was collapsing, and that moment explains why his thesis seemed so compelling. Carr\'s advice fits, though context explains an argument\'s appeal; only evidence can judge its truth.',
+          miss: 'Which source in your Casebook is best understood through the moment it was written?',
+        },
+        {
+          scholar: 'Hayden White',
+          claim: 'The same evidence can be told as different stories: the shape of a history is chosen by the historian, not found in the sources.',
+          mode: 'support',
+          accept: ['e12-anthropocene'],
+          win: 'The evidence of human impact is shared, yet each start date — farming, 1610, the steam age, 1950 — tells a different story of what drove the change. Choosing the beginning chooses the plot.',
+          miss: 'Find one body of evidence that has been given several different beginnings.',
+        },
+        {
+          scholar: 'A sceptic',
+          claim: 'Every history is told from somewhere, so "ancient tribal hatred" explains Rwanda in 1994 as well as any other account.',
+          mode: 'rebut',
+          accept: ['e12-rwanda', 'e12-id-cards'],
+          win: 'Trained militias, RTLM\'s broadcasts and killing directed by officials explain the timing and organisation; identity cards show the categories had a colonial history. Perspective is unavoidable; this account fails the evidence.',
+          miss: 'Find evidence about when, how and by whom the killing was organised.',
         },
       ],
       synthesis: [
@@ -399,6 +454,12 @@ export const age12: Age = {
     { id: 'd12-k10', q: 'What question did Gayatri Chakravorty Spivak pose in 1988?', a: '"Can the Subaltern Speak?" — whether the most marginalised can be heard through others\' archives and theories.' },
     { id: 'd12-k11', q: 'What three qualities make a good historical thesis?', a: 'It is specific (what, where, when), arguable (someone could disagree) and defensible (evidence could support or refute it).' },
     { id: 'd12-k12', q: 'What is the difference between objectivity and neutrality?', a: 'Neutrality is having no stance; objectivity is accountability to evidence and to critics (Thomas Haskell, 1990).' },
+  ],
+
+  curiosities: [
+    { id: 'q12-timbuktu', title: 'The manuscripts of Timbuktu', text: 'In 2012–13, as armed groups held Timbuktu in Mali, librarians and couriers smuggled probably more than 300,000 manuscripts south to Bamako in footlockers. Militants burned some thousands at the Ahmed Baba Institute; most collections survived.' },
+    { id: 'q12-ecuador', title: 'Rights for nature', text: 'In 2008 Ecuador became the first country to write rights of nature into its constitution: nature, or Pacha Mama, has the right to exist and to regenerate its cycles. Ecuadorian courts have since used it to protect rivers and forests.' },
+    { id: 'q12-tuvalu', title: 'A nation\'s web address', text: 'Tuvalu, a Pacific nation of some 11,000 people, was assigned the internet domain .tv. Leasing it to companies since c. 2000 has earned millions of dollars a year — in some years roughly a tenth of government revenue.' },
   ],
 
   readings: [
