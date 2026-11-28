@@ -9,6 +9,7 @@ import { rankOf, resetSave } from '../state/save';
 import { Panel } from './Shell';
 import { isStandalone } from './env';
 import { AskPanel } from './Ask';
+import { missedQuestions } from './questions';
 import { useKeys } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -434,15 +435,17 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
 
 /* ----------------------------------- Menu ----------------------------------- */
 
-export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review' | 'casebook' | 'ask' | 'comps') => void }) {
+export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review' | 'casebook' | 'ask' | 'comps' | 'mistakes') => void }) {
   const inWorld = game.mode === 'world';
   const due = game.dueCount();
+  const missed = missedQuestions(game).length;
   const items: [string, () => void][] = [
     ['Resume', () => done(true)],
     [`Review the Archive${due ? ` (${due} due)` : ''}`, () => open('review')],
     ['Casebook of evidence', () => open('casebook')],
     ['Ask Minerva', () => open('ask')],
     ['Comprehensive exam drill', () => open('comps')],
+    [`Revisit missed questions${missed ? ` (${missed})` : ''}`, () => open('mistakes')],
     ['Codex', () => open('codex')],
     ['Reading list', () => open('readings')],
     ["Historian's Toolkit", () => open('toolkit')],

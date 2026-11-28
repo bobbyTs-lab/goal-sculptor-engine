@@ -402,22 +402,48 @@ export function paintNpc(look: Look, frame: number, gaze = 0): PixBuf {
   const hair = r.part(hairC);
   const eye = r.part(hex('#241a30'));
 
+  // Body type follows what the person carries and wears.
+  const body: 'robe' | 'tunic' | 'coat' | 'gown' =
+    look.hat === 'helmet' || look.prop === 'spear' || look.prop === 'pick' || look.prop === 'sickle'
+      ? 'tunic'
+      : look.hat === 'tophat' || look.hat === 'brimmed'
+        ? 'coat'
+        : look.hat === 'veil' || look.hat === 'scarf' || look.hat === 'wrap'
+          ? 'gown'
+          : 'robe';
+  const hemY = body === 'tunic' ? top + 17 : body === 'coat' ? top + 19 : top + 22;
+  const hemW = body === 'gown' ? 6.5 : body === 'tunic' ? 4.5 : 5.5;
+  if (body === 'tunic' || body === 'coat') {
+    const trousers = r.part(mix(robe, hex('#2a2430'), 0.65));
+    r.rect(trousers, cx - 3, hemY, 2, top + 22 - hemY);
+    r.rect(trousers, cx + 1, hemY, 2, top + 22 - hemY);
+  }
   // feet
   r.rect(legs, cx - 3, top + 22, 2, 2);
   r.rect(legs, cx + 1, top + 22, 2, 2);
-  // robe body (trapezoid)
+  // body
   r.poly(robeP, [
     [cx - 3.5, top + 9 + bob],
     [cx + 3.5, top + 9 + bob],
-    [cx + 5.5, top + 22],
-    [cx - 5.5, top + 22],
+    [cx + hemW, hemY],
+    [cx - hemW, hemY],
   ]);
-  // trim: belt + hem + centre
-  for (let x = cx - 6; x <= cx + 6; x++) {
-    if (r.has(robeP, x, top + 21)) r.set(trimP, x, top + 21);
-    if (r.has(robeP, x, top + 14 + bob)) r.set(trimP, x, top + 14 + bob);
+  if (body === 'coat') {
+    // open front below the waist, with lapels
+    for (let y = top + 15; y < hemY; y++) r.erase(cx, y);
+    r.line(trimP, cx - 2, top + 9 + bob, cx, top + 13 + bob);
+    r.line(trimP, cx + 2, top + 9 + bob, cx, top + 13 + bob);
+    r.set(trimP, cx - 1, top + 15 + bob);
+    r.set(trimP, cx - 1, top + 17 + bob);
   }
-  r.line(trimP, cx, top + 9 + bob, cx, top + 13 + bob);
+  // trim: hem, belt and centre line
+  const beltY = body === 'gown' ? top + 13 + bob : top + 14 + bob;
+  for (let x = cx - 7; x <= cx + 7; x++) {
+    if (r.has(robeP, x, hemY - 1)) r.set(trimP, x, hemY - 1);
+    if (body === 'gown' && r.has(robeP, x, hemY - 3) && x % 2 === 0) r.set(trimP, x, hemY - 3);
+    if (body !== 'coat' && r.has(robeP, x, beltY)) r.set(trimP, x, beltY);
+  }
+  if (body === 'robe' || body === 'tunic') r.line(trimP, cx, top + 9 + bob, cx, top + 13 + bob);
   // sleeves + hands (frame 3 raises the near hand, as if speaking)
   const speak = frame === 3;
   r.line(robeP, cx - 4, top + 10 + bob, cx - 5, top + 15 + bob, 2);

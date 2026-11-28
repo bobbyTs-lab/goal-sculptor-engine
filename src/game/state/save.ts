@@ -39,6 +39,8 @@ export interface SaveData {
   curios: Record<string, boolean>;
   /** Written Gate arguments and their feedback. */
   essays: Record<string, { text: string; score: number; feedback: string; at: number }>;
+  /** Missed questions later answered correctly first time on a revisit. */
+  mended: Record<string, boolean>;
   insight: number;
   viva?: { passed: boolean; score: number; at: number };
   settings: Settings;
@@ -70,6 +72,7 @@ export function freshSave(): SaveData {
     cards: {},
     curios: {},
     essays: {},
+    mended: {},
     insight: 0,
     settings: { ...DEFAULT_SETTINGS },
     days: [],

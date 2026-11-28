@@ -31,6 +31,7 @@ export type OverlayReq =
   | { kind: 'about' }
   | { kind: 'casebook' }
   | { kind: 'comps' }
+  | { kind: 'mistakes' }
   | { kind: 'ask'; context?: string };
 
 type Mode = 'title' | 'map' | 'world';

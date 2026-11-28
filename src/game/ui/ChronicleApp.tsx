@@ -8,6 +8,7 @@ import { VivaOverlay, DiplomaOverlay } from './Viva';
 import { CasebookOverlay } from './Casebook';
 import { AskOverlay } from './Ask';
 import { CompsOverlay } from './Comps';
+import { MistakesOverlay } from './Mistakes';
 import { connectCloudSave } from '../state/cloud';
 import { isStandalone } from './env';
 import './chronicle.css';
@@ -119,6 +120,8 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <CasebookOverlay game={game} done={close} />;
     case 'comps':
       return <CompsOverlay game={game} done={close} />;
+    case 'mistakes':
+      return <MistakesOverlay game={game} done={close} />;
     case 'ask':
       return <AskOverlay context={req.context} done={close} />;
     case 'menu':
