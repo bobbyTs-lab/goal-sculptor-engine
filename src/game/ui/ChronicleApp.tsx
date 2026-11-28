@@ -7,6 +7,7 @@ import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverl
 import { VivaOverlay, DiplomaOverlay } from './Viva';
 import { CasebookOverlay } from './Casebook';
 import { AskOverlay } from './Ask';
+import { CompsOverlay } from './Comps';
 import { connectCloudSave } from '../state/cloud';
 import { isStandalone } from './env';
 import './chronicle.css';
@@ -19,12 +20,14 @@ export default function ChronicleApp() {
   const [scale, setScale] = useState(3);
   const [touch] = useState(() => typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches);
   const [portrait, setPortrait] = useState(false);
+  const [spoken, setSpoken] = useState('');
 
   useEffect(() => {
     const g = new Game(canvasRef.current!);
     gameRef.current = g;
     g.onOverlay = (r) => setOverlay(r);
     g.onChange = () => force();
+    g.onSpeak = (t) => setSpoken(t);
     g.start();
     void connectCloudSave(g);
     const prevTitle = document.title;
@@ -63,6 +66,9 @@ export default function ChronicleApp() {
 
   return (
     <div className={`cx-root ${settings?.readableFont ? 'cx-readable' : ''}`}>
+      <div className="cx-sr" aria-live="polite">
+        {spoken}
+      </div>
       <canvas ref={canvasRef} className="cx-canvas" style={{ width: W * scale, height: H * scale }} aria-label="CHRONICLE game screen" />
       {settings?.scanlines && <div className="cx-scanlines" style={{ width: W * scale, height: H * scale }} />}
       {touch && portrait && !overlay && <div className="cx-rotate">Turn your phone sideways for a bigger view</div>}
@@ -111,6 +117,8 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <DiplomaOverlay game={game} done={close} />;
     case 'casebook':
       return <CasebookOverlay game={game} done={close} />;
+    case 'comps':
+      return <CompsOverlay game={game} done={close} />;
     case 'ask':
       return <AskOverlay context={req.context} done={close} />;
     case 'menu':

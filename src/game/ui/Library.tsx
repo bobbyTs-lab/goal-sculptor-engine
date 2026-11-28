@@ -8,6 +8,7 @@ import { buildQueue, review, intervalFor, Grade, DAY } from '../state/srs';
 import { rankOf, resetSave } from '../state/save';
 import { Panel } from './Shell';
 import { isStandalone } from './env';
+import { AskPanel } from './Ask';
 import { useKeys } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -284,6 +285,7 @@ function Curios({ game }: { game: Game }) {
 
 function Readings() {
   const lv = { start: 'Start here', core: 'Core', deep: 'Specialist' } as const;
+  const [seminar, setSeminar] = useState<string | null>(null);
   return (
     <div className="cx-prose">
       <p className="cx-muted">
@@ -298,7 +300,16 @@ function Readings() {
           {a.readings.map((r) => (
             <div key={r.title} style={{ margin: '6px 0 6px 10px' }}>
               <span className="cx-tag">{lv[r.level]}</span>
-              <b>{r.author}</b>, <i>{r.title}</i> ({r.year}) <span className="cx-muted">— {r.note}</span>
+              <b>{r.author}</b>, <i>{r.title}</i> ({r.year}) <span className="cx-muted">— {r.note}</span>{' '}
+              <button className="cx-btn small" onClick={() => setSeminar(seminar === r.title ? null : r.title)}>
+                {seminar === r.title ? 'Close seminar' : 'Seminar'}
+              </button>
+              {seminar === r.title && (
+                <AskPanel
+                  context={`A reading seminar on ${r.author}, "${r.title}" (${r.year}), from the Age "${a.title}". Act as a demanding but kind seminar leader preparing the learner for a doctoral comprehensive exam: ask them to state the work's central argument, then probe its evidence and method, its critics, and how it changed its field. Keep each turn short and end with one question. If you are unsure of the book's content, say so rather than inventing it.`}
+                  starters={['I have read it: test me', 'Summarise its argument and its critics', 'Where does it sit in the historiography?']}
+                />
+              )}
             </div>
           ))}
         </div>
@@ -423,7 +434,7 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
 
 /* ----------------------------------- Menu ----------------------------------- */
 
-export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review' | 'casebook' | 'ask') => void }) {
+export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review' | 'casebook' | 'ask' | 'comps') => void }) {
   const inWorld = game.mode === 'world';
   const due = game.dueCount();
   const items: [string, () => void][] = [
@@ -431,6 +442,7 @@ export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open
     [`Review the Archive${due ? ` (${due} due)` : ''}`, () => open('review')],
     ['Casebook of evidence', () => open('casebook')],
     ['Ask Minerva', () => open('ask')],
+    ['Comprehensive exam drill', () => open('comps')],
     ['Codex', () => open('codex')],
     ['Reading list', () => open('readings')],
     ["Historian's Toolkit", () => open('toolkit')],

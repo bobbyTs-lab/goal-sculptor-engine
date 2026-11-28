@@ -30,6 +30,7 @@ export type OverlayReq =
   | { kind: 'diploma' }
   | { kind: 'about' }
   | { kind: 'casebook' }
+  | { kind: 'comps' }
   | { kind: 'ask'; context?: string };
 
 type Mode = 'title' | 'map' | 'world';
@@ -55,7 +56,25 @@ export interface CardRef {
   ageTitle: string;
 }
 
-export const ALL_CARDS: CardRef[] = AGES.flatMap((a) => a.cards.map((c) => ({ ...c, age: a.num, ageTitle: a.title })));
+/**
+ * Historiography cards are generated from each Gate's scholars: "who argued
+ * this?" recall, the core of a doctoral comprehensive examination.
+ */
+export function historiographyCards(a: Age): CardRef[] {
+  return a.stations.flatMap((s) =>
+    s.kind === 'debate'
+      ? s.scholars.map((sc, i) => ({
+          id: `h${a.num}-${i}`,
+          age: a.num,
+          ageTitle: a.title,
+          q: `In the debate "${s.title}", who argued this? ${sc.position}`,
+          a: `${sc.name} — ${sc.work} (${sc.year})`,
+        }))
+      : [],
+  );
+}
+
+export const ALL_CARDS: CardRef[] = AGES.flatMap((a) => [...a.cards.map((c) => ({ ...c, age: a.num, ageTitle: a.title })), ...historiographyCards(a)]);
 
 export class Game {
   canvas: HTMLCanvasElement;
@@ -69,6 +88,8 @@ export class Game {
   overlayOpen = false;
   onOverlay: (req: OverlayReq | null) => void = () => {};
   onChange: () => void = () => {};
+  /** Mirrors the current dialogue line for screen readers. */
+  onSpeak: (text: string) => void = () => {};
   hits: Hit[] = [];
   hot = '';
 
@@ -96,8 +117,12 @@ export class Game {
   toasts: { text: string; t: number; color: string }[] = [];
   iris: { t: number; dir: 1 | -1; then?: () => void } | null = null;
   titleCard: { t: number; dur: number; age: Age; then?: () => void } | null = null;
+  ceremony: { t: number; rank: string } | null = null;
+  pendingRank: string | null = null;
   started = false;
   streak = 0;
+  barks = new Map<string, number>();
+  barkShown: { id: string; t: number } | null = null;
 
   constructor(canvas: HTMLCanvasElement) {
     this.canvas = canvas;
@@ -299,17 +324,20 @@ export class Game {
   }
 
   private completeAge(age: Age) {
+    const rankBefore = rankOf(this.save);
     const first = !this.save.ageDone[age.id];
     this.save.ageDone[age.id] = true;
     for (const c of age.codex) this.save.codex[c.id] = true;
     // seed the review deck with this Age's cards, due tomorrow-ish
     const now = Date.now();
-    for (const c of age.cards) if (!this.save.srs[c.id]) this.save.srs[c.id] = { s: 1, d: 5, last: now, due: now + 20 * 3600_000, reps: 0, lapses: 0 };
+    for (const c of [...age.cards, ...historiographyCards(age)]) if (!this.save.srs[c.id]) this.save.srs[c.id] = { s: 1, d: 5, last: now, due: now + 20 * 3600_000, reps: 0, lapses: 0 };
     if (first) {
       this.save.unlocked = Math.max(this.save.unlocked, age.num + 1);
       this.save.insight += 50;
     }
     this.persist();
+    const rankAfter = rankOf(this.save);
+    if (rankAfter !== rankBefore) this.pendingRank = rankAfter;
     return first;
   }
 
@@ -368,6 +396,11 @@ export class Game {
 
   leaveToMap() {
     this.iriswipe(() => {
+      if (this.pendingRank) {
+        this.ceremony = { t: 0, rank: this.pendingRank };
+        this.pendingRank = null;
+        audio.sfx('unlock');
+      }
       this.mode = 'map';
       this.dlg = null;
       if (this.age) this.sel = AGES.indexOf(this.age);
@@ -389,6 +422,7 @@ export class Game {
       return out;
     });
     this.dlg = { lines, i: 0, page: 0, chars: 0, pages, onDone };
+    if (lines[0]) this.onSpeak(`${lines[0].who}: ${lines[0].text}`);
   }
 
   toast(text: string, color = '#ffe08a') {
@@ -528,6 +562,11 @@ export class Game {
   }
 
   private updateMap(dt: number) {
+    if (this.ceremony) {
+      this.ceremony.t += dt;
+      if (this.ceremony.t > 4.5 || (this.ceremony.t > 1 && (this.input.anyPressed || this.input.pointer.clicked))) this.ceremony = null;
+      return;
+    }
     const n = AGES.length + (VIVA ? 1 : 0);
     if (this.input.hit('left')) {
       this.sel = (this.sel + n - 1) % n;
@@ -744,6 +783,7 @@ export class Game {
         d.page = 0;
         d.chars = 0;
         audio.sfx('page');
+        this.onSpeak(`${d.lines[d.i].who}: ${d.lines[d.i].text}`);
       } else {
         const cb = d.onDone;
         this.dlg = null;
@@ -799,7 +839,8 @@ export class Game {
     const age = AGES[this.sel];
     const isViva = this.sel === AGES.length;
     const modern = age ? age.num >= 10 : true;
-    drawGlobe(ctx, 88, 86, 58, this.globeLon, this.globeLat, this.t, age ? { lon: age.focus.lon, lat: age.focus.lat, color: SCENES[age.scene].ui } : null, modern);
+    const trail = AGES.filter((a) => this.save.ageDone[a.id]).map((a) => a.focus);
+    drawGlobe(ctx, 88, 86, 58, this.globeLon, this.globeLat, this.t, age ? { lon: age.focus.lon, lat: age.focus.lat, color: SCENES[age.scene].ui } : null, modern, trail);
     // header
     drawText(ctx, rankOf(this.save).toUpperCase(), 6, 3, '#ffe08a', { shadow: '#0a0814' });
     const ins = `INSIGHT ${this.save.insight}`;
@@ -890,6 +931,7 @@ export class Game {
       ctx.fillStyle = '#ff9a6a';
       ctx.fillRect(4, 138, 2, 2);
     }
+    if (this.ceremony) this.drawCeremony();
   }
 
   private star(ctx: CanvasRenderingContext2D, x: number, y: number, on: boolean) {
@@ -939,7 +981,40 @@ export class Game {
         const speaking = this.dlg?.lines[this.dlg.i]?.speaker === st.id && Math.floor(this.t * 3) % 2 === 0;
         const f = speaking ? 3 : blink ? 2 : Math.floor(this.t * 1.4 + i) % 2;
         const spr = this.sprite(`${st.id}:${f}:${gaze}`, () => paintNpc(st.look, f, gaze).toCanvas());
-        ctx.drawImage(spr, x - 10, FEET - spr.height + 1);
+        // Echoes not yet heard stay faint, then solidify as you approach.
+        const solid = done ? 1 : Math.max(0.35, Math.min(1, 1 - (Math.abs(dist) - 30) / 110));
+        if (solid < 1) {
+          ctx.globalAlpha = solid;
+          ctx.drawImage(spr, x - 10 + (Math.sin(this.t * 7 + i) > 0.94 ? 1 : 0), FEET - spr.height + 1);
+          ctx.globalAlpha = 1;
+          ctx.fillStyle = `rgba(220,235,255,${(0.6 * (1 - solid)).toFixed(2)})`;
+          for (let k = 0; k < 3; k++) {
+            const sy = FEET - ((this.t * 14 + k * 9 + i * 5) % 30);
+            ctx.fillRect(x - 6 + ((k * 7 + i * 3) % 13), Math.round(sy), 1, 1);
+          }
+        } else ctx.drawImage(spr, x - 10, FEET - spr.height + 1);
+        // A passing remark when you come near an echo you have not spoken to.
+        if (!done && !this.dlg && !this.titleCard && !this.overlayOpen && Math.abs(dist) < 60 && Math.abs(dist) > 20 && !this.barks.has(st.id)) {
+          this.barks.set(st.id, this.t);
+          this.barkShown = { id: st.id, t: this.t };
+        }
+        if (this.barkShown?.id === st.id && this.t - this.barkShown.t < 3.4 && !this.dlg) {
+          const line = st.lines.find((l) => !l.who)?.text || st.lines[0].text;
+          const short = ellipsize(line, 120);
+          const bw = measure(short) + 10;
+          const bx = Math.round(Math.max(4, Math.min(W - bw - 4, x - bw / 2)));
+          const by = FEET - 46;
+          const fade = Math.min(1, (3.4 - (this.t - this.barkShown.t)) * 2);
+          ctx.globalAlpha = fade;
+          ctx.fillStyle = '#0a0814';
+          ctx.fillRect(bx - 1, by - 1, bw + 2, 14);
+          ctx.fillStyle = '#f4f0ff';
+          ctx.fillRect(bx, by, bw, 12);
+          ctx.fillRect(x - 1, by + 12, 3, 2);
+          ctx.fillRect(x, by + 14, 1, 1);
+          drawText(ctx, short, bx + 5, by + 1, '#1a1426');
+          ctx.globalAlpha = 1;
+        }
       } else if (st.kind === 'source' || st.kind === 'challenge') {
         const pl = this.sprite(`plinth`, () => paintPlinth(stone).toCanvas());
         ctx.drawImage(pl, x - 9, FEET - 13);
@@ -967,6 +1042,21 @@ export class Game {
           ctx.globalCompositeOperation = 'source-over';
         }
         ctx.drawImage(gate, x - 20, FEET - 56 + 2);
+        if (open) {
+          // a living portal: drifting bands of light inside the arch
+          for (let yy = 0; yy < 41; yy++) {
+            const gy = FEET - 52 + 11 + yy;
+            const wave = Math.sin(yy * 0.45 - this.t * 3.2) * 0.5 + 0.5;
+            const half = yy < 9 ? Math.floor(Math.sqrt(Math.max(0, 81 - (9 - yy) * (9 - yy)))) : 9;
+            ctx.fillStyle = `rgba(255,255,255,${(0.05 + 0.18 * wave * wave).toFixed(3)})`;
+            ctx.fillRect(x - half, gy, half * 2, 1);
+          }
+          for (let k = 0; k < 6; k++) {
+            const py = FEET - 6 - ((this.t * 18 + k * 7) % 40);
+            ctx.fillStyle = 'rgba(255,250,230,0.8)';
+            ctx.fillRect(Math.round(x - 7 + ((k * 5) % 14)), Math.round(py), 1, 1);
+          }
+        }
       }
       if (done && st.kind !== 'debate') {
         // a small gold seal
@@ -1062,6 +1152,28 @@ export class Game {
     button(ctx, this.hits, 'menu', 'ESC', W - 28, 4, { w: 24, hot: this.hot === 'menu', accent });
     if (this.dlg) this.drawDialogue();
     if (this.titleCard) this.drawTitleCard();
+  }
+
+  /** A new academic rank, conferred. */
+  private drawCeremony() {
+    const ctx = this.ctx;
+    const c = this.ceremony!;
+    const a = Math.min(1, c.t / 0.6) * Math.min(1, Math.max(0, (4.5 - c.t) / 0.6));
+    ctx.fillStyle = `rgba(5,4,14,${(0.72 * a).toFixed(2)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = a;
+    for (let k = 0; k < 40; k++) {
+      const ang = (k / 40) * Math.PI * 2 + c.t * 0.4;
+      const rr = 40 + ((c.t * 30 + k * 13) % 70);
+      ctx.fillStyle = k % 3 ? '#ffe08a' : '#fff4c8';
+      ctx.fillRect(Math.round(W / 2 + Math.cos(ang) * rr), Math.round(84 + Math.sin(ang) * rr * 0.55), 1, 1);
+    }
+    drawText(ctx, 'THE ARCHIVE CONFERS A NEW RANK', W / 2, 60, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
+    const words = c.rank.toUpperCase();
+    if (measure(words) * 2 <= W - 16) drawTitle(ctx, words, W / 2, 76, 2, ['#fff8e8', '#ffe08a', '#f0b050'], '#1a0e18', '#0a0814');
+    else drawText(ctx, words, W / 2, 80, '#ffe08a', { shadow: '#0a0814', align: 'center' });
+    drawText(ctx, 'Your Toolkit and the Codex record what you have earned.', W / 2, 104, '#a8a0c8', { shadow: '#0a0814', align: 'center' });
+    ctx.globalAlpha = 1;
   }
 
   /** A cinematic title card when an Age begins. */

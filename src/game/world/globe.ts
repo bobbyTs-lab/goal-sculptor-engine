@@ -142,6 +142,7 @@ export function drawGlobe(
   t: number,
   marker?: { lon: number; lat: number; color: string } | null,
   lights = false,
+  trail: { lon: number; lat: number }[] = [],
 ) {
   const m = mask();
   const size = r * 2 + 8;
@@ -217,6 +218,45 @@ export function drawGlobe(
     }
   }
   ctx.putImageData(img, Math.round(cx - r - 4), Math.round(cy - r - 4));
+  // the Apprentice's journey: great-circle dots between completed Ages
+  const project = (lon: number, lat: number) => {
+    const la = (lat * Math.PI) / 180;
+    const lo = ((lon - lon0) * Math.PI) / 180;
+    const X = Math.cos(la) * Math.sin(lo);
+    const Yw = Math.sin(la);
+    const Zw = Math.cos(la) * Math.cos(lo);
+    return { x: cx + X * r, y: cy - (Yw * cosL0 - Zw * sinL0) * r, z: Yw * sinL0 + Zw * cosL0 };
+  };
+  for (let k = 0; k + 1 < trail.length; k++) {
+    const a = trail[k];
+    const b = trail[k + 1];
+    const toV = (p: { lon: number; lat: number }) => {
+      const la = (p.lat * Math.PI) / 180;
+      const lo = (p.lon * Math.PI) / 180;
+      return [Math.cos(la) * Math.cos(lo), Math.cos(la) * Math.sin(lo), Math.sin(la)];
+    };
+    const va = toV(a);
+    const vb = toV(b);
+    const steps = 28;
+    for (let i = 1; i < steps; i++) {
+      if ((i + Math.floor(t * 6)) % 3 !== 0) continue;
+      const f = i / steps;
+      const v = [va[0] * (1 - f) + vb[0] * f, va[1] * (1 - f) + vb[1] * f, va[2] * (1 - f) + vb[2] * f];
+      const n = Math.hypot(v[0], v[1], v[2]) || 1;
+      const lat = (Math.asin(v[2] / n) * 180) / Math.PI;
+      const lon = (Math.atan2(v[1], v[0]) * 180) / Math.PI;
+      const p = project(lon, lat);
+      if (p.z <= 0.05) continue;
+      ctx.fillStyle = 'rgba(255,232,150,0.85)';
+      ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
+    }
+  }
+  for (const p0 of trail) {
+    const p = project(p0.lon, p0.lat);
+    if (p.z <= 0.05) continue;
+    ctx.fillStyle = '#ffe08a';
+    ctx.fillRect(Math.round(p.x), Math.round(p.y), 1, 1);
+  }
   if (marker) {
     // project marker
     const la = (marker.lat * Math.PI) / 180;
