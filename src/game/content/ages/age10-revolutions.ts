@@ -419,6 +419,69 @@ export const age10: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd10-seminar',
+      title: 'Mutiny, Rebellion or War?',
+      region: 'South Asia',
+      question: 'Was the rising of 1857 a sepoy mutiny, a popular rebellion or a war of independence, and why has its name mattered so much?',
+      briefing: [
+        'In May 1857 sepoys of the Bengal Army mutinied at Meerut, rode to Delhi and proclaimed the aged Mughal emperor, Bahadur Shah Zafar, their leader. The revolt spread across the north: through Awadh, annexed by the East India Company in 1856, Rohilkhand, Bundelkhand and parts of Bihar. Punjab, Bengal and the south stayed largely quiet, and many Indian troops fought for the British.',
+        'British writers called it the Indian Mutiny. In 1909 V. D. Savarkar\'s banned book recast it as a national war of independence. At the centenary in 1957 R. C. Majumdar judged it neither the first, nor national, nor a war of independence, while S. N. Sen\'s history, commissioned by the government, traced a mutiny over religion that grew in places into a political revolt to restore the old order.',
+        'Later historians looked below the leaders. Rudrangshu Mukherjee (1984) found in Awadh a popular revolt in which landholders (taluqdars) and peasants rose together after annexation and a harsh revenue settlement. Eric Stokes, in a book published after his death (1986), stressed how much the revolt varied from district to district, and warned against seeking connections before local differences.',
+      ],
+      scholars: [
+        { name: 'V. D. Savarkar', work: 'The Indian War of Independence of 1857', year: 1909, position: 'The rising was a national war of independence in which Hindus and Muslims fought together; the book was written to inspire revolutionaries against British rule, and was banned.' },
+        { name: 'R. C. Majumdar', work: 'The Sepoy Mutiny and the Revolt of 1857', year: 1957, position: 'Neither the first, nor national, nor a war of independence: a mutiny of sepoys, joined in some regions by revolts of princes, landholders and others with grievances of their own.' },
+        { name: 'Rudrangshu Mukherjee', work: 'Awadh in Revolt, 1857–1858: A Study of Popular Resistance', year: 1984, position: 'In Awadh sepoys, largely recruited there, sparked a popular revolt: taluqdars and peasants, bound together before annexation, rose together against the new revenue settlement and British rule.' },
+        { name: 'Eric Stokes', work: 'The Peasant Armed: The Indian Revolt of 1857', year: 1986, position: 'The revolt was a patchwork of local risings; ecology, agrarian society and the choices of British officers and Indian leaders decided where it broke out, so explanation must begin with the district.' },
+      ],
+      questions: [
+        {
+          id: 'd10-seminar-q1',
+          prompt: 'Savarkar in 1909 and Majumdar in 1957 reached opposite verdicts on what to call 1857. Why did the name matter so much?',
+          options: [
+            { text: 'Each name carried a verdict: "mutiny" made it a breach of discipline, "war of independence" the first battle of a nation\'s freedom struggle.', correct: true, feedback: 'Yes. A label is an interpretation. Savarkar wrote for revolutionaries; Majumdar, at the centenary, resisted reading a later nationalism back into 1857.' },
+            { text: 'Savarkar had found new archival proof of a plot across India, and the historians of 1957 were divided over whether his documents were genuine.', feedback: 'No. Savarkar\'s book was a nationalist interpretation written to inspire, and banned; the dispute in 1957 was over meaning, not forged documents.' },
+            { text: 'The British name, "Mutiny", was a neutral military term, so the dispute was in the end about how many sepoys took part, not about its character.', feedback: 'No name here is neutral. "Mutiny" confined the rising to soldiers breaking discipline and set aside the civilians who joined it.' },
+            { text: 'Majumdar\'s verdict was the government\'s official line at the centenary, and Sen wrote his more cautious history independently in protest.', feedback: 'Reversed. Sen\'s history was the one the government commissioned; Majumdar published his own book on 1857 independently.' },
+          ],
+          explanation: 'Names for events are arguments in miniature. Ask who coined a label, when, and what it includes and leaves out.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd10-seminar-q2',
+          prompt: 'How did Mukherjee\'s study of Awadh challenge Stokes\'s approach?',
+          options: [
+            { text: 'He showed Awadh\'s peasants rising against their own taluqdars, so that the revolt there was mainly a class war fought within Indian rural society.', feedback: 'The opposite. Mukherjee found taluqdars and peasants bound together before annexation and rising together after it.' },
+            { text: 'He showed that Awadh stayed loyal to the Company, so the revolt was confined to the sepoys there and did not become a rural rising.', feedback: 'No. Awadh was the heart of the rising; Mukherjee\'s subject is the popular revolt that spread through its countryside.' },
+            { text: 'Against a revolt split into districts, he found taluqdars and peasants rising together across Awadh: connections mattered as much as differences.', correct: true, feedback: 'Yes. Stokes urged historians to look at local differences before linkages; Mukherjee argued that in Awadh the linkages were the story.' },
+            { text: 'He confirmed Stokes in every respect, adding Awadh as one more district whose revolt had purely local and agrarian causes.', feedback: 'Mukherjee set out to show the limits of a disaggregated view: in Awadh, annexation and the revenue settlement united the countryside.' },
+          ],
+          explanation: 'Scale shapes conclusions. A district-by-district view finds variety; a regional view can find solidarity. Ask what each scale can see.',
+          skill: 'perspective',
+        },
+        {
+          id: 'd10-seminar-q3',
+          prompt: 'Which conclusion about 1857 best fits the work of the last half-century?',
+          options: [
+            { text: 'It began as a mutiny and became, across much of the north, a wide rebellion of soldiers, landholders, peasants and princes.', correct: true, feedback: 'Yes. That is why many historians now prefer "rebellion" or "uprising". Whether to call it national is still argued.' },
+            { text: 'It was a sepoy mutiny and little more: civilians who joined did so mostly for plunder, and their part is largely a later nationalist invention.', feedback: 'The old British view. Studies such as Mukherjee\'s and Stokes\'s show landholders and peasants acting on real grievances of their own.' },
+            { text: 'It was a national war of independence across the subcontinent, planned in advance and supported in Punjab and Bengal as in Awadh.', feedback: 'Punjab, Bengal and the south stayed largely quiet, and many Indian troops fought for the British. The revolt was intense but regional.' },
+            { text: 'It was mainly a peasant war against Indian landholders, in which the sepoys and the Mughal emperor played only a minor part.', feedback: 'The sepoys started it and the emperor gave it a centre; in Awadh taluqdars and peasants rose together rather than against each other.' },
+          ],
+          explanation: 'A good conclusion keeps what each school established and names what is still disputed, rather than choosing one label and discarding the rest.',
+          skill: 'argument',
+        },
+      ],
+      synthesis: [
+        'Many historians now speak of a rebellion or uprising. It began as a mutiny of the Bengal Army, but across much of the north it drew in landholders, peasants, princes and townspeople with grievances of their own; where it was strongest, as in Awadh, it was a popular revolt against British rule. Few now argue that it was a planned national war, and few reduce it to a mutiny.',
+        'What remains open is how to weigh local grievance against wider connection, and how far rebels shared aims. The Azamgarh Proclamation of 1857, issued by a prince of the Mughal house, promised redress to zamindars, merchants, officials, artisans and religious men. The rebels left few records, and the victors wrote most of the history. The name is still a political choice: "First War of Independence" remains widely used in India.',
+      ],
+      evidence: [
+        { id: 'e10-azamgarh', title: 'The Azamgarh Proclamation', kind: 'text', origin: 'North India · August 1857', text: 'Issued by a prince of the Mughal house, perhaps Firoz Shah, it appealed in turn to zamindars, merchants, public servants, artisans and religious men, promising each redress under a restored Mughal rule.', caveat: 'Its author and exact date are uncertain. A proclamation states a programme and an appeal; it cannot show how many people shared its aims.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd10-crossexam',
       challenge: {
@@ -674,8 +737,10 @@ export const age10: Age = {
     { author: 'C. A. Bayly', title: 'The Birth of the Modern World, 1780–1914: Global Connections and Comparisons', year: 2004, level: 'core', note: 'A landmark global history of the long nineteenth century.' },
     { author: 'C. L. R. James', title: 'The Black Jacobins: Toussaint L\'Ouverture and the San Domingo Revolution', year: 1938, level: 'core', note: 'A classic that put the enslaved at the centre of the age of revolution.' },
     { author: 'Robert C. Allen', title: 'The British Industrial Revolution in Global Perspective', year: 2009, level: 'core', note: 'The high-wage, cheap-energy explanation, argued with comparative data.' },
+    { author: 'Rudrangshu Mukherjee', title: 'Awadh in Revolt, 1857–1858: A Study of Popular Resistance', year: 1984, level: 'core', note: 'The revolt in its heartland, read as a popular rising of landholders and peasants.' },
     { author: 'Kenneth Pomeranz', title: 'The Great Divergence: China, Europe, and the Making of the Modern World Economy', year: 2000, level: 'deep', note: 'The book that reframed the debate on why Europe pulled ahead.' },
     { author: 'Michel-Rolph Trouillot', title: 'Silencing the Past: Power and the Production of History', year: 1995, level: 'deep', note: 'How power shapes what becomes history; essential historiographical theory.' },
     { author: 'Jürgen Osterhammel', title: 'The Transformation of the World: A Global History of the Nineteenth Century', year: 2014, level: 'deep', note: 'A vast synthesis (German original 2009) organised by themes rather than nations.' },
+    { author: 'Eric Stokes', title: 'The Peasant Armed: The Indian Revolt of 1857', year: 1986, level: 'deep', note: 'District-level analysis of the revolt, edited after Stokes\'s death by C. A. Bayly.' },
   ],
 };

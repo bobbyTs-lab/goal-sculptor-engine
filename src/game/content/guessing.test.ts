@@ -17,7 +17,7 @@ function items(): Item[] {
     const where = `Age ${a.num}`;
     for (const s of a.stations) {
       if (s.kind === 'npc' && s.question && !s.question.multi) out.push({ where, id: s.question.id, options: s.question.options });
-      if (s.kind === 'source' || s.kind === 'debate')
+      if (s.kind === 'source' || s.kind === 'debate' || s.kind === 'seminar')
         s.questions.filter((q) => !q.multi).forEach((q) => out.push({ where, id: q.id, options: q.options }));
       if (s.kind === 'challenge' && s.challenge.type === 'perspective')
         out.push({ where, id: `${s.id}-recon`, options: s.challenge.reconstructions });

@@ -359,6 +359,70 @@ export const age11: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd11-seminar',
+      title: 'Counting the Great Famine',
+      region: 'East Asia',
+      question: 'How many died in China\'s Great Leap famine, how do we know, and was it mass killing or a catastrophic failure of policy?',
+      briefing: [
+        'From 1958 Mao\'s Great Leap Forward drove China\'s peasants into communes, backyard steel-making and huge water works, while officials, afraid to fall short, reported impossible harvests. The state procured grain on those figures and went on exporting it. At Lushan in 1959 Marshal Peng Dehuai criticised the Leap; Mao purged him, and a campaign against "right deviation" made the truth more dangerous to tell.',
+        'No reliable count was published at the time. After China released its 1982 census and figures from the census of 1964, demographers rebuilt the population\'s history: Basil Ashton and colleagues (1984) found almost 30 million excess deaths in 1958–61, and Judith Banister (1987) also about 30 million. Some Chinese demographers have given lower totals, under 20 million. Each total depends heavily on the "normal" death rate assumed.',
+        'Research in Party archives, more open from the 1990s, led to higher figures. Yang Jisheng, a Xinhua journalist whose father starved in 1959, estimated some 36 million deaths (Tombstone, Hong Kong, 2008). Frank Dikötter (2010) put the toll at no fewer than 45 million and saw coercion, terror and violence as the Leap\'s foundation. Cormac Ó Gráda judged his baseline death rate implausibly low; Felix Wemheuer rejected his intentionalist reading.',
+      ],
+      scholars: [
+        { name: 'Basil Ashton, Kenneth Hill, Alan Piazza & Robin Zeitz', work: '"Famine in China, 1958–61", Population and Development Review', year: 1984, position: 'Reconstructed from census and registration data, the famine caused almost 30 million excess deaths and some 33 million lost or postponed births.' },
+        { name: 'Yang Jisheng', work: 'Mubei (Tombstone)', year: 2008, position: 'A man-made catastrophe produced by a system in which no one dared tell the truth: some 36 million died, and the system Mao led bears the responsibility, not nature or the Soviet Union.' },
+        { name: 'Frank Dikötter', work: 'Mao\'s Great Famine: The History of China\'s Most Devastating Catastrophe, 1958–62', year: 2010, position: 'At least 45 million died prematurely; coercion, terror and systematic violence were the foundation of the Leap, and leaders who knew of the starvation pressed on.' },
+        { name: 'Felix Wemheuer', work: 'Famine Politics in Maoist China and the Soviet Union', year: 2014, position: 'Against intentionalist readings: the famine grew from conflicts over food between peasants, cities and a state that made the countryside pay for industry. Culpable policy, not a plan to kill.' },
+      ],
+      questions: [
+        {
+          id: 'd11-seminar-q1',
+          prompt: 'Why do serious estimates of the famine\'s death toll run from under 20 million to 45 million?',
+          options: [
+            { text: 'The low figures come from the Party\'s own statisticians and the high ones from its foreign critics, so the gap reflects politics rather than method.', feedback: 'Tempting, but Western demographers such as Ashton and Banister found about 30 million, and critics of Dikötter attack his method, not his politics.' },
+            { text: 'Excess deaths are a counterfactual: totals turn on the "normal" death rate assumed, on corrections for unregistered deaths and on the sources trusted.', correct: true, feedback: 'Yes. No reliable count exists; every figure compares the deaths recorded or reconstructed with the deaths that would have occurred anyway.' },
+            { text: 'China took no census between 1953 and 1990, so every estimate is a guess with no demographic data behind it.', feedback: 'No. The censuses of 1964 and 1982 are the basis of the demographic reconstructions; the dispute is over how to read them.' },
+            { text: 'Some estimates count only 1960, the worst year, while others count the whole Leap; once the years are aligned, the figures largely agree with each other.', feedback: 'The leading estimates cover 1958–61 or 1958–62. The gap between 30 and 45 million comes from baselines and sources, not from the years chosen.' },
+          ],
+          explanation: 'A death toll for a famine is an estimate against a counterfactual. Ask what baseline it assumes and what sources it trusts before comparing it with another.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd11-seminar-q2',
+          prompt: 'Dikötter and Wemheuer agree that the regime caused mass death. Where exactly do they divide?',
+          options: [
+            { text: 'Over the facts of procurement: Wemheuer showed that the state took no more grain than usual, so the deaths followed from drought and flood.', feedback: 'No. Neither makes the weather the main cause; Wemheuer\'s subject is the conflict over food that the state\'s demands created.' },
+            { text: 'Over the archives: Wemheuer held that the Party archives Dikötter used were forgeries, so their dispute is mostly about the authenticity of the sources.', feedback: 'No. Critics question how Dikötter sampled and read the archives, and his baselines, not whether the documents are genuine.' },
+            { text: 'Over the scale: Wemheuer accepted 45 million but denied that Mao knew, and blamed local officials alone for the deaths in the villages.', feedback: 'Wemheuer thought 45 million higher than other estimates, and his account is of the state\'s choices, not of local officials alone.' },
+            { text: 'Over intent and mechanism: Dikötter saw terror at the Leap\'s core; Wemheuer, a state making peasants pay for industry, culpably but with no plan to kill.', correct: true, feedback: 'Yes. Both assign responsibility to the regime; they differ on whether mass death was a means, or the foreseeable price of policies pursued regardless.' },
+          ],
+          explanation: 'Responsibility does not require intent. Separate what happened, who caused it and what they meant, and judge each with its own evidence.',
+          skill: 'ethics',
+        },
+        {
+          id: 'd11-seminar-q3',
+          prompt: 'Yang Jisheng was a journalist at the state news agency, his father died in the famine, and his book was published in Hong Kong and never legally sold on the mainland. How should these facts shape a reading of Tombstone?',
+          options: [
+            { text: 'They explain his motive and access; test his figures and documents as you would any author\'s, since neither grief nor a ban makes them true.', correct: true, feedback: 'Yes. Sourcing tells you what to check, not what to conclude. His documents and figures stand or fall on scrutiny.' },
+            { text: 'His personal loss makes the book a memoir rather than a history, so his death toll should be set aside in favour of the demographers\' work.', feedback: 'A personal stake is a reason to check, not to dismiss. Tombstone rests on years of archival work as well as memory.' },
+            { text: 'His career inside the state news agency makes him a Party loyalist, so the book probably understates the famine to protect the system.', feedback: 'The reverse: Yang blames the system itself. Access gained inside the state let him reach records outsiders could not.' },
+            { text: 'The ban on the mainland proves that his figures are accurate, since a state suppresses only the books that it cannot refute.', feedback: 'States suppress books for many reasons. A ban is evidence of political sensitivity, not of a book\'s accuracy.' },
+          ],
+          explanation: 'Who wrote a history, and why, tells you what to test. It never settles by itself whether the history is right.',
+          skill: 'sourcing',
+        },
+      ],
+      synthesis: [
+        'There is no agreed figure. Estimates run from under 20 million to 45 million or more, and many demographic reconstructions cluster near 30 million; archival historians argue for 36 to 45 million, and their critics question baselines and sampling. Any number is an estimate of deaths that would not otherwise have happened, and should be quoted with its source.',
+        'Few scholars doubt that the famine was made by policy: procurement on false figures, continued exports, the communes and the silencing of critics after Lushan. Chris Bramall\'s county data for Sichuan (2011) found that weather played a minor role and central zealotry added greatly to the toll, while differences between counties pointed to how local cadres responded. The open question is intent: mass killing, or catastrophic and culpable failure.',
+        'The sources are themselves political. Access to the provincial and county archives that Yang and Dikötter used has since become harder, and official histories in China have long blamed natural disasters and the withdrawal of Soviet experts as well as policy mistakes.',
+      ],
+      evidence: [
+        { id: 'e11-census', title: 'Reconstructing the famine\'s toll', kind: 'data', origin: 'China, 1958–61 · reconstruction published 1984', text: 'Using the 1964 and 1982 censuses and registration data, Ashton and colleagues estimated almost 30 million excess deaths in 1958–61 and some 33 million lost or postponed births.', caveat: 'Every total depends on the "normal" death rate assumed and on corrections for unregistered deaths. It measures loss, not who was to blame.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd11-crossexam',
       challenge: {
@@ -611,7 +675,9 @@ export const age11: Age = {
     { author: 'Christopher R. Browning', title: 'Ordinary Men: Reserve Police Battalion 101 and the Final Solution in Poland', year: 1992, level: 'core', note: 'A model of how to explain perpetrators without excusing them.' },
     { author: 'Samuel D. Kassow', title: 'Who Will Write Our History? Emanuel Ringelblum, the Warsaw Ghetto, and the Oyneg Shabes Archive', year: 2007, level: 'core', note: 'The story of the victims who became the historians of their own destruction.' },
     { author: 'Odd Arne Westad', title: 'The Global Cold War: Third World Interventions and the Making of Our Times', year: 2005, level: 'core', note: 'Moves the Cold War\'s centre of gravity to Asia, Africa and Latin America.' },
+    { author: 'Yang Jisheng', title: 'Tombstone: The Great Chinese Famine, 1958–1962', year: 2012, level: 'core', note: 'Abridged translation of the Hong Kong edition of 2008: archives, statistics and testimony from inside the system.' },
     { author: 'Saul Friedländer', title: 'The Years of Extermination: Nazi Germany and the Jews, 1939–1945', year: 2007, level: 'deep', note: 'An "integrated history" weaving policy together with victims\' diaries and letters.' },
     { author: 'Pierre Nora', title: '"Between Memory and History: Les Lieux de Mémoire", Representations 26', year: 1989, level: 'deep', note: 'The English-language statement of Nora\'s distinction between memory and history.' },
+    { author: 'Felix Wemheuer', title: 'Famine Politics in Maoist China and the Soviet Union', year: 2014, level: 'deep', note: 'Compares the Chinese and Soviet famines and challenges intentionalist readings of China\'s.' },
   ],
 };

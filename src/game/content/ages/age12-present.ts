@@ -274,6 +274,69 @@ export const age12: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd12-seminar',
+      title: 'The East Asian Miracle',
+      region: 'East and Southeast Asia',
+      question: 'What explains the rapid growth of Japan, South Korea, Taiwan and their neighbours: markets, the state or sheer accumulation, and did the crisis of 1997 change the answer?',
+      briefing: [
+        'Chalmers Johnson\'s MITI and the Japanese Miracle (1982) argued that an elite bureaucracy, above all the Ministry of International Trade and Industry, guided Japan\'s growth: a "developmental state". Alice Amsden (1989) found South Korea\'s state setting prices deliberately "wrong" with subsidies and protection, but demanding performance in return. Robert Wade (1990) argued that Taiwan\'s government governed the market.',
+        'The World Bank\'s The East Asian Miracle (1993), financed by Japan, studied eight economies. It credited "market-friendly" fundamentals, such as stable money, schooling, high saving and exports, was cautious about industrial policy and warned others against copying it without strong institutions. Wade called the report an exercise in "paradigm maintenance".',
+        'Paul Krugman (1994), drawing on Alwyn Young, argued that there was no miracle: like the Soviet Union, the region grew by mobilising inputs, more workers, schooling and capital, not by rising productivity, so growth would slow. In July 1997 Thailand let the baht float, and crisis spread to Indonesia and South Korea. Some blamed "crony capitalism"; others, hasty financial liberalisation and panic.',
+      ],
+      scholars: [
+        { name: 'Chalmers Johnson', work: 'MITI and the Japanese Miracle: The Growth of Industrial Policy, 1925–1975', year: 1982, position: 'Japan\'s growth was guided by a "plan-rational" developmental state: an elite bureaucracy steering investment through industrial policy, with roots in the controls of the 1930s and the war.' },
+        { name: 'Alice H. Amsden', work: 'Asia\'s Next Giant: South Korea and Late Industrialization', year: 1989, position: 'Late industrialisers grow by learning, not inventing; Korea\'s state set prices deliberately "wrong" and disciplined the firms it helped with strict performance standards.' },
+        { name: 'Robert Wade', work: 'Governing the Market: Economic Theory and the Role of Government in East Asian Industrialization', year: 1990, position: 'Taiwan\'s government steered investment into chosen industries through trade controls, credit and public enterprises; state and market worked together in a "governed market".' },
+        { name: 'Paul Krugman', work: '"The Myth of Asia\'s Miracle", Foreign Affairs', year: 1994, position: 'Drawing on Alwyn Young: the growth came from mobilising labour, education and capital rather than from productivity gains, as in the Soviet Union, and would slow.' },
+      ],
+      questions: [
+        {
+          id: 'd12-seminar-q1',
+          prompt: 'Johnson, Amsden and Wade wrote between 1982 and 1990. Against what view were they chiefly arguing?',
+          options: [
+            { text: 'That East Asia had grown largely by piling up inputs, a thesis they set out to refute with new estimates of productivity growth.', feedback: 'An anachronism: that thesis came later, from Young and Krugman in the 1990s, and it was aimed at the miracle literature as a whole.' },
+            { text: 'That East Asia showed the virtues of free markets and open trade, with states that mostly kept out of the way.', correct: true, feedback: 'Yes. The revisionists answered a reading of East Asia as a triumph of the free market by documenting how far states had steered investment.' },
+            { text: 'That the 1997 crisis had exposed state-led growth as no more than crony capitalism, a charge they wrote to rebut.', feedback: 'An anachronism: they wrote before 1997. The crisis reopened their arguments rather than prompting them.' },
+            { text: 'That Soviet-style planning, more than markets, explained the growth of Japan and Korea, a view then common among economists.', feedback: 'No. Johnson distinguished Japan\'s "plan-rational" capitalism from Soviet planning; few economists credited Soviet methods.' },
+          ],
+          explanation: 'Date the arguments before you compare them. Knowing what a scholar was arguing against is half of knowing what they meant.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd12-seminar-q2',
+          prompt: 'Krugman\'s case rests on growth accounting. Which finding would most directly weaken it?',
+          options: [
+            { text: 'Evidence that East Asian governments directed credit to chosen industries, as Amsden and Wade documented in great detail.', feedback: 'That explains how capital was mobilised. Krugman\'s claim concerns where growth came from, and directed credit is compatible with it.' },
+            { text: 'Evidence that East Asian growth rates after 1960 were higher than those of any Western economy for decades.', feedback: 'Krugman accepted that growth was fast. The question is whether it came from more inputs or from better use of them.' },
+            { text: 'Careful estimates showing output growing much faster than measured inputs, leaving large productivity gains to explain.', correct: true, feedback: 'Yes. Growth accounting treats productivity as what is left after inputs; a large residual would undercut the "no miracle" case.' },
+            { text: 'The 1997 crisis, which showed that the region\'s growth had rested on reckless foreign borrowing rather than on investment.', feedback: 'A crisis tells you about financial fragility, not about the sources of thirty years of growth. Borrowed money was invested.' },
+          ],
+          explanation: 'Match the test to the claim. A claim about the sources of growth is tested by measuring inputs and output, not by its causes or its aftermath.',
+          skill: 'evidence',
+        },
+        {
+          id: 'd12-seminar-q3',
+          prompt: 'How did the crisis of 1997 reframe the debate?',
+          options: [
+            { text: 'It vindicated Krugman\'s 1994 forecast of a financial crash, which he had based on Young\'s low estimates of productivity growth.', feedback: 'Krugman forecast that growth would slow, not that a financial crisis would come; the crash had other causes, still debated.' },
+            { text: 'It made little difference to the debate, since the crisis struck Thailand and nowhere else, and was over within a few months.', feedback: 'No. It spread to Indonesia and South Korea, among others, and it changed how the whole model was judged.' },
+            { text: 'It ended the debate in the World Bank\'s favour, since the crash showed that industrial policy had never contributed anything to the region\'s growth.', feedback: 'Too strong. The World Bank had been cautious about industrial policy, and the crisis spoke to finance, not to decades of industrial growth.' },
+            { text: 'It turned the question to whether close ties between state and business were a strength or a weakness, and whether liberalisation was to blame.', correct: true, feedback: 'Yes. "Crony capitalism" recast the developmental state as the problem; its defenders blamed hasty financial liberalisation and panic.' },
+          ],
+          explanation: 'Events reframe historical debates. Ask how a crisis changed the question being asked, not only which side it seemed to favour.',
+          skill: 'argument',
+        },
+      ],
+      synthesis: [
+        'Few now accept a single answer. High saving, investment and schooling, stressed by the World Bank and by Krugman alike, are common ground; the argument is over how they were achieved, and whether states that steered credit and disciplined firms made the difference. Growth accounting is itself disputed, and some later studies found more productivity growth than Young did.',
+        'The crisis of 1997 recast state–business ties as "crony capitalism". Ha-Joon Chang and colleagues (1998) replied that Korea\'s crisis came from dismantling industrial policy and financial regulation, not from keeping them; Steven Radelet and Jeffrey Sachs (1998) stressed investor panic and flawed rescues. The region recovered, and China\'s state-steered growth has kept the developmental state at the centre of debate.',
+      ],
+      evidence: [
+        { id: 'e12-young', title: 'Accounting for the "miracle"', kind: 'data', origin: 'Alwyn Young, Quarterly Journal of Economics · 1995', text: 'Young measured the growth of workers, schooling and investment in Hong Kong, Singapore, South Korea and Taiwan; once these were counted, productivity growth was within the range of OECD and Latin American economies.', caveat: 'Productivity is the residual left after measured inputs: it shifts with assumptions, and it cannot show whether policy raised the inputs.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd12-crossexam',
       challenge: {
@@ -525,8 +588,10 @@ export const age12: Age = {
     { author: 'Richard J. Evans', title: 'In Defence of History', year: 1997, level: 'core', note: 'A robust answer to postmodern scepticism, by the expert witness in Irving v Lipstadt.' },
     { author: 'Sebastian Conrad', title: 'What Is Global History?', year: 2016, level: 'core', note: 'A clear guide to the methods and pitfalls of global history.' },
     { author: 'Adam Tooze', title: 'Crashed: How a Decade of Financial Crises Changed the World', year: 2018, level: 'core', note: 'A model of writing the history of the very recent past.' },
+    { author: 'Chalmers Johnson', title: 'MITI and the Japanese Miracle: The Growth of Industrial Policy, 1925–1975', year: 1982, level: 'core', note: 'The book that named the "developmental state".' },
     { author: 'Peter Novick', title: 'That Noble Dream: The "Objectivity Question" and the American Historical Profession', year: 1988, level: 'deep', note: 'The history of the objectivity ideal itself.' },
     { author: 'Hayden White', title: 'Metahistory: The Historical Imagination in Nineteenth-Century Europe', year: 1973, level: 'deep', note: 'The founding text of narrativist theory of history.' },
     { author: 'Dipesh Chakrabarty', title: 'Provincializing Europe: Postcolonial Thought and Historical Difference', year: 2000, level: 'deep', note: 'A postcolonial challenge to Europe as the measure of history.' },
+    { author: 'Robert Wade', title: 'Governing the Market: Economic Theory and the Role of Government in East Asian Industrialization', year: 1990, level: 'deep', note: 'Taiwan\'s industrial policy and the case for a "governed market", with a new introduction (2003) on the 1990s.' },
   ],
 };

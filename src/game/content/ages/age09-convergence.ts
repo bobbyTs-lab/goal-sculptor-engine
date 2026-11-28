@@ -273,6 +273,69 @@ export const age09: Age = {
       ],
     },
     {
+      kind: 'seminar',
+      id: 'd9-seminar',
+      title: 'Underdevelopment or Agency?',
+      region: 'West and West-Central Africa',
+      question: 'Did the Atlantic slave trade underdevelop Africa, and what does it mean, and not mean, to stress African agency within it?',
+      briefing: [
+        'Walter Rodney, a Guyanese historian teaching in Tanzania, argued in How Europe Underdeveloped Africa (1972) that the trade drained Africa of young workers, spread war and raiding, and paid for people in consumer goods rather than means of production, while its profits helped build Europe. He drew on dependency theory and on Eric Williams\'s case that slavery helped finance British industry.',
+        'John Thornton (1992) replied that before 1680 Europeans could not impose the trade. African states were militarily strong, Africans bought imports by choice, and Europeans mostly tapped slave markets that already existed: in African law, slaves rather than land were the main form of wealth-producing property. To locate power and choice in this way is not to excuse the trade: the captives had no choice, and European demand set its scale.',
+        'Paul Lovejoy (1983) argued that external demand transformed slavery inside Africa, spreading it and making slaves more central to production and politics. Joseph Inikori (2002) put enslaved Africans at the heart of the Atlantic commerce that drove England\'s industrialisation; in 2007 he argued that the export trade held back western Africa\'s own market economy until it ended.',
+      ],
+      scholars: [
+        { name: 'Walter Rodney', work: 'How Europe Underdeveloped Africa', year: 1972, position: 'Commerce with Europe, above all the slave trade, was the first decisive step in Africa\'s underdevelopment: it drained labour, spread warfare and paid in consumer goods, not means of production.' },
+        { name: 'John Thornton', work: 'Africa and Africans in the Making of the Atlantic World, 1400–1680', year: 1992, position: 'African rulers and merchants controlled the trade on their own terms before 1680; Europeans tapped slave markets that African law and politics had already created.' },
+        { name: 'Paul E. Lovejoy', work: 'Transformations in Slavery: A History of Slavery in Africa', year: 1983, position: 'Export demand transformed African slavery itself, spreading it and making slave labour central to the economy, society and politics of many states.' },
+        { name: 'Joseph E. Inikori', work: 'Africans and the Industrial Revolution in England: A Study in International Trade and Economic Development', year: 2002, position: 'Atlantic commerce built on the labour of enslaved Africans in the Americas was central to England\'s industrialisation, through the overseas demand it created.' },
+      ],
+      questions: [
+        {
+          id: 'd9-seminar-q1',
+          prompt: 'Thornton showed African rulers and merchants controlling the trade before 1680. What does that finding imply about responsibility?',
+          options: [
+            { text: 'It locates power and choice; it is not an excuse. European demand set the trade\'s scale, and the captives had no choice at all.', correct: true, feedback: 'Yes. Agency is a claim about who decided what, not a verdict. Sellers chose, buyers chose, and the people sold bore the cost.' },
+            { text: 'It moves most of the moral responsibility from European buyers to the African sellers, who could have refused to trade with them.', feedback: 'A common misuse of the argument. Showing that sellers made choices does not reduce the responsibility of the buyers whose demand drove the trade.' },
+            { text: 'It shows that the people sold were mostly lawful slaves already, so the trade added little new suffering to African societies.', feedback: 'No. Lovejoy argues the export trade spread enslavement; existing slave markets were a channel, not a limit, and every captive shipped was a new loss.' },
+            { text: 'It shows that the trade did Africa less lasting harm than Rodney thought, since states strong enough to set its terms could protect their people.', feedback: 'A non sequitur. Thornton\'s case concerns control of the trade, not its effects; Rodney, Lovejoy and Inikori argue that the harm was deep.' },
+          ],
+          explanation: 'Agency names who held power and made choices. It is a tool of analysis, not a verdict: that rulers chose to sell does not lessen the buyers\' responsibility or the captives\' suffering.',
+          skill: 'ethics',
+        },
+        {
+          id: 'd9-seminar-q2',
+          prompt: 'Why did Rodney, writing in Tanzania in 1972, frame the question as one of "underdevelopment"?',
+          options: [
+            { text: 'He was answering Thornton\'s case for African control, which had made the trade look like a free exchange between equal and willing partners.', feedback: 'An anachronism: Thornton published twenty years later. It was Rodney\'s argument that later Africanists such as Thornton set out to answer.' },
+            { text: 'He believed Africa had been poor and static before Europeans arrived, so that the trade simply froze a backwardness already there.', feedback: 'The reverse. For Rodney underdevelopment was something done to Africa through its relationship with Europe, not a starting condition.' },
+            { text: 'He wrote amid decolonisation and dependency theory, explaining Africa\'s present poverty as the product of a long, unequal tie to Europe.', correct: true, feedback: 'Yes. Dependency theory and Eric Williams gave him a framework; newly independent Africa gave the question its urgency.' },
+            { text: 'He mainly blamed African rulers, whose taste for imported goods did, in his view, more lasting harm than any European buyer.', feedback: 'No. Rodney placed the main cause in Africa\'s unequal relationship with Europe, not in the choices of African rulers.' },
+          ],
+          explanation: 'Historians\' questions come from their present. Ask what a scholar was explaining, and for whom, before judging the answer.',
+          skill: 'historiography',
+        },
+        {
+          id: 'd9-seminar-q3',
+          prompt: 'How does Lovejoy\'s "transformation" thesis cut across the choice between Rodney and Thornton?',
+          options: [
+            { text: 'It holds that slavery barely existed in Africa before Europeans came, so the coastal slave markets were a European creation.', feedback: 'No. A transformation needs something to transform: Lovejoy traces how existing African slavery changed under external demand.' },
+            { text: 'It grants that Africans ran the markets, yet argues that external demand changed African slavery itself, making it larger and more central.', correct: true, feedback: 'Yes. It keeps African actors in view, as Thornton does, while showing how the export trade reshaped African societies, as Rodney argued.' },
+            { text: 'It holds that African slavery was mild and ended in the slaves\' assimilation, so the export trade did not change African societies much.', feedback: 'Lovejoy set out to correct exactly that view: slavery in Africa was exploitative, and the export trade spread and hardened it.' },
+            { text: 'It treats Africa\'s part in the trade as largely passive, so that its causes are to be sought in the Americas and in Europe rather than in Africa.', feedback: 'Lovejoy wrote against the impression that Africa\'s role was passive; his subject is how slavery inside Africa developed.' },
+          ],
+          explanation: 'The best interventions often dissolve a false choice: Africans could be actors in a trade that also transformed and damaged their societies.',
+          skill: 'historiography',
+        },
+      ],
+      synthesis: [
+        'Many historians now hold both sides together. Thornton\'s evidence of African control in the early centuries is widely accepted; so is the case made by Lovejoy, Inikori and others that the trade grew far larger after 1680, spread enslavement within Africa and fed wars that produced captives. Agency explains how the trade worked. It does not reduce the responsibility of the buyers whose demand drove it.',
+        'Economists have joined in. Nathan Nunn (2008) found that the African countries from which the most captives were taken are among the poorest today, and that the areas that supplied most captives were, if anything, among the more developed at first. A correlation across centuries cannot show how the harm worked, and colonial rule came between. How far, and how, the trade underdeveloped Africa remains open.',
+      ],
+      evidence: [
+        { id: 'e9-nunn', title: 'Slave exports and income today', kind: 'data', origin: 'Nathan Nunn, Quarterly Journal of Economics · 2008', text: 'Nunn estimated how many captives were taken from each African country and found that those that lost the most people are among the poorest today; the areas most exposed were not initially the poorest.', caveat: 'A correlation across centuries and colonial rule: it cannot show how the harm worked, and modern borders are a rough unit for past societies.' },
+      ],
+    },
+    {
       kind: 'challenge',
       id: 'd9-crossexam',
       challenge: {
@@ -524,7 +587,9 @@ export const age09: Age = {
     { author: 'John Thornton', title: 'Africa and Africans in the Making of the Atlantic World, 1400–1680', year: 1992, level: 'core', note: 'African states and people as actors in the Atlantic world, Kongo included.' },
     { author: 'Andrés Reséndez', title: 'The Other Slavery: The Uncovered Story of Indian Enslavement in America', year: 2016, level: 'core', note: 'The enslavement of Indigenous Americans, from Columbus to the twentieth century.' },
     { author: 'Geoffrey Parker', title: 'Global Crisis: War, Climate Change and Catastrophe in the Seventeenth Century', year: 2013, level: 'core', note: 'A worldwide comparative history of the seventeenth-century crisis.' },
+    { author: 'Walter Rodney', title: 'How Europe Underdeveloped Africa', year: 1972, level: 'core', note: 'The classic dependency account of the slave trade and colonialism, written in Dar es Salaam.' },
     { author: 'Dennis O. Flynn & Arturo Giráldez', title: '"Born with a \'Silver Spoon\': The Origin of World Trade in 1571", Journal of World History 6', year: 1995, level: 'deep', note: 'The classic argument that China\'s demand for silver created global trade.' },
     { author: 'Tonio Andrade', title: 'The Gunpowder Age: China, Military Innovation, and the Rise of the West in World History', year: 2016, level: 'deep', note: 'The comparative challenge to the military revolution thesis.' },
+    { author: 'Paul E. Lovejoy', title: 'Transformations in Slavery: A History of Slavery in Africa', year: 1983, level: 'deep', note: 'How external demand reshaped slavery within Africa; revised in later editions.' },
   ],
 };
