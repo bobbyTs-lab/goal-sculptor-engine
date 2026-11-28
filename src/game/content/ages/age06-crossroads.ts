@@ -119,7 +119,7 @@ export const age06: Age = {
         },
       ],
       evidence: [
-        { id: 'e6-ibn-fadlan', title: 'Ibn Faḍlān among the Rūs', kind: 'text', origin: 'The Volga, for the ʿAbbāsid court · after 922', text: 'An envoy who met the Rūs admires their bodies, "like palm trees", then calls them "the filthiest of God\'s creatures". Every example he gives is a breach of Islamic ritual washing.', caveat: 'Close observation framed by his own norms; the fullest text survives in a single manuscript, found at Mashhad in 1923.' },
+        { id: 'e6-ibn-fadlan', title: 'Ibn Faḍlān among the Rūs', kind: 'text', origin: 'The Volga, for the ʿAbbāsid court · after 922', text: 'An envoy who met the Rūs admires their bodies, "like palm trees", then calls them "the filthiest of God\'s creatures". Every example he gives measures them against Islamic ritual washing.', caveat: 'Close observation framed by his own norms; the fullest text survives in a single manuscript, found at Mashhad in 1923.' },
         { id: 'e6-rus', title: 'The name "Rūs"', kind: 'text', origin: 'Ibn Faḍlān\'s Risāla · 921–22', text: 'The source\'s own word for river traders in furs and enslaved people, most likely of Scandinavian origin. An outsiders\' name, it shifted over time and later named the people of Kyivan Rus\'.', caveat: 'Their origin is argued, not known: the "Normanist" controversy over it has run since the eighteenth century.' },
       ],
     },
@@ -465,9 +465,9 @@ export const age06: Age = {
   ],
 
   curiosities: [
-    { id: 'q6-baqt', title: 'A treaty that lasted six centuries', text: 'After Nubian archers held Dongola against an Arab army in 652, Christian Makuria and Muslim Egypt agreed the baqt. As later Arabic sources describe it, Makuria sent enslaved people north each year and Egypt sent grain, cloth and wine.' },
-    { id: 'q6-genji', title: 'A novel from the Heian court', text: 'In the early 1000s Murasaki Shikibu, a lady-in-waiting at the Heian court in Japan, wrote The Tale of Genji in kana, the script then thought proper for women; men wrote official prose in Chinese. It is often called one of the first novels.' },
-    { id: 'q6-tiwanaku', title: 'Fields that fought the frost', text: 'Near Lake Titicaca, some 3,800 metres up, the city of Tiwanaku flourished c. 500–1000. Its farmers built raised fields between water-filled canals; the water stored the day\'s heat and probably helped protect crops from night frost.' },
+    { id: 'q6-baqt', title: 'A pact of some six centuries', text: 'After Nubian archers held Dongola against an Arab army in 652, Christian Makuria and the Arab rulers of Egypt agreed the baqt. In later Arabic accounts, which differ, Makuria sent enslaved people north each year and received grain and cloth.' },
+    { id: 'q6-genji', title: 'A novel from the Heian court', text: 'In the early 1000s Murasaki Shikibu, a lady-in-waiting at the Heian court in Japan, wrote The Tale of Genji in kana, a phonetic script linked with women\'s writing, while men wrote official prose in Chinese. It is often called one of the first novels.' },
+    { id: 'q6-tiwanaku', title: 'Fields that fought the frost', text: 'Near Lake Titicaca, some 3,800 metres up, the city of Tiwanaku flourished c. 500–1000. Farmers around the lake built raised fields between water-filled canals; the water stored the day\'s heat and probably helped protect crops from night frost.' },
   ],
 
   readings: [

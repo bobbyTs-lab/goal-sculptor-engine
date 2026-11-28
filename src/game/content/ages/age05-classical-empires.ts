@@ -338,7 +338,7 @@ export const age05: Age = {
         },
         {
           scholar: 'Peter Brown',
-          claim: 'Late antiquity was an age of religious creativity and transformation, not just of decay.',
+          claim: 'Late antiquity was an age of religious creativity, as peoples and rulers took up new faiths, not just an age of decay.',
           mode: 'support',
           accept: ['e5-aksum'],
           win: 'In the 4th century Aksum, a Red Sea trading power, adopted Christianity under Ezana and put the cross on its coins. New religious worlds were taking shape well beyond Rome.',
@@ -459,8 +459,8 @@ export const age05: Age = {
   ],
 
   curiosities: [
-    { id: 'q5-rhapta', title: 'The lost port of Rhapta', text: 'The Periplus of the Erythraean Sea, a Greek sailing guide of the 1st century CE, names Rhapta as the last market town of the East African coast, exporting ivory and tortoiseshell. Its site, probably in Tanzania, is still unconfirmed.' },
-    { id: 'q5-daisen', title: 'A tomb shaped like a keyhole', text: 'Near Osaka, the Daisen Kofun, built c. 5th century CE and traditionally assigned to the emperor Nintoku, is a keyhole-shaped mound about 486 m long, among the largest tombs on Earth. Access is restricted, so who lies there is uncertain.' },
+    { id: 'q5-rhapta', title: 'The lost port of Rhapta', text: 'The Periplus of the Erythraean Sea, a Greek sailing guide of the 1st century CE, names Rhapta as the last market town on the East African coast known to its author, exporting ivory and tortoiseshell. Its site, probably in Tanzania, is still unconfirmed.' },
+    { id: 'q5-daisen', title: 'A tomb shaped like a keyhole', text: 'In Sakai, near Osaka, the Daisen Kofun, built c. 5th century CE and traditionally assigned to the emperor Nintoku, is a keyhole-shaped mound about 486 m long, among the largest tombs on Earth. Access is restricted, so who lies there is uncertain.' },
     { id: 'q5-hopewell', title: 'Obsidian from Yellowstone', text: 'Between c. 1 and 400 CE, Hopewell communities in the Ohio valley built vast geometric earthworks and buried offerings from across the continent: obsidian from the Yellowstone region, copper from the Great Lakes, shells from the Gulf coast.' },
   ],
 

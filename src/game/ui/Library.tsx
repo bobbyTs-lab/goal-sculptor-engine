@@ -436,20 +436,14 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
 
 /* ----------------------------------- Menu ----------------------------------- */
 
-export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review' | 'casebook' | 'ask' | 'comps' | 'mistakes') => void }) {
+export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open: (k: 'codex' | 'readings' | 'toolkit' | 'settings' | 'about' | 'review' | 'casebook' | 'ask' | 'comps' | 'mistakes' | 'archive') => void }) {
   const inWorld = game.mode === 'world';
   const due = game.dueCount();
   const missed = missedQuestions(game).length;
   const items: [string, () => void][] = [
     ['Resume', () => done(true)],
-    [`Review the Archive${due ? ` (${due} due)` : ''}`, () => open('review')],
-    ['Casebook of evidence', () => open('casebook')],
+    [`The Archive${due + missed ? ` (${due + missed} waiting)` : ''}`, () => open('archive')],
     ['Ask Minerva', () => open('ask')],
-    ['Comprehensive exam drill', () => open('comps')],
-    [`Revisit missed questions${missed ? ` (${missed})` : ''}`, () => open('mistakes')],
-    ['Codex', () => open('codex')],
-    ['Reading list', () => open('readings')],
-    ["Historian's Toolkit", () => open('toolkit')],
     ['Settings', () => open('settings')],
     ['About & evidence base', () => open('about')],
   ];
@@ -512,3 +506,36 @@ export function AboutOverlay({ done }: { done: Done }) {
 }
 
 export { DAY };
+
+type ArchiveKey = 'review' | 'mistakes' | 'comps' | 'casebook' | 'codex' | 'readings' | 'toolkit';
+
+/** One hub for everything the Archive keeps: memory, evidence, knowledge and progress. */
+export function ArchiveHub({ game, done, open }: { game: Game; done: Done; open: (k: ArchiveKey) => void }) {
+  const due = game.dueCount();
+  const missed = missedQuestions(game).length;
+  const cards = AGES.reduce((n, a) => n + a.stations.reduce((m, s) => m + (s.evidence || []).filter((e) => game.save.cards[e.id] || game.save.stationsDone[s.id]).length, 0), 0);
+  const codex = Object.values(game.save.codex).filter(Boolean).length;
+  const tiles: { k: ArchiveKey; title: string; note: string; badge?: string }[] = [
+    { k: 'review', title: 'Review', note: 'Spaced recall: cards return just before you would forget them.', badge: due ? `${due} due` : undefined },
+    { k: 'mistakes', title: 'Revisit', note: 'Questions you missed the first time, back for a second try.', badge: missed ? `${missed}` : undefined },
+    { k: 'comps', title: 'Exam drill', note: 'Who argued what? Match positions to historians across Ages.' },
+    { k: 'casebook', title: 'Casebook', note: 'The evidence you have gathered, with its limits.', badge: cards ? `${cards}` : undefined },
+    { k: 'codex', title: 'Codex', note: 'Entries, curiosities and the reading list with seminars.', badge: codex ? `${codex}` : undefined },
+    { k: 'toolkit', title: 'Toolkit', note: 'Your skills, rank, and the habits of a historian.' },
+  ];
+  return (
+    <Panel accent="#ffe08a" kicker={rankOf(game.save)} title="The Archive" onClose={() => done(true)}>
+      <div className="cx-hub">
+        {tiles.map((t, i) => (
+          <button key={t.k} className="cx-btn cx-hub-tile" onClick={() => (audio.sfx('select'), open(t.k))} autoFocus={i === 0}>
+            <span className="cx-hub-title">
+              {t.title}
+              {t.badge && <span className="cx-tag accent">{t.badge}</span>}
+            </span>
+            <span className="cx-muted cx-hub-note">{t.note}</span>
+          </button>
+        ))}
+      </div>
+    </Panel>
+  );
+}

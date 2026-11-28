@@ -8,6 +8,7 @@ import { audio } from '../engine/audio';
 import { Panel, QuestionCard, Steps } from './Shell';
 import { DuelView, EssayStep } from './Casebook';
 import { AskPanel } from './Ask';
+import { CrossExam } from './CrossExam';
 import { useKeys, shuffled } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -164,7 +165,7 @@ export function ChallengeOverlay({ game, age, station, done }: { game: Game; age
     audio.sfx(ok ? 'correct' : 'wrong');
     if (ok) setSolved(true);
   };
-  const kicker = { timeline: 'Chronology', causes: 'Causation', match: 'Connections', anachronism: 'Close reading', myth: 'Myth or history?' }[c.type];
+  const kicker = { timeline: 'Chronology', causes: 'Causation', match: 'Connections', anachronism: 'Close reading', myth: 'Myth or history?', crossexam: 'Cross-examination' }[c.type];
   return (
     <Panel
       accent={accentOf(age)}
@@ -185,7 +186,21 @@ export function ChallengeOverlay({ game, age, station, done }: { game: Game; age
       }
     >
       <p className="cx-prompt">{c.prompt}</p>
-      <ChallengeBody c={c} id={station.id} solved={solved} onCheck={report} />
+      {c.type === 'crossexam' ? (
+        <CrossExam
+          game={game}
+          age={age}
+          c={c}
+          onSolved={() => {
+            if (!solved) {
+              setSolved(true);
+              audio.sfx('discover');
+            }
+          }}
+        />
+      ) : (
+        <ChallengeBody c={c} id={station.id} solved={solved} onCheck={report} />
+      )}
       {solved && (
         <div className="cx-lesson" aria-live="polite">
           {c.explanation}

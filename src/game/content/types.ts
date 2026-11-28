@@ -186,7 +186,32 @@ export interface MythChallenge {
   skill: SkillId;
 }
 
+/**
+ * Cross-examination: a witness testifies statement by statement; the player
+ * presses statements and presents Casebook evidence that contradicts them.
+ */
+export interface CrossExamChallenge {
+  type: 'crossexam';
+  title: string;
+  prompt: string;
+  /** e.g. "Hernán Cortés · Second Letter to Charles V (1520)" */
+  witness: string;
+  witnessLook?: Look;
+  statements: {
+    text: string;
+    /** Evidence ids (from this or an earlier Age) that contradict the statement. Omit for statements that hold up. */
+    contradicts?: string[];
+    /** Shown when the statement is pressed: what it is doing, what to ask of it. */
+    press: string;
+    /** Shown when the contradiction is proven. */
+    reveal?: string;
+  }[];
+  explanation: string;
+  skill: SkillId;
+}
+
 export type Challenge =
+  | CrossExamChallenge
   | TimelineChallenge
   | CausesChallenge
   | MatchChallenge

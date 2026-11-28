@@ -48,8 +48,10 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
   const nums = ages.map((a) => a.num);
   if (new Set(nums).size !== nums.length) errs.push('duplicate age numbers');
 
+  const evidenceSoFar = new Set<string>();
   for (const age of ages) {
     const A = `age ${age.num} (${age.id})`;
+    for (const st of age.stations) for (const e of st.evidence || []) evidenceSoFar.add(e.id);
     claim(age.id, A);
     if (age.stations.length < 5 || age.stations.length > 9) errs.push(`${A}: needs 5–9 stations`);
     if (age.stations[age.stations.length - 1]?.kind !== 'debate') errs.push(`${A}: last station must be a debate`);
@@ -126,6 +128,17 @@ export function validateAges(ages: Age[], viva?: Viva): string[] {
         } else if (c.type === 'anachronism') {
           const flaws = c.segments.filter((s) => s.flaw).length;
           if (flaws < 2) errs.push(`${W}: anachronism needs ≥2 flawed segments`);
+        } else if (c.type === 'crossexam') {
+          if (c.statements.length < 4 || c.statements.length > 8) errs.push(`${W}: cross-examination needs 4–8 statements`);
+          const broken = c.statements.filter((s) => s.contradicts?.length);
+          if (broken.length < 2) errs.push(`${W}: cross-examination needs ≥2 contradictable statements`);
+          c.statements.forEach((s, i) => {
+            if (!s.press) errs.push(`${W}: statement ${i} needs a press note`);
+            if (s.contradicts?.length && !s.reveal) errs.push(`${W}: statement ${i} needs a reveal`);
+            (s.contradicts || []).forEach((id) => {
+              if (!evidenceSoFar.has(id)) errs.push(`${W}: statement ${i} cites unknown evidence "${id}"`);
+            });
+          });
         } else if (c.type === 'myth') {
           if (c.claims.length < 4 || c.claims.length > 9) errs.push(`${W}: myth needs 4–9 claims`);
         }

@@ -3,7 +3,7 @@ import { Game, OverlayReq } from '../Game';
 import { W, H } from '../world/scenes';
 import type { Action } from '../engine/input';
 import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay } from './Learning';
-import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay } from './Library';
+import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay, ArchiveHub } from './Library';
 import { VivaOverlay, DiplomaOverlay } from './Viva';
 import { CasebookOverlay } from './Casebook';
 import { AskOverlay } from './Ask';
@@ -122,6 +122,8 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <CompsOverlay game={game} done={close} />;
     case 'mistakes':
       return <MistakesOverlay game={game} done={close} />;
+    case 'archive':
+      return <ArchiveHub game={game} done={close} open={(k) => switchTo(k === 'review' ? { kind: 'review', mode: 'archive' } : ({ kind: k } as OverlayReq))} />;
     case 'ask':
       return <AskOverlay context={req.context} done={close} />;
     case 'menu':

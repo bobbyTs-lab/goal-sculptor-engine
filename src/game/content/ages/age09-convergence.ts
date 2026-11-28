@@ -58,7 +58,7 @@ export const age09: Age = {
       },
       unlocks: ['c9-silver'],
       evidence: [
-        { id: 'e9-silver', title: 'Silver flows to China', kind: 'scholarship', origin: 'Manila · from 1571', text: 'Galleons from Acapulco met junks from Fujian. Silver was worth more in China than in Europe; Flynn and Giráldez saw Chinese demand as the motor, with Europeans as intermediaries in an Asian-centred trade.', caveat: 'A story of markets: it leaves out the Indigenous men forced under the mita to mine Potosí\'s silver in lethal conditions.' },
+        { id: 'e9-silver', title: 'Silver flows to China', kind: 'scholarship', origin: 'Manila · from 1571', text: 'Galleons from Acapulco met junks from Fujian. Silver was worth more in China than in Europe. Flynn and Giráldez saw Chinese demand as the motor; Europeans acted as intermediaries in an Asian-centred trade.', caveat: 'A story of markets: it leaves out the Indigenous men forced under the mita to mine Potosí\'s silver in lethal conditions.' },
       ],
     },
     {
@@ -459,9 +459,9 @@ export const age09: Age = {
   ],
 
   curiosities: [
-    { id: 'q9-ahmad-baba', title: 'A library carried off', text: 'In 1591 a Moroccan army armed with firearms crushed Songhay at Tondibi. In 1593–94 leading scholars of Timbuktu were deported to Marrakesh, among them the jurist Ahmad Baba, who reportedly lost some 1,600 books. He returned home in 1608.' },
-    { id: 'q9-trepang', title: 'Sea cucumbers for China', text: 'Probably by the early 1700s, fleets from Makassar in Sulawesi sailed each year to Arnhem Land in northern Australia to gather and cure trepang (sea cucumber) for Chinese markets. Yolngu people traded with them, and Makassarese words entered their languages.' },
-    { id: 'q9-sor-juana', title: 'A nun defends learning', text: 'In 1691 Sor Juana Inés de la Cruz, a nun and poet in Mexico City, answered a bishop\'s rebuke with her Reply to Sister Filotea, defending women\'s right to study. Largely self-taught, she had gathered a large library, which she later gave up.' },
+    { id: 'q9-ahmad-baba', title: 'A scholar in exile', text: 'In 1591 a Moroccan army armed with firearms crushed Songhay at Tondibi. In 1593–94 leading scholars of Timbuktu were deported to Marrakesh, among them the jurist Ahmad Baba, who reportedly lost some 1,600 books. He returned home in 1608.' },
+    { id: 'q9-trepang', title: 'Sea cucumbers for China', text: 'Fleets from Makassar in Sulawesi sailed each year to Arnhem Land in northern Australia to gather and cure trepang (sea cucumber) for Chinese markets; when they began is debated. Yolngu people traded with them, and Makassarese words entered their languages.' },
+    { id: 'q9-sor-juana', title: 'A nun defends learning', text: 'In 1691 Sor Juana Inés de la Cruz, a nun and poet in Mexico City, answered a bishop\'s rebuke, written as "Sister Filotea", with a Reply defending women\'s right to study. Largely self-taught, she had a large library, which by tradition she later gave up.' },
   ],
 
   readings: [

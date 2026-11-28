@@ -331,7 +331,7 @@ export const age03: Age = {
       duel: [
         {
           scholar: 'A sceptic',
-          claim: 'The pyramids were built by gangs of slaves: the Egyptian state ran on chattel slavery.',
+          claim: 'The Giza pyramids were built by gangs of chattel slaves.',
           mode: 'rebut',
           accept: ['e3-merer', 'e3-giza-town'],
           win: 'Merer\'s log shows organised crews ferrying stone in state service, and the builders\' town had bakeries and its own tombs beside the pyramids. The labour was obligatory, but it was not chattel slavery.',
@@ -347,10 +347,10 @@ export const age03: Age = {
         },
         {
           scholar: 'Norman Yoffee',
-          claim: 'Ideology and legitimacy mattered as much as economics: rulers claimed the backing of gods and ancestors.',
+          claim: 'Ideology and legitimacy mattered as much as economics: kings rested their power on ties to gods and ancestors.',
           mode: 'support',
           accept: ['e3-prologue', 'e3-oracle'],
-          win: 'Hammurabi presents his rule as a divine calling, and the Shang king reads the cracks himself, speaking with the spirits. Power was claimed through gods and ancestors, not through grain alone.',
+          win: 'Hammurabi presents his rule as a calling from the gods, and the Shang king himself reads the cracks that carry the spirits\' answers. Royal power was grounded in the sacred, not in grain alone.',
           miss: 'Which sources show a king presenting his power as sacred?',
         },
         {
@@ -460,9 +460,9 @@ export const age03: Age = {
   ],
 
   curiosities: [
-    { id: 'q3-kerma', title: 'The great deffufa of Kerma', text: 'At Kerma in northern Sudan, capital of the kingdom of Kush from c. 2500 BCE, a mud-brick temple called the Western Deffufa still stands about 18 m high. Kush rivalled Egypt until Egyptian armies conquered it c. 1500 BCE.' },
-    { id: 'q3-poverty-point', title: 'Earthworks without farms', text: 'At Poverty Point in Louisiana, c. 1700–1100 BCE, hunter-fisher-gatherers heaped up large mounds and six concentric earthen ridges, and drew stone and other goods from as far as some 1,600 km away.' },
-    { id: 'q3-xiaohe-cheese', title: 'Cheese for the afterlife', text: 'At the Xiaohe cemetery in the Tarim Basin, north-west China, people of c. 1600 BCE were buried with lumps of cheese on their necks and chests. Ancient DNA shows a kefir-type culture: probably the oldest cheese yet found.' },
+    { id: 'q3-kerma', title: 'The great deffufa of Kerma', text: 'At Kerma in northern Sudan, a centre from c. 2500 BCE and later capital of the kingdom Egyptians called Kush, a mud-brick temple, the Western Deffufa, still stands about 18 m high. Kush rivalled Egypt until New Kingdom armies conquered it c. 1500–1450 BCE.' },
+    { id: 'q3-poverty-point', title: 'Earthworks without farms', text: 'At Poverty Point in Louisiana, c. 1700–1100 BCE, hunter-fisher-gatherers heaped up large mounds and concentric earthen ridges, and brought in stone and minerals from hundreds of kilometres away.' },
+    { id: 'q3-xiaohe-cheese', title: 'Cheese for the afterlife', text: 'At the Xiaohe cemetery in the Tarim Basin, north-west China, people of c. 1600 BCE were buried with lumps of cheese around their necks. Ancient DNA shows it was made with a kefir-type culture: probably the oldest surviving cheese yet found.' },
   ],
 
   readings: [

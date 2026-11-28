@@ -139,7 +139,7 @@ export const age08: Age = {
       },
       unlocks: ['c8-tawantinsuyu'],
       evidence: [
-        { id: 'e8-khipu', title: 'Khipu: knotted records', kind: 'artefact', origin: 'Tawantinsuyu · before 1532', text: 'Hundreds survive. Knot type, position and thread colour encode base-ten numbers for census, tribute and labour, and early colonial courts heard testimony read from khipu.', caveat: 'Whether some khipu also recorded names or narratives is still being researched.' },
+        { id: 'e8-khipu', title: 'Khipu: knotted records', kind: 'artefact', origin: 'Tawantinsuyu · before 1532', text: 'Hundreds survive. Knot type and position encode base-ten numbers, and thread colour carries meaning too; they kept counts of households, labour and storehouses, and early colonial courts heard testimony read from khipu.', caveat: 'Whether some khipu also recorded names or narratives is still being researched.' },
         { id: 'e8-cajamarca', title: 'A realm already shaken', kind: 'scholarship', origin: 'Tawantinsuyu · 1532', text: 'When Pizarro\'s small force seized Atahualpa at Cajamarca in 1532, civil war between Atahualpa and Huascar, and probably epidemics that had spread ahead of the Spaniards, had shaken the state.', caveat: 'The epidemics are only probable, and the card cannot weigh disease against civil war.' },
       ],
     },
@@ -321,10 +321,10 @@ export const age08: Age = {
       duel: [
         {
           scholar: 'William H. Prescott',
-          claim: 'Spanish courage and leadership won Mexico: Cortés and a few hundred Spaniards triumphed over a doomed empire.',
+          claim: 'The conquest was an epic of Spanish daring: Cortés\'s courage and leadership won Mexico from a doomed empire.',
           mode: 'rebut',
           accept: ['e8-allies', 'e8-lienzo'],
-          win: 'Tens of thousands of Indigenous allies, Tlaxcalans above all, fought the Mexica, and Tlaxcala remembered itself as a conqueror. The siege of 1521 was largely an Indigenous war.',
+          win: 'Tens of thousands of Indigenous allies, Tlaxcalans above all, fought the Mexica, and Tlaxcala remembered itself as a conqueror. The siege of 1521 was largely an Indigenous war, not a Spanish epic.',
           miss: 'Who else fought against the Mexica, and in what numbers?',
         },
         {
@@ -451,9 +451,9 @@ export const age08: Age = {
   ],
 
   curiosities: [
-    { id: 'q8-nan-madol', title: 'A city of basalt islets', text: 'Off Pohnpei in Micronesia lie the ruins of Nan Madol: nearly a hundred artificial islets walled with stacked basalt columns. Dating suggests monumental building began c. 1180–1200; by local tradition it was the seat of the Saudeleur rulers.' },
-    { id: 'q8-vijayanagara', title: 'As large as Rome', text: 'Vijayanagara, capital of a south Indian empire founded c. 1336, was probably one of the largest cities in the world around 1500. Domingo Paes, a Portuguese visitor c. 1520, wrote that it was as large as Rome and very beautiful to the sight.' },
-    { id: 'q8-hangul', title: 'An alphabet for everyone', text: 'In 1446 King Sejong of Joseon promulgated a new alphabet, now called Hangul, so that ordinary people, who struggled with Chinese characters, could write Korean. Its commentary explains that the basic consonants picture the speech organs shaping each sound.' },
+    { id: 'q8-nan-madol', title: 'A city of basalt islets', text: 'Off Pohnpei in Micronesia lie the ruins of Nan Madol: nearly a hundred artificial islets walled with stacked basalt columns. Coral dating shows monumental building under way by c. 1200, perhaps earlier; by local tradition it was the seat of the Saudeleur rulers.' },
+    { id: 'q8-vijayanagara', title: 'As large as Rome', text: 'Vijayanagara, capital of a south Indian empire founded c. 1336, was probably one of the largest cities in the world around 1500. Domingo Paes, a Portuguese visitor c. 1520, wrote that the part he could see from a hill seemed as large as Rome, and very beautiful.' },
+    { id: 'q8-hangul', title: 'An alphabet for everyone', text: 'King Sejong of Joseon completed a new alphabet, now called Hangul, in 1443 and promulgated it in 1446, so that commoners who could not master Chinese characters could write Korean. Its 1446 commentary says the basic consonants picture the speech organs.' },
   ],
 
   readings: [

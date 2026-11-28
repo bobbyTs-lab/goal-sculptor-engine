@@ -58,8 +58,8 @@ export const age01: Age = {
       },
       unlocks: ['c-origins'],
       evidence: [
-        { id: 'e1-ochre-kit', title: 'Ochre-processing kit', kind: 'artefact', origin: 'Blombos Cave, South Africa · c. 100,000 BP', text: 'Two abalone shells used as containers, with ground ochre, crushed bone and charcoal, plus grinding stones: a planned, multi-step recipe.', caveat: 'Shows planning and pigment use, not what the pigment meant to its makers.' },
-        { id: 'e1-beads', title: 'Pierced shell beads', kind: 'artefact', origin: 'Blombos Cave, South Africa · c. 75,000 BP', text: 'Dozens of pierced Nassarius shells, worn smooth where they rubbed on a string: personal ornaments.', caveat: 'Ornaments imply shared social meanings, but their exact meaning is unknowable.' },
+        { id: 'e1-ochre-kit', title: 'Ochre-processing kit', kind: 'artefact', origin: 'Blombos Cave, South Africa · c. 100,000 BP', text: 'Abalone shells used as containers for red ochre ground on stone and mixed with crushed bone and charcoal: a planned, multi-step recipe.', caveat: 'Shows planning and pigment use, not what the pigment meant to its makers.' },
+        { id: 'e1-beads', title: 'Pierced shell beads', kind: 'artefact', origin: 'Blombos Cave, South Africa · c. 75,000 BP', text: 'Pierced Nassarius shells from the estuary, worn smooth where they rubbed on a string: personal ornaments.', caveat: 'Ornaments imply shared social meanings, but their exact meaning is unknowable.' },
       ],
     },
     {
@@ -150,7 +150,7 @@ export const age01: Age = {
       },
       unlocks: ['c-other-humans'],
       evidence: [
-        { id: 'e1-admixture', title: 'Neanderthal DNA in living people', kind: 'data', origin: 'Ancient-genome studies · from 2010', text: 'People living outside Africa today carry roughly 2% Neanderthal ancestry; many Oceanians also carry Denisovan ancestry.', caveat: 'Shows interbreeding happened, not how often, where, or on what terms.' },
+        { id: 'e1-admixture', title: 'Neanderthal DNA in living people', kind: 'data', origin: 'Ancient-genome studies · from 2010', text: 'People living outside Africa today carry roughly 2% Neanderthal ancestry; many Oceanians also carry Denisovan ancestry.', caveat: 'Genes trace ancestry, not language, belief or identity, and ancient-DNA sampling is uneven: far more European skeletons than African.' },
       ],
     },
     {
@@ -174,7 +174,7 @@ export const age01: Age = {
       },
       unlocks: ['c-peopling'],
       evidence: [
-        { id: 'e1-irhoud', title: 'Jebel Irhoud fossils', kind: 'site', origin: 'Jebel Irhoud, Morocco · c. 315,000 BP', text: 'The oldest fossils currently assigned to Homo sapiens, far from East Africa — pointing to an origin spread across Africa.', caveat: 'Their facial form is modern but the braincase is older in shape; classification is debated at the margins.' },
+        { id: 'e1-irhoud', title: 'Jebel Irhoud fossils', kind: 'site', origin: 'Jebel Irhoud, Morocco · c. 315,000 BP', text: 'The oldest fossils currently assigned to Homo sapiens, far from East Africa — pointing to an origin spread across Africa.', caveat: 'A few fossils from one site: "oldest currently assigned" means a new find or a re-dating could change the picture.' },
       ],
     },
     {
@@ -251,7 +251,7 @@ export const age01: Age = {
         },
       ],
       evidence: [
-        { id: 'e1-karampuang', title: 'Narrative painting in Sulawesi', kind: 'artefact', origin: 'Leang Karampuang, Indonesia · at least 51,200 BP', text: 'Human-like figures and a pig painted in red: the oldest dated figurative scene, older than any European cave art.', caveat: 'A minimum age from calcite over the paint; the painting itself could be older.' },
+        { id: 'e1-karampuang', title: 'Narrative painting in Sulawesi', kind: 'artefact', origin: 'Leang Karampuang, Indonesia · at least 51,200 BP', text: 'Human-like figures and a pig painted in red: the oldest dated figurative scene, older than any figurative art yet dated in Europe.', caveat: 'A minimum age from calcite over the paint; the painting itself could be older.' },
       ],
     },
     {
@@ -312,11 +312,11 @@ export const age01: Age = {
       duel: [
         {
           scholar: 'Paul Mellars & Chris Stringer (eds.)',
-          claim: 'Europe\'s Ice Age caves hold the world\'s first true art. That is where the human revolution shows itself.',
+          claim: 'The first pictures of animals and people were made in Europe\'s Ice Age caves. That is where the human revolution shows itself.',
           mode: 'rebut',
           accept: ['e1-karampuang'],
-          win: 'A narrative scene in Sulawesi is at least 51,200 years old, older than any dated European cave art. "First art in Europe" was a map of where people had looked.',
-          miss: 'You need art that is older than Europe\'s caves, and somewhere else.',
+          win: 'A painted scene of figures and a pig in Sulawesi is at least 51,200 years old, older than any figurative art dated in Europe. "First pictures in Europe" was a map of where people had looked.',
+          miss: 'You need a picture, not a pattern, that is older than Europe\'s caves and from somewhere else.',
         },
         {
           scholar: 'Richard G. Klein (with Blake Edgar)',
@@ -336,11 +336,11 @@ export const age01: Age = {
         },
         {
           scholar: 'Sally McBrearty & Alison S. Brooks',
-          claim: 'Our species is old and its story is African, spread across the continent long before any "revolution".',
+          claim: 'Homo sapiens is hundreds of thousands of years old: our species was African long before any "revolution".',
           mode: 'support',
           accept: ['e1-irhoud'],
-          win: 'Fossils at Jebel Irhoud in Morocco, c. 315,000 years old, push Homo sapiens back far earlier, and far from a single East African cradle.',
-          miss: 'Support the claim with evidence for an early, pan-African origin.',
+          win: 'Fossils at Jebel Irhoud in Morocco, c. 315,000 years old, are the oldest assigned to Homo sapiens: the species was in Africa some 250,000 years before any "revolution".',
+          miss: 'Support the claim with evidence for the age of the species itself.',
         },
       ],
       synthesis: [

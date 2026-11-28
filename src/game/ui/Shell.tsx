@@ -1,6 +1,7 @@
 import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import { useKeys, shuffled } from './hooks';
 import { burst, centreOf } from './juice';
+import { SKILL_HINTS } from './hints';
 import type { Question } from '../content/types';
 import type { Game } from '../Game';
 import { audio } from '../engine/audio';
@@ -48,7 +49,11 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
   const [checked, setChecked] = useState(false);
   const [solved, setSolved] = useState(false);
   const [showAll, setShowAll] = useState(false);
+  const [hint, setHint] = useState(false);
   const recorded = useRef(false);
+  // Scaffolding fades: hints are offered only while this skill's first-try accuracy is low.
+  const stat = game.skillStats()[q.skill];
+  const offerHint = !exam && (stat.total < 4 || stat.right / stat.total < 0.6);
 
   useEffect(() => {
     setPicks([]);
@@ -56,6 +61,7 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
     setChecked(false);
     setSolved(false);
     setShowAll(false);
+    setHint(false);
     recorded.current = false;
   }, [q]);
 
@@ -121,6 +127,19 @@ export function QuestionCard({ q, game, onSolved, exam, onExamAnswer }: { q: Que
     <div>
       <div className="cx-prompt">{q.prompt}</div>
       {q.multi && <div className="cx-muted" style={{ fontSize: 15, marginBottom: 6 }}>Select all that apply, then check.</div>}
+      {offerHint && !finish && picks.length === 0 && (
+        <div style={{ margin: '0 0 6px' }}>
+          {hint ? (
+            <div className="cx-feedback neutral" style={{ marginLeft: 0 }}>
+              <b className="cx-gold">Minerva:</b> {SKILL_HINTS[q.skill]}
+            </div>
+          ) : (
+            <button className="cx-btn small" onClick={() => setHint(true)}>
+              Ask Minerva for a nudge
+            </button>
+          )}
+        </div>
+      )}
       {order.map((oi, k) => {
         const o = q.options[oi];
         const picked = q.multi ? multiSel.has(oi) : picks.includes(oi);

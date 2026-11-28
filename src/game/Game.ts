@@ -32,6 +32,7 @@ export type OverlayReq =
   | { kind: 'casebook' }
   | { kind: 'comps' }
   | { kind: 'mistakes' }
+  | { kind: 'archive' }
   | { kind: 'ask'; context?: string };
 
 type Mode = 'title' | 'map' | 'world';
@@ -119,6 +120,7 @@ export class Game {
   iris: { t: number; dir: 1 | -1; then?: () => void } | null = null;
   titleCard: { t: number; dur: number; age: Age; then?: () => void } | null = null;
   ceremony: { t: number; rank: string } | null = null;
+  tutorial: { t: number; then: () => void } | null = null;
   pendingRank: string | null = null;
   started = false;
   streak = 0;
@@ -354,7 +356,7 @@ export class Game {
       this.iriswipe(() => {
         this.loadAge(age);
         const first = !this.save.introSeen[age.id];
-        this.titleCard = { t: 0, dur: first ? 4.2 : 2.6, age, then: first ? () => intro() : undefined };
+        this.titleCard = { t: 0, dur: first ? 4.2 : 2.6, age, then: first ? () => (age.num === 1 ? (this.tutorial = { t: 0, then: intro }) : intro()) : undefined };
       });
     const intro = () =>
       this.say(age.intro.map((l) => this.lineFor(l)), () => {
@@ -536,6 +538,17 @@ export class Game {
       this.rt?.update(dt, this.cam, 1);
       return;
     }
+    if (this.tutorial && this.mode === 'world') {
+      this.tutorial.t += dt;
+      if (this.tutorial.t > 0.6 && (this.input.anyPressed || this.input.pointer.clicked)) {
+        const then = this.tutorial.then;
+        this.tutorial = null;
+        audio.sfx('confirm');
+        then();
+      }
+      this.rt?.update(dt, this.cam, 0);
+      return;
+    }
     if (this.titleCard && this.mode === 'world') {
       this.titleCard.t += dt;
       const skip = this.titleCard.t > 0.8 && (this.input.hit('confirm') || this.input.pointer.clicked);
@@ -594,8 +607,7 @@ export class Game {
         audio.sfx('select');
       }
     } else if (click === 'enter') this.tryEnter();
-    else if (click === 'review') this.openOverlay({ kind: 'review', mode: 'archive' });
-    else if (click === 'codex') this.openOverlay({ kind: 'codex' });
+    else if (click === 'archive') this.openOverlay({ kind: 'archive' });
     else if (click === 'menu') this.openOverlay({ kind: 'menu' });
     if (this.input.hit('confirm')) this.tryEnter();
     if (this.input.hit('review')) this.openOverlay({ kind: 'review', mode: 'archive' });
@@ -925,8 +937,7 @@ export class Game {
     // bottom actions
     const due = this.dueCount();
     let bx = 6;
-    bx += button(ctx, this.hits, 'review', due ? `REVIEW (${due} DUE)` : 'REVIEW', bx, 136, { hot: this.hot === 'review', accent: due ? '#ff9a6a' : undefined }) + 4;
-    bx += button(ctx, this.hits, 'codex', 'CODEX', bx, 136, { hot: this.hot === 'codex' }) + 4;
+    bx += button(ctx, this.hits, 'archive', due ? `ARCHIVE (${due} DUE)` : 'ARCHIVE', bx, 136, { hot: this.hot === 'archive', accent: due ? '#ff9a6a' : undefined }) + 4;
     button(ctx, this.hits, 'menu', 'MENU', bx, 136, { hot: this.hot === 'menu' });
     if (due && Math.floor(this.t * 2) % 2 === 0) {
       ctx.fillStyle = '#ff9a6a';
@@ -1153,6 +1164,36 @@ export class Game {
     button(ctx, this.hits, 'menu', 'ESC', W - 28, 4, { w: 24, hot: this.hot === 'menu', accent });
     if (this.dlg) this.drawDialogue();
     if (this.titleCard) this.drawTitleCard();
+    if (this.tutorial) this.drawTutorial();
+  }
+
+  /** One card, once: how to play. */
+  private drawTutorial() {
+    const ctx = this.ctx;
+    const a = Math.min(1, this.tutorial!.t / 0.4);
+    ctx.fillStyle = `rgba(5,4,14,${(0.55 * a).toFixed(2)})`;
+    ctx.fillRect(0, 0, W, H);
+    ctx.globalAlpha = a;
+    const x = 40;
+    const y = 30;
+    frame(ctx, x, y, W - 80, 118, '#ffe08a');
+    drawText(ctx, 'HOW TO PLAY', W / 2, y + 6, '#ffe08a', { shadow: '#0a0814', align: 'center' });
+    const rows: [string, string, string, string][] = [
+      ['<  >', 'Walk or tap', 'Z', 'Talk · examine'],
+      ['B', 'Casebook', 'Q', 'Ask Minerva'],
+      ['ESC', 'Menu · Archive', 'M', 'Sound'],
+    ];
+    rows.forEach(([k1, t1, k2, t2], i) => {
+      const ry = y + 24 + i * 16;
+      keycap(ctx, k1, x + 10, ry + 1);
+      drawText(ctx, t1, x + 34, ry, '#f4f0ff', { shadow: '#0a0814' });
+      keycap(ctx, k2, x + 134, ry + 1);
+      drawText(ctx, t2, x + 150, ry, '#f4f0ff', { shadow: '#0a0814' });
+    });
+    for (const [i, l] of wrap('Speak with every echo, examine every relic, then pass the Historian\'s Gate. Watch the ground for glints.', W - 104).entries())
+      drawText(ctx, l, W / 2, y + 76 + i * LINE_H, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
+    if (Math.floor(this.t * 2) % 2 === 0) drawText(ctx, 'PRESS ANY KEY', W / 2, y + 104, '#fff4c8', { shadow: '#0a0814', align: 'center' });
+    ctx.globalAlpha = 1;
   }
 
   /** A new academic rank, conferred. */

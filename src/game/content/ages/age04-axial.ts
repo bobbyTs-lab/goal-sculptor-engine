@@ -206,7 +206,7 @@ export const age04: Age = {
       },
       unlocks: ['c4-persia'],
       evidence: [
-        { id: 'e4-cyrus', title: 'The Cyrus Cylinder', kind: 'artefact', origin: 'Babylon · after 539 BCE (excavated 1879)', text: 'In Akkadian and in Babylonian royal style, it says Marduk chose Cyrus to replace the impious Nabonidus, and that Cyrus returned displaced gods and peoples to their homes.', caveat: 'A conqueror\'s propaganda in an old genre; it never mentions the Judeans, and "human rights" is a label from 1971.' },
+        { id: 'e4-cyrus', title: 'The Cyrus Cylinder', kind: 'artefact', origin: 'Babylon · after 539 BCE (excavated 1879)', text: 'In Akkadian and in Babylonian royal style, it says Marduk chose Cyrus to replace the impious Nabonidus, and that Cyrus returned displaced gods and peoples to their homes.', caveat: 'A conqueror\'s propaganda in an old genre; it never mentions the Judeans, and "human rights" is a modern label, made famous in 1971.' },
         { id: 'e4-zarathustra', title: 'Zarathustra\'s disputed date', kind: 'scholarship', origin: 'Iran · estimates c. 1500–500 BCE', text: 'Estimates for when Zarathustra lived run from about 1500 to about 500 BCE; many specialists favour the earlier range, because the language of his hymns, the Gathas, is close to the Rigveda\'s.', caveat: 'Dated by language, not by inscriptions or datable events, and the range spans a thousand years.' },
       ],
     },
@@ -348,9 +348,9 @@ export const age04: Age = {
           scholar: 'Nicolas Baumard, Alexandre Hyafil, Ian Morris & Pascal Boyer',
           claim: 'Ascetic, moralising teachings took hold where societies were growing richer.',
           mode: 'support',
-          accept: ['e4-coins', 'e4-renouncers'],
-          win: 'Coins, markets and cities spread across Eurasia, and the Ganges renouncers arose amid new walled cities and kingdoms. The timing fits, though a context is not yet proof of a cause.',
-          miss: 'Look for signs of new wealth around the new teachings.',
+          accept: ['e4-coins'],
+          win: 'Coined money and markets spread through Lydia, China and South Asia in the same centuries as the new teachings: a sign of new commercial wealth. Baumard\'s team measured energy use per person; coins are context, not proof.',
+          miss: 'Look for signs of wealth itself, not just of bigger cities and states.',
         },
         {
           scholar: 'A sceptic',
@@ -458,9 +458,9 @@ export const age04: Age = {
   ],
 
   curiosities: [
-    { id: 'q4-pazyryk', title: 'A carpet kept by the ice', text: 'In a frozen burial mound at Pazyryk in the Altai mountains of Siberia, excavated by Sergei Rudenko in 1949, lay the oldest known knotted-pile carpet, probably made c. 4th century BCE. Where it was woven is still debated.' },
-    { id: 'q4-jenne-jeno', title: 'A city on the inland Niger', text: 'Jenné-jeno, on the inland Niger delta in Mali, was settled from c. 250 BCE and grew into one of West Africa\'s oldest known cities. Excavations by Susan and Roderick McIntosh from 1977 showed it grew before Arab traders crossed the Sahara.' },
-    { id: 'q4-lapita', title: 'Into the empty ocean', text: 'By c. 850 BCE, seafarers who made finely stamped Lapita pottery had sailed east from island Melanesia across open ocean to Fiji and Tonga, then Samoa: islands no humans had reached. Polynesian culture took shape among their descendants.' },
+    { id: 'q4-pazyryk', title: 'A carpet kept by the ice', text: 'In a frozen burial mound at Pazyryk in the Altai mountains of Siberia, excavated by Sergei Rudenko in 1949, lay the oldest known knotted-pile carpet. Proposed dates run from the 5th to the 3rd century BCE, and where it was woven is still debated.' },
+    { id: 'q4-jenne-jeno', title: 'A city on the inland Niger', text: 'Jenné-jeno, on the inland Niger delta in Mali, was settled from c. 250 BCE and grew into one of West Africa\'s oldest known cities. Excavating from 1977, Susan and Roderick McIntosh argued that it grew through local and regional trade, before Arab merchants crossed the Sahara.' },
+    { id: 'q4-lapita', title: 'Into the empty ocean', text: 'By c. 850 BCE, seafarers who made finely stamped Lapita pottery had sailed east from island Melanesia across open ocean to Fiji and Tonga, islands no humans had reached. Samoa soon followed, and Polynesian culture took shape among their descendants.' },
   ],
 
   readings: [

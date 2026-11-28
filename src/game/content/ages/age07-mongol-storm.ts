@@ -345,7 +345,7 @@ export const age07: Age = {
           claim: 'Climate was an active agent, not a backdrop: a shift in the weather could change what a society was able to do.',
           mode: 'support',
           accept: ['e7-tree-rings'],
-          win: 'Tree rings show a rare wet spell during the Mongol rise: more grass, more horses, more riders. Climate raised the steppe\'s capacity, though people decided what to do with it.',
+          win: 'Tree rings record a rare wet spell during the Mongol rise; more grass probably meant more horses and riders. Climate raised the steppe\'s capacity, though people decided what to do with it.',
           miss: 'Look for evidence of the weather itself.',
         },
         {
@@ -358,7 +358,7 @@ export const age07: Age = {
         },
         {
           scholar: 'Robert Brenner',
-          claim: 'Population alone decided nothing: lords used their power to hold labourers to the old terms, and that struggle shaped the outcome.',
+          claim: 'Population did not decide the outcome by itself: lords used their power to hold labourers to the old terms, and that struggle shaped what followed.',
           mode: 'support',
           accept: ['e7-ordinance'],
           win: 'Faced with scarcity, a landholding council made it law that the able-bodied must serve at pre-plague wages, and many were prosecuted. The outcome was fought over, not automatic.',
@@ -462,9 +462,9 @@ export const age07: Age = {
   ],
 
   curiosities: [
-    { id: 'q7-tripitaka', title: 'Eighty thousand printing blocks', text: 'After Mongol raiders burned Korea\'s first set of Buddhist-canon printing blocks in 1232, the Goryeo court had a new set carved, c. 1236–51, partly as a plea for protection. More than 80,000 woodblocks survive at Haeinsa temple.' },
-    { id: 'q7-bar-sauma', title: 'Marco Polo in reverse', text: 'In 1287–88 Rabban Bar Sauma, a Christian monk from near Khanbaliq (Beijing), travelled west as envoy of the Ilkhan Arghun, seeking allies against the Mamluks. He met the kings of France and England and the new pope; no alliance followed.' },
-    { id: 'q7-majapahit', title: 'The invasion that made an empire', text: 'In 1293 a Mongol fleet landed in Java to punish King Kertanagara, who had insulted Qubilai\'s envoy, but he was already dead. His son-in-law Raden Wijaya used the invaders to defeat the usurper, then drove them out and founded Majapahit.' },
+    { id: 'q7-tripitaka', title: 'Eighty thousand printing blocks', text: 'After Mongol invaders burned Korea\'s first set of Buddhist-canon printing blocks in 1232, the Goryeo court had a new set carved, c. 1236–51, partly as a plea for protection. More than 80,000 woodblocks survive at Haeinsa temple.' },
+    { id: 'q7-bar-sauma', title: 'Marco Polo in reverse', text: 'In 1287–88 Rabban Bar Sauma, a monk of the Church of the East from near Khanbaliq (Beijing), travelled west as envoy of the Ilkhan Arghun, seeking allies against the Mamluks. He met the kings of France and England and the new pope; no alliance followed.' },
+    { id: 'q7-majapahit', title: 'The invasion that made an empire', text: 'In 1293 a Mongol fleet landed in Java to punish King Kertanagara, who had mistreated Qubilai\'s envoy, but he was already dead. His son-in-law Raden Wijaya used the invaders to defeat the usurper, then drove them out and founded Majapahit.' },
   ],
 
   readings: [

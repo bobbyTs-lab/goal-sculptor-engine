@@ -331,7 +331,7 @@ export const age02: Age = {
       duel: [
         {
           scholar: 'V. Gordon Childe',
-          claim: 'Farming was a revolution: once people began to sow cereals, domestic crops swiftly replaced the wild ones.',
+          claim: 'Farming was a revolution, a swift and decisive break: sowing crops and domesticated plants arrived together.',
           mode: 'rebut',
           accept: ['e2-rachis', 'e2-rice'],
           win: 'In south-west Asia non-shattering wheat and barley took a thousand years or more to dominate; in the lower Yangzi domestic rice spread slowly over centuries. Cultivation long preceded full domestication.',
@@ -462,7 +462,7 @@ export const age02: Age = {
 
   curiosities: [
     { id: 'q2-jiahu-flutes', title: 'Flutes of crane bone', text: 'At Jiahu in Henan, China, villagers of c. 7000–5700 BCE carved flutes from the wing bones of red-crowned cranes, with five to eight finger-holes. The best preserved can still be played.' },
-    { id: 'q2-chinchorro', title: 'The first mummy-makers', text: 'By c. 5000 BCE the Chinchorro, fishing people of the Atacama coast in today\'s Chile and Peru, were taking bodies apart, rebuilding them with sticks, reeds and clay, and painting them: the oldest known deliberate mummies.' },
+    { id: 'q2-chinchorro', title: 'Mummy-makers of the Atacama', text: 'By c. 5000 BCE the Chinchorro, fishing people of the Atacama coast in today\'s Chile and Peru, were taking bodies apart, rebuilding them with sticks, reeds and clay, and painting them. Theirs were long counted as the oldest deliberate mummies on Earth.' },
     { id: 'q2-budj-bim', title: 'The eel traps of Budj Bim', text: 'In south-western Victoria, Australia, Gunditjmara people built stone channels, weirs and ponds to trap and hold eels. One channel has been dated to about 6,600 years ago: probably one of the oldest aquaculture systems on Earth.' },
   ],
 
