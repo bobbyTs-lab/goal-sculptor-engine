@@ -22,6 +22,46 @@ research languages, archival work, and an original contribution judged by
 experts. For this metric, a 10 means the best doctoral preparation a game
 can give. It must also be shown by measurement, not asserted.
 
+## Independent review (version 2.2)
+
+A fresh reviewer, with no access to the ratings above, played the build in
+a browser and measured the content with scripts.
+
+| Metric | Self | Independent | Adopted (the harsher) |
+|---|---|---|---|
+| Fun | 5 | 4 | **4** |
+| Goal adherence | 4 | 3 | **3** |
+| Design | 7 | 5 | **5** |
+| Graphics | 6.5 | 7 | **6.5** |
+| Ambition | 9 | 8 | **8** |
+
+Its findings, and what was done:
+
+- **P0: guessable assessment.** In 165 of 166 multiple-choice questions
+  the correct answer was the longest option, and a bot that always picked
+  the longest option passed the Viva with 97%.
+  - Fix: a validator rule on option length, plus a rewrite of every
+    question so the lures are as long, specific and tempting as the
+    answer. *(In progress.)*
+- **No stakes.** Each Gate now awards a grade from A to D. The Viva
+  requires a C or better at every Gate, and a Gate can be re-attempted to
+  raise its grade. *(Done.)*
+- **Sourcing was a "reveal all" click.** Reading a source now requires a
+  written prediction, which Minerva can compare with the text. *(Done.)*
+- **Writing was optional and only worked in the Claude viewer.** It is now
+  required at every Gate. In the Claude viewer an AI examiner scores it;
+  elsewhere the learner self-assesses against the same rubric. *(Done.)*
+- **Bugs.** The map text overlap and input leaking through screen
+  transitions are fixed. *(Done.)*
+- **Too thin, and too European.** The debates lean towards Europe (Rome,
+  feudalism, the Brenner debate, the Military Revolution).
+  - Next: a second debate in every Age, centred on Asia, Africa, the
+    Americas or Oceania.
+  - Next: more timeline challenges, and harder anachronisms.
+- **The art is hidden behind generic panels.** Next: overlays styled to
+  match each Age's art, sources drawn as pixel images (tablets, bones,
+  scrolls, photographs), and bigger animated characters.
+
 ## What a true 10 means: acceptance criteria
 
 | Metric | A 10 requires |

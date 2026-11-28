@@ -320,20 +320,8 @@ export function EssayStep({ game, station, onDone }: { game: Game; station: Deba
   const [note, setNote] = useState('');
   const words = text.trim() ? text.trim().split(/\s+/).length : 0;
 
-  if (sample === false || sample === null) {
-    return (
-      <div>
-        <p className="cx-muted">
-          {sample === null
-            ? 'Summoning the examiners…'
-            : 'Written arguments are examined when CHRONICLE is opened as a Claude artifact. You can still draft your position here for yourself.'}
-        </p>
-        <button className="cx-btn primary" onClick={onDone}>
-          Continue
-        </button>
-      </div>
-    );
-  }
+  if (sample === null) return <p className="cx-muted">Summoning the examiners…</p>;
+  if (sample === false) return <SelfAssessedEssay game={game} station={station} onDone={onDone} />;
 
   const submit = async () => {
     setBusy(true);
@@ -403,9 +391,11 @@ Reply with only JSON of this shape:
       />
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8, flexWrap: 'wrap' }}>
         <span className="cx-muted" style={{ fontSize: 14 }}>{words} words</span>
-        <button className="cx-btn" onClick={onDone} style={{ marginLeft: 'auto' }}>
-          {grade ? 'Continue' : 'Skip for now'}
-        </button>
+        {grade && (
+          <button className="cx-btn" onClick={onDone} style={{ marginLeft: 'auto' }}>
+            Continue
+          </button>
+        )}
         <button className="cx-btn primary" onClick={submit} disabled={busy || words < 30}>
           {busy ? 'The committee is reading…' : grade ? 'Revise and resubmit' : 'Submit to the committee'}
         </button>
@@ -427,6 +417,71 @@ Reply with only JSON of this shape:
           <p><b className="cx-gold">Revise.</b> {grade.improve}</p>
           <p><b className="cx-gold">A stronger thesis might read:</b> <i>{grade.model}</i></p>
           <p className="cx-muted" style={{ fontSize: 13 }}>Assessment written by Claude acting as an examiner. Treat it as a sharp seminar comment, not a final verdict.</p>
+        </div>
+      )}
+    </div>
+  );
+}
+
+const SELF_CHECKS: [string, string][] = [
+  ['thesis', 'I state a clear, specific position that someone could disagree with.'],
+  ['evidence', 'I use at least two specific pieces of evidence from my Casebook.'],
+  ['historiography', 'I name at least one historian I agree with and one I argue against, and represent them fairly.'],
+  ['nuance', 'I say what my evidence cannot show, or where my argument stops.'],
+];
+
+/** Writing is required everywhere; without an AI examiner, the learner assesses it against the same rubric. */
+function SelfAssessedEssay({ game, station, onDone }: { game: Game; station: DebateStation; onDone: () => void }) {
+  const prev = game.save.essays[station.id];
+  const [text, setText] = useState(prev?.text || '');
+  const [submitted, setSubmitted] = useState(false);
+  const [checks, setChecks] = useState<Record<string, boolean>>({});
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+  const finish = () => {
+    const met = Object.values(checks).filter(Boolean).length;
+    game.save.essays[station.id] = { text, score: met * 3, feedback: 'Self-assessed against the rubric.', at: Date.now() };
+    game.persist();
+    audio.sfx('confirm');
+    onDone();
+  };
+  return (
+    <div>
+      <p className="cx-prompt" style={{ fontSize: 19 }}>{station.question}</p>
+      <p className="cx-muted" style={{ marginTop: 0 }}>
+        Take a position in at least 40 words: a thesis, evidence from your Casebook, the historians you agree and disagree with, and what your evidence cannot show. Writing the
+        argument yourself is the point; nobody grades it here, so you will check it against the committee's rubric.
+      </p>
+      <textarea id="cx-essay-self" className="cx-input cx-essay" rows={7} value={text} onChange={(e) => setText(e.target.value)} placeholder="My argument is that…" disabled={submitted} aria-label="Your written argument" />
+      {!submitted ? (
+        <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8 }}>
+          <span className="cx-muted" style={{ fontSize: 14 }}>{words} words</span>
+          <button className="cx-btn primary" style={{ marginLeft: 'auto' }} disabled={words < 40} onClick={() => (setSubmitted(true), audio.sfx('page'))}>
+            Check it against the rubric
+          </button>
+        </div>
+      ) : (
+        <div className="cx-grade">
+          <div className="cx-kicker">The committee's rubric · tick only what your draft really does</div>
+          {SELF_CHECKS.map(([k, label]) => (
+            <label key={k} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', margin: '6px 0' }}>
+              <input type="checkbox" checked={!!checks[k]} onChange={(e) => setChecks({ ...checks, [k]: e.target.checked })} />
+              <span>{label}</span>
+            </label>
+          ))}
+          <div className="cx-kicker" style={{ marginTop: 10 }}>Compare with where the field stands</div>
+          {station.synthesis.map((p, i) => (
+            <p key={i} className="cx-prose" style={{ fontSize: 16 }}>
+              {p}
+            </p>
+          ))}
+          <div style={{ display: 'flex', gap: 10, marginTop: 8 }}>
+            <button className="cx-btn" onClick={() => setSubmitted(false)}>
+              Revise my draft
+            </button>
+            <button className="cx-btn primary" style={{ marginLeft: 'auto' }} onClick={finish}>
+              Keep this version
+            </button>
+          </div>
         </div>
       )}
     </div>
