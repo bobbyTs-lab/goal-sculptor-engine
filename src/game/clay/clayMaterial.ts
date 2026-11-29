@@ -46,6 +46,10 @@ export interface ClayOptions {
   emissive?: THREE.ColorRepresentation;
   emissiveIntensity?: number;
   envMapIntensity?: number;
+  /** A thin oily film over the clay: plasticine's soft second highlight. */
+  waxy?: boolean;
+  /** 0..1 light scattered through thin clay when back-lit. */
+  translucency?: number;
   extraUniforms?: Record<string, THREE.IUniform>;
 }
 
@@ -76,7 +80,9 @@ function clayOnBeforeCompile(this: THREE.MeshPhysicalMaterial, shader: THREE.Web
     .replace('#include <lights_physical_pars_fragment>', expandedLights)
     .replace('#include <color_fragment>', `#include <color_fragment>\n${CLAY_COLOR_FRAG}`)
     .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>\n${CLAY_ROUGHNESS_FRAG}`)
-    .replace('#include <normal_fragment_maps>', CLAY_NORMAL_FRAG);
+    .replace('#include <normal_fragment_maps>', CLAY_NORMAL_FRAG)
+    // the oily film follows the fingerprints rather than sitting on them like varnish
+    .replace('#include <clearcoat_normal_fragment_begin>', '#ifdef USE_CLEARCOAT\n\tvec3 clearcoatNormal = normal;\n#endif');
 }
 
 function applyDefines(m: THREE.MeshPhysicalMaterial) {
@@ -102,6 +108,8 @@ export function makeClayMaterial(o: ClayOptions): THREE.MeshPhysicalMaterial {
     specularIntensity: 0.8,
     ior: 1.46,
     envMapIntensity: o.envMapIntensity ?? 1,
+    clearcoat: o.waxy ? 0.32 : 0,
+    clearcoatRoughness: 0.42,
   });
   if (o.emissive !== undefined) {
     m.emissive = new THREE.Color(o.emissive);
@@ -120,6 +128,7 @@ export function makeClayMaterial(o: ClayOptions): THREE.MeshPhysicalMaterial {
     uClayColor2: { value: new THREE.Color(o.color2 ?? o.color) },
     uClayScore: { value: o.score ?? 0 },
     uClayStrokes: { value: o.strokes ?? 1 },
+    uClayTrans: { value: o.translucency ?? 0 },
     ...(o.extraUniforms || {}),
   };
   m.onBeforeCompile = clayOnBeforeCompile;

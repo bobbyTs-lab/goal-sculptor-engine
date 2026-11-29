@@ -40,7 +40,7 @@ export interface ClaySnapshot {
 }
 
 const QUALITY_POST: Record<Quality, { dpr: number; post: PostSettings; clayLQ: boolean; shadow: number }> = {
-  low: { dpr: 1, post: { ao: false, dof: true, film: true, msaa: 2, dofQuality: 1.5 }, clayLQ: true, shadow: 1024 },
+  low: { dpr: 1.25, post: { ao: false, dof: true, film: true, msaa: 2, dofQuality: 1.5 }, clayLQ: true, shadow: 1024 },
   medium: { dpr: 1.5, post: { ao: true, dof: true, film: true, msaa: 4, dofQuality: 1.05 }, clayLQ: false, shadow: 2048 },
   high: { dpr: 2, post: { ao: true, dof: true, film: true, msaa: 4, dofQuality: 0.75 }, clayLQ: false, shadow: 2048 },
 };
@@ -147,10 +147,12 @@ export class ClayGame {
     if (ext.has('EXT_color_buffer_float') || ext.has('EXT_color_buffer_half_float')) {
       this.deform = new DeformField(this.quality === 'low' ? 1024 : 2048, SET_RADIUS + 0.4);
     }
+    // the puppet is sculpted in a worker while the set is built
+    const pipReady = Pip.create(this.quality === 'low' ? 0.78 : 1);
     this.world = new ClayWorld(this.scene, this.renderer, this.deform, this.quality);
-    await this.world.build((p) => onProgress(p * 0.85));
-
-    this.pip = new Pip();
+    await this.world.build((p) => onProgress(p * 0.8));
+    this.pip = await pipReady;
+    onProgress(0.9);
     this.scene.add(this.pip.root);
     this.query = {
       ground: (x, z) => heightAt(x, z) + this.craters.offset(x, z),
@@ -434,7 +436,7 @@ export class ClayGame {
   };
 
   private commitFrame() {
-    this.pip.applyPose(this.ctrl.pose);
+    this.pip.applyPose(this.ctrl.pose, this.boilFrame, this.settings.cadence === 'smooth' ? 0 : this.settings.boil);
     this.world.commit(this.clock.holdTime);
     if (this.settings.cadence !== 'smooth') {
       this.boilFrame = (this.boilFrame + 1) % 1000;
@@ -451,10 +453,11 @@ export class ClayGame {
           this.audio.step(clamp(e.speed / 3.9, 0, 1), e.inWater);
           if (e.onFloor && !e.inWater && this.deform) {
             const sh = Math.sin(e.heading), ch = Math.cos(e.heading);
-            const reach = 0.25 * Math.sin(0.72 * c.pose.walkAmt) + 0.03;
-            const x = e.x + ch * 0.11 * e.side + sh * reach;
-            const z = e.z - sh * 0.11 * e.side + ch * reach;
-            this.deform.stamp('foot', x, z, e.heading, 0.22, 0.29, 0.016 + 0.006 * clamp(e.speed / 3.9, 0, 1));
+            // shoe sole ≈ 0.14 × 0.25 units, centred a little ahead of the ankle
+            const reach = 0.24 * Math.sin(0.6 * c.pose.walkAmt) + 0.035;
+            const x = e.x + ch * 0.117 * e.side + sh * reach;
+            const z = e.z - sh * 0.117 * e.side + ch * reach;
+            this.deform.stamp('foot', x, z, e.heading, 0.23, 0.36, 0.016 + 0.006 * clamp(e.speed / 3.9, 0, 1));
           }
           break;
         }
@@ -469,7 +472,7 @@ export class ClayGame {
             const sh = Math.sin(c.heading), ch = Math.cos(c.heading);
             const d = 0.012 + Math.min(0.02, e.impact * 0.0018);
             for (const side of [1, -1]) {
-              this.deform.stamp('foot', e.x + ch * 0.11 * side + sh * 0.035, e.z - sh * 0.11 * side + ch * 0.035, c.heading, 0.22, 0.29, d);
+              this.deform.stamp('foot', e.x + ch * 0.117 * side + sh * 0.035, e.z - sh * 0.117 * side + ch * 0.035, c.heading, 0.23, 0.36, d);
             }
           }
           break;
@@ -612,10 +615,7 @@ export class ClayGame {
     this.input.detach();
     this.audio.dispose();
     this.renderer.domElement.removeEventListener('webglcontextlost', this.onContextLost);
-    this.pip?.root.traverse((o) => {
-      const m = o as THREE.Mesh;
-      if (m.isMesh) m.geometry.dispose();
-    });
+    this.pip?.dispose();
     this.world?.dispose();
     disposeClayMaterials();
     this.deform?.dispose();

@@ -107,7 +107,7 @@ export class ClayWorld {
     const room = new RoomEnvironment();
     this.envTarget = pmrem.fromScene(room, 0.04);
     this.scene.environment = this.envTarget.texture;
-    this.scene.environmentIntensity = 0.24;
+    this.scene.environmentIntensity = 0.2;
     room.traverse((o) => {
       const m = o as THREE.Mesh;
       if (m.isMesh) {
@@ -119,12 +119,12 @@ export class ClayWorld {
 
     this.scene.background = new THREE.Color(0x0d0c0c); // the dark studio above the flats
 
-    const hemi = new THREE.HemisphereLight(0xc4d8f5, 0x5f6f40, 0.26);
+    const hemi = new THREE.HemisphereLight(0xc4d8f5, 0x5f6f40, 0.2);
     this.group.add(hemi);
 
     // Key: a big tungsten unit up and to the left. Inverse-square falloff
     // across a 5 m stage is a strong "this is a real set" cue.
-    const key = new THREE.SpotLight(0xffe0bd, 720, 0, 0.72, 0.6, 2);
+    const key = new THREE.SpotLight(0xffdcb4, 860, 0, 0.72, 0.6, 2);
     // ~1.5:1 falloff front-to-back of the stage: visible, but no blown foreground
     key.position.set(-7, 13, 3.5);
     key.target.position.set(0.5, 0, -0.5);
@@ -133,17 +133,19 @@ export class ClayWorld {
     key.shadow.mapSize.set(sm, sm);
     key.shadow.camera.near = 5;
     key.shadow.camera.far = 34;
-    key.shadow.bias = -0.00025;
-    key.shadow.normalBias = 0.018;
+    // texels are ~1.2 cm across the stage; wrap lighting exposes the self-shadow test past
+    // the terminator, so push lookups ~3 texels off the surface to avoid acne on the puppet
+    key.shadow.bias = -0.0004;
+    key.shadow.normalBias = 0.036;
     key.shadow.radius = this.quality === 'low' ? 2 : 3.2;
     this.keyLight = key;
     this.group.add(key, key.target);
 
-    const fill = new THREE.DirectionalLight(0xc9dcff, 0.3);
+    const fill = new THREE.DirectionalLight(0xc2d6ff, 0.24);
     fill.position.set(9, 6, 10);
     this.group.add(fill);
 
-    const rim = new THREE.SpotLight(0xfff0da, 380, 0, 0.85, 0.8, 2);
+    const rim = new THREE.SpotLight(0xfff0da, 560, 0, 0.85, 0.8, 2);
     rim.position.set(6, 9, -11);
     rim.target.position.set(0, 0.5, 0);
     this.group.add(rim, rim.target);

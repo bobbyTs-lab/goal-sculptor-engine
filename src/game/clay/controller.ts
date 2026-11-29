@@ -41,6 +41,8 @@ export const TUNING = {
   buffer: 0.13,
   radius: 0.26,
   springCharge: 0.28,
+  /** Anticipation before a ground jump (about one pose on twos). */
+  squat: 0.06,
 };
 
 /** Apex height of a jump launched at v under TUNING.gravity. */
@@ -74,6 +76,9 @@ export class PipController {
   private blinkTimer = 2;
   private blinkLeft = 0;
   private mouthHold = 0;
+  /** Anticipation: seconds left in the crouch before a ground jump leaves the floor. */
+  private squat = 0;
+  private squatSpring = false;
   private rippleTimer = 0;
   private lastHX = 0;
   private lastHZ = 0;
@@ -88,6 +93,7 @@ export class PipController {
     this.heading = heading;
     this.onGround = true;
     this.pounding = false;
+    this.squat = 0;
     Object.assign(this.pose, defaultPose());
   }
 
@@ -131,17 +137,32 @@ export class PipController {
     }
     this.jumpBuffer = inp.jumpPressed ? T.buffer : Math.max(0, this.jumpBuffer - dt);
     this.coyote = this.onGround ? T.coyote : Math.max(0, this.coyote - dt);
-    if (this.jumpBuffer > 0 && this.coyote > 0 && !this.pounding) {
-      this.springJump = this.crouchTime >= T.springCharge;
-      this.vy = (this.springJump ? T.springV : T.jumpV) * (inWater ? 0.82 : 1);
+    const launch = (spring: boolean) => {
+      this.springJump = spring;
+      this.vy = (spring ? T.springV : T.jumpV) * (inWater ? 0.82 : 1);
       this.onGround = false;
       this.coyote = 0;
+      this.squashVel += 7; // stretch on launch
+      this.mouthHold = 0;
+      events.push({ type: 'jump', spring });
+    };
+    if (this.squat > 0) {
+      // a stop-motion jump reads only with anticipation: a held crouch, then release
+      this.squat -= dt;
+      this.vx *= 1 - damp(10, dt);
+      this.vz *= 1 - damp(10, dt);
+      if (this.squat <= 0) launch(this.squatSpring);
+    } else if (this.jumpBuffer > 0 && this.coyote > 0 && !this.pounding) {
+      const spring = this.crouchTime >= T.springCharge;
       this.jumpBuffer = 0;
       this.crouchTime = 0;
       this.crouchGrace = 0;
-      this.squashVel += 6; // stretch on launch
-      this.mouthHold = 0;
-      events.push({ type: 'jump', spring: this.springJump });
+      if (this.onGround) {
+        this.squat = spring ? T.squat * 1.5 : T.squat;
+        this.squatSpring = spring;
+      } else {
+        launch(spring); // coyote jump off a ledge: no floor to push from
+      }
     }
     if (inp.crouchPressed && !this.onGround && !this.pounding && this.airTime > 0.1) {
       this.pounding = true;
@@ -187,6 +208,7 @@ export class PipController {
         this.vy = 0;
         this.onGround = true;
         this.squashVel -= Math.min(impact, 16) * 0.55;
+        p.land = Math.min(1, 0.25 + impact / 14);
         const nowWater = world.waterDepth(this.x, this.z) > 0.04 && onFloor;
         if (this.pounding) {
           events.push({ type: 'pound', x: this.x, z: this.z, onFloor, inWater: nowWater });
@@ -269,8 +291,22 @@ export class PipController {
       p.eyePitch *= 1 - damp(4, dt);
     }
 
+    p.prep += ((this.squat > 0 ? 1 : 0) - p.prep) * damp(40, dt);
+    p.land = Math.max(0, p.land - dt * 3.2);
+    p.idle = this.onGround && hs < 0.1 && !crouching ? p.idle + dt : 0;
+
     this.mouthHold = Math.max(0, this.mouthHold - dt);
-    p.mouth = this.pounding || crouching ? 'flat' : !this.onGround || this.mouthHold > 0 ? 'open' : 'smile';
+    p.mouth = this.pounding || crouching || this.squat > 0
+      ? 'grit'
+      : this.mouthHold > 0
+        ? 'wince'
+        : !this.onGround
+          ? 'open'
+          : inWater
+            ? 'wince'
+            : p.walkAmt > 0.68
+              ? 'grin'
+              : 'smile';
 
     // wading ripples
     if (inWater) {

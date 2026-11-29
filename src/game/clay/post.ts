@@ -210,9 +210,11 @@ void main() {
   col *= uExposure;
   // gentle grade: slightly richer colour reads as "near and small" (Held et al. 2010)
   float l = dot( col, vec3( 0.2126, 0.7152, 0.0722 ) );
-  col = max( mix( vec3( l ), col, 1.07 ), 0.0 );
+  col = max( mix( vec3( l ), col, 1.1 ), 0.0 );
   col = acesFilmic( col );
   col = toSRGB( col );
+  // gentle S-curve: deeper shadows and fuller highlights, like a graded feature
+  col = mix( col, col * col * ( 3.0 - 2.0 * col ), 0.35 );
   // optical vignette
   float v = 1.0 - uVignette * smoothstep( 0.25, 0.95, length( dir * vec2( uResolution.x / uResolution.y, 1.0 ) * 0.85 ) );
   col *= v;
@@ -270,7 +272,7 @@ export class PostFX {
         uProjInv: { value: new THREE.Matrix4() },
         uTexel: { value: new THREE.Vector2() },
         uRadius: { value: 0.22 },
-        uIntensity: { value: 0.15 },
+        uIntensity: { value: 0.2 },
         uProjScale: { value: 500 },
       },
       depthTest: false,
@@ -364,8 +366,9 @@ export class PostFX {
     const f = this.finalMat.uniforms;
     f.uSeed.value = frame % 997;
     if (this.settings.film) {
-      this.exposure = 1 + (rng() - 0.5) * 0.03; // ≤ ±1.5 %
-      f.uWeave.value.set((rng() - 0.5) * 0.6 / this.width, (rng() - 0.5) * 0.6 / this.height);
+      this.exposure = 1 + (rng() - 0.5) * 0.024; // ≤ ±1.2 %, stepped with the poses
+      // no gate weave: sub-pixel resampling softens every frame, and DSLR-shot stop-motion has none
+      f.uWeave.value.set(0, 0);
     } else {
       this.exposure = 1;
       f.uWeave.value.set(0, 0);
@@ -410,7 +413,7 @@ export class PostFX {
     const f = this.finalMat.uniforms;
     f.uUseDof.value = s.dof ? 1 : 0;
     f.uExposure.value = this.exposure;
-    f.uGrain.value = s.film ? 0.022 : 0.006;
+    f.uGrain.value = s.film ? 0.016 : 0.005;
     f.uCA.value = s.film ? 0.003 : 0;
     r.setRenderTarget(null);
     this.finalQuad.render(r);

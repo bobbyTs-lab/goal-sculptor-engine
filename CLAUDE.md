@@ -55,6 +55,7 @@ All `localStorage` keys are prefixed `telos_`: `telos_goals`, `telos_sessions`, 
 - `game.ts` — engine loop: fixed 120 Hz physics, stop-motion pose commits via `stopMotion.ts`, camera rig, events → footprints/craters/ripples
 - `shaders.ts` + `clayMaterial.ts` — procedural plasticine (fingerprints, strokes, boil) injected into `MeshPhysicalMaterial` via `onBeforeCompile`
 - `post.ts` — AO, depth of field, film finish; `deform.ts` — GPU height field for footprints
+- Pip is sculpted, not assembled: `puppetSculpt.ts` defines the armature (`BONES`), smooth-CSG signed-distance parts and bone weights; `sdf.ts` meshes them with Surface Nets at load (in `puppetWorker.ts`, falling back to the main thread). `character.ts` builds the skinned meshes, eyes/lids/brows and replacement mouths, and poses the bones per stop-motion frame.
 - Pure, unit-tested logic: `controller.ts`, `collision.ts`, `terrain.ts`, `layout.ts`, `stopMotion.ts`, `settings.ts` (tests in `__tests__/`)
 - In dev builds `window.__clayGame` exposes the engine for automated visual checks.
 - UI lives in `src/components/clay/ClayGameStage.tsx` (the `/clay` page is a thin wrapper). `npm run build:artifact` packages the same stage as a standalone artifact page (`artifact/clay/`, `vite.artifact.config.ts`, `scripts/build-clay-artifact.mjs`): React from cdnjs, three.js from jsDelivr via an import map, everything else inlined.

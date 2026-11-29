@@ -61,18 +61,20 @@ ${NOISE_GLSL}
 
 /** Runs right after <begin_vertex>; `transformed` and `objectNormal` exist. */
 export const CLAY_VERT_MAIN = /* glsl */ `
+// Rest-pose position/normal: marks stay glued to the clay as skinned limbs bend.
+// (objectNormal is already skinned at this point, so use the raw attribute.)
 #ifdef USE_INSTANCING
   vClayObj = ( instanceMatrix * vec4( position, 1.0 ) ).xyz;
-  vClayObjN = normalize( mat3( instanceMatrix ) * objectNormal );
+  vClayObjN = normalize( mat3( instanceMatrix ) * normal );
 #else
   vClayObj = position;
-  vClayObjN = objectNormal;
+  vClayObjN = normal;
 #endif
 #ifdef CLAY_BOIL
   // "Boiling": the animator's hands nudge the surface between exposures.
   // Re-seeded once per committed pose, held perfectly still otherwise.
   vec3 clayBoilSeed = vec3( 0.731, 1.372, 0.513 ) * uClayFrame;
-  transformed += objectNormal * uClayBoilAmp * clayNoise( position * 9.0 + clayBoilSeed );
+  transformed += normal * uClayBoilAmp * clayNoise( position * 9.0 + clayBoilSeed );
 #endif
 #ifdef CLAY_GROUND
   vClayMask = clayMask;
@@ -97,6 +99,7 @@ uniform vec3 uClayColor2;
 uniform float uClayScore;
 uniform float uClayWrap;
 uniform float uClayStrokes;
+uniform float uClayTrans;
 #ifdef CLAY_GROUND
   varying vec2 vClayMask;
   varying vec2 vClayDeformUv;
@@ -117,7 +120,7 @@ float clayFade( float px, float wavelength ) {
 // Each cell holds at most one print, kept fully inside the cell, so a layer
 // is continuous without neighbour searches.
 void clayPrint2D( vec2 q, float cell, float density, float seed, float warp, float breaks, float px, float wgt, inout float h, inout float mask ) {
-  const float RIDGE = 0.0105;          // ~2 mm ridge pitch at puppet scale (exaggerated ~4x for legibility)
+  const float RIDGE = 0.0065;          // ~1.3 mm ridge pitch at puppet scale (real ≈ 0.45 mm; exaggerated ~3x to survive the lens)
   const float RF = 0.23;               // print radius as a fraction of the cell
   vec2 cq = q / cell;
   vec2 c = floor( cq );
@@ -133,8 +136,12 @@ void clayPrint2D( vec2 q, float cell, float density, float seed, float warp, flo
   float t = len / ( RF * cell );
   float inside = present * ( 1.0 - smoothstep( 0.62, 1.0, t ) );
   float dent = present * pow( max( 1.0 - t * t, 0.0 ), 2.0 );
-  float ridges = sin( len / RIDGE * 6.2831853 + warp + rnd.x * 6.2831853 );
-  h += wgt * ( -0.0024 * dent + 0.00055 * ridges * inside * clayFade( px, RIDGE ) * mix( 0.3, 1.0, breaks ) );
+  // loops & whorls rather than bullseyes: an off-centre core and an angular phase term
+  vec2 core = dd - ax * ( 0.35 * RF * cell ) * ( rnd.y - 0.5 );
+  float ang = atan( core.y, core.x );
+  float loopy = ( 1.4 + 1.6 * rnd.y ) * sin( ang + rnd.z * 6.2831853 );
+  float ridges = sin( length( core ) / RIDGE * 6.2831853 + warp + loopy );
+  h += wgt * ( -0.0022 * dent + 0.0003 * ridges * inside * clayFade( px, RIDGE ) * mix( 0.15, 1.0, breaks ) );
   mask = max( mask, inside * wgt );
 }
 
@@ -164,19 +171,19 @@ ClaySurf claySurface( vec3 p, float px ) {
   vec3 dir = normalize( vec3( 0.8, 0.35, 0.5 ) + 0.45 * sin( uClaySeed * vec3( 1.3, 2.1, 3.7 ) ) );
   float along = dot( q, dir );
   vec3 perp = q - along * dir;
-  float strokes = clayNoise( perp * 85.0 + along * 2.5 );
-  float strokeMask = smoothstep( 0.02, 0.35, clayNoise( q * 3.1 + 7.0 ) );
-  h += 0.002 * uClayStrokes * strokes * strokeMask * clayFade( px, 0.012 );
+  // wobbling lines so they read as a fingertip dragged over clay, not as a weave
+  float strokes = clayNoise( perp * 85.0 + along * 2.5 + 2.0 * clayNoise( q * 5.0 + 3.0 ) );
+  float strokeMask = smoothstep( 0.18, 0.45, clayNoise( q * 2.6 + 7.0 ) );
+  h += 0.0011 * uClayStrokes * strokes * strokeMask * clayFade( px, 0.012 );
 
   float printMask = 0.0;
-  #ifndef CLAY_LQ
   {
     vec3 an = abs( normalize( vClayObjN ) );
     vec3 tw = an * an;
     tw *= tw;
     tw /= ( tw.x + tw.y + tw.z );
     float warp = clayNoise( q * 9.0 + 1.3 ) * 2.2;                       // whorl / loop distortion
-    float breaks = smoothstep( -0.32, 0.06, clayNoise( q * 34.0 + 7.7 ) ); // ridge endings (minutiae)
+    float breaks = smoothstep( -0.2, 0.12, clayNoise( q * 30.0 + 7.7 ) ); // ridge endings (minutiae)
     float bseed = 0.0;
     #ifdef CLAY_BOIL
       bseed = 13.0 + uClayFrame * 3.17;   // a few prints come and go each pose
@@ -187,13 +194,14 @@ ClaySurf claySurface( vec3 p, float px ) {
       vec2 pq = i == 0 ? q.yz : ( i == 1 ? q.zx : q.xy );
       float fi = float( i );
       clayPrint2D( pq, 0.34, uClayPrints, 1.0 + fi * 11.0, warp, breaks, px, w, h, printMask );
+      #ifndef CLAY_LQ
       clayPrint2D( pq + 0.13, 0.25, uClayPrints * 0.75, 7.0 + fi * 11.0, warp, breaks, px, w, h, printMask );
+      #endif
       #ifdef CLAY_BOIL
         clayPrint2D( pq + 0.29, 0.3, uClayBoilPrints, bseed + fi * 5.0, warp, breaks, px, w, h, printMask );
       #endif
     }
   }
-  #endif
 
   // Tool pokes / trapped air pits.
   {
@@ -223,7 +231,7 @@ ClaySurf claySurface( vec3 p, float px ) {
   }
 
   // Micro grain of the clay body.
-  h += 0.00018 * clayNoise( qb * 190.0 ) * clayFade( px, 0.005 );
+  h += 0.0001 * clayNoise( qb * 190.0 ) * clayFade( px, 0.005 );
 
   // Dust, lint and crumbs of other colours picked up from the animators' hands.
   {
@@ -317,4 +325,7 @@ vec3 clayIrr = directLight.color * saturate( ( clayNL + uClayWrap ) / ( 1.0 + uC
   clayIrr *= sheenEnergyComp;
 #endif
 reflectedLight.directDiffuse += clayIrr * diffuseBRDF * ( 1.0 - F );
+// thin clay (leaves, ribbons, fingers) glows when back-lit: light scattered through it
+float clayBack = pow( saturate( dot( geometryViewDir, - directLight.direction ) ), 3.0 ) * saturate( 0.35 - clayNL );
+reflectedLight.directDiffuse += directLight.color * diffuseBRDF * uClayTrans * clayBack * 2.5;
 `;
