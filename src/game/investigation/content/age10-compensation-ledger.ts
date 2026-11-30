@@ -511,7 +511,7 @@ const ledger: Investigation = {
         { id: 'annuity', label: 'Her annuity', lines: [
           { who: 'p-ledger-ashby', text: 'Two hundred a year, paid by the estate. It was my husband’s settlement. I have never seen Jamaica; I have never wished to. I only know the money came on quarter day.' },
         ], gives: ['k-ledger-annuity', 'k-ledger-widow'] },
-        { id: 'merchants', label: 'The merchants’ counterclaim', requires: ['s-ledger-counter'], lines: [
+        { id: 'merchants', label: 'The merchants\' counterclaim', requires: ['s-ledger-counter'], lines: [
           { who: 'p-ledger-ashby', text: 'Thorne’s people have a mortgage, and they come first. My solicitor says I shall be lucky to receive a quarter’s worth. Gentlemen in the City always come first.' },
         ] },
         { id: 'people', label: 'The people on the estate', requires: ['s-ledger-claim'], lines: [
@@ -649,9 +649,9 @@ const ledger: Investigation = {
 
   /* ---------------------------------------------------------- hotspots */
   hotspots: [
-    { anchor: 'atlas-table', label: 'Halvorsen’s Atlas page, 1835', lines: [
+    { anchor: 'atlas-table', label: 'Halvorsen\'s Atlas page, 1835', lines: [
       { who: 'narrator', text: 'In Halvorsen’s early hand: “The twenty million went to the planters of Jamaica.” A firm line through it.' },
-      { who: 'narrator', text: 'Beneath, in green ink, later: “Wrong. Look again at who was paid.”' },
+      { who: 'halvorsen', text: 'Beneath, in green ink, written later: “Wrong. Look again at who was paid.”' },
     ] },
     { anchor: 'commons-gallery', label: 'The 1833 Act on the gallery rail', lines: [
       { who: 'narrator', text: 'A printed copy of the Act, much thumbed. Someone has underlined “compensation” twice and “apprenticed labourers” not at all.' },
@@ -677,11 +677,12 @@ const ledger: Investigation = {
       { who: 'narrator', text: 'The wooden steps are worn hollow. The bar above them is polished by hands. On the wall of the Archive’s reconstruction hangs a London engraving of a yard like this one.' },
       { who: 'minerva', text: 'We do not reconstruct what happened here in detail. The testimony says enough.' },
     ], gives: ['s-ledger-engraving'] },
-    { anchor: 'lectern', label: 'Tavernier’s working table', requires: ['b-ledger-creditor'], lines: [
+    { anchor: 'lectern', label: 'Tavernier\'s working table', requires: ['b-ledger-creditor'], lines: [
       { who: 'tavernier', text: 'One estate is an anecdote. Here is the whole record, summarised from the research at University College, and two older books on the economics of abolition. Test Halvorsen against all of it.' },
     ], gives: ['s-ledger-lbs', 's-ledger-return', 's-ledger-ewilliams', 's-ledger-drescher'] },
     { anchor: 'archive-door', label: 'A second note from Halvorsen', requires: ['b-ledger-britain'], lines: [
-      { who: 'narrator', text: 'Tucked into the Atlas binding, a slip in green ink: “I corrected ‘planters of Jamaica’ to ‘London’. Too tidy again. About half, and a widow in Bath is not a bank. Correct the correction.”' },
+      { who: 'narrator', text: 'Tucked into the Atlas binding, a slip in green ink.' },
+      { who: 'halvorsen', text: '“I corrected ‘planters of Jamaica’ to ‘London’. Too tidy again. About half, and a widow in Bath is not a bank. Correct the correction.”' },
       { who: 'tavernier', text: 'She revised twice. That is not weakness; that is the method.' },
     ] },
   ],

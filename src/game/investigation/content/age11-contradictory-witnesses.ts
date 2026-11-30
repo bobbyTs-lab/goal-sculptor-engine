@@ -581,13 +581,13 @@ const witnesses: Investigation = {
         { who: 'p-witness-pinnock', text: 'Everything said in this room goes into my notebook and from my notebook into print. That is my whole job: exactness. What would you like to read?' },
       ],
       topics: [
-        { id: 'evidence', label: 'Dyer’s evidence', lines: [
+        { id: 'evidence', label: 'Dyer\'s evidence', lines: [
           { who: 'p-witness-pinnock', text: 'The General gave evidence for most of a day. He was very frank. The transcript is in the box; the Archive may read it. I would ask you to read all of it, not only the famous lines.' },
         ], gives: ['s-witness-dyer-evidence'] },
-        { id: 'findings', label: 'The committee’s findings', requires: ['s-witness-dyer-evidence'], lines: [
+        { id: 'findings', label: 'The committee\'s findings', requires: ['s-witness-dyer-evidence'], lines: [
           { who: 'p-witness-pinnock', text: 'Eight members, five British and three Indian. They could not agree on the judgements, so there are two reports. Both are here.' },
         ], gives: ['s-witness-hunter-majority', 's-witness-hunter-minority'] },
-        { id: 'report', label: 'Dyer’s report to his superiors', requires: ['b-witness-admission'], lines: [
+        { id: 'report', label: 'Dyer\'s report to his superiors', requires: ['b-witness-admission'], lines: [
           { who: 'p-witness-pinnock', text: 'His written report was laid before the committee too. I typed the copy. It is shorter than his evidence, and in some ways more revealing.' },
         ], gives: ['s-witness-dyer-report'] },
         { id: 'boycott', label: 'Who did not testify here', requires: ['s-witness-hunter-majority'], lines: [
@@ -676,9 +676,9 @@ const witnesses: Investigation = {
 
   /* ---------------------------------------------------------- hotspots */
   hotspots: [
-    { anchor: 'atlas-table', label: 'Halvorsen’s plan of the Bagh', lines: [
+    { anchor: 'atlas-table', label: 'Halvorsen\'s plan of the Bagh', lines: [
       { who: 'narrator', text: 'A careful plan of the Bagh: walls, lane, well. In the margin, three numbers in Halvorsen’s hand: 379, 1,000, “?”. None is circled.' },
-      { who: 'narrator', text: 'Beneath: “Who is speaking, and what could each of them see?”' },
+      { who: 'halvorsen', text: 'Beneath, in green ink: “Who is speaking, and what could each of them see?”' },
     ] },
     { anchor: 'lane-mouth', label: 'The entrance lane', lines: [
       { who: 'narrator', text: 'The lane is narrow enough to touch both walls with outstretched arms. It opens onto the ground through a gap no wider than a doorway and a half.' },
@@ -697,10 +697,10 @@ const witnesses: Investigation = {
     { anchor: 'far-wall', label: 'The far wall', requires: ['b-witness-ground'], lines: [
       { who: 'narrator', text: 'Patched brick. Whatever marks the wall once bore have been framed, restored or lost. The height is the thing to notice: too high to climb in a hurry.' },
     ] },
-    { anchor: 'congress-office', label: 'The Congress inquiry’s bundles', requires: ['s-witness-hunter-majority'], lines: [
+    { anchor: 'congress-office', label: 'The Congress inquiry\'s bundles', requires: ['s-witness-hunter-majority'], lines: [
       { who: 'narrator', text: 'Signed statements in bundles tied with tape, each with a name, an address and a thumbprint or signature. Volunteers are preparing the report for print.' },
     ], gives: ['s-witness-congress', 's-witness-ratan'] },
-    { anchor: 'archive-door', label: 'Wren’s working table', requires: ['s-witness-congress'], lines: [
+    { anchor: 'archive-door', label: 'Wren\'s working table', requires: ['s-witness-congress'], lines: [
       { who: 'wren', text: 'You have two figures from two inquiries. Before you pick one, look at what each is. I have set them out side by side.' },
     ], gives: ['s-witness-counts'] },
     { anchor: 'lectern', label: 'Books and a letter on the lectern', requires: ['b-witness-count'], lines: [

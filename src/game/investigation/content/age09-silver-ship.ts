@@ -408,10 +408,10 @@ const silverShip: Investigation = {
     { id: 'k-silver-mexico', label: 'merchants of Mexico City', category: 'person' },
     { id: 'k-silver-sangleys', label: 'the Sangley shopkeepers', category: 'person' },
     { id: 'k-silver-lighters', label: 'lighters at night', category: 'thing' },
-    { id: 'k-silver-beam', label: 'the width of a ship’s beam', category: 'thing' },
+    { id: 'k-silver-beam', label: 'the width of a ship\'s beam', category: 'thing' },
     { id: 'k-silver-silk', label: 'bolts of silk', category: 'thing' },
     { id: 'k-silver-ming-duty', label: 'avoiding Ming duties', category: 'cause' },
-    { id: 'k-silver-king-duty', label: 'avoiding the king’s duties', category: 'cause' },
+    { id: 'k-silver-king-duty', label: 'avoiding the king\'s duties', category: 'cause' },
     { id: 'k-silver-demand', label: 'Chinese demand for silver', category: 'cause' },
     { id: 'k-silver-fear', label: 'fear of a rising', category: 'cause' },
     { id: 'k-silver-1603', label: '1603', category: 'time' },
@@ -434,7 +434,7 @@ const silverShip: Investigation = {
         { who: 'p-silver-contador', text: 'You are from the Archive? Then you will want the register. Every chest, every peso, counted before witnesses and signed. The king’s truth, señor or señora, is a matter of signatures.' },
       ],
       topics: [
-        { id: 'register', label: 'The galleon’s register', lines: [
+        { id: 'register', label: 'The galleon\'s register', lines: [
           { who: 'p-silver-contador', text: 'Five hundred thousand pesos. You may count the entries yourself; they are in the strongroom. I signed them, the master signed them, the notary signed them.' },
           { who: 'player', text: 'Exactly five hundred thousand?' },
           { who: 'p-silver-contador', text: 'Exactly. We are very exact here.' },
@@ -675,9 +675,9 @@ const silverShip: Investigation = {
 
   /* ---------------------------------------------------------- hotspots */
   hotspots: [
-    { anchor: 'atlas-table', label: 'Halvorsen’s Atlas page', lines: [
+    { anchor: 'atlas-table', label: 'Halvorsen\'s Atlas page', lines: [
       { who: 'narrator', text: 'The page shows a galleon in sepia line. Two numbers are circled: “500,000 pesos (register)” and “c. 3 times as much (Fujian reckoning)”.' },
-      { who: 'narrator', text: 'Halvorsen’s margin, in green ink: “Do not average them. Ask what each was for.”' },
+      { who: 'halvorsen', text: 'In the margin, in green ink: “Do not average them. Ask what each was for.”' },
     ] },
     { anchor: 'strongroom', label: 'The treasury strongroom', lines: [
       { who: 'narrator', text: 'The register lies in the chest under three locks. Every page is ruled, signed and initialled. The last line gives the total in a confident hand.' },
@@ -685,7 +685,7 @@ const silverShip: Investigation = {
     { anchor: 'decree-board', label: 'Posted royal decrees', lines: [
       { who: 'narrator', text: 'Royal decrees on the Philippine trade, posted and reposted. The oldest has been pasted over twice by newer ones saying the same thing.' },
     ], gives: ['s-silver-decree'] },
-    { anchor: 'bookseller', label: 'The bookseller’s table', lines: [
+    { anchor: 'bookseller', label: 'The bookseller\'s table', lines: [
       { who: 'narrator', text: 'Among the devotional books lies a thick printed history of the islands by Antonio de Morga, with a long chapter on the China trade.' },
     ], gives: ['s-silver-morga'] },
     { anchor: 'lighter-steps', label: 'Empty chests at the river steps', lines: [
@@ -698,14 +698,14 @@ const silverShip: Investigation = {
     { anchor: 'audiencia-chest', label: 'Old petitions in the Audiencia', requires: ['k-silver-taxes'], lines: [
       { who: 'narrator', text: 'Under the dates of thirty years ago, a copy of the fiscal’s report on three Chinese officials who came looking for a hill of gold.' },
     ], gives: ['s-silver-fiscal'] },
-    { anchor: 'factor-desk', label: 'The factor’s desk', requires: ['s-silver-lighter'], lines: [
+    { anchor: 'factor-desk', label: 'The factor\'s desk', requires: ['s-silver-lighter'], lines: [
       { who: 'narrator', text: 'A letter from Mexico City lies under the sand-shaker, half answered. The phrase “before the officials board” catches your eye.' },
       { who: 'minerva', text: 'A private letter. In the reconstruction it is a document; in life it was a man’s business. Read it as both.' },
     ], gives: ['s-silver-factor'] },
     { anchor: 'tax-board', label: 'The board outside the customs house', requires: ['s-silver-tally'], lines: [
       { who: 'narrator', text: 'Beside the rates for beams and goods, the Archive has pinned an entry from the Ming Veritable Records for 1589.' },
     ], gives: ['s-silver-shilu'] },
-    { anchor: 'archive-door', label: 'Okafor’s satchel', requires: ['b-silver-cap'], lines: [
+    { anchor: 'archive-door', label: 'Okafor\'s satchel', requires: ['b-silver-cap'], lines: [
       { who: 'okafor', text: 'You have seen that the register is a ceiling. Good. Now ask why there was always more silver pressing against it. Take these: a table of the incentives, and the article that made 1571 famous.' },
     ], gives: ['s-silver-arbitrage', 's-silver-fg'] },
     { anchor: 'lectern', label: 'Offprints on the lectern', requires: ['b-silver-ledgers'], lines: [
@@ -884,7 +884,7 @@ const silverShip: Investigation = {
     ],
     scholars: [
       { name: 'Dennis O. Flynn and Arturo Giráldez', work: 'Born with a “Silver Spoon”: The Origin of World Trade in 1571', year: 1995, position: 'World trade began in 1571 with Manila; Chinese demand for silver was the motor and Europeans were intermediaries.' },
-      { name: 'Kevin H. O’Rourke and Jeffrey G. Williamson', work: 'When Did Globalisation Begin?', year: 2002, position: 'Globalisation means market integration, shown by price convergence; its big bang came in the 1820s.' },
+      { name: 'Kevin H. O\'Rourke and Jeffrey G. Williamson', work: 'When Did Globalisation Begin?', year: 2002, position: 'Globalisation means market integration, shown by price convergence; its big bang came in the 1820s.' },
       { name: 'Dennis O. Flynn and Arturo Giráldez', work: 'Path Dependence, Time Lags and the Birth of Globalisation', year: 2004, position: 'Defined as sustained interaction of all populous continents, globalisation began in the sixteenth century; price convergence was a later phase.' },
       { name: 'William S. Atwell', work: 'International Bullion Flows and the Chinese Economy circa 1530–1650', year: 1982, position: 'Interrupted silver imports in the mid-seventeenth century helped bring down the Ming.' },
       { name: 'Richard von Glahn', work: 'Myth and Reality of China’s Seventeenth-Century Monetary Crisis', year: 1996, position: 'Chinese demand for silver varied; there was no significant fall in imports around 1640.' },
