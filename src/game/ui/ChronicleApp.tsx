@@ -1,4 +1,4 @@
-import { useEffect, useReducer, useRef, useState } from 'react';
+import { Component, useEffect, useReducer, useRef, useState, type ReactNode } from 'react';
 import { Game, OverlayReq } from '../Game';
 import { W, H } from '../world/scenes';
 import { TW, TH } from '../town/types';
@@ -39,7 +39,9 @@ export default function ChronicleApp() {
       // Carry the live scene into the overlay's header banner.
       if (r) {
         try {
-          setSceneUrl(g.canvas.toDataURL());
+          // In the Archive and the reconstructions the live picture is the town canvas.
+          const live = g.mode === 'town' && g.director.town ? g.director.town.canvas : g.canvas;
+          setSceneUrl(live.toDataURL());
         } catch {
           setSceneUrl('');
         }
@@ -111,7 +113,7 @@ export default function ChronicleApp() {
         style={{ width: W * scale, height: H * scale, display: game?.mode === 'town' ? 'none' : 'block' }}
         aria-label="CHRONICLE game screen"
       />
-      {game?.mode === 'town' && <TownHost game={game} />}
+      {game?.mode === 'town' && <TownHost game={game} hud={!overlay} />}
       {settings?.scanlines && <div className="cx-scanlines" style={{ width: W * scale, height: H * scale }} />}
       {touch && portrait && !overlay && <div className="cx-rotate">Turn your phone sideways for a bigger view</div>}
       {touch && !overlay && (
@@ -132,7 +134,11 @@ export default function ChronicleApp() {
           </div>
         </div>
       )}
-      {game && overlay && <OverlayView game={game} req={overlay} close={close} switchTo={switchTo} />}
+      {game && overlay && (
+        <OverlayBoundary key={overlayKey(overlay)} onClose={() => close(false)}>
+          <OverlayView game={game} req={overlay} close={close} switchTo={switchTo} />
+        </OverlayBoundary>
+      )}
     </div>
   );
 }
@@ -197,9 +203,20 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
 }
 
 /** Mounts the reconstruction canvas (TW×TH), scaled to fit like the classic canvas. */
-function TownHost({ game }: { game: Game }) {
+function TownHost({ game, hud }: { game: Game; hud: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [scale, setScale] = useState(1);
+  // The HUD hides during establishing sequences (their skip hint sits top-right)
+  // and follows the place (the Journal button only inside an investigation).
+  const [view, setView] = useState({ cine: false, inQuest: false });
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const cine = !!game.director.town?.cinematicPlaying;
+      const inQuest = game.director.place?.kind === 'investigation';
+      setView((v) => (v.cine === cine && v.inQuest === inQuest ? v : { cine, inQuest }));
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [game]);
   const town = game.director.town;
   useEffect(() => {
     const el = ref.current;
@@ -230,9 +247,56 @@ function TownHost({ game }: { game: Game }) {
   return (
     <>
       <div ref={ref} className="cx-town-host" />
-      <button className="cx-btn small cx-town-menu" onClick={() => game.openOverlay({ kind: 'menu' })} aria-label="Open the menu (Escape)">
-        Menu <span aria-hidden="true">Esc</span>
-      </button>
+      {hud && !view.cine && (
+        <div className="cx-town-hud">
+          {view.inQuest && (
+            <button className="cx-btn small" onClick={() => game.director.openJournal()} aria-label="Open the case journal (J)">
+              Journal <span aria-hidden="true">J</span>
+            </button>
+          )}
+          <button className="cx-btn small" onClick={() => game.openOverlay({ kind: 'menu' })} aria-label="Open the menu (Escape)">
+            Menu <span aria-hidden="true">Esc</span>
+          </button>
+        </div>
+      )}
     </>
   );
+}
+
+function overlayKey(r: OverlayReq): string {
+  return r.kind === 'module' ? `module:${r.id}` : r.kind;
+}
+
+/**
+ * If a page of the game throws while rendering, show a calm notice with a way
+ * out instead of freezing the whole game. Progress is saved as it happens, so
+ * closing the page loses nothing.
+ */
+class OverlayBoundary extends Component<{ onClose: () => void; children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  componentDidCatch(err: unknown) {
+    console.error('CHRONICLE overlay failed:', err);
+  }
+  render() {
+    if (!this.state.failed) return this.props.children;
+    return (
+      <div className="cx-overlay" role="alertdialog" aria-modal="true" aria-label="This page could not be shown">
+        <div className="cx-panel">
+          <div className="cx-body cx-prose">
+            <p>
+              <b>This page could not be shown.</b> Something went wrong on our side, not yours. Your progress is saved.
+            </p>
+          </div>
+          <div className="cx-foot">
+            <button className="cx-btn primary" autoFocus onClick={this.props.onClose}>
+              Close and carry on
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 }

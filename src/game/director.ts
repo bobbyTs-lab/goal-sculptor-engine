@@ -10,7 +10,7 @@
 import type { Game } from './Game';
 import type { TownCallbacks, TownEngine, TownTarget } from './town/types';
 import type { InvestigationController } from './investigation/controller';
-import type { DialogueLine } from './investigation/types';
+import type { DialogueLine, Hotspot, Investigation } from './investigation/types';
 import { INVESTIGATIONS, investigationById } from './investigation';
 import { getExt } from './state/save';
 import { getOverlay } from './ui/registry';
@@ -67,6 +67,8 @@ export type Place = { kind: 'archive' } | { kind: 'investigation'; quest: string
 interface DirectorState {
   prologueSeen: boolean;
   scenesSeen: string[];
+  /** Desk notes by the door that gave nothing to learn but have been read (`quest:label`). */
+  deskRead?: string[];
   /** Maps whose establishing sequence has played. */
   cinematicsSeen?: string[];
   /** Quest whose portal is open in the Archive. */
@@ -109,6 +111,21 @@ export class Director {
   currentQuest(): string | undefined {
     const inv = getExt<Record<string, { finished?: boolean }>>(this.game.save, 'investigations', () => ({}));
     return INVESTIGATIONS.find((q) => !inv[q.id]?.finished)?.id ?? INVESTIGATIONS[INVESTIGATIONS.length - 1]?.id;
+  }
+
+  /** The investigation the player is in (or, in the Archive, the current one). */
+  activeQuest(): string | undefined {
+    const p = this.place;
+    if (!p) return undefined;
+    return p.kind === 'archive' ? this.currentQuest() : p.quest;
+  }
+
+  /** Open the case journal for the active investigation (B / J, or the HUD button). */
+  openJournal(): boolean {
+    const quest = this.activeQuest();
+    if (!quest || !getOverlay('inv-journal') || this.game.overlayOpen) return false;
+    this.game.openOverlay({ kind: 'module', id: 'inv-journal', props: { quest } });
+    return true;
   }
 
   controller(questId: string): InvestigationController | null {
@@ -222,8 +239,10 @@ export class Director {
       map: q.map,
       actors: q.characters.map((ch) => ({ id: ch.id, name: ch.name, look: ch.look, anchor: ch.anchor, wander: 1, bubble: c ? c.hasNews(ch.id) : true })),
       spots: [
-        ...q.hotspots.filter((h) => !c || c.knowsAll(h.requires)).map((h) => ({ anchor: h.anchor, label: h.label, fresh: !!c && !(h.gives || []).every((g) => c.knows(g)) })),
-        { anchor: 'archive-door', label: 'Return to the Archive' },
+        ...q.hotspots
+          .filter((h) => h.anchor !== 'archive-door' && (!c || c.knowsAll(h.requires)))
+          .map((h) => ({ anchor: h.anchor, label: h.label, fresh: !!c && !(h.gives || []).every((g) => c.knows(g)) })),
+        doorSpot(q, c, this.deskRead(q.id)),
       ],
       resolved: c ? c.resolvedRegions() : [],
       reduceMotion: !!this.game.save.settings.reduceMotion,
@@ -301,18 +320,31 @@ export class Director {
       g.openOverlay({ kind: 'module', id: 'inv-talk', props: { quest: q.id, character: t.id } });
       return;
     }
-    if (t.id === 'archive-door') {
+    const c = this.controller(q.id);
+    // Something waiting on the Archive desk by the door is read first; then the door leads home.
+    const dh = t.id === 'archive-door' && c ? doorHotspot(q, c, this.deskRead(q.id)) : undefined;
+    if (t.id === 'archive-door' && !dh) {
       this.enterArchive('portal');
       return;
     }
-    const h = q.hotspots.find((x) => x.anchor === t.id);
-    const c = this.controller(q.id);
+    const h = dh || q.hotspots.find((x) => x.anchor === t.id);
     if (h && (!c || c.knowsAll(h.requires))) {
       this.narrate(h.lines, h.label, () => {
         if (c) c.learn(h.gives);
+        if (h.anchor === 'archive-door' && !h.gives?.length) {
+          const st = this.st;
+          (st.deskRead ||= []).push(`${q.id}:${h.label}`);
+          this.game.persist();
+        }
         this.refresh();
       });
     }
+  }
+
+  /** Whether a gives-nothing desk note by the door has been read in this investigation. */
+  private deskRead(quest: string) {
+    const read = this.st.deskRead || [];
+    return (h: Hotspot) => read.includes(`${quest}:${h.label}`);
   }
 
   /** Show lines in the narration overlay, then continue. */
@@ -353,4 +385,28 @@ export class Director {
     this.town?.destroy();
     this.town = null;
   }
+}
+
+/**
+ * A hotspot placed on the way home (the Archive desk by the door) that the
+ * player can read now and has not exhausted. The door plays it before it
+ * takes the player back to the Archive.
+ */
+export function doorHotspot(
+  q: Investigation,
+  c: Pick<InvestigationController, 'knows' | 'knowsAll'> | null,
+  read: (h: Hotspot) => boolean = () => false,
+): Hotspot | undefined {
+  return q.hotspots.find(
+    (h) =>
+      h.anchor === 'archive-door' &&
+      (!c || c.knowsAll(h.requires)) &&
+      (h.gives?.length ? !c || !h.gives.every((g) => c.knows(g)) : !read(h)),
+  );
+}
+
+/** The door's spot: the waiting hotspot's label while it has something to give. */
+export function doorSpot(q: Investigation, c: Pick<InvestigationController, 'knows' | 'knowsAll'> | null, read?: (h: Hotspot) => boolean) {
+  const h = c ? doorHotspot(q, c, read) : undefined;
+  return h ? { anchor: 'archive-door', label: h.label, fresh: true } : { anchor: 'archive-door', label: 'Return to the Archive' };
 }

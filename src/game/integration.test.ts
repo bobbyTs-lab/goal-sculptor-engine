@@ -17,3 +17,24 @@ describe('v4 integration', () => {
     });
   }
 });
+
+describe('the door home', () => {
+  it('reads a waiting desk hotspot before returning to the Archive, then leads home', async () => {
+    const { doorHotspot, doorSpot } = await import('./director');
+    for (const q of INVESTIGATIONS) {
+      const door = q.hotspots.filter((h) => h.anchor === 'archive-door');
+      for (const h of door) {
+        const known = new Set<string>(h.requires || []);
+        const c = { knows: (id: string) => known.has(id), knowsAll: (ids?: string[]) => (ids || []).every((id) => known.has(id)) };
+        let read = false;
+        const wasRead = () => read;
+        expect(doorHotspot(q, c, wasRead), `${q.id}: desk hotspot reachable`).toBe(h);
+        expect(doorSpot(q, c, wasRead).label).toBe(h.label);
+        for (const g of h.gives || []) known.add(g);
+        read = true;
+        expect(doorHotspot(q, c, wasRead), `${q.id}: door leads home after reading`).toBeUndefined();
+        expect(doorSpot(q, c, wasRead).label).toBe('Return to the Archive');
+      }
+    }
+  });
+});

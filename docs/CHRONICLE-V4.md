@@ -125,8 +125,8 @@ contradict them.
 | Twelve authored investigations (one per Age), each with a claim register | `src/game/investigation/content/` | **built**; fact-checked once with WebSearch and Scite; historian review pending |
 | Investigation UI: talk/present, sources and probes, journal, evidence board, deductions, certainty ladder, Socratic seminar with revision, transfer task, case report | `src/game/investigation/ui/` | **built**, tested with mouse and keyboard |
 | Town engine: HD-2D-style Canvas renderer, twelve Age style kits, sketch-to-colour regions | `src/game/town/` | **built**; 60 fps measured headless |
-| Maps: Archive hub and Fustat | `src/game/town/maps/` | **built** |
-| Maps for the other eleven Ages, and entry cinematics | `src/game/town/maps/`, `cinematics.ts` | in progress (wave 2) |
+| Maps: the Archive hub and one reconstruction per Age (twelve), each with every anchor and sketch region its investigation needs | `src/game/town/maps/` | **built**; checked by `src/game/integration.test.ts` |
+| Establishing cinematics (one per map) | `src/game/town/cinematics.ts` | **built**; skippable with Enter or Escape |
 | Director: hub, portals, story triggers, routing, music and ambience | `src/game/director.ts` | **built** |
 | Story: cast, prologue, interludes for 12 chapters, marginalia, the Viva eve, five endings | `src/game/story/` | **built** |
 | Learning engine: mastery, calibration, tiers, recollections, evaluation framework | `src/game/learning/` | **built** |
@@ -135,20 +135,27 @@ contradict them.
 | Knowledge graph: typed connections unlocked by play | `src/game/knowledge/` | **built** |
 | Library, notebook, research campaign, inaccuracy reports | `src/game/library/` | **built** |
 | Adaptive music and soundscapes | `src/game/engine/music/`, `soundscape.ts` | **built**; measured, not yet heard on speakers |
-| Labs: archaeology, simulations, quantitative history | `src/game/labs/` | in progress |
+| Labs: three excavations, three simulations, four datasets, feeding the learning engine | `src/game/labs/` | **built**, tested |
 | Claim register (generated) | `docs/CHRONICLE-CLAIMS.md` | **built** |
 | Guessing guard (277 items, 20 bots plus a held-out classifier) | `src/game/content/guessing.ts` | **built** |
-| Save export, import and daily backup; text size; density setting | `src/game/state/save.ts`, Settings | **built** |
+| Save export, import and daily backup; text size; density setting | `src/game/state/save.ts`, Settings | **built**; exports use the viewer's `downloads` capability inside claude.ai |
+| Robustness: an error boundary around every overlay; menu and journal reachable from towns (Escape, J, on-screen buttons) | `src/game/ui/ChronicleApp.tsx` | **built** |
 
-## Not yet built (honest list)
+## Not yet built, or not yet verified (honest list)
 
-- An atlas and a knowledge graph.
-- Simulations.
-- The research campaign.
-- A library search engine.
-- Composed music.
-- New investigations for the other eleven Ages.
-- Measured learning: a protocol only, no studies.
+- **Human playtesting.** No person outside development has played v4. All
+  play-throughs so far are scripted (Playwright) or by AI reviewers.
+- **Historian review.** Content was fact-checked by AI agents with WebSearch
+  and Scite; items they could not confirm are hedged or flagged in the claim
+  register. No historian has reviewed it.
+- **Measured learning.** `docs/CHRONICLE-STUDY-PROTOCOL.md` is a protocol; no
+  study has been run, so no learning gain is claimed.
+- **Composed music.** The score is procedural and adaptive, written in code;
+  it has been measured but not heard on speakers or composed by a musician.
+- **Pixel art by an artist.** All art is procedural. The style kits lack some
+  subjects (llama, ox, horse, galleon, junk rig, a Mamluk minaret top).
+- **Browsers.** Tested in headless Chromium only; the depth-of-field fallback
+  in Safari and Firefox is untested.
+- **Voice.** No voiced dialogue.
 
-Human playtesting and historian review have not happened. AI reviews are not
-a substitute for either.
+AI reviews are not a substitute for players or historians.

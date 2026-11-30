@@ -207,6 +207,35 @@ describe('inv-deduce', () => {
   });
 });
 
+describe('inv-deduce across deductions', () => {
+  it('switching to a deduction with fewer blanks while a blank is chosen does not crash', () => {
+    // a real investigation whose deductions have different numbers of blanks
+    const q = INVESTIGATIONS.find((x) => new Set(x.deductions.map((d) => d.blanks.length)).size > 1)!;
+    expect(q, 'an investigation with uneven deductions').toBeTruthy();
+    advanceCase(game, q, 'board');
+    const ctl = getController(game, q.id)!;
+    // open every deduction (as a player who has found everything would)
+    for (const d of q.deductions) ctl.learn([...(d.requires || []), ...d.blanks.flatMap((b) => b.accept)]);
+    const avail = ctl.deductionsAvailable();
+    const big = avail.reduce((a, d, i) => (d.blanks.length > avail[a].blanks.length ? i : a), 0);
+    const small = avail.reduce((a, d, i) => (d.blanks.length < avail[a].blanks.length ? i : a), 0);
+    const { container } = render(
+      (() => {
+        const M = getOverlay('inv-deduce') as ComponentType<ModuleOverlayProps>;
+        return <M game={game} done={done} props={{ quest: q.id }} />;
+      })(),
+    );
+    const tabs = () => container.querySelectorAll<HTMLElement>('.cx-ded-tab');
+    expect(avail.length, `${q.id} deductions available`).toBeGreaterThan(1);
+    expect(tabs().length, 'one tab per available deduction').toBe(avail.length);
+    fireEvent.click(tabs()[big]);
+    const last = avail[big].blanks.length - 1;
+    fireEvent.click(container.querySelector(`[data-blank="${last}"]`) as HTMLElement);
+    expect(() => fireEvent.click(tabs()[small])).not.toThrow();
+    expect(container.querySelector('.cx-ded-tab.on')).toBe(tabs()[small]);
+  });
+});
+
 describe('inv-judge', () => {
   it('locks conclusions on commit and shows calibration with reasons', () => {
     show('inv-judge');

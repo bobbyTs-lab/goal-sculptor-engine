@@ -58,6 +58,7 @@ function Deduce({ inv }: { inv: Inv }) {
     if (solved) return;
     if (id) {
       const c = ctl.clue(id);
+      if (!d.blanks[i]) return;
       if (c && c.category !== d.blanks[i].category) {
         setShake(i);
         window.setTimeout(() => setShake(null), 420);
@@ -92,11 +93,14 @@ function Deduce({ inv }: { inv: Inv }) {
   const slotClick = (i: number) => {
     if (solved) return;
     if (held) {
+      // Clue-first placement: put it here, and stay in clue-first mode (do not
+      // arm the next blank, or the next clue chosen would land there unasked).
       fill(i, held);
       setHeld(null);
+      setActive(null);
       return;
     }
-    setActive(active === i ? null : i);
+    setActive(i); // selecting never toggles off: after a fill the next blank is already chosen
     audio.sfx('select');
   };
 
@@ -135,7 +139,8 @@ function Deduce({ inv }: { inv: Inv }) {
     if (slot) fill(Number(slot.dataset.blank), p.id);
   };
 
-  const wants = active !== null ? d.blanks[active].category : null;
+  // `active` can briefly point past the blanks of a newly chosen deduction (the reset runs after render).
+  const wants = active !== null && d.blanks[active] ? d.blanks[active].category : null;
   const dragClue = drag ? ctl.clue(drag.id) : undefined;
 
   return (
@@ -158,7 +163,7 @@ function Deduce({ inv }: { inv: Inv }) {
             {avail.map((x, i) => {
               const done = ctl.s.solved.includes(x.id);
               return (
-                <button key={x.id} className={`cx-ded-tab ${i === cur ? 'on' : ''} ${done ? 'done' : ''}`} aria-current={i === cur ? 'true' : undefined} onClick={() => setCur(i)}>
+                <button key={x.id} className={`cx-ded-tab ${i === cur ? 'on' : ''} ${done ? 'done' : ''}`} aria-current={i === cur ? 'true' : undefined} onClick={() => (setCur(i), setActive(null), setHeld(null))}>
                   <span className="cx-ded-n">{i + 1}</span>
                   <span>{x.title}</span>
                   {done && (

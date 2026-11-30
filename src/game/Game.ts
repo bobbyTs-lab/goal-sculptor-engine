@@ -636,6 +636,7 @@ export class Game {
       const inCinematic = !!this.director.town?.cinematicPlaying;
       this.director.update(dt);
       if (!inCinematic && !this.overlayOpen && this.input.hit('menu')) this.openOverlay({ kind: 'menu' });
+      else if (!inCinematic && !this.overlayOpen && this.input.hit('casebook')) this.director.openJournal();
       return;
     }
     if (this.overlayOpen) {

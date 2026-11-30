@@ -21,6 +21,7 @@ const KEYMAP: Record<string, Action> = {
   KeyR: 'review',
   KeyM: 'mute',
   KeyB: 'casebook',
+  KeyJ: 'casebook',
   KeyQ: 'ask',
 };
 

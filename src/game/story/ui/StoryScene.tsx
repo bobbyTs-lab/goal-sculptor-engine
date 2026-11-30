@@ -248,15 +248,19 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   };
 
   const leave = () => done(false);
+  const onButton = (e: KeyboardEvent) => (e.target as HTMLElement | null)?.tagName === 'BUTTON';
 
   useKeys(
     {
+      // A focused button (a choice, Log, Skip, Leave, Show all) activates
+      // natively on Enter/Space; only advance when focus is elsewhere.
       Enter: (e) => {
-        if (line?.input) return;
+        if (line?.input || onButton(e)) return;
         e.preventDefault();
         advance();
       },
       ' ': (e) => {
+        if (onButton(e)) return;
         e.preventDefault();
         advance();
       },

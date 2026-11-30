@@ -1562,19 +1562,23 @@ button.cx-ev:focus-visible {
   border-radius: 10px;
 }
 
-/* The Archive hall and reconstructions: a visible way to the menu. */
-.cx-town-menu {
+/* The Archive hall and reconstructions: visible ways to the journal and menu. */
+.cx-town-hud {
   position: absolute;
   top: max(10px, env(safe-area-inset-top));
   right: max(10px, env(safe-area-inset-right));
-  opacity: 0.72;
+  display: flex;
+  gap: 6px;
   z-index: 3;
 }
-.cx-town-menu:hover,
-.cx-town-menu:focus-visible {
+.cx-town-hud .cx-btn {
+  opacity: 0.72;
+}
+.cx-town-hud .cx-btn:hover,
+.cx-town-hud .cx-btn:focus-visible {
   opacity: 1;
 }
-.cx-town-menu span {
+.cx-town-hud span {
   opacity: 0.6;
   margin-left: 4px;
   font-size: 0.85em;
