@@ -70,9 +70,11 @@ for (let y = 5; y < 13; y++) for (let x = 0; x < W; x++) {
 }
 // the mound: dusty earth and dry grass
 for (let y = 13; y < 41; y++) for (let x = 0; x < W; x++) {
-  const n = vnoise(x, y, 5, 4);
-  g.set(x, y, n > 0.6 ? 'y' : n < 0.3 ? 'd' : '.');
+  const n = vnoise(x, y, 6, 4);
+  g.set(x, y, n > 0.68 ? 'y' : n < 0.24 ? 'd' : '.');
 }
+// under the shelter's northern fabric: bare spoil
+g.rect(12, 13, 51, 5, '.');
 // the excavation under the shelter: spoil and gravel, bedrock floors in the enclosures
 g.rect(12, 18, 51, 15, '.');
 for (let y = 18; y < 33; y++) for (let x = 12; x < 63; x++) if (vnoise(x, y, 3, 6) > 0.7) g.set(x, y, 'o');
@@ -155,6 +157,16 @@ props.push(
   { kind: 'rock', x: 4, y: 7 },
   { kind: 'rock', x: 15, y: 6, seed: 2 },
   { kind: 'pillar-blank', x: 27, y: 10 },
+  { kind: 'rock', x: 24, y: 8, seed: 5 },
+  { kind: 'rock', x: 31, y: 7, seed: 6 },
+  { kind: 'cairn', x: 34, y: 9, seed: 3 },
+  { kind: 'tuft', x: 26, y: 7, seed: 5 },
+  { kind: 'tuft', x: 20, y: 6, seed: 6 },
+  { kind: 'tree', x: 51, y: 7, seed: 10 },
+  { kind: 'shrub', x: 36, y: 11, seed: 8 },
+  { kind: 'rock', x: 44, y: 6, seed: 7 },
+  { kind: 'rock', x: 67, y: 11, seed: 8 },
+  { kind: 'boulder', x: 12, y: 6, seed: 2 },
   { kind: 'rock', x: 22, y: 9, seed: 3 },
   { kind: 'basket', x: 31, y: 9 },
   { kind: 'cistern', x: 56, y: 8, opts: { w: 4, d: 2 } },

@@ -11,6 +11,7 @@ import { Sprite, mat, tone, h2, vn, fn, type Mat } from './paint';
 import { WARM } from './facade';
 import { propMeta } from './meta';
 import { styleOf } from './styles';
+import { EXT_PROPS } from './registry';
 
 export interface PropArt {
   frames: Sprite[];
@@ -1259,6 +1260,8 @@ function readingTable(c: PC): PropArt {
 /* ------------------------------- dispatcher -------------------------------- */
 
 export function paintProp(p: PropDef, kit: StyleId, time: TimeOfDay, mapSeed: number): PropArt {
+  const ext = EXT_PROPS[p.kind];
+  if (ext) return ext(p, kit, time, mapSeed);
   const seed = (p.seed ?? 0) * 7919 + Math.round(p.x * 31) * 131 + Math.round(p.y * 31) * 977 + mapSeed;
   const meta = propMeta(p.kind);
   const c: PC = { p, R: rng(seed), seed, night: time !== 'day', time, kit: p.kit ?? kit, fw: meta.fw, fd: meta.fd };

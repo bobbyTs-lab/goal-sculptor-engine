@@ -139,32 +139,37 @@ function tpillar(p: PropDef, kit: StyleId, time: TimeOfDay, ms: number): ExtProp
 /** Half-finished T-pillar lying on wooden rollers, limestone dust drifted round it. */
 function pillarBlank(p: PropDef, kit: StyleId, time: TimeOfDay, ms: number): ExtPropArt {
   const c = xc(p, kit, time, ms);
-  const s = spr(70, 30);
+  const s = spr(72, 34);
   const m = mat(LIME);
-  const wood = mat('#7a5a3a');
-  // dust drift
-  s.ellipse(35, 26, 33, 4, (x, y) => tone(mat('#e0d8c4'), 2.6 + (h2(x, y, 3) - 0.5) * 0.6, x, y));
-  // rollers
-  for (const x of [12, 34, 56]) {
-    s.ellipse(x, 23, 2.5, 3, (xx, yy) => tone(wood, 2.2 + (xx < x ? 0.6 : -0.3), xx, yy));
-    s.hl(x - 1, x + 1, 26, tone(wood, 1.2, 0, 0));
+  const wood = mat('#6a4a2a');
+  // limestone dust and chips drifted round it
+  s.ellipse(36, 30, 35, 4, (x, y) => tone(mat('#ddd2b8'), 2.4 + (h2(x, y, 3) - 0.5) * 0.9, x, y));
+  for (let i = 0; i < 30; i++) s.p(2 + Math.floor(h2(i, 1, c.seed) * 68), 26 + Math.floor(h2(i, 2, c.seed) * 7), tone(m, h2(i, 3, c.seed) > 0.5 ? 3.4 : 1.4, 0, 0));
+  // rollers under it
+  for (const x of [12, 36, 58]) {
+    s.fill(x - 3, 21, 6, 7, wood, (xx) => 2.4 - (xx - x + 3) * 0.25);
+    s.hl(x - 3, x + 2, 21, tone(wood, 3.2, 0, 0));
   }
-  // the blank, lying: top face and side face, the head at the left, still rough at the right
-  for (let x = 4; x < 66; x++) {
+  // the blank lying on its side: the head block at the left, the shaft still rough at the right
+  for (let x = 4; x < 68; x++) {
     const head = x < 18;
-    const t0 = head ? 6 : 10;
-    for (let y = t0; y < 16; y++) s.p(x, y, tone(m, 3 - (y - t0) * 0.08 + (x > 50 ? (h2(x >> 1, y, 5) - 0.5) * 1.2 : 0), x, y));
-    for (let y = 16; y < 21; y++) s.p(x, y, tone(m, 1.9 + (h2(x, y, 6) - 0.5) * (x > 50 ? 1.2 : 0.4), x, y));
-    if (x % 3 === 0 && x > 46) s.p(x, 12 + (x % 5), tone(m, 1.2, 0, 0)); // pick marks
+    const t0 = head ? 4 : 9;
+    const rough = x > 48 ? (h2(x >> 1, 7, c.seed) - 0.5) * 3 : 0;
+    for (let y = Math.round(t0 + rough); y < 15; y++) s.p(x, y, tone(m, 3.1 - (y - t0) * 0.06 + (x > 48 ? (h2(x, y, 5) - 0.5) * 1 : 0), x, y));
+    for (let y = 15; y < 22; y++) s.p(x, y, tone(m, 1.8 - (y - 15) * 0.08 + (h2(x, y, 6) - 0.5) * (x > 48 ? 1.1 : 0.3), x, y));
+    if (x % 3 === 0 && x > 46) s.p(x, 11 + (x % 5), tone(m, 1.1, 0, 0));
   }
-  s.hl(4, 17, 6, tone(m, 3.8, 0, 0));
-  s.hl(18, 65, 10, tone(m, 3.8, 0, 0));
-  // flint picks on the ground
-  for (const [x, y] of [[20, 27], [44, 28], [60, 26]] as const) {
-    s.line(x, y, x + 4, y - 2, tone(mat('#5a4a3a'), 2, 0, 0));
-    s.p(x + 5, y - 3, hex('#4a4a52'));
+  s.hl(4, 17, 4, tone(m, 3.9, 0, 0));
+  s.hl(18, 48, 9, tone(m, 3.9, 0, 0));
+  s.vl(18, 9, 14, tone(m, 1.3, 0, 0));
+  // a faint relief begun on the head: a pair of arms laid out in charcoal
+  s.line(6, 8, 14, 8, tone(mat('#3a3430'), 1.2, 0, 0));
+  // flint picks and a hammerstone on the ground
+  for (const [x, y] of [[22, 31], [44, 32], [62, 30]] as const) {
+    s.line(x, y, x + 5, y - 2, tone(mat('#5a4a3a'), 2.2, 0, 0));
+    s.fill(x + 5, y - 4, 2, 2, mat('#5a5a62'), () => 2.4);
   }
-  return one(s, 0.4);
+  return one(s, 0.55);
 }
 
 /** Large limestone trough or basin; opts.residue for a greyish film inside. */
@@ -307,6 +312,8 @@ function membraneRoof(b: BuildingDef, kit: StyleId, env: { time: TimeOfDay; seed
   for (let x = x0; x < x1; x++) {
     const wave = Math.sin(((x - x0) / 46) * Math.PI * 2);
     const yb = c.fTop + Math.round((1 - Math.abs(wave)) * 3);
+    // the sunlit fabric glows along its hem (translucent membrane lit from above)
+    for (let k = 1; k <= 3; k++) if (wave > -0.6 || k === 1) s.e(x, yb - k, tone(fabric, 3.6 - k * 0.3, x, yb), tone(fabric, 3 - k * 0.3, x, yb));
     s.p(x, yb, tone(steel, 3.2, x, yb));
     s.p(x, yb + 1, tone(steel, 1.8, x, yb));
     s.p(x, yb + 2, tone(steel, 1.2, x, yb));

@@ -6,6 +6,7 @@ import { hex } from '../../engine/color';
 import { T, type BuildingDef, type StyleId, type TimeOfDay } from '../format';
 import { Sprite, mat, tone, h2, vn, fn, type Mat } from './paint';
 import { styleOf, type RoofKind } from './styles';
+import { extBuilding } from './registry';
 import {
   type Ctx,
   makeCtx,
@@ -1128,6 +1129,8 @@ function extraFor(kit: StyleId, type: string, roof: RoofKind, b: BuildingDef): n
 
 /** Paint a building into a Sprite (colour, emissive and auto-lights). */
 export function paintBuilding(b: BuildingDef, kit: StyleId, env: PaintEnv): Sprite {
+  const ext = extBuilding(kit, b.type);
+  if (ext) return ext(b, kit, env);
   const st = styleOf(kit);
   const roof = (b.opts?.roof as RoofKind) ?? st.roof.kind;
   const type = b.type;

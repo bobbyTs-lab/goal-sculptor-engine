@@ -295,10 +295,10 @@ const block: Rect[] = [
 /* --------------------------------- lights ---------------------------------- */
 const lights: LightDef[] = [];
 // low dusk sun from the west: warm light falling across the hillside, fading eastward
-for (let y = 36; y <= 46; y += 5)
-  for (let x = 0; x < W + 4; x += 9) lights.push({ x, y, z: 24, r: 200, color: x < 24 ? '#d08850' : x < 44 ? '#c07a4a' : '#a86a48', i: 0.9 - x * 0.006 });
+for (const y of [37.5, 44.5])
+  for (let x = 2; x < W + 6; x += 12) lights.push({ x, y, z: 24, r: 236, color: x < 24 ? '#d08850' : x < 44 ? '#c07a4a' : '#a86a48', i: 0.95 - x * 0.006 });
 // the low sun raking the crag face
-for (let x = 3; x < W; x += 11) lights.push({ x, y: 33.6, z: 44, r: 110, color: '#e0985a', i: 0.8 - x * 0.006 });
+for (let x = 5; x < W; x += 15) lights.push({ x, y: 33.6, z: 44, r: 130, color: '#e0985a', i: 0.8 - x * 0.006 });
 lights.push(
   // the dome glows under the work lamps
   { x: 31, y: 7, z: 30, r: 96, color: '#ffd8a0', i: 0.55 },
@@ -308,6 +308,12 @@ lights.push(
   { x: 47, y: 14.6, z: 26, r: 70, color: '#ffd8b0', i: 0.55 },
   { x: 10, y: 3.6, z: 22, r: 70, color: '#ffd0a0', i: 0.5 },
   { x: 52, y: 3.6, z: 22, r: 70, color: '#ffd0a0', i: 0.5 },
+  // the trench and the exhibition under the Archive's lamps
+  { x: 51, y: 6.5, z: 34, r: 96, color: '#ffe2b8', i: 0.6 },
+  { x: 55, y: 8.5, z: 20, r: 60, color: '#ffd8a8', i: 0.45 },
+  { x: 9, y: 6, z: 30, r: 90, color: '#ffd8a8', i: 0.55 },
+  { x: 10, y: 20, z: 26, r: 80, color: '#ffe0b8', i: 0.45 },
+  { x: 50, y: 19, z: 26, r: 80, color: '#ffd8b0', i: 0.45 },
   // the guide's lantern and the ochre-carrier's fire
   { x: 29, y: 20, z: 22, r: 66, color: '#ffa850', i: 0.6, flicker: 0.12 },
   { x: 42, y: 5, z: 10, r: 50, color: '#ff9040', i: 0.6, flicker: 0.22 },

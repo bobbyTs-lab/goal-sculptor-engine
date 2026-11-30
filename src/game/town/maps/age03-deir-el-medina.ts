@@ -69,9 +69,9 @@ const vnoise = (x: number, y: number, sc: number, sd: number) => {
 const g = new GroundGrid(W, H, 's');
 g.rows(0, 5, ' ');
 // the hills: bare rock and scree
-for (let y = 5; y < 17; y++) for (let x = 0; x < W; x++) g.set(x, y, vnoise(x, y, 4, 1) > 0.72 ? 'o' : vnoise(x, y, 5, 7) > 0.55 ? 's' : 'r');
+for (let y = 5; y < 17; y++) for (let x = 0; x < W; x++) g.set(x, y, vnoise(x, y, 6, 1) > 0.74 ? 'o' : 'r');
 // the valley: desert sand and gravel
-for (let y = 17; y < 37; y++) for (let x = 0; x < W; x++) g.set(x, y, vnoise(x, y, 5, 2) > 0.68 ? 'd' : vnoise(x, y, 4, 3) > 0.78 ? 'o' : 's');
+for (let y = 17; y < 37; y++) for (let x = 0; x < W; x++) g.set(x, y, vnoise(x, y, 6, 2) > 0.72 ? 'd' : 's');
 // paths: up the slopes to the saddle, down from the gate to the plain
 for (let y = 5; y < 17; y++) for (let x = 56; x < 72; x++) if (Math.abs(x - (60.5 + (16 - y) * 0.5)) < 1.3) g.set(x, y, 'd');
 for (let y = 24; y < 37; y++) for (let x = 58; x < 78; x++) if (Math.abs(x - (61 + (y - 24) * 1.0)) < 1.6) g.set(x, y, 'd');
