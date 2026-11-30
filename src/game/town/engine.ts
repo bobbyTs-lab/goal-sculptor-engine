@@ -1447,7 +1447,11 @@ export function createTown(cb: TownCallbacks): TownEngine & TownCinematics & { _
       uctx.fillStyle = cur.map.time === 'night' ? 'rgba(30,36,90,0.2)' : 'rgba(90,60,30,0.08)';
       uctx.fillRect(0, 0, TW, TH);
       uctx.globalCompositeOperation = 'source-over';
+      // A ghost, not a blank: the unproven reconstruction lets a little of the
+      // place show through, so the scene stays beautiful before it is resolved.
+      ctx.globalAlpha = 0.8;
       ctx.drawImage(unlitC, 0, 0);
+      ctx.globalAlpha = 1;
     }
 
     /* ------------------------- emissive and bloom ------------------------- */
