@@ -8,6 +8,7 @@
  * line, jumps to a label in the scene (`goto`), or ends the scene (`end`).
  */
 import type { SaveData } from '../state/save';
+import type { Lean, Standing } from './performance';
 
 /** Everyone who can speak. 'narrator' has no portrait; 'note' is Halvorsen's hand in a margin; 'player' is you. */
 export type CastId =
@@ -88,6 +89,14 @@ export interface Cond {
   /** A margin note has been collected / not yet collected. */
   hasNote?: string;
   noNote?: string;
+  /**
+   * How the reader did in a chapter's investigation (performance.ts): this
+   * scene's chapter unless `age` is given. A chapter not yet played counts as
+   * standing 'fair' and lean 'none', so the default lines are those for 'fair'.
+   */
+  did?: { age?: number; standing?: Standing | Standing[]; lean?: Lean | Lean[] };
+  /** Compare a numeric flag (unset is 0) with a number or with another numeric flag. */
+  cmp?: [string, '>' | '>=' | '<' | '<=' | '=', string | number];
   /** Any of these holds. */
   any?: Cond[];
   /** All of these hold. */

@@ -16,7 +16,7 @@ export const VIVA_BEFORE: Scene = {
   lines: [
     N('The night before the Viva. The reading room is empty, which means it is full of people pretending to be passing.'),
     SATO('Passing. Obviously. Sketch: when they ask about the cave, start with the layer.', 'wry', { stage: ['minerva', 'sato'] }),
-    SATO('You conceded the hearths on your first day. I told the committee. Don\'t make that face; it was a compliment.', 'amused', { if: { eq: ['ch1', 'conceded'] } }),
+    SATO('You gave Decimal his point on your first day. I told the committee. Don\'t make that face; it was a compliment.', 'amused', { if: { eq: ['ch1', 'conceded'] } }),
     OK('Bread. Eat it. A hungry candidate concedes things they should not, and so does a hungry examiner.', 'warm', { stage: ['minerva', 'okafor'] }),
     TAV('I may not speak to a candidate before an examination. I am therefore not here. If I were here, I would say: answer the question you are asked, not the one you prepared.', 'amused', { stage: ['minerva', 'tavernier'] }),
     WREN('I am your second. A second may not coach the night before. I am permitted to say: good luck.', 'neutral', { stage: ['minerva', 'wren'] }),

@@ -1,5 +1,5 @@
 import type { Scene } from '../types';
-import { AB, MIN, N, NOTE, SATO, TAV, V } from './dsl';
+import { AB, FAIR, LEANED, MIN, N, NOTE, SATO, STRONG, TAV, V, WEAK } from './dsl';
 
 /*
  * Each chapter's investigation (src/game/investigation/content) opens with its
@@ -18,20 +18,18 @@ export const BEFORE_1: Scene = {
   title: 'Sepia Is Honest',
   setting: 'reading-room',
   weather: 'drizzle',
-  stage: ['sato', 'vance'],
+  stage: ['sato'],
   theme: 'patterns',
   recap: 'Sato agreed, under protest, to judge your first race with Vance: the first chapter on the red cave that she cannot knock down wins the point.',
   lines: [
+    // Vance has gone ahead to the cave: the chapter's premise has him present his draft there, so he does not do it twice.
     N('Morning, of a sort. The rain has thinned to the drizzle the porters call "the founders thinking".'),
     SATO('So you\'re Halvorsen\'s new one. Sato. Archaeology. I keep the things that can\'t talk.', 'amused'),
-    SATO('First reconstruction is a cave in southern Spain: red on the rock, and a date everyone is fighting about. Your sketch will stay sepia for a while. That\'s fine. Sepia is honest. Colour is a promise.'),
-    V('Morning! I\'ve drafted the chapter already.', 'delighted'),
-    SATO('Decimal has been here since six.', 'wry'),
-    V('Six-fifteen. Precision matters.'),
-    V('Rules of the race: we both file a chapter. The first one Sato can\'t knock down wins the point.'),
-    SATO('I am not judging your race.', 'stern'),
-    V('You\'re the only one who can.'),
-    SATO('…Fine. I am judging your race.', 'tired'),
+    N('Taped to your desk, in very neat capitals: RACE RULES. WE BOTH FILE A CHAPTER. THE FIRST ONE SATO CAN\'T KNOCK DOWN WINS THE POINT. GONE AHEAD. T.V.'),
+    SATO('Vance went ahead at six. I call him Decimal. He corrected me: six-fifteen.', 'wry'),
+    SATO('I am not judging his race.', 'stern'),
+    SATO('…I am judging his race. He asked nicely, and he brought biscuits.', 'tired'),
+    SATO('Your first plate has a date everyone is fighting about. Your sketch will stay sepia for a while. That\'s fine. Sepia is honest. Colour is a promise.'),
     SATO('And notice that the famous date on that rock is not a date for the paint. Ask what it is a date of.', 'thinking', { if: { tier: 2 } }),
     {
       who: 'sato',
@@ -59,12 +57,16 @@ export const BEFORE_1: Scene = {
         },
       ],
     },
-    V('May the best chapter win.', 'warm'),
-    N('He taps his card. It now reads VANCE 0 · {name} 0. He has crossed out ATLAS.'),
+    SATO('One more rule, mine: I don\'t care who files first. I care whose chapter is still standing when I\'ve finished kicking it.', 'wry'),
     N('Halvorsen\'s plate for the cave is nearly empty: one line in the margin, in a hurried hand. You will read it properly on site.', { setting: 'atlas-desk', note: 'n1-a' }),
   ],
 };
 
+/*
+ * The race point. The binding beat is that Vance wins a small point fairly:
+ * he always takes one, for filing first. A strong chapter wins the reader the
+ * race point as well.
+ */
 export const AFTER_1: Scene = {
   id: 'after-age-1',
   phase: 'after',
@@ -75,31 +77,73 @@ export const AFTER_1: Scene = {
   weather: 'drizzle',
   stage: ['sato', 'vance'],
   theme: 'patterns',
-  recap: 'Vance won the first point fairly: he filed first, and nothing Sato threw at his chapter stuck. Your word, "probably", is in it.',
+  recap: 'Sato judged the first race. Vance filed first and won his point fairly, with your word, "probably", in his chapter; how your own chapter stood up to her decided the rest.',
   lines: [
     N('The cave hangs in the projection well: the curtains of rock in colour, the painters\' alcove still a sketch.'),
-    SATO('Verdict. Decimal filed first, and nothing I threw at it stuck. Point to Decimal.'),
-    V('With one word of yours in it. "Probably marked." It cost me my opening line.', 'wry'),
-    SATO('Fair\'s fair. His point. Your word.'),
+
+    // A strong chapter: a small point to Vance for filing first, and the race point to the reader.
+    SATO('Verdict. Decimal filed first, and once it said "probably", nothing I threw at his chapter stuck. That\'s a point. A small one, fairly won.', { if: STRONG }),
+    SATO('But the race was for the chapter I couldn\'t knock down, and I kicked yours hardest: the seminar, your certainty ladder, the lot. It held. Point to Sketch as well.', 'warm', {
+      if: STRONG,
+      inc: { 'score-vance': 1, 'score-you': 1 },
+      set: { pt1: 'shared' },
+    }),
+    V('One all, on day one. I filed first; you filed right. I\'m told that\'s a draw. It doesn\'t feel like one.', 'wry', { if: STRONG }),
+    {
+      who: 'narrator',
+      text: 'He writes it on the card: VANCE {f:score-vance} · {name} {f:score-you}. How do you take it?',
+      if: STRONG,
+      choices: [
+        {
+          text: '"Fair. You filed first."',
+          set: { ch1: 'conceded' },
+          add: { candour: 1 },
+          rel: { vance: 1, sato: 1 },
+          then: [V('Gracious in a draw. That\'s worse than gracious in defeat. Now I have to be gracious too.', 'amused')],
+        },
+        {
+          text: '"Filing first isn\'t a point. Filing right is."',
+          set: { ch1: 'contested' },
+          add: { nerve: 1 },
+          then: [SATO('It\'s a point if I say so, and I said so. His is small. Yours isn\'t. Stop gloating.', 'neutral'), V('Please don\'t stop. It\'s very motivating.', 'warm')],
+        },
+        {
+          text: '"Then his chapter has two authors and one honest verb."',
+          set: { ch1: 'reframed' },
+          add: { calibration: 1, plural: 1 },
+          rel: { sato: 1 },
+          then: [SATO('Now that is the right gloat.', 'amused'), V('Annoyingly generous. I\'ll take the point and give you the footnote.', 'wry')],
+        },
+      ],
+    },
+
+    // A fair or a weak chapter: the point is his, fairly.
+    SATO('Verdict. Decimal filed first, and nothing I threw at it stuck. Point to Decimal.', { if: FAIR, inc: { 'score-vance': 1 }, set: { pt1: 'vance' } }),
+    SATO('Verdict. Decimal filed first, and nothing I threw at it stuck. Yours wobbled when I pushed in the seminar. Point to Decimal.', 'neutral', {
+      if: WEAK,
+      inc: { 'score-vance': 1 },
+      set: { pt1: 'vance' },
+    }),
+    V('With one word of yours in it. "Probably marked." It cost me my opening line.', 'wry', { if: { any: [FAIR, WEAK] } }),
+    SATO('Fair\'s fair. His point. Your word.', { if: FAIR }),
     {
       who: 'narrator',
       text: 'He has won it fairly. How do you take it?',
+      if: { any: [FAIR, WEAK] },
       choices: [
         {
           text: '"Fair. Your point."',
           set: { ch1: 'conceded' },
-          inc: { 'score-vance': 1 },
           add: { candour: 1 },
           rel: { vance: 1, sato: 1 },
           then: [
             V('Ugh. Gracious losers are the worst. Now I have to be a gracious winner.', 'amused'),
-            N('He writes VANCE 1 on the card, then, after a moment, adds a small asterisk: *fairly.'),
+            N('He writes VANCE {f:score-vance} on the card, then, after a moment, adds a small asterisk: *fairly.'),
           ],
         },
         {
           text: '"I\'d have filed first if I\'d skipped the checking."',
           set: { ch1: 'contested' },
-          inc: { 'score-vance': 1 },
           add: { nerve: 1 },
           then: [
             SATO('And it would have said "painted", and I\'d have knocked it down by lunch. Point stands.', 'neutral'),
@@ -109,18 +153,19 @@ export const AFTER_1: Scene = {
         {
           text: '"Then the chapter has two authors and one honest verb."',
           set: { ch1: 'reframed' },
-          inc: { 'score-vance': 1 },
           add: { calibration: 1, plural: 1 },
           rel: { sato: 1 },
-          then: [
-            SATO('Now that is the right sulk.', 'amused'),
-            V('Annoyingly generous. I\'ll take the point and give you the footnote.', 'wry'),
-          ],
+          then: [SATO('Now that is the right sulk.', 'amused'), V('Annoyingly generous. I\'ll take the point and give you the footnote.', 'wry')],
         },
       ],
     },
+
+    // How the reader's own certainties sat against the evidence.
+    SATO('Your certainty ladder, by the way: every rung where the crust put it, or near enough. Halvorsen would have framed it.', 'warm', { if: LEANED('good') }),
+    SATO('One thing, Sketch. More than once on your ladder you went a rung higher than the crust allows. A crust says "no later than". Never "when".', 'stern', { if: LEANED('over') }),
+    SATO('And you hedged things the crust does tell us. "No later than" is a finding, Sketch. Say it like one.', 'thinking', { if: LEANED('under') }),
+    SATO('A crust grown over paint tells you "no later than". Never "when". Write it on your hand.', 'thinking', { if: { all: [{ tier: 1 }, LEANED(['mixed', 'none'])] } }),
     SATO('Halvorsen would have liked "probably". She collected good probablys the way other people collect stamps.', 'warm'),
-    SATO('A crust grown over paint tells you "no later than". Never "when". Write it on your hand.', 'thinking', { if: { tier: 1 } }),
     N('Under the dating table on the plate, in the margin:', { setting: 'atlas-desk' }),
     NOTE('n1-b'),
     {
@@ -332,8 +377,11 @@ export const AFTER_3: Scene = {
     V('You were right. I took one line in the journal as the explanation, because it explained everything. That should have been the warning.', 'resolute'),
     V('Though the scribe who kept that journal was one of the village\'s own. A partisan source can still be the best one we have.', 'thinking', { if: { tier: 2 } }),
     TAV('Precisely. Interested is not the same as wrong. Most of history was written by someone with a stake in it.', 'warm', { if: { tier: 2 } }),
-    V('Point to you.', 'warm', { inc: { 'score-you': 1 } }),
-    N('He writes it on the card without a flourish. It is, somehow, the most generous thing you have seen anyone do with a pencil.'),
+    // The point is the reader's whatever the grades (binding beat: the reader finds the flaw); how they argued colours it.
+    V('Point to you. A clean one. Tavernier says you held the seminar to the last question.', 'warm', { if: STRONG, inc: { 'score-you': 1 }, set: { pt3: 'you' } }),
+    V('Point to you.', 'warm', { if: FAIR, inc: { 'score-you': 1 }, set: { pt3: 'you' } }),
+    V('Point to you. You found it. Tavernier says the seminar was bumpier than the finding; I\'m only writing that down.', 'wry', { if: WEAK, inc: { 'score-you': 1 }, set: { pt3: 'you' } }),
+    N('He writes it on the card without a flourish: VANCE {f:score-vance} · {name} {f:score-you}. It is, somehow, the most generous thing you have seen anyone do with a pencil.'),
     {
       who: 'vance',
       text: 'One thing, though. Next time you find something in my work, who hears first? Me, or the Council?',
@@ -363,6 +411,9 @@ export const AFTER_3: Scene = {
     },
     TAV('That was well done. Both of you.', 'warm', { if: { ne: ['ch3Raised', 'council'] } }),
     TAV('Correctly done. Not yet well done. The difference is about four days, and you will learn it.', 'neutral', { if: { eq: ['ch3Raised', 'council'] } }),
+    TAV('And your report claimed precisely what the sources allowed, no more. You would be astonished how rare that is in this building.', 'warm', { if: LEANED('good') }),
+    TAV('A note on your report, though: you found the flaw, and then claimed rather more than the flaw. Find the error and stop exactly there. It is harder than it sounds.', 'neutral', { if: LEANED('over') }),
+    TAV('You might have written it with more confidence, incidentally. When the sources are clear, a historian may be clear too.', 'neutral', { if: LEANED('under') }),
     N('In the record office on the plate, a note:', { setting: 'atlas-desk', stage: ['tavernier'] }),
     NOTE('n3-b'),
     {

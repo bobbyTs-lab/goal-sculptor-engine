@@ -46,9 +46,12 @@ export const STORY_ORDER: string[] = [
  * The scene for a moment in the game, or undefined if there is none. It has
  * no side effects, so callers may use it just to ask. 'minerva' and 'rival'
  * (the hub) give the next conversation the player's progress has opened.
+ * A chapter's "before" scene plays once: re-entering a case does not replay
+ * it (the chapter list replays any scene that has been seen).
  */
 export function sceneFor(trigger: string, game: StoryHost): Scene | undefined {
   if (trigger === 'minerva' || trigger === 'rival') return hubScene(trigger, game);
+  if (/^before-age-\d+$/.test(trigger) && storyState(game).seen[trigger]) return undefined;
   return SCENE_BY_ID[trigger];
 }
 
@@ -67,7 +70,7 @@ function hubScene(who: 'minerva' | 'rival', game: StoryHost): Scene | undefined 
  * finale decides the ending and records it in the flags.
  */
 export function prepareScene(trigger: string, game: StoryHost): { scene?: Scene; deciphered: string[] } {
-  const scene = sceneFor(trigger, game);
+  const scene = sceneFor(trigger, game) ?? SCENE_BY_ID[trigger];
   if (!scene) return { deciphered: [] };
   const deciphered = scene.phase === 'after' || scene.phase === 'finale' ? decipherNotes(game) : [];
   if (scene.id === 'after-age-12') storyState(game).flags.threadReady = threadCount(game) >= THREAD_NEEDED;

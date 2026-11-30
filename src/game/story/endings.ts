@@ -5,6 +5,7 @@
  * gains something and costs something.
  */
 import { NOTES } from './notes';
+import { investigationSignal } from './performance';
 import { LEARNING, relationship, storyState } from './state';
 import type { StoryHost } from './types';
 
@@ -112,7 +113,8 @@ export function storyMetrics(game: StoryHost): Metrics {
   let argument = 0.4 * calStory + 0.25 * nerveQ + 0.2 * candourQ + 0.15 * careQ;
   let calibration = calStory;
 
-  const ext: StorySignals[] = [learningSignal, ...signalSources].map((f) => {
+  // The investigations' own record (case calibration, seminar scores) counts alongside the Viva and the learning engine.
+  const ext: StorySignals[] = [learningSignal, investigationSignal, ...signalSources].map((f) => {
     try {
       return f(game) || {};
     } catch {

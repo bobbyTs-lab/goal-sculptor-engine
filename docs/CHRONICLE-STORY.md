@@ -105,8 +105,28 @@ additional.
 | Viva | — | The night before: everyone happens to be passing; Wren as your second | — | everyone | `vivaOpen` |
 | Finale | — | The committee's observations, the decision, the letter to C., the epilogue, codas | — | committee | `letter` |
 
-The prologue runs to about 1,350 words, roughly five minutes. The script
-runs to about 12,000 words, including the hub conversations.
+The prologue was cut after the version 4 review (it took 64–66 screens
+before the reader could move): it now takes 23–25 screens, counted in a
+browser run, and keeps the register, the Atlas, Halvorsen, the Canon, Vance,
+the note and the three remembered choices. Chapter I's opening scene no
+longer includes Vance in person (his race rules are taped to the desk), so
+the Ardales premise is the one place he presents his draft; chapter XII's
+opening likewise leaves "I publish next month" to the premise. A "before"
+scene that has been seen is not offered again on re-entry (the Chapters
+list can still replay it). The script runs to about 12,000 words, including
+the hub conversations.
+
+**The story responds to performance.** `story/performance.ts` reads each
+chapter's saved investigation: *strong* (seminar and calibration both 0.7 or
+better), *weak* (either below 0.5) or *fair* (otherwise, and for chapters not
+yet played), and a certainty *lean* (over-claiming, under-claiming, well
+calibrated, mixed). Scenes test this with the `did` condition
+(`{ did: { age, standing, lean } }`) and compare score flags with `cmp`. In
+chapter I Vance always wins a small point for filing first (the binding
+beat), and a strong chapter also wins the reader the race point; chapters I,
+III, VII and XII have calibration lines; the running score is computed from
+the points actually awarded; the finale weighs average case calibration and
+seminar scores.
 
 **Hub conversations.** Between chapters, Minerva at the issue desk and
 Vance at his desk each have a run of short conversations. Each one opens
@@ -288,7 +308,8 @@ notes, read, seen, name }`.
 | `threadReady` | boolean (computed) | `sceneFor('after-age-12')` | after-age-12 |
 | `hasCard` | true | viva-before | finale |
 | `vivaOpen` | concede, strongest, question | viva-before | finale |
-| `score-vance`, `score-you` | numbers (`inc`) | after-age-1; after-age-3, after-age-7 | shown in text via `{f:…}` |
+| `score-vance`, `score-you` | numbers (`inc`) | after-age-1; after-age-3, after-age-7 | shown in text via `{f:…}`; compared with `cmp` |
+| `pt1`, `pt3`, `pt7` | vance, you, shared | after-age-1, after-age-3, after-age-7 | after-age-12 (the running score) |
 | `ending`, `finCalibration`, `finArgument`, `finConcession`, `finThread`, `finStance` | computed | `prepareFinale` | finale |
 | `letter` | given, kept | finale | — |
 

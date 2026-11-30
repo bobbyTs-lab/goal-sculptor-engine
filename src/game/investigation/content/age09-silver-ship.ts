@@ -71,7 +71,7 @@ const silverShip: Investigation = {
     { id: 'c-silver-manila', text: 'Spanish Manila was founded in 1571, and galleons linked Manila and Acapulco until 1815.', status: 'consensus', sources: [FG95, SCHURZ] },
     { id: 'c-silver-yuegang', text: 'Haicheng county, which held the Fujian port of Yuegang (Moon Harbour), was created in 1567, when the Ming court allowed Chinese merchants to sail abroad from there; its trade with Manila grew after the Spanish settled in the Philippines.', status: 'consensus', sources: [VG96B] },
     { id: 'c-silver-caps', text: 'A royal decree of 1593 limited the Manila trade to two ships a year, with cargoes from Manila capped at 250,000 pesos and silver returns at 500,000 pesos; a decree of Philip III in 1604 restated these limits.', status: 'strong', sources: [SCHURZ, SPACIFIC], note: 'The value caps are well attested. Some modern accounts add a limit of 300 tons per ship; the tonnage detail is less securely sourced.' },
-    { id: 'c-silver-1589', text: 'In 1589 the Fujian Grand Coordinator Zhou Cai proposed limiting the ships licensed for Luzon to sixteen; ships for the Eastern Ocean paid 4 liang 2 qian of silver for each chi of beam and those for the Western Ocean 6 liang.', status: 'consensus', sources: [WADE] },
+    { id: 'c-silver-1589', text: 'In 1589 the Fujian Grand Coordinator Zhou Cai proposed capping the number of ships licensed to trade overseas, and the Ministry of War proposed a limit of 44 ships for each of the Eastern and Western Oceans; ships for the Eastern Ocean paid 4 liang 2 qian of silver for each chi of beam and those for the Western Ocean 6 liang.', status: 'consensus', sources: [WADE], note: 'Zhou Cai took Luzon, close by sea, as his example for a quota. Search summaries of this translation give sixteen ships for Luzon, and a Ming record of Wan-li 45 (1617) gives sixteen licensed Luzon ships a year, but the 1589 entry could not be read directly in this build, so no 1589 figure for Luzon is given here.' },
     { id: 'c-silver-mandarins', text: 'In May 1603 three Ming officials came to Manila to investigate a report, made to the Wanli court by a Chinese informant, of a hill of gold at Cavite; the Spanish suspected them of spying.', status: 'consensus', sources: [BR(12)] },
     { id: 'c-silver-1603', text: 'In October 1603 the Chinese of Manila rose in fear of a massacre and were massacred by Spanish forces and their Japanese and Filipino allies. Estimates of the dead vary, many above 20,000.', status: 'strong', sources: [BR(12)], note: 'Death tolls come from Spanish and Chinese reports with their own purposes; the scale is not in doubt, the exact figure is.' },
     { id: 'c-silver-1639', text: 'In 1639 a rising of Chinese labourers forced into rice cultivation at Calamba was crushed, and estimates of the Chinese killed run from about 17,000 to over 20,000.', status: 'strong', sources: [BR(29)], note: 'Contemporary figures vary and some are probably exaggerated.' },
@@ -155,7 +155,7 @@ const silverShip: Investigation = {
     },
     {
       id: 's-silver-shilu',
-      title: 'Veritable Records of the Ming: a Fujian proposal on the Luzon ships (1589)',
+      title: 'Veritable Records of the Ming: a Fujian proposal to cap the trading ships (1589)',
       kind: 'record',
       authenticity: 'authentic-paraphrase',
       creator: 'Ming court historians, summarising a memorial of Zhou Cai, Grand Coordinator of Fujian',
@@ -165,10 +165,10 @@ const silverShip: Investigation = {
       purpose: 'To regulate and tax the licensed overseas trade from Fujian',
       provenance: 'Compiled into the Veritable Records (Shilu) after the reign; translated in Geoff Wade’s open-access Southeast Asia in the Ming Shi-lu.',
       translation: 'Paraphrase of Geoff Wade (trans.), Southeast Asia in the Ming Shi-lu (2005), Wan-li year 17, month 4, day 20. Not verbatim.',
-      text: 'Paraphrase. Zhou Cai proposes limiting the number of trading ships, taking Luzon as his example: sixteen ships for Luzon, other countries to be reckoned from that. Ships bound for the Western Ocean pay 6 liang of silver for each chi of their beam, those for the Eastern Ocean 4 liang 2 qian. He notes that both goods and ships are taxed, and proposes keeping the ship tax but adjusting cargo taxes to current prices. The Ministry of War proposes 44 ships for each ocean.',
+      text: 'Paraphrase. Zhou Cai proposes limiting the number of trading ships: the old plan of fifty warrants, with two or three ships for each country, can no longer be kept. He takes Luzon, close by sea in the Eastern Ocean, as his example. Ships bound for the Western Ocean pay 6 liang of silver for each chi of their beam, those for the Eastern Ocean 4 liang 2 qian. He notes that both goods and ships are taxed, and proposes keeping the ship tax but adjusting cargo taxes to current prices. The Ministry of War proposes a limit of 44 ships for each of the Eastern and Western Oceans.',
       probes: [
         { id: 'counts', question: 'What does the Ming state count?', answer: 'Ships, their beams and the value of goods: what it taxed. It does not count the silver a ship brings home. A customs record built on these categories measures duties paid, not silver landed.', gives: ['k-silver-beam'] },
-        { id: 'licences', question: 'What does a cap of sixteen Luzon ships do?', answer: 'Like the Spanish cap, it rations a trade that both states wanted to tax and control. Licensed ships are not the same as all ships.' },
+        { id: 'licences', question: 'What does a cap on licensed ships do?', answer: 'Like the Spanish cap, it rations a trade that both states wanted to tax and control. Licensed ships are not the same as all ships.' },
       ],
       gives: ['k-silver-beam'],
       claims: ['c-silver-1589', 'c-silver-yuegang', 'c-silver-peso'],
@@ -662,7 +662,7 @@ const silverShip: Investigation = {
           { who: 'p-silver-clerk', text: 'The hill of gold at Cavite! My teacher laughed about that for years. Somebody told the court of a mountain of gold, and the court sent men to look for it. They found a massacre.' },
         ] },
         { source: 's-silver-shilu', lines: [
-          { who: 'p-silver-clerk', text: 'Grand Coordinator Zhou’s proposal. Sixteen ships for Luzon, the beam rates. You see? Beams, goods, licences. Nowhere does it say “count the silver”.' },
+          { who: 'p-silver-clerk', text: 'Grand Coordinator Zhou’s proposal. A cap on the ships, and the beam rates. You see? Beams, goods, licences. Nowhere does it say “count the silver”.' },
         ] },
         { source: 's-silver-tally', lines: [
           { who: 'p-silver-clerk', text: 'I did not see this. I cannot have seen this. Please put it away before my superior comes back from lunch.' },
@@ -850,7 +850,7 @@ const silverShip: Investigation = {
         responses: [
           { move: 'qualify', text: 'Both: demand set the direction, while caps, licences and taxes decided the routes, the carriers and how little was recorded.', quality: 2, reply: 'That is a better account than the one you began with. Prices and institutions, each doing different work.', revise: 'pos-silver-qualified' },
           { move: 'restate', text: 'Institutions mattered little, in the end, because demand was strong enough to sweep aside every law that either state wrote.', quality: 0, reply: 'Then why did silver travel in borrowed names, at night, under licences? The laws shaped everything you investigated.' },
-          { move: 'evidence', text: 'The 1589 proposal to cap Luzon ships at sixteen shows the Ming regulating trade, so institutions on the Chinese side were real.', quality: 1, reply: 'True and relevant, but say what follows for your thesis. Does it change what drove the flow, or how it flowed?' },
+          { move: 'evidence', text: 'The 1589 proposals to cap licensed ships show the Ming regulating trade, so institutions on the Chinese side were real.', quality: 1, reply: 'True and relevant, but say what follows for your thesis. Does it change what drove the flow, or how it flowed?' },
           { move: 'clarify', text: 'By “demand” I meant something wider: every kind of pressure that made silver move, including the laws themselves.', quality: 0, reply: 'If demand means everything, it explains nothing. Keep the term sharp and add institutions alongside it.' },
         ],
       },
@@ -939,7 +939,7 @@ const silverShip: Investigation = {
     established: [
       'Spanish Manila was founded in 1571; galleons linked it to Acapulco until 1815.',
       'Royal decrees of 1593 and 1604 capped silver returns to Manila at 500,000 pesos a year.',
-      'In 1589 a Fujian official proposed limiting ships licensed for Luzon to sixteen; ships were taxed by the width of their beam.',
+      'In 1589 Fujian officials and the Ministry of War proposed caps on the ships licensed for overseas trade; ships were taxed by the width of their beam.',
       'In 1603 Ming officials came to Manila to investigate a reported hill of gold, and months later the Chinese of Manila were massacred.',
       'Silver was worth much more against gold in China than in Spain around 1600.',
       'Under-registration and smuggling were widespread in the galleon trade.',

@@ -1,12 +1,16 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { freshSave } from '../state/save';
+import { INVESTIGATIONS } from '../investigation';
+import type { Certainty, Investigation, InvestigationState } from '../investigation/types';
+import { emptyInvestigationState } from '../investigation/types';
+import { freshSave, getExt } from '../state/save';
 import { CAST, CAST_IDS, isSpeaker } from './cast';
 import { chooseEnding, ENDINGS, FINALE_FLAGS, prepareFinale, storyMetrics, type EndingId, type Metrics } from './endings';
 import { NOTES, NOTE_BY_ID, THREAD_NOTES } from './notes';
+import { chapterResults, investigationSignal, leanOf, standingOf, type ChapterResult, type Lean, type Standing } from './performance';
 import { SceneRunner, fmt } from './runner';
 import { SCENES, SCENE_BY_ID, TRIGGERS, collectNote, decipherNotes, markSeen, prepareScene, sceneFor } from './script';
 import { freshStory, holds, normaliseTier, relationship, setTierSource, storyState, storyTier, type EvalCtx } from './state';
-import type { Choice, Cond, FlagValue, Line, Scene, StoryHost } from './types';
+import type { Choice, Cond, FlagValue, Line, Scene, StoryHost, StoryState } from './types';
 
 const host = (): StoryHost => ({ save: freshSave(), persist: () => {} });
 
@@ -20,6 +24,39 @@ function allChoices(lines: Line[]): Choice[] {
 function conds(c: Cond | undefined): Cond[] {
   if (!c) return [];
   return [c, ...(c.any || []).flatMap(conds), ...(c.all || []).flatMap(conds)];
+}
+
+/** A made-up investigation result for chapter `age`. */
+function result(age: number, standing: Standing, lean: Lean = 'none'): Record<number, ChapterResult> {
+  return { [age]: { age, played: true, seminar: 0, calibration: 0, transfer: 0, deductions: 0, over: 0, under: 0, judged: 0, standing, lean } };
+}
+
+/** Play a scene to its end, choosing option `pick` (or the last offered), and return the lines as shown. */
+function play(scene: Scene, state: StoryState, results: Record<number, ChapterResult> = {}, pick = 0, tier = 0): string[] {
+  const r = new SceneRunner(scene, { state, tier, results });
+  const seen: string[] = [];
+  for (let steps = 0; !r.done; steps++) {
+    expect(steps, `${scene.id} runaway`).toBeLessThan(500);
+    seen.push(fmt(r.line!.text, 'Ada', state.flags));
+    if (r.waiting()) r.choose(Math.min(pick, r.choices().length - 1));
+    else r.advance();
+  }
+  return seen;
+}
+
+/** A saved state for an investigation, answered well: accepted certainties, the best seminar replies, a finished case. */
+function solvedState(q: Investigation, certainty?: (accept: Certainty[]) => Certainty): InvestigationState {
+  const s = emptyInvestigationState();
+  const pickOf = certainty || ((a: Certainty[]) => a[0]);
+  for (const j of q.judgements) s.certainty[j.id] = pickOf(j.accept);
+  const best = q.seminar.rounds.map((r, round) => {
+    const resp = [...r.responses].filter((x) => x.move !== 'dismiss' && x.move !== 'restate').sort((a, b) => b.quality - a.quality)[0];
+    return { round, move: resp.move, quality: resp.quality };
+  });
+  s.seminar = { position: q.seminar.positions.find((p) => p.defensible)!.id, moves: best, done: true };
+  s.transfer = { certainty: Object.fromEntries(q.transfer.judgements.map((j) => [j.id, pickOf(j.accept)])), step: 0, done: true };
+  s.finished = true;
+  return s;
 }
 
 describe('cast', () => {
@@ -280,6 +317,19 @@ describe('state', () => {
     expect(holds({ any: [{ flag: 'nope' }, { flag: 'b' }] }, x)).toBe(true);
     expect(holds({ all: [{ flag: 'nope' }, { flag: 'b' }] }, x)).toBe(false);
   });
+
+  it('compares numeric flags, and reads how the reader did in a chapter', () => {
+    const x: EvalCtx = { state: { ...freshStory(), flags: { 'score-you': 2, 'score-vance': 1 } }, tier: 0, age: 1, results: result(1, 'strong', 'over') };
+    expect(holds({ cmp: ['score-you', '>', 'score-vance'] }, x)).toBe(true);
+    expect(holds({ cmp: ['score-you', '=', 2] }, x)).toBe(true);
+    expect(holds({ cmp: ['unset', '<', 'score-vance'] }, x)).toBe(true);
+    expect(holds({ did: { standing: 'strong' } }, x)).toBe(true);
+    expect(holds({ did: { standing: ['fair', 'weak'] } }, x)).toBe(false);
+    expect(holds({ did: { lean: 'over' } }, x)).toBe(true);
+    // another chapter, not yet played, reads as fair with no lean
+    expect(holds({ did: { age: 2, standing: 'fair', lean: 'none' } }, x)).toBe(true);
+    expect(holds({ did: { standing: 'fair' } }, { state: freshStory(), tier: 0 })).toBe(true);
+  });
 });
 
 describe('runner', () => {
@@ -411,5 +461,164 @@ describe('portraits', () => {
       expect(changed.length, id).toBeGreaterThanOrEqual(id === 'minerva' ? 6 : 10);
       expect(diff(paintCastPortrait(id, 'neutral', true).data, base.data), `${id} talks`).toBe(true);
     }
+  });
+});
+
+describe('the prologue', () => {
+  it('gives the reader control within 25 screens on every path, and keeps its three remembered choices', () => {
+    const counts: number[] = [];
+    const walk = (picks: number[]) => {
+      const state = freshStory();
+      const r = new SceneRunner(SCENE_BY_ID.prologue, { state, tier: 0 });
+      let i = 0;
+      let register = false;
+      while (!r.done) {
+        if (r.line?.input === 'name') register = true;
+        const ch = r.choices();
+        if (ch.length) {
+          if (i >= picks.length) {
+            for (let k = 0; k < ch.length; k++) walk([...picks, k]);
+            return;
+          }
+          r.choose(picks[i++]);
+        } else r.advance();
+      }
+      counts.push(r.steps);
+      expect(register).toBe(true);
+      for (const k of ['open', 'race', 'noteTo']) expect(state.flags[k], k).toBeDefined();
+      expect(state.notes['n0-finish']).toBeTruthy();
+      expect(state.notes['n0-flyleaf']).toBeTruthy();
+    };
+    walk([]);
+    expect(counts.length).toBe(27);
+    expect(Math.max(...counts)).toBeLessThanOrEqual(25);
+    const text = allLines(SCENE_BY_ID.prologue.lines).map((l) => l.text).join('\n');
+    for (const beat of ['Unfinished Atlas', 'Canon', 'Teodor Vance']) expect(text).toContain(beat);
+    expect(allLines(SCENE_BY_ID.prologue.lines).some((l) => l.who === 'abara')).toBe(true);
+  });
+
+  it('chapter I and XII "before" scenes leave Vance\'s announcements to the investigation premise', () => {
+    const premise = (age: number) => INVESTIGATIONS.find((q) => q.age === age)!.premise.map((l) => l.text).join(' ');
+    expect(premise(1)).toMatch(/drafted the chapter already/);
+    expect(premise(12)).toMatch(/I publish my Atlas next month/);
+    const vanceSays = (id: string) => allLines(SCENE_BY_ID[id].lines).filter((l) => l.who === 'vance').map((l) => l.text).join(' ');
+    expect(vanceSays('before-age-1')).not.toMatch(/drafted/i);
+    expect(vanceSays('before-age-12')).not.toMatch(/I publish/i);
+  });
+});
+
+describe('performance', () => {
+  const js = (accept: Certainty[][]) => accept.map((a, i) => ({ id: `j${i}`, statement: '', accept: a, why: '' }));
+  const J = js([['strong'], ['plausible', 'strong'], ['uncertain'], ['plausible'], ['established'], ['unsupported']]);
+
+  it('tells over-claiming from under-claiming and from good calibration', () => {
+    expect(leanOf(J, {}).lean).toBe('none');
+    expect(leanOf(J, { j0: 'strong', j1: 'plausible', j2: 'uncertain', j3: 'plausible', j4: 'established', j5: 'unsupported' }).lean).toBe('good');
+    expect(leanOf(J, { j0: 'established', j2: 'plausible', j3: 'strong', j5: 'unsupported' })).toMatchObject({ over: 3, under: 0, lean: 'over' });
+    expect(leanOf(J, { j0: 'plausible', j2: 'unsupported', j3: 'uncertain', j4: 'established' })).toMatchObject({ over: 0, under: 3, lean: 'under' });
+    expect(leanOf(J, { j0: 'established', j2: 'unsupported', j3: 'strong', j4: 'strong' }).lean).toBe('mixed');
+  });
+
+  it('grades a chapter strong, fair or weak from its seminar and calibration', () => {
+    expect(standingOf(false, 1, 1)).toBe('fair');
+    expect(standingOf(true, 0.9, 0.83)).toBe('strong');
+    expect(standingOf(true, 0.9, 0.4)).toBe('weak');
+    expect(standingOf(true, 0.6, 0.65)).toBe('fair');
+  });
+
+  it('reads the saved investigation, and feeds the finale', () => {
+    const q = INVESTIGATIONS.find((x) => x.age === 1)!;
+    const g = host();
+    expect(chapterResults(g)).toEqual({});
+    expect(investigationSignal(g)).toBeUndefined();
+    const store = getExt<Record<string, InvestigationState>>(g.save, 'investigations', () => ({}));
+    store[q.id] = solvedState(q);
+    const good = chapterResults(g)[1];
+    expect(good).toMatchObject({ played: true, standing: 'strong', lean: 'good' });
+    expect(investigationSignal(g)!.calibration).toBeGreaterThan(0.9);
+    const before = storyMetrics(host()).calibration;
+    expect(storyMetrics(g).calibration).toBeGreaterThan(before);
+    // claim one rung more than every judgement allows
+    const up = (a: Certainty[]) => (['unsupported', 'uncertain', 'plausible', 'strong', 'established'] as Certainty[])[Math.min(4, Math.max(...a.map((c) => ['unsupported', 'uncertain', 'plausible', 'strong', 'established'].indexOf(c))) + 1)];
+    store[q.id] = solvedState(q, up);
+    expect(chapterResults(g)[1].lean).toBe('over');
+    expect(chapterResults(g)[1].standing).not.toBe('strong');
+    // started but not argued yet: no standing to speak of
+    store[q.id] = emptyInvestigationState();
+    expect(chapterResults(g)[1]).toMatchObject({ played: false, standing: 'fair', lean: 'none' });
+  });
+});
+
+describe('the story answers how the reader did', () => {
+  it('chapter I: Vance always wins his small point; the race point goes to a strong chapter', () => {
+    for (const standing of ['strong', 'fair', 'weak'] as Standing[]) {
+      const st = freshStory();
+      const seen = play(SCENE_BY_ID['after-age-1'], st, result(1, standing)).join('\n');
+      expect(st.flags['score-vance'], standing).toBe(1);
+      expect(st.flags['score-you'] || 0, standing).toBe(standing === 'strong' ? 1 : 0);
+      expect(st.flags.pt1).toBe(standing === 'strong' ? 'shared' : 'vance');
+      expect(seen.includes('Point to Sketch as well'), standing).toBe(standing === 'strong');
+      expect(st.flags.ch1).toBe('conceded');
+    }
+    // without any investigation (an old save), the default is his point
+    const st = freshStory();
+    play(SCENE_BY_ID['after-age-1'], st);
+    expect(st.flags.pt1).toBe('vance');
+  });
+
+  it('acknowledges over-claiming and good calibration in several chapters', () => {
+    const lines = (id: string, age: number, lean: Lean) => play(SCENE_BY_ID[id], freshStory(), result(age, 'fair', lean)).join('\n');
+    expect(lines('after-age-1', 1, 'over')).toMatch(/a rung higher than the crust allows/);
+    expect(lines('after-age-1', 1, 'good')).toMatch(/Halvorsen would have framed it/);
+    expect(lines('after-age-1', 1, 'none')).not.toMatch(/rung higher|framed it/);
+    expect(lines('after-age-3', 3, 'over')).toMatch(/claimed rather more than the flaw/);
+    expect(lines('after-age-7', 7, 'over')).toMatch(/ran a rung high/);
+    expect(lines('after-age-7', 7, 'good')).toMatch(/where the evidence put it/);
+    expect(lines('after-age-12', 12, 'under')).toMatch(/more cautious than the files require/);
+  });
+
+  it('every after scene ends, whatever the standing and the lean, on every path', () => {
+    for (const s of SCENES.filter((x) => x.phase === 'after'))
+      for (const standing of ['strong', 'fair', 'weak'] as Standing[])
+        for (const lean of ['over', 'under', 'good', 'mixed', 'none'] as Lean[])
+          for (const pick of [0, 1, 2, 3]) play(s, freshStory(), result(s.age!, standing, lean), pick, 2);
+  });
+
+  it('states the running score as the card has it, and counts the plague only once it is awarded', () => {
+    for (const standing of ['strong', 'fair', 'weak'] as Standing[]) {
+      const st = freshStory();
+      const results = Object.assign({}, ...Array.from({ length: 12 }, (_, i) => result(i + 1, standing)));
+      play(SCENE_BY_ID.prologue, st, results);
+      let before12 = '';
+      for (let n = 1; n <= 12; n++) {
+        const b = play(SCENE_BY_ID[`before-age-${n}`], st, results).join('\n');
+        if (n === 12) before12 = b;
+        play(SCENE_BY_ID[`after-age-${n}`], st, results);
+      }
+      const you = (st.flags.pt1 === 'shared' ? 1 : 0) + (st.flags.pt3 === 'you' ? 1 : 0) + (st.flags.pt7 === 'you' ? 1 : 0);
+      const vance = st.flags.pt1 ? 1 : 0;
+      expect(st.flags['score-you'], standing).toBe(you);
+      expect(st.flags['score-vance'], standing).toBe(vance);
+      expect(before12).toContain(`Score so far, by the way: ${vance} to me, ${you} to you. I counted the plague as yours.`);
+      expect(before12).toContain('You\'re ahead.');
+    }
+    // a reader who reaches chapter XII without the earlier chapters' points (a jump or an old save)
+    const fresh = play(SCENE_BY_ID['before-age-12'], freshStory()).join('\n');
+    expect(fresh).toContain('Score so far, by the way: 0 to me, 0 to you. I\'ve checked the arithmetic twice.');
+    expect(fresh).not.toMatch(/plague as yours/);
+    expect(fresh).toContain('Level.');
+    const behind = freshStory();
+    Object.assign(behind.flags, { 'score-vance': 1, pt1: 'vance' });
+    expect(play(SCENE_BY_ID['before-age-12'], behind).join('\n')).toContain('I\'m ahead');
+  });
+
+  it('a seen "before" scene is not offered again on re-entry, but can still be opened', () => {
+    const g = host();
+    expect(sceneFor('before-age-3', g)?.id).toBe('before-age-3');
+    markSeen(g, 'before-age-3');
+    expect(sceneFor('before-age-3', g)).toBeUndefined();
+    expect(prepareScene('before-age-3', g).scene?.id).toBe('before-age-3');
+    markSeen(g, 'after-age-3');
+    expect(sceneFor('after-age-3', g)?.id).toBe('after-age-3');
   });
 });

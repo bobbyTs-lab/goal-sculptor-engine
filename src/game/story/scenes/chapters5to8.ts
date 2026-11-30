@@ -1,5 +1,5 @@
 import type { Scene } from '../types';
-import { AB, MIN, MW, N, NOTE, OK, RAM, SATO, TAV, V, WREN } from './dsl';
+import { AB, LEANED, MIN, MW, N, NOTE, OK, RAM, SATO, TAV, V, WREN } from './dsl';
 
 /* ================================ V. Empires of the Classical World ================================ */
 
@@ -353,11 +353,15 @@ export const AFTER_7: Scene = {
     AB('…They wouldn\'t.', 'tired'),
     WREN('Then print how it was made, beside it. That is all.'),
     N('He sits down. The hall breathes out.'),
-    V('Point to you. And to him. Is there a column for "humiliated, but improved"?', 'wry', { inc: { 'score-you': 1 }, stage: ['vance', 'wren'] }),
+    V('Point to you. And to him. Is there a column for "humiliated, but improved"?', 'wry', { inc: { 'score-you': 1 }, set: { pt7: 'you' }, stage: ['vance', 'wren'] }),
     WREN('You were right to say it. You were right to say it kindly, too.', 'warm', { stage: ['wren'], if: { ne: ['ch7', 'bin'] } }),
     WREN('You were right that something was wrong. You were wrong about what. It happens to all of us; it happened to me this morning.', 'neutral', { stage: ['wren'], if: { eq: ['ch7', 'bin'] } }),
     WREN('People will plan for the next epidemic with numbers like his. That is why it matters. A wrong certainty is worse than an honest blank.', 'thinking'),
     WREN('And I meant it, about being your second at the Viva.', 'neutral'),
+    // The reader's own calibration in Cairo, in the chapter about a model that claimed too much.
+    RAM('A word, Reader. Your own certainty ladder in Cairo sat where the evidence put it. That is the whole of my job, done by somebody else. I may retire.', 'warm', { if: LEANED('good'), stage: ['wren', 'raman'] }),
+    RAM('A word, Reader, in private. Your own certainty ladder in Cairo ran a rung high more than once. You showed his model its limits. Now show yourself yours.', 'neutral', { if: LEANED('over'), stage: ['wren', 'raman'] }),
+    RAM('A word, Reader. You rated several things lower than the records allow. An honest blank is good. An unnecessary one is just another error, facing the other way.', 'thinking', { if: LEANED('under'), stage: ['wren', 'raman'] }),
     N('On the map of the dead in the Atlas:', { setting: 'atlas-desk' }),
     NOTE('n7-b'),
     {

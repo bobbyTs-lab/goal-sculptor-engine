@@ -3,6 +3,7 @@
  * the profile counters, marginal notes, and the learning tier.
  */
 import { getExt } from '../state/save';
+import { chapterResults, type ChapterResult } from './performance';
 import type { CastId, Cond, Counter, Effects, FlagValue, StoryHost, StoryState } from './types';
 
 export const STORY_KEY = 'story';
@@ -139,10 +140,23 @@ export function storyTier(game: StoryHost): number {
 export interface EvalCtx {
   state: StoryState;
   tier: number;
+  /** How the reader did in each chapter's investigation, by Age (performance.ts). */
+  results?: Record<number, ChapterResult>;
+  /** The chapter of the scene being played, for `did` without an age. */
+  age?: number;
 }
 
 export function ctxFor(game: StoryHost): EvalCtx {
-  return { state: storyState(game), tier: storyTier(game) };
+  return { state: storyState(game), tier: storyTier(game), results: chapterResults(game) };
+}
+
+const oneOf = <T>(want: T | T[] | undefined, got: T) => want === undefined || (Array.isArray(want) ? want.includes(got) : want === got);
+
+/** Whether a numeric flag compares as asked with a number or another flag. */
+function compares(f: Record<string, FlagValue>, [k, op, rhs]: NonNullable<Cond['cmp']>): boolean {
+  const a = Number(f[k]) || 0;
+  const b = typeof rhs === 'number' ? rhs : Number(f[rhs]) || 0;
+  return op === '>' ? a > b : op === '>=' ? a >= b : op === '<' ? a < b : op === '<=' ? a <= b : a === b;
 }
 
 export function holds(c: Cond | undefined, x: EvalCtx): boolean {
@@ -161,6 +175,12 @@ export function holds(c: Cond | undefined, x: EvalCtx): boolean {
   if (c.notSeen !== undefined && x.state.seen[c.notSeen]) return false;
   if (c.hasNote !== undefined && !x.state.notes[c.hasNote]) return false;
   if (c.noNote !== undefined && x.state.notes[c.noNote]) return false;
+  if (c.did) {
+    const r = x.results?.[c.did.age ?? x.age ?? 0];
+    if (!oneOf(c.did.standing, r?.standing ?? 'fair')) return false;
+    if (!oneOf(c.did.lean, r?.lean ?? 'none')) return false;
+  }
+  if (c.cmp && !compares(f, c.cmp)) return false;
   if (c.any && !c.any.some((k) => holds(k, x))) return false;
   if (c.all && !c.all.every((k) => holds(k, x))) return false;
   return true;

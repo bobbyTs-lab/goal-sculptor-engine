@@ -4,6 +4,7 @@ import { useKeys } from '../../ui/hooks';
 import { backdropURL, BH, BW, paintBackdrop } from '../backdrop';
 import { CAST, displayName } from '../cast';
 import { NOTE_BY_ID } from '../notes';
+import { chapterResults } from '../performance';
 import { portraitURL } from '../portraits';
 import { SceneRunner, fmt } from '../runner';
 import { SCENE_BY_ID, markSeen, prepareScene } from '../script';
@@ -16,6 +17,9 @@ interface LogEntry {
   name: string;
   text: string;
 }
+
+/** How long after the Skip hotkey an S in the name field still counts as skipping. */
+const SKIP_GRACE_MS = 1500;
 
 const isCast = (id: SpeakerId): id is CastId => id !== 'narrator' && id !== 'note' && id !== 'player';
 
@@ -91,7 +95,8 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   // The scene plays on a working copy. It is committed only when the scene ends, so leaving
   // half-way never applies a choice twice, and a replay never rewrites what you chose.
   const state = useMemo<StoryState>(() => JSON.parse(JSON.stringify(scene ? storyState(game) : freshStory())), [scene, game]);
-  const runner = useMemo(() => (scene ? new SceneRunner(scene, { state, tier: storyTier(game) }) : null), [scene, state, game]);
+  // Conditions can read how the reader did in the chapter's investigation (performance.ts).
+  const runner = useMemo(() => (scene ? new SceneRunner(scene, { state, tier: storyTier(game), results: chapterResults(game) }) : null), [scene, state, game]);
 
   const [, setTick] = useState(0);
   const rerender = () => setTick((t) => t + 1);
@@ -107,6 +112,11 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   const [nameDraft, setNameDraft] = useState(state.name || '');
   const lastLine = useRef<Line | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
+  /** Keys first pressed inside the name field. A key held down from before (S for Skip, say) must not auto-repeat into it. */
+  const pressedInName = useRef(new Set<string>());
+  /** When the Skip hotkey was last pressed. A reader still hammering S at the register is skipping, not signing. */
+  const lastSkipKey = useRef(-Infinity);
   const boxRef = useRef<HTMLDivElement>(null);
 
   // keep the portraits standing just above the dialogue box, however tall it grows
@@ -126,8 +136,9 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   const name = state.name || 'Reader';
   const line = runner?.line || null;
   const text = line ? fmt(line.text, name, state.flags) : '';
-  // nothing types under the title card; the first line starts as the card lifts
-  const typed = useTyped(card ? '' : text, cps, calm);
+  // nothing types under the title card; the first line starts as the card lifts.
+  // The register line shows at once, so its name field is there to type in straight away.
+  const typed = useTyped(card ? '' : text, cps, calm || !!line?.input);
   const choices = runner?.choices() || [];
 
   // record each new line in the backlog, and surface new notes (guarded by lastLine, so it runs once per line)
@@ -268,8 +279,17 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
       Z: () => advance(),
       l: () => setShowLog((s) => !s),
       L: () => setShowLog((s) => !s),
-      s: () => !showLog && skip(),
-      S: () => !showLog && skip(),
+      // preventDefault: the keystroke that skips to the register must not also type into the name field it reveals
+      s: (e) => {
+        e.preventDefault();
+        lastSkipKey.current = Date.now();
+        if (!showLog) skip();
+      },
+      S: (e) => {
+        e.preventDefault();
+        lastSkipKey.current = Date.now();
+        if (!showLog) skip();
+      },
       Escape: () => (showLog ? setShowLog(false) : undefined),
       '1': () => choose(0),
       '2': () => choose(1),
@@ -318,7 +338,13 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
         <button className="cx-btn small" onClick={() => setShowLog(true)} aria-label="Show the conversation so far (L)">
           Log <span className="cx-muted">L</span>
         </button>
-        <button className="cx-btn small" onClick={skip} aria-label="Skip to the next choice (S)" disabled={waiting || !!line?.input}>
+        <button
+          className="cx-btn small"
+          onClick={skip}
+          aria-label={line?.input ? 'Skip is unavailable until you sign the register' : 'Skip to the next choice (S)'}
+          title={line?.input ? 'Sign the register first' : undefined}
+          disabled={waiting || !!line?.input}
+        >
           Skip <span className="cx-muted">S</span>
         </button>
         <button className="cx-btn small" onClick={leave} aria-label="Leave this scene for now">
@@ -342,7 +368,7 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
         ref={boxRef}
         className={`cx-story-box cx-story-is-${kind} ${waiting ? 'cx-story-is-choosing' : ''} ${line?.input ? 'cx-story-is-input' : ''}`}
         style={{ ['--accent' as string]: accentOf(who) }}
-        onClick={() => !waiting && !line?.input && advance()}
+        onClick={() => (line?.input ? nameRef.current?.focus() : !waiting && advance())}
       >
         {plateName && (
           <div className="cx-story-plate">
@@ -396,12 +422,26 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
               </label>
               <input
                 id="cx-story-name"
+                ref={nameRef}
                 autoFocus
                 value={nameDraft}
                 maxLength={24}
                 placeholder="Reader"
                 onChange={(e) => setNameDraft(e.target.value)}
+                onKeyDown={(e) => {
+                  const k = e.key.toLowerCase();
+                  // S pressed within moments of skipping is more skipping: swallow it (and keep the window open)
+                  if (k === 's' && Date.now() - lastSkipKey.current < SKIP_GRACE_MS) {
+                    lastSkipKey.current = Date.now();
+                    e.preventDefault();
+                    return;
+                  }
+                  if (!e.repeat) pressedInName.current.add(k);
+                  else if (!pressedInName.current.has(k)) e.preventDefault();
+                }}
+                onKeyUp={(e) => pressedInName.current.delete(e.key.toLowerCase())}
                 autoComplete="off"
+                spellCheck={false}
               />
               <button className="cx-btn primary" type="submit">
                 Sign the register

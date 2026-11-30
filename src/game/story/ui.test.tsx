@@ -65,6 +65,42 @@ describe('story-scene overlay', () => {
     expect(g.persist).toHaveBeenCalled();
   });
 
+  it('never lets a hotkey type into the register, and lets the reader type normally', () => {
+    const g = fakeGame();
+    const S = Scene();
+    render(<S game={g} done={vi.fn()} props={{ scene: 'prologue' }} />);
+    // S skips to the register; the keystroke is consumed, so it cannot land in the field it reveals
+    expect(fireEvent.keyDown(window, { key: 's' })).toBe(false);
+    const input = document.querySelector<HTMLInputElement>('#cx-story-name')!;
+    expect(input).not.toBeNull();
+    expect(input.value).toBe('');
+    expect(document.activeElement).toBe(input);
+    const skip = screen.getByRole('button', { name: 'Skip is unavailable until you sign the register' });
+    expect(skip).toBeDisabled();
+    // S hammered or held straight after skipping is still skipping, so it is swallowed
+    const now = vi.spyOn(Date, 'now');
+    let t = Date.now();
+    now.mockImplementation(() => t);
+    expect(fireEvent.keyDown(input, { key: 's' })).toBe(false);
+    t += 1000;
+    expect(fireEvent.keyDown(input, { key: 's', repeat: true })).toBe(false);
+    // a pause later, S types as usual; a held key that began outside the field does not repeat into it
+    t += 2000;
+    expect(fireEvent.keyDown(input, { key: 's' })).toBe(true);
+    expect(fireEvent.keyDown(input, { key: 's', repeat: true })).toBe(true);
+    expect(fireEvent.keyDown(input, { key: 'a', repeat: true })).toBe(false);
+    expect(fireEvent.keyDown(input, { key: 'a' })).toBe(true);
+    now.mockRestore();
+    // letters that are hotkeys elsewhere (L for the log, Z to advance) do nothing while typing
+    fireEvent.keyDown(input, { key: 'l' });
+    fireEvent.keyDown(input, { key: 'z' });
+    expect(screen.queryByRole('dialog', { name: 'Conversation log' })).toBeNull();
+    expect(document.querySelector('#cx-story-name')).not.toBeNull();
+    fireEvent.change(input, { target: { value: 'Sasha' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Sign the register' }));
+    expect(screen.getAllByText(/Sasha\. Good\./).length).toBeGreaterThan(0);
+  });
+
   it('commits nothing when the reader leaves half-way', () => {
     const g = fakeGame();
     const done = vi.fn();

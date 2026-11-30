@@ -120,10 +120,10 @@ const q: Investigation = {
     },
     {
       id: 'c-ard-slimak',
-      text: 'Slimak, Fietzke and Geneste argued that a critical evaluation of the published geochronological data better supports an age of about 47,000 years than more than 64,800.',
+      text: 'Slimak, Fietzke, Geneste and Ontañón argued that a critical evaluation of the published geochronological data better supports an age of about 47,000 years than more than 64,800.',
       status: 'disputed',
       sources: [
-        { author: 'L. Slimak, J. Fietzke and J.-M. Geneste', work: 'Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, locator: 'Science 361: eaau1371' },
+        { author: 'L. Slimak, J. Fietzke, J.-M. Geneste and R. Ontañón', work: 'Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, locator: 'Science 361: eaau1371' },
         { author: 'D. L. Hoffmann, C. D. Standish, M. García-Diez and others', work: 'Response to Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, locator: 'Science 362: eaau1736' },
       ],
       note: 'Hoffmann and colleagues replied (Science 362, 2018) that the comment’s pseudo-isochron approach assumes the sub-samples are contemporary, which had not been shown.',
@@ -348,7 +348,7 @@ const q: Investigation = {
       title: 'Comment in Science: “nearer 47,000”',
       kind: 'scholarship',
       authenticity: 'scholarship',
-      creator: 'L. Slimak, J. Fietzke and J.-M. Geneste',
+      creator: 'L. Slimak, J. Fietzke, J.-M. Geneste and R. Ontañón',
       date: 'September 2018',
       place: 'Science 361',
       purpose: 'To challenge the age calculation.',
@@ -1141,7 +1141,7 @@ const q: Investigation = {
     scholars: [
       { name: 'D. L. Hoffmann, C. D. Standish, M. García-Diez, P. B. Pettitt, J. Zilhão, A. W. G. Pike and others', work: 'U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art', year: 2018, position: 'Minimum ages over 64.8 ka in three caves predate modern humans in Europe, implying Neanderthal authorship.' },
       { name: 'M. Aubert, A. Brumm and J. Huntley', work: 'Early dates for “Neanderthal cave art” may be wrong', year: 2018, position: 'Fellow U-series practitioners warn of open systems and ask for proof of human origin and stratigraphy.' },
-      { name: 'L. Slimak, J. Fietzke and J.-M. Geneste', work: 'Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, position: 'Re-evaluated, the data better support about 47,000 years.' },
+      { name: 'L. Slimak, J. Fietzke, J.-M. Geneste and R. Ontañón', work: 'Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, position: 'Re-evaluated, the data better support about 47,000 years.' },
       { name: 'R. White and many co-authors', work: 'Still no archaeological evidence that Neanderthals created Iberian cave art', year: 2020, position: 'Overestimated ages were not addressed, and the claim contradicts a century of archaeological observation.' },
       { name: 'E. Pons-Branchu and colleagues', work: 'U-series dating at Nerja cave reveal open system. Questioning the Neanderthal origin of Spanish rock art', year: 2020, position: 'An inverse uranium–age pattern signals uranium mobility; dates should be cross-checked with radiocarbon and mineralogy.' },
       { name: 'A. Pitarch Martí, J. Zilhão, F. d’Errico and colleagues', work: 'The symbolic role of the underground world among Middle Paleolithic Neanderthals', year: 2021, position: 'The Ardales red is human-made pigment brought in and applied in at least two painting events; the dome itself was the symbol, and the paintings mark it.' },

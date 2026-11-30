@@ -1,6 +1,6 @@
 import { NOTE_BY_ID } from '../notes';
 import type { Scene } from '../types';
-import { AB, MIN, MW, N, NOTE, OK, RAM, SATO, TAV, V, WREN } from './dsl';
+import { AB, LEANED, MIN, MW, N, NOTE, OK, RAM, SATO, TAV, V, WREN } from './dsl';
 
 /* ================================ IX. The Great Convergence (Manila) ================================ */
 
@@ -347,10 +347,12 @@ export const BEFORE_12: Scene = {
   weather: 'rain',
   stage: ['vance', 'minerva'],
   theme: 'decisions',
-  recap: 'Vance told you he will publish his own Atlas, under his own name, blanks and all. Minerva sent you to the last page: the present.',
+  recap: 'Vance had the proofs of his own Atlas on his desk, under his own name, blanks and all, and gave you the score. Minerva sent you to the last page: the present.',
   lines: [
-    V('I publish next month. My own Atlas, under my own name. Twelve chapters. The Council can adopt it or not.', 'resolute'),
-    V('It\'s good. It\'s clear. It has my blanks in it; you\'ll find them in the plague pages.', 'warm'),
+    // The chapter's premise has Vance announce his Atlas on site; here the proofs speak for him.
+    N('Vance is at his desk with a parcel of printer\'s proofs. The title page says ATLAS, and under it, in very neat capitals, his name.'),
+    V('Don\'t read the title page. I\'m announcing it properly, on site, where there\'s an echo.', 'wry'),
+    V('It has my blanks in it, though. You\'ll find them in the plague pages.', 'warm'),
     V('I wanted to be first. I will be. It\'s less fun than I expected.', 'tired'),
     V('Funny thing about writing the present: half my sources have already written in to complain about my chapter.', 'amused', { if: { tier: 2 } }),
     V('The preface says a trusted record is not the same thing as a single story. You said that to me in the cloister. It is credited. Page two.', 'warm', { if: { eq: ['ch5Reason', 'distinguish'] } }),
@@ -379,7 +381,12 @@ export const BEFORE_12: Scene = {
         },
       ],
     },
-    V('Score so far, by the way: {f:score-vance} to me, {f:score-you} to you. I counted the plague as yours. Wren wouldn\'t let me call it a draw.', 'amused'),
+    // The score as the card has it (score-vance, score-you), and only the points actually awarded.
+    V('Score so far, by the way: {f:score-vance} to me, {f:score-you} to you. I counted the plague as yours. Wren wouldn\'t let me call it a draw.', 'amused', { if: { eq: ['pt7', 'you'] } }),
+    V('Score so far, by the way: {f:score-vance} to me, {f:score-you} to you. I\'ve checked the arithmetic twice.', 'amused', { if: { ne: ['pt7', 'you'] } }),
+    V('You\'re ahead. I\'d like that minuted as a fact, not a feeling.', 'wry', { if: { cmp: ['score-you', '>', 'score-vance'] } }),
+    V('Level. Of course it\'s level. I hate it. It\'s perfect.', 'warm', { if: { cmp: ['score-you', '=', 'score-vance'] } }),
+    V('I\'m ahead, which I mention only because it\'s true.', 'amused', { if: { cmp: ['score-you', '<', 'score-vance'] } }),
     MIN('The last page is the present. It is the hardest: the most evidence, and no distance at all. Some of the people in it are alive, and some of them are in court.', 'neutral'),
     MIN('You read the margins first, your first night. You were reading the right book.', 'warm', { if: { eq: ['open', 'margins'] } }),
     NOTE('n12-a'),
@@ -401,7 +408,11 @@ export const AFTER_12: Scene = {
     N('The last plate resolves. All twelve Ages, from the red cave to this room, in the colours the evidence allows: some full, some sepia, a few deliberately blank.'),
     MIN('It is finished. Or as finished as she would ever have let it be.', 'warm'),
     MW('My grandmother would not talk about the Emergency. The files did, in the end, after the survivors went to court. I would rather it had been her.', 'sad', { stage: ['minerva', 'mwangi'] }),
-    N('Mwangi says nothing more about it, then or later. On the facing page of the Atlas, Halvorsen left a space:', { stage: ['minerva'] }),
+    N('Mwangi says nothing more about it, then or later.', { stage: ['minerva'] }),
+    MIN('Your last chapter claimed what the files allow. Not more; not less. She spent thirty years learning to do that.', 'warm', { if: LEANED('good') }),
+    MIN('Your last chapter claimed a little more than the files allow, here and there. The present tempts everyone. She would have pencilled it, not scolded.', 'thinking', { if: LEANED('over') }),
+    MIN('Your last chapter was more cautious than the files require. Some of these things are known, Reader, and the people in court are owed the knowing.', 'thinking', { if: LEANED('under') }),
+    N('On the facing page of the Atlas, Halvorsen left a space:'),
     NOTE('n12-c'),
     NOTE('n12-b'),
     {

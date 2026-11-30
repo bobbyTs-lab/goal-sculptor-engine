@@ -1,6 +1,7 @@
 /** Small helpers that keep the script readable. */
 import { noteText } from '../notes';
-import type { Emotion, Line, SpeakerId } from '../types';
+import type { Lean } from '../performance';
+import type { Cond, Emotion, Line, SpeakerId } from '../types';
 
 type More = Omit<Partial<Line>, 'who' | 'text' | 'emotion'>;
 
@@ -26,3 +27,14 @@ export const MW = say('mwangi');
 
 /** A line in Halvorsen's hand that also adds the note to the Atlas. */
 export const NOTE = (id: string, more: More = {}): Line => ({ who: 'note', text: noteText(id), note: id, ...more });
+
+/*
+ * How the reader did in this scene's chapter (performance.ts), for after scenes.
+ * Strong: B or better in both the seminar and the case's calibration; weak:
+ * either below half. A chapter not yet played reads as FAIR.
+ */
+export const STRONG: Cond = { did: { standing: 'strong' } };
+export const FAIR: Cond = { did: { standing: 'fair' } };
+export const WEAK: Cond = { did: { standing: 'weak' } };
+/** Which way the reader's misjudged certainties leaned: over-claiming, under-claiming, well calibrated ('good'). */
+export const LEANED = (lean: Lean | Lean[]): Cond => ({ did: { lean } });

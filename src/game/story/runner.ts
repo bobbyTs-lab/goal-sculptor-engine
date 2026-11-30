@@ -25,7 +25,8 @@ export class SceneRunner {
 
   constructor(scene: Scene, ctx: EvalCtx) {
     this.scene = scene;
-    this.ctx = ctx;
+    // `did` without an age reads this scene's chapter; the state object stays shared.
+    this.ctx = ctx.age === undefined && scene.age !== undefined ? { ...ctx, age: scene.age } : ctx;
     this.setting = scene.setting;
     this.weather = scene.weather;
     this.stage = [...scene.stage];
