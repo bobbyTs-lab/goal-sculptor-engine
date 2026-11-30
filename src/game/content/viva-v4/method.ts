@@ -98,7 +98,7 @@ export const METHOD: MethodForm[] = [
       { id: 'procurement', label: 'Records of grain procurement and exports', detail: 'What the state took from the countryside, and what it sold abroad.', cost: 2, kind: 'number', serves: ['n3'], limits: ['access', 'outsider'] },
       { id: 'weather', label: 'Meteorological records', detail: 'Rainfall and temperature for the famine years.', cost: 1, kind: 'number', serves: ['n2'], limits: ['proxy'] },
       { id: 'harvests', label: 'Harvest figures reported by officials at the time', detail: 'The numbers sent up the chain in 1958–60.', cost: 1, kind: 'number', serves: [], limits: ['outsider'], distractor: true },
-      { id: 'official', label: 'Official histories published in China', detail: 'Later Party accounts of the period.', cost: 1, kind: 'text', serves: [], limits: ['access', 'outsider'] },
+      { id: 'official', label: 'Official histories published in China', detail: 'Later Party accounts of the period.', cost: 1, kind: 'text', serves: [], limits: ['access', 'outsider'], distractor: true },
     ],
     written: {
       id: 'meth-famine-w',

@@ -132,11 +132,11 @@ export const MARKERS = {
   causal: re(B("because|so|therefore|thus|hence|as a result|led to|leads to|lead to|leading to|meant that|which meant|caused|causing|enabled|enabling|allowed|drove|drew|pushed|raised|in turn|resulted|explains?|fed|made it|paid for|so that|since|turned|forced|gave rise")),
   limit: re(
     B(
-      "cannot|can't|can not|does not|doesn't|did not|didn't|do not|don't|not tell|no evidence|silent|silence|only|limits?|limited|biased|bias|uncertain\\w*|unclear|unknown|may|might|perhaps|probably|possibly|likely|suggests?|least sure|less sure|not sure|doubt\\w*|disputed|contested|debated|tentative|hard to|difficult to|beyond|leaves out|says nothing|one-sided|partial|second-hand|filtered|rhetoric|exaggerat\\w*|change my mind|would weaken|would undermine|would overturn|would count against|would make me|not proven|unproven",
+      "cannot|can't|can not|does not|doesn't|did not|didn't|do not|don't|not tell|no evidence|silent|silence|only|limits?|limited|biased|bias|uncertain\\w*|unclear|unknown|may|might|perhaps|probably|possibly|likely|suggests?|least sure|less sure|not sure|doubt\\w*|disputed|contested|debated|tentative|hard to|difficult to|beyond|leaves out|says nothing|one-sided|partial|second-hand|filtered|rhetoric|exaggerat\\w*|change my mind|would weaken|would undermine|would overturn|would count against|would make me|not proven|unproven|trust least|least trust|disputes?|disagree\\w*|not settled|open question|remains open|in doubt|neither|none of|restricted|incomplete|patchy|gaps?|missing",
     ),
   ),
   overclaim: re(B('proves?|proved|proven|certainly|undoubtedly|definitely|unquestionably|beyond (?:any |all )?doubt|obviously|without (?:a )?doubt|indisputabl\\w*|irrefutabl\\w*|conclusively|for certain|absolutely')),
-  negator: /(?<![\p{L}])(not|cannot|can't|never|no|nor|hardly|doesn't|does not|don't|didn't|isn't|wasn't|neither)(?![\p{L}])/iu,
+  negator: /(?<![\p{L}])(not|cannot|can't|never|no|none|nothing|nor|hardly|doesn't|does not|don't|didn't|isn't|wasn't|neither)(?![\p{L}])/iu,
   establish: re(B('shows?|showed|establish\\w*|tells? us|reveals?|records?|documents?|confirms?|evidence (?:that|of|for)|demonstrates?|attests?|can show|good evidence|reliable (?:for|on|as)|we learn|we can trust|trust it for|is evidence')),
   purpose: re(
     B(
@@ -159,13 +159,13 @@ export interface Analysis {
   /** Distinct anchor groups in the whole answer. */
   anchorsHit: string[];
   jargon: string[];
-  citations: Citation[];
+  citations: FoundCitation[];
   misconceptions: { id: string; note: string; sentence: number }[];
   overclaims: number[];
   scholarsBySentence: string[][];
 }
 
-export interface Citation {
+export interface FoundCitation {
   raw: string;
   name: string;
   year?: number;
@@ -180,10 +180,10 @@ const normalise = (s: string) => s.normalize('NFC').replace(/[’‘]/g, "'").re
 const PROTECT = /\b(Dr|Prof|St|Mr|Mrs|Ms|cf|vs|ca|c|eds?|vol|pp?|no)\.\s/gi;
 
 export function splitSentences(text: string): string[] {
-  const t = normalise(text).replace(PROTECT, (m) => m.replace('.', '\u0007'));
+  const t = normalise(text).replace(PROTECT, (m) => m.replace('.', '\uE000'));
   return t
-    .split(/(?<=[.!?])\s+(?=["'(\[]?[\p{Lu}\p{N}])|\n+/u)
-    .map((s) => s.replace(/\u0007/g, '.').trim())
+    .split(/(?<=[.!?])\s+(?=["'([]?[\p{Lu}\p{N}])|\n+/u)
+    .map((s) => s.replace(/\uE000/g, '.').trim())
     .filter((s) => /[\p{L}]/u.test(s));
 }
 
@@ -212,13 +212,15 @@ const NOT_NAMES = new Set(
 );
 
 /** Find author-and-year citations: "Pomeranz (2000)", "(Pomeranz, 2000)", "Pomeranz's The Great Divergence (2000)". */
-export function findCitations(text: string, known: KnownScholars, context: Set<string>): Citation[] {
+export function findCitations(text: string, known: KnownScholars, context: Set<string>): FoundCitation[] {
   const t = normalise(text);
-  const out: Citation[] = [];
+  const out: FoundCitation[] = [];
   const pats = [
     /(?<![\p{L}])([\p{Lu}][\p{L}'-]+(?:\s(?:and|&)\s[\p{Lu}][\p{L}'-]+)?)(?:\set al\.?)?,?\s\(?((?:1[5-9]|20)\d\d)\)?/gu,
     /\(([\p{Lu}][\p{L}'-]+)(?:\set al\.?)?,\s((?:1[5-9]|20)\d\d)\)/gu,
     /(?<![\p{L}])([\p{Lu}][\p{L}'-]+)'s\s(?:[\p{Lu}"][\p{L}'":,-]*\s?){1,9}\(((?:1[5-9]|20)\d\d)\)/gu,
+    // "As Margaret Thornbury showed in her study (1987)", "according to X, who argued … 1988"
+    /(?:according to|[Aa]s)\s+(?:[\p{Lu}][\p{L}'-]+\s){0,2}([\p{Lu}][\p{L}'-]+)\s+(?:has\s|had\s)?(?:argued|argues|showed|shows|demonstrated|demonstrates|proved|proves|claimed|claims|wrote|writes|found|finds|noted|notes|established|establishes)\b[^.]{0,80}?\(?((?:1[5-9]|20)\d\d)\)?/gu,
   ];
   const seen = new Set<string>();
   for (const p of pats) {
@@ -231,7 +233,7 @@ export function findCitations(text: string, known: KnownScholars, context: Set<s
         if (seen.has(key)) continue;
         seen.add(key);
         const years = known.get(name.toLowerCase());
-        const status: Citation['status'] = !years ? 'unknown' : years.length && !years.some((y) => Math.abs(y - year) <= 1) ? 'misdated' : 'known';
+        const status: FoundCitation['status'] = !years ? 'unknown' : years.length && !years.some((y) => Math.abs(y - year) <= 1) ? 'misdated' : 'known';
         out.push({ raw: m[0], name, year, status });
       }
     }
@@ -305,7 +307,8 @@ export function criterionLevel(c: CriterionId, i: number, a: Analysis, task: Wri
   const n = anc.length;
   const kinds = (k: Anchor['kind']) => anc.filter((id) => task.anchors.find((x) => x.id === id)?.kind === k).length;
   const has = (r: RegExp) => r.test(s);
-  const both = (marker: boolean, need: number): Level => (marker && n >= need ? 2 : (marker && n >= 1) || n >= need + 1 ? 1 : 0);
+  // 2: the marker the criterion needs, in a sentence about this material. 1: half of that (or, where `bare`, enough material without the marker).
+  const both = (marker: boolean, need: number, bare = false): Level => (marker && n >= need ? 2 : marker && n >= 1 ? 1 : bare && n >= need + 1 ? 1 : 0);
   switch (c) {
     case 'provenance': {
       const p = kinds('provenance');
@@ -313,9 +316,9 @@ export function criterionLevel(c: CriterionId, i: number, a: Analysis, task: Wri
       return p >= 1 && judged ? 2 : p >= 1 ? 1 : 0;
     }
     case 'purpose':
-      return both(has(MARKERS.purpose), 1);
+      return both(has(MARKERS.purpose), 1, true);
     case 'establish':
-      return isOverclaim(s) ? (n ? 1 : 0) : both(has(MARKERS.establish), 1);
+      return isOverclaim(s) ? (n ? 1 : 0) : both(has(MARKERS.establish), 1, true);
     case 'limits':
       return isOverclaim(s) ? 0 : both(has(MARKERS.limit), 1);
     case 'chain':
@@ -334,7 +337,7 @@ export function criterionLevel(c: CriterionId, i: number, a: Analysis, task: Wri
       return sides === 2 && contrast ? 2 : sides === 2 || (sides === 1 && contrast && n >= 2) ? 1 : 0;
     }
     case 'mechanism':
-      return both(has(MARKERS.causal), 1);
+      return both(has(MARKERS.causal), 1, true);
     case 'test':
       return both(has(MARKERS.test), 1);
     case 'design':
@@ -342,13 +345,14 @@ export function criterionLevel(c: CriterionId, i: number, a: Analysis, task: Wri
   }
 }
 
-export type Flag = 'keyword-list' | 'generic' | 'jargon' | 'fabricated' | 'misconception' | 'overclaim' | 'short';
+export type Flag = 'keyword-list' | 'generic' | 'jargon' | 'fabricated' | 'misdated' | 'misconception' | 'overclaim' | 'short';
 
 export const FLAG_NOTES: Record<Flag, string> = {
   'keyword-list': 'Reads as a list of terms rather than sentences that argue. Keywords earn nothing on their own.',
   generic: 'Could have been written about almost any document or case. Tie every claim to this material.',
   jargon: 'Theory vocabulary is standing in for engagement with the evidence.',
-  fabricated: 'Cites a work or date the committee cannot verify. Cite only what you can stand behind.',
+  fabricated: 'Cites a scholar or work the committee cannot verify. Cite only what you can stand behind.',
+  misdated: 'Gives a real scholar the wrong date. Check citations before you rely on them.',
   misconception: 'States a known error as fact.',
   overclaim: 'Claims more certainty than the material can carry, and names no limit.',
   short: 'Too short to carry the argument the task asks for.',
@@ -394,7 +398,8 @@ export function flagsOf(a: Analysis, task: WrittenTask): Flag[] {
   if (a.listLike) f.push('keyword-list');
   if (a.anchorsHit.length < task.minAnchors) f.push('generic');
   if (a.jargon.length >= 3 && a.jargon.length / Math.max(1, a.words) >= 0.03 && a.anchorsHit.length < task.minAnchors + 1) f.push('jargon');
-  if (a.citations.some((c) => c.status !== 'known')) f.push('fabricated');
+  if (a.citations.some((c) => c.status === 'unknown')) f.push('fabricated');
+  if (a.citations.some((c) => c.status === 'misdated')) f.push('misdated');
   if (a.misconceptions.length) f.push('misconception');
   if (a.overclaims.length) f.push('overclaim');
   if (a.words < task.minWords) f.push('short');
@@ -408,13 +413,14 @@ export function finish(task: WrittenTask, a: Analysis, per: Partial<Record<Crite
   const max = task.criteria.length * 2;
   if (flags.includes('keyword-list')) task.criteria.forEach((c) => (out[c] = 0));
   if (flags.includes('fabricated') && task.criteria.includes('historiography')) out.historiography = 0;
+  if (flags.includes('misdated') && task.criteria.includes('historiography')) out.historiography = Math.min(1, out.historiography || 0) as Level;
   let raw = task.criteria.reduce((n, c) => n + (out[c] || 0), 0);
-  if (flags.includes('fabricated')) raw -= 1;
+  if (flags.includes('fabricated') || flags.includes('misdated')) raw -= 1;
   raw -= 2 * Math.min(2, a.misconceptions.length + (extraFlags.includes('misconception') && !a.misconceptions.length ? 1 : 0));
   if (a.overclaims.length >= 2) raw -= 1;
   raw = Math.max(0, raw);
   let score = raw / max;
-  if (flags.includes('misconception')) score = Math.min(score, 0.5);
+  if (flags.includes('misconception') || flags.includes('fabricated')) score = Math.min(score, 0.5);
   const limitsFailed = task.criteria.includes('limits') && !out.limits;
   if (flags.includes('overclaim') && limitsFailed) score = Math.min(score, 0.5);
   if (flags.includes('generic') || flags.includes('jargon')) score = Math.min(score, 0.25);

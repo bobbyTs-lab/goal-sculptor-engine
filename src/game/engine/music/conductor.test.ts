@@ -72,7 +72,7 @@ describe('conductor: moods and transitions', () => {
     const plans = run(c, 6, 20);
     const sections = [...new Set(plans.map((p) => p.section))];
     expect(sections.length).toBe(2);
-    const oldBars = plans.filter((p) => p.section === old.id);
+    const oldBars = plans.filter((p) => p.section === old.id && p.dur > 0);
     const newBars = plans.filter((p) => p.section !== old.id);
     expect(oldBars.length).toBeLessThanOrEqual(2);
     expect(newBars[0].t0).toBeCloseTo(oldBars[0].t0 + old.barDur, 6);
@@ -120,6 +120,28 @@ describe('conductor: moods and transitions', () => {
     }
     expect(maxStems).toBeLessThanOrEqual(21); // at most three sections of seven stems, briefly
     expect(c.sections.length).toBeLessThanOrEqual(2);
+  });
+
+  it('releases every stem it creates (segues, stop) and never drifts into the future', () => {
+    const c = new Conductor(11);
+    const created = new Set<string>();
+    const removed = new Set<string>();
+    const note = (ps: BarPlan[]) => ps.forEach((p) => (p.created.forEach((x) => created.add(x.id)), p.removed.forEach((x) => removed.add(x))));
+    let t = 0;
+    const moods: Mood[] = ['title', 'archive', 'explore', 'dialogue', 'viva', 'seminar', 'board'];
+    for (let i = 0; i < 80; i++) {
+      // requests every 150 ms, faster than any bar
+      c.setMood({ mood: moods[i % moods.length], age: (i % 12) + 1 }, t);
+      t += 0.15;
+      note(c.planUntil(t + 0.35));
+      // never more than two of the slowest bars (title, about 4.4 s) ahead
+      for (const s of c.sections) expect(s.origin).toBeLessThan(t + 9.5);
+    }
+    for (let k = 0; k < 100; k++, t += 0.1) note(c.planUntil(t + 0.35));
+    c.stop(t);
+    for (let k = 0; k < 300; k++, t += 0.1) note(c.planUntil(t + 0.35));
+    expect(c.sections.length).toBe(0);
+    expect([...created].filter((id) => !removed.has(id))).toEqual([]);
   });
 
   it('is deterministic for a seed', () => {
@@ -173,6 +195,17 @@ describe('conductor: moods and transitions', () => {
     run(c, 5, 20);
     expect(c.sections.length).toBe(0);
     expect(c.playing).toBe(false);
+  });
+
+  it('a mood request after stop() brings the music back', () => {
+    const c = new Conductor(12);
+    c.setMood({ mood: 'explore', age: 5 }, 0);
+    run(c, 0, 5);
+    c.stop(5);
+    c.setMood({ mood: 'explore', age: 5 }, 5.2);
+    const plans = run(c, 5.2, 30);
+    expect(c.sections.length).toBe(1);
+    expect(plans.filter((p) => p.t0 > 20).some((p) => p.events.length > 0)).toBe(true);
   });
 
   it('gain ramps interpolate linearly', () => {

@@ -189,6 +189,37 @@ export class Voices {
     this.bufRate = ctx.sampleRate >= 44100 ? Math.round(ctx.sampleRate / 2) : ctx.sampleRate;
   }
 
+  private warmQueue: { voice: Exclude<VoiceId, 'perc'>; midi: number }[] = [];
+  private warming = false;
+
+  /** True for voices played from synthesised buffers. */
+  static isBuffered(v: VoiceId) {
+    return v !== 'perc' && SPECS[v as Exclude<VoiceId, 'perc'>]?.kind === 'buf';
+  }
+
+  /**
+   * Synthesise buffers ahead of need, a few milliseconds at a time when the
+   * main thread is idle, so a new palette's first bar does not stall a frame.
+   */
+  warm(voice: VoiceId, midis: number[]) {
+    if (!Voices.isBuffered(voice)) return;
+    for (const m of midis) this.warmQueue.push({ voice: voice as Exclude<VoiceId, 'perc'>, midi: m });
+    if (this.warming || typeof window === 'undefined') return;
+    this.warming = true;
+    const idle = (window as unknown as { requestIdleCallback?: (f: () => void, o?: { timeout: number }) => number }).requestIdleCallback;
+    const later = (f: () => void) => (idle ? idle(f, { timeout: 500 }) : window.setTimeout(f, 30));
+    const step = () => {
+      const t0 = performance.now();
+      while (this.warmQueue.length && performance.now() - t0 < 6) {
+        const { voice: v, midi } = this.warmQueue.shift()!;
+        this.buffer(v, midi);
+      }
+      if (this.warmQueue.length) later(step);
+      else this.warming = false;
+    };
+    later(step);
+  }
+
   stats() {
     return { buffers: this.cache.size, bufferBytes: this.cache.used, active: this.active };
   }

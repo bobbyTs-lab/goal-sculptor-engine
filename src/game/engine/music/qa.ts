@@ -9,6 +9,8 @@ import type { Mood } from './moods';
 import type { StingName } from './stings';
 
 export interface RenderSpec {
+  /** Music, sound-effect and ambience volumes (defaults 0.5, 0.6, follows music). */
+  volumes?: [number, number, number?];
   mood?: Mood;
   age?: number | string;
   intensity?: number;
@@ -28,6 +30,7 @@ export interface RenderSpec {
 export async function renderOffline(spec: RenderSpec, seconds: number, sampleRate = 48000, seed = 1): Promise<AudioBuffer> {
   const ctx = new OfflineAudioContext(2, Math.ceil(seconds * sampleRate), sampleRate);
   const a = new Audio(seed);
+  if (spec.volumes) a.setVolumes(spec.volumes[0], spec.volumes[1], spec.volumes[2]);
   a.attach(ctx);
   const firstUntil = spec.then ? spec.then.at : seconds;
   if (spec.mood) {

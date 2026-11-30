@@ -33,10 +33,11 @@ export function paintLayer(layer: BackdropLayer, mapW: number, time: TimeOfDay, 
     case 'pyramids': {
       const s = new Sprite(220, 80);
       const base = 79;
+      const sc = (layer.opts?.scale as number) ?? 1;
       const pyr = [
-        [60, 64],
-        [130, 58],
-        [185, 30],
+        [60, 64 * sc],
+        [130, 58 * sc],
+        [185, 30 * sc],
       ];
       for (const [cx, hgt] of pyr) {
         for (let y = 0; y < hgt; y++) {
@@ -56,13 +57,13 @@ export function paintLayer(layer: BackdropLayer, mapW: number, time: TimeOfDay, 
       const base = 59;
       const R = (n: number) => h2(n, 3, seed);
       for (let x = 0; x < w; x++) {
-        const land = 4 + Math.round(fn(x, 0, 30, seed) * 5);
+        const land = 3 + Math.round(fn(x, 0, 40, seed) * 4);
         for (let y = base - land; y <= base; y++) s.p(x, y, col);
       }
       // buildings
-      for (let x = 10; x < w - 30; x += 18 + Math.floor(R(x) * 30)) {
-        const bw = 10 + Math.floor(R(x + 1) * 16);
-        const bh = 8 + Math.floor(R(x + 2) * 12);
+      for (let x = 10; x < w - 30; x += 22 + Math.floor(R(x) * 40)) {
+        const bw = 8 + Math.floor(R(x + 1) * 14);
+        const bh = 4 + Math.floor(R(x + 2) * 8);
         for (let y = base - 8 - bh; y < base - 6; y++) for (let xx = x; xx < x + bw; xx++) s.p(xx, y, [col[0] + 6, col[1] + 6, col[2] + 10]);
         if (night && R(x + 3) < 0.7) {
           const lx = x + 2 + Math.floor(R(x + 4) * (bw - 4));
@@ -73,8 +74,9 @@ export function paintLayer(layer: BackdropLayer, mapW: number, time: TimeOfDay, 
         }
       }
       // palms
-      for (let x = 4; x < w; x += 9 + Math.floor(R(x + 9) * 14)) {
-        const ph = 14 + Math.floor(R(x + 7) * 10);
+      for (let x = 4; x < w; x += 12 + Math.floor(R(x + 9) * 26)) {
+        if (R(x + 11) < 0.25) x += 30;
+        const ph = 10 + Math.floor(R(x + 7) * 9);
         for (let y = 0; y < ph; y++) s.p(x + Math.round((y / ph) * 2), base - 6 - y, col);
         const tx = x + 2;
         const ty = base - 6 - ph;

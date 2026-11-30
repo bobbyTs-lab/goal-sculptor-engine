@@ -356,8 +356,20 @@ export class Conductor {
       this.sections.push(s);
       return;
     }
+    if (cur.nextBar === 0) {
+      // nothing of the current section has been planned yet: replace it
+      // rather than chaining another segue a bar later
+      this.sections.pop();
+      const s = this.newSection(palette, moodName, cur.origin);
+      this.applyMood(s, moodName, 0, 1);
+      if (p.breakthrough) s.breakthroughFrom = 0;
+      this.sections.push(s);
+      return;
+    }
     const b = cur.nextBar;
     if (cur.palette.id === palette.id && Math.abs(cur.tempo - tempo) < 0.5) {
+      // a request after stop() revives the section that was fading out
+      cur.endBar = Infinity;
       this.applyMood(cur, moodName, b, p.breakthrough ? 1 : undefined);
       if (p.breakthrough) {
         // the resolution starts a new phrase on the tonic
@@ -396,6 +408,13 @@ export class Conductor {
       }
       if (!pick) break;
       out.push(this.planBar(pick));
+    }
+    // a section that has played its last bar releases whatever stems remain
+    for (const s of this.sections) {
+      if (s.nextBar < s.endBar || !s.stems.size) continue;
+      const t0 = this.barTime(s, s.nextBar);
+      out.push({ section: s.id, bar: s.nextBar, t0, dur: 0, chord: { root: 0, kind: 'open5' }, events: [], gains: [], created: [], removed: [...s.stems.keys()], tone: s.mood.tone });
+      s.stems.clear();
     }
     this.sections = this.sections.filter((s) => s.nextBar < s.endBar);
     return out;

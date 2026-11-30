@@ -349,7 +349,8 @@ function stall(c: PC): PropArt {
   // back shelf with hanging goods
   s.fill(4, 16, W - 8, 10, mat('#3a2a24'), (x, y) => 1 + (y - 16) * 0.08);
   for (let x = 8; x < W - 8; x += 5) {
-    const m = mat((GOODS[goods] ?? GOODS.spice)[Math.floor(c.R.next() * 4)]);
+    const gl = GOODS[goods] ?? GOODS.spice;
+    const m = mat(gl[Math.floor(c.R.next() * gl.length)]);
     if (goods === 'cloth') s.fill(x, 15, 4, 9, m, (xx, yy) => 2.4 - (yy - 15) * 0.1 + (xx === x ? 0.6 : 0));
     else {
       s.vl(x + 1, 15, 17, hex('#8a7a60'));
@@ -377,6 +378,13 @@ function stall(c: PC): PropArt {
     }
   for (let x = 0; x < W; x++) if ((x + 40) % 5 !== 4) s.p(x, 14, tone(ms[Math.floor((x + 40) / 5) % ms.length], 1.3, x, 14));
   s.dshade(2, 15, W - 4, 4, tone(mat('#3a2a24'), 0.4, 0, 0), 0.6);
+  if (c.night) {
+    // a hanging lantern under the awning
+    const lx = Math.floor(W / 2) + Math.floor((c.R.next() - 0.5) * 16);
+    s.vl(lx, 15, 18, hex('#2a2030'));
+    for (let y = 19; y < 23; y++) for (let x = lx - 1; x <= lx + 1; x++) s.e(x, y, tone(WARM, 3.4 - Math.abs(x - lx) * 0.6 - (y - 19) * 0.1, x, y), tone(WARM, 1.6, x, y));
+    s.p(lx, 23, hex('#2a2030'));
+  }
   s.outline(hex('#1c1424'), 0.5, 'lower');
   return { fps: 0, frames: [s] };
 }

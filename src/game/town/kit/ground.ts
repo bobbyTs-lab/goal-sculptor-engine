@@ -54,9 +54,9 @@ function kindMats(style: string): Record<string, KindMat> {
   const earthHex = style === 'fustat' || style === 'mesopotamia' ? '#9a7a58' : style === 'sahel' ? '#a87452' : style === 'archive' ? '#6a5040' : '#8a7058';
   const ashlar = texAshlar(5, 12, 18);
   return {
-    earth: { m: mat(earthHex), f: (x, y) => 2 + (fn(x, y, 10, 1) - 0.5) * 1 + (h2(x, y, 2) - 0.5) * 0.45 },
+    earth: { m: mat(earthHex), f: (x, y) => 2 + (fn(x, y, 10, 1) - 0.5) * 1.35 + (fn(x, y, 3, 31) - 0.5) * 0.5 + (h2(x, y, 2) - 0.5) * 0.5 },
     sand: { m: mat('#c8aa7a'), f: (x, y) => 2.3 + (fn(x, y, 12, 3) - 0.5) * 0.8 + (Math.sin(x * 0.3 + fn(x, y, 20, 4) * 6) * 0.2) + (h2(x, y, 3) - 0.5) * 0.3 },
-    dust: { m: mat('#b89a70'), f: (x, y) => 2.2 + (fn(x, y, 9, 5) - 0.5) * 0.9 + (h2(x, y, 5) - 0.5) * 0.4 },
+    dust: { m: mat('#b89a70'), f: (x, y) => 2.3 + (fn(x, y, 9, 5) - 0.5) * 1 + (fn(x, y, 3, 32) - 0.5) * 0.4 + (h2(x, y, 5) - 0.5) * 0.45 },
     shore: { m: mat('#5e4c3a'), f: (x, y) => 1.8 + (fn(x, y, 6, 6) - 0.5) * 0.9 + (h2(x, y, 6) > 0.96 ? 1.4 : 0) },
     mud: { m: mat('#6a5442'), f: (x, y) => 1.9 + (fn(x, y, 8, 7) - 0.5) * 1 + (h2(x, y, 7) - 0.5) * 0.3 },
     grass: { m: mat('#56783a'), f: (x, y) => 2 + (fn(x, y, 9, 8) - 0.5) * 1.1 + (h2(x, y, 8) > 0.8 ? 0.7 : h2(x, y, 9) > 0.85 ? -0.6 : 0) },
@@ -78,7 +78,7 @@ function kindMats(style: string): Record<string, KindMat> {
       },
     },
     flag: {
-      m: mat(style === 'polis' ? '#b0a690' : style === 'han' ? '#8a8478' : '#a09280'),
+      m: mat(style === 'polis' ? '#b0a690' : style === 'han' ? '#8a8478' : '#958670'),
       f: (x, y) => {
         const v = ashlar(x, y);
         return v + (fn(x, y, 16, 17) - 0.5) * 0.5 - 0.2;

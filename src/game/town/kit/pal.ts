@@ -30,9 +30,9 @@ export interface TimePal {
 
 export const TIME: Record<TimeOfDay, TimePal> = {
   night: {
-    ambient: [70, 86, 150],
+    ambient: [62, 78, 150],
     lift: '#0c1030',
-    liftAmt: 0.55,
+    liftAmt: 0.32,
     grade: '#4060c0',
     gradeAmt: 0.16,
     water: ['#0a1430', '#16284e', '#2c4a7a'],

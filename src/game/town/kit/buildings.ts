@@ -74,7 +74,7 @@ function house(c: Ctx) {
   facadeShade(c, c.pad, c.fTop, c.FW, b.h);
   if (flat) {
     const r = flatRoof(c);
-    if (b.opts?.clutter !== false) roofClutter(c, r, st.id === 'fustat' ? ['jars', 'laundry', 'room', 'catcher', 'plants'] : st.id === 'neolithic' ? ['jars', 'plants'] : ['jars', 'laundry', 'plants']);
+    if (b.opts?.clutter !== false) roofClutter(c, r, st.id === 'fustat' ? ['jars', 'laundry', 'room', 'catcher', 'plants', 'well', 'pergola'] : st.id === 'neolithic' ? ['jars', 'plants'] : ['jars', 'laundry', 'plants', 'well']);
     if (st.id === 'neolithic') roofHatch(c, r);
     if (st.id === 'neolithic') ochreMotif(c);
   } else if (roof !== 'none') {
@@ -282,38 +282,49 @@ function mosqueGate(c: Ctx) {
   const { s, b } = c;
   wall(c, c.pad, c.fTop, c.FW, b.h);
   socle(c, c.pad, c.FW);
-  // blind keel-arched panels along the wall
-  for (let x = c.pad + 10; x < c.pad + c.FW - 10; x += 16) {
-    const mid = c.pad + c.FW / 2;
-    if (Math.abs(x - mid) < 26) continue;
-    for (let y = c.fTop + 10; y < c.base - 8; y++)
-      for (let xx = x - 4; xx < x + 4; xx++) {
-        const dy = y - (c.fTop + 10);
-        if (dy < 5 && Math.abs(xx + 0.5 - x) > (dy / 5) * 4) continue;
-        s.p(xx, y, tone(c.wallM, 1.6 + (xx === x - 4 ? -0.4 : 0), xx, y));
-      }
-    // window grille high in the panel
-    windowAt(c, x - 2, c.fTop + 13, 4, 7, 'lattice', c.night ? h2(x, 4, c.seed) < 0.5 : false);
-  }
-  // portal block, protruding, taller than the wall
   const mid = Math.round(c.pad + c.FW / 2);
-  const pw = 34;
-  const ph = b.h + 10;
-  const px = mid - pw / 2;
-  s.fill(px, c.base - ph, pw, ph, c.trimM, (x, y) => 2.3 + (x === px ? 1.1 : 0) - (x >= px + pw - 2 ? 0.9 : 0) + (h2(x >> 2, y >> 1, c.seed) - 0.5) * 0.35 + 0.3 - ((y - (c.base - ph)) / ph) * 0.4);
-  s.dshade(px + pw, c.base - ph + 3, 4, ph - 3, tone(c.wallM, 0.4, 0, 0), 0.6);
-  // recessed niche with stepped hood
-  for (let k = 0; k < 4; k++) s.hl(px + 4 + k, px + pw - 5 - k, c.base - ph + 6 + k * 2, tone(c.trimM, 3 - (k % 2) * 1.4, 0, 0));
-  door(c, mid, { kind: 'keel', w: 16, h: Math.min(ph - 16, 32), passage: (b.opts?.passage ?? []).length > 0, color: '#4a3020' });
-  merlons(c, 'stepped', px, pw, c.base - ph);
-  lampBracket(c, px - 1, c.base - 26, -1);
-  lampBracket(c, px + pw + 1, c.base - 26, 1);
-  kufiBand(c, c.fTop + 4);
+  // blind keel-arched panels along the wall, each with a high grille
+  for (let x = c.pad + 10; x < c.pad + c.FW - 8; x += 16) {
+    if (Math.abs(x - mid) < 28) continue;
+    for (let y = c.fTop + 12; y < c.base - 8; y++)
+      for (let xx = x - 4; xx < x + 4; xx++) {
+        const dy = y - (c.fTop + 12);
+        if (dy < 5 && Math.abs(xx + 0.5 - x) > (dy / 5) * 4) continue;
+        s.p(xx, y, tone(c.wallM, 1.5 + (xx === x - 4 ? -0.4 : 0) + (xx === x + 3 ? 0.5 : 0), xx, y));
+      }
+    windowAt(c, x - 2, c.fTop + 15, 4, 8, 'lattice', c.night ? h2(x, 4, c.seed) < 0.6 : false);
+  }
+  kufiBand(c, c.fTop + 5);
   facadeShade(c, c.pad, c.fTop, c.FW, b.h);
   flatRoof(c, 'stepped');
-  // minaret rising behind (square shaft, small domed pavilion: inferred form)
+  // minaret rising behind the enclosure (square shaft, small domed top: inferred form)
   const mx = Math.round(c.pad + c.FW * ((b.opts?.minaret as number) ?? 0.78));
-  minaretShaft(c, mx, c.rTop + 12, 4);
+  minaretShaft(c, mx, c.rTop + 14, 4);
+  // projecting portal, taller than the wall, with a recessed keel-arched niche
+  const pw = 40;
+  const ph = b.h + 16;
+  const px = mid - pw / 2;
+  const py = c.base - ph;
+  s.fill(px, py, pw, ph, c.trimM, (x, y) => 2.3 + (x <= px + 1 ? 1.1 : 0) - (x >= px + pw - 3 ? 0.9 : 0) + (h2(x >> 2, y >> 1, c.seed) - 0.5) * 0.3 + 0.3 - ((y - py) / ph) * 0.4);
+  // its own top seen from above
+  s.fill(px, py - 6, pw, 6, c.roof2M, (x, y) => 2.6 + (y === py - 6 ? 1 : 0) + (x === px ? 0.6 : 0));
+  merlons(c, 'stepped', px, pw, py);
+  s.dshade(px + pw, py + 4, 4, ph - 4, tone(c.wallM, 0.35, 0, 0), 0.65);
+  // niche: stepped hood (muqarnas-like corbelling, simplified) and inscription panel
+  for (let k = 0; k < 5; k++) s.hl(px + 5 + k, px + pw - 6 - k, py + 8 + k * 2, tone(c.trimM, k % 2 ? 1.4 : 3.2, 0, 0));
+  s.fill(px + 6, py + 4, pw - 12, 3, c.trimM, (x) => 1.6 + ((x + c.seed) % 4 === 0 ? 1.6 : 0));
+  for (let y = py + 19; y < c.base; y++) {
+    s.p(px + 6, y, tone(c.trimM, 3.4, 0, 0));
+    s.p(px + pw - 7, y, tone(c.trimM, 1.4, 0, 0));
+  }
+  door(c, mid, { kind: 'keel', w: 18, h: Math.min(ph - 22, 34), passage: (b.opts?.passage ?? []).length > 0, color: '#4a3020' });
+  // hanging lamps either side of the door
+  for (const lx of [mid - 13, mid + 12]) {
+    s.vl(lx, py + 18, py + 22, hex('#2a2030'));
+    s.e(lx, py + 23, hex('#ffe08a'), hex('#c88a3a'));
+    s.e(lx, py + 24, hex('#ffb84a'), hex('#a86a2a'));
+    s.light({ x: lx - c.pad, y: 3, z: c.base - (py + 24), r: 48, color: '#ffb060', i: 0.75, flicker: 0.12 });
+  }
 }
 
 function minaretShaft(c: Ctx, cx: number, baseY: number, topY: number) {

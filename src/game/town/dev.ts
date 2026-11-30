@@ -78,7 +78,7 @@ export function mountTownDev(container: HTMLElement, mapId: string): TownDevHand
   let last = performance.now();
   let raf = 0;
   const loop = (now: number) => {
-    const dt = Math.min(0.05, (now - last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - last) / 1000));
     stats.dt.push(now - last);
     last = now;
     const t0 = performance.now();

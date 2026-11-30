@@ -141,7 +141,7 @@ export const AUTHENTICATION: AuthenticationForm[] = [
       ],
       scholars: ['McCrone', 'Brown', 'Clark', 'Olin', 'Towe', 'Harbottle'],
       models: [
-        'The anatase settles it. The drawing\'s black lines sit over a yellowish line containing anatase, a titanium pigment available only after about 1920 and unknown on medieval artefacts, so the drawing is modern even though the parchment is fifteenth-century. The radiocarbon date is consistent with a genuine map but only dates the parchment. The test cannot tell us who drew it, when exactly, or why; nor does it say anything against the Norse voyages, which are proved by other evidence.',
+        'The anatase settles it. The drawing\'s black lines sit over a yellowish line containing anatase, a titanium pigment available only after about 1920 and unknown on medieval artefacts, so the drawing is modern even though the parchment is fifteenth-century. The radiocarbon date is consistent with a genuine map but only dates the parchment. The test cannot tell us who drew it, when exactly, or why; nor does it say anything against the Norse voyages, which other evidence establishes.',
       ],
     },
     claims: [

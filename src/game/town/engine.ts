@@ -102,6 +102,32 @@ function lightSprite(color: string): HTMLCanvasElement {
   return c;
 }
 
+const moonCache = new Map<string, HTMLCanvasElement>();
+/** A pixel crescent: a disc with an offset disc cut away (transparent, no sky-coloured patch). */
+function moonSprite(r: number, color: string): HTMLCanvasElement {
+  const k = `${r}|${color}`;
+  let c = moonCache.get(k);
+  if (c) return c;
+  c = document.createElement('canvas');
+  c.width = c.height = r * 2 + 2;
+  const g = c.getContext('2d')!;
+  const [mr, mg, mb] = hex(color);
+  for (let y = 0; y < c.height; y++)
+    for (let x = 0; x < c.width; x++) {
+      const dx = x + 0.5 - (r + 1);
+      const dy = y + 0.5 - (r + 1);
+      if (dx * dx + dy * dy > r * r) continue;
+      const ex = dx - r * 0.5;
+      const ey = dy + r * 0.25;
+      if (ex * ex + ey * ey < r * r * 0.86) continue;
+      const lit = 1 - Math.max(0, -dx / r) * 0.15;
+      g.fillStyle = `rgb(${Math.round(mr * lit)},${Math.round(mg * lit)},${Math.round(mb * lit)})`;
+      g.fillRect(x, y, 1, 1);
+    }
+  moonCache.set(k, c);
+  return c;
+}
+
 function mk(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
   const c = document.createElement('canvas');
   c.width = Math.max(1, Math.round(w));
@@ -172,6 +198,8 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
   ctx.imageSmoothingEnabled = false;
   const [lightC, lctx] = mk(TW, TH);
   const [emisC, ectx] = mk(TW, TH);
+  // sketches keep their paper colours: drawn to an unlit layer composited after lighting
+  const [unlitC, uctx] = mk(TW, TH);
   const [halfC, hctx] = mk(TW / 2, TH / 2);
   const [quarterC, qctx] = mk(TW / 4, TH / 4);
   const [eighthC, e8ctx] = mk(TW / 8, TH / 8);
@@ -414,6 +442,12 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     const H = cur!.H;
     let x = player.x - TW / 2;
     let y = player.y - elevationAt(cur!.grid, player.x, player.y - 2) - TH / 2 - 8;
+    const bd = cur!.backdrop;
+    if (bd) {
+      // near the top of the map, lift the camera so the far bank and sky come into view
+      const k = Math.max(0, Math.min(1, (bd.horizon + 260 - player.y) / 140));
+      y -= k * k * (3 - 2 * k) * 96;
+    }
     x = W <= TW ? (W - TW) / 2 : Math.max(0, Math.min(W - TW, x));
     y = H <= TH ? (H - TH) / 2 : Math.max(0, Math.min(H - TH, y));
     return { x, y };
@@ -568,7 +602,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
 
   function update(dt: number, input: Input) {
     if (!cur || destroyed) return;
-    dt = Math.min(dt, 0.05);
+    dt = Math.max(0, Math.min(dt || 0, 0.05));
     t += dt;
     const g = cur.grid;
     if (!paused) {
@@ -747,7 +781,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
   function frameOf(o: Obj): number {
     if (o.frames.length <= 1 || !o.fps) return 0;
     if (reduce && o.type === 'prop' && !o.emis.some(Boolean)) return 0;
-    return Math.floor((t + o.phase) * o.fps) % o.frames.length;
+    return Math.abs(Math.floor((t + o.phase) * o.fps)) % o.frames.length;
   }
 
   function drawBackdrop(cx: number, cy: number) {
@@ -792,15 +826,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       ctx.drawImage(lightSprite('#8090c8'), mx - bd.moon.r * 6, my - bd.moon.r * 6, bd.moon.r * 12, bd.moon.r * 12);
       ctx.globalAlpha = 1;
       ctx.globalCompositeOperation = prev;
-      ctx.fillStyle = bd.moon.color;
-      ctx.beginPath();
-      ctx.arc(mx, my, bd.moon.r, 0, Math.PI * 2);
-      ctx.fill();
-      // crescent shadow
-      ctx.fillStyle = cur!.pal.sky[1];
-      ctx.beginPath();
-      ctx.arc(mx + bd.moon.r * 0.45, my - bd.moon.r * 0.2, bd.moon.r * 0.92, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.drawImage(moonSprite(bd.moon.r, bd.moon.color), mx - bd.moon.r - 1, my - bd.moon.r - 1);
     }
     for (const L of bd.layers) {
       if (!L.emi) continue;
@@ -917,7 +943,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
         }
     wctx.globalCompositeOperation = 'source-over';
     // foam
-    const ff = reduce ? 0 : Math.floor(t * 3) % w.foam.length;
+    const ff = reduce ? 0 : Math.abs(Math.floor(t * 3)) % w.foam.length;
     wctx.drawImage(w.foam[ff], bb.x - cx, bb.y - cy);
     // keep it to the water
     wctx.globalCompositeOperation = 'destination-in';
@@ -947,6 +973,9 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     ectx.globalCompositeOperation = 'destination-out';
     ectx.drawImage(img, x, y);
     ectx.globalCompositeOperation = 'source-over';
+    uctx.globalCompositeOperation = 'destination-out';
+    uctx.drawImage(img, x, y);
+    uctx.globalCompositeOperation = 'source-over';
     const em = b.sheet.emi[b.dir][fi];
     if (em) ectx.drawImage(em, x, y);
   }
@@ -959,20 +988,25 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     const img = o.frames[fi];
     const st = regionState(o.region);
     if (st === 'sketch' && o.sketch) {
-      ctx.drawImage(o.sketch, sx, sy);
+      // the scene gets the silhouette (for occlusion), the unlit layer gets the drawing
+      ctx.drawImage(img, sx, sy);
       ectx.globalCompositeOperation = 'destination-out';
       ectx.drawImage(o.sketch, sx, sy);
       ectx.globalCompositeOperation = 'source-over';
+      uctx.drawImage(o.sketch, sx, sy);
       return;
     }
     ctx.drawImage(img, sx, sy);
     ectx.globalCompositeOperation = 'destination-out';
     ectx.drawImage(img, sx, sy);
     ectx.globalCompositeOperation = 'source-over';
+    uctx.globalCompositeOperation = 'destination-out';
+    uctx.drawImage(img, sx, sy);
+    uctx.globalCompositeOperation = 'source-over';
     const em = o.emis[fi];
     if (em) ectx.drawImage(em, sx, sy);
     if (st === 'sweep' && o.sketch) {
-      drawSketchOver(ctx, o.region!, cx, cy, () => ctx.drawImage(o.sketch!, sx, sy));
+      drawSketchOver(uctx, o.region!, cx, cy, () => uctx.drawImage(o.sketch!, sx, sy));
       drawSketchOver(ectx, o.region!, cx, cy, () => {
         ectx.globalCompositeOperation = 'destination-out';
         ectx.drawImage(o.sketch!, sx, sy);
@@ -996,6 +1030,8 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     ctx.globalCompositeOperation = 'source-over';
     ctx.globalAlpha = 1;
     ectx.clearRect(0, 0, TW, TH);
+    uctx.globalCompositeOperation = 'source-over';
+    uctx.clearRect(0, 0, TW, TH);
 
     drawBackdrop(cx, cy);
     ctx.drawImage(cur.ground, -cx, -cy);
@@ -1004,7 +1040,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       const sx = gs.x - cx;
       const sy = gs.y - cy;
       if (sx > TW || sy > TH || sx + gs.c.width < 0 || sy + gs.c.height < 0) continue;
-      drawSketchOver(ctx, gs.id, cx, cy, () => ctx.drawImage(gs.c, sx, sy));
+      drawSketchOver(uctx, gs.id, cx, cy, () => uctx.drawImage(gs.c, sx, sy));
     }
 
     // depth-sorted scene
@@ -1029,6 +1065,9 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       if (sx > TW || sy > TH || sx + o.col.width < 0 || sy + o.col.height < 0) continue;
       if (regionState(o.region) === 'sketch') continue;
       ctx.drawImage(o.col, sx, sy);
+      uctx.globalCompositeOperation = 'destination-out';
+      uctx.drawImage(o.col, sx, sy);
+      uctx.globalCompositeOperation = 'source-over';
       if (o.emi) ectx.drawImage(o.emi, sx, sy);
     }
 
@@ -1076,14 +1115,6 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       const r = pal.carry.r;
       lctx.drawImage(lightSprite(pal.carry.color), player.x - cx - r, player.y - cy - 12 - r, r * 2, r * 2);
     }
-    // unresolved regions read as lamplit paper
-    for (const id of Object.keys(cur.map.sketch ?? {})) {
-      const st = regionState(id);
-      if (st === 'none') continue;
-      const r = cur.regions[id];
-      lctx.globalAlpha = st === 'sweep' ? 0.8 * (1 - sweepFront(id)) : 0.8;
-      lctx.drawImage(paperC, r.x - cx - 24, r.y - cy - 24, r.w + 48, r.h + 48);
-    }
     lctx.globalAlpha = 1;
     lctx.globalCompositeOperation = 'source-over';
     ctx.globalCompositeOperation = 'multiply';
@@ -1098,6 +1129,11 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       ctx.restore();
     }
     ctx.globalCompositeOperation = 'source-over';
+
+    /* ------------------------------ sketches ------------------------------ */
+    ctx.globalAlpha = 0.94;
+    ctx.drawImage(unlitC, 0, 0);
+    ctx.globalAlpha = 1;
 
     /* ------------------------- emissive and bloom ------------------------- */
     drawSkyLights(cx, cy);

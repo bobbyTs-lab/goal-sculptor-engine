@@ -577,30 +577,43 @@ export function balcony(c: Ctx, x0: number, w: number, y0: number, h: number) {
 
 /* ---------------------------------- roofs ---------------------------------- */
 
-/** Flat roof plane with parapet lines; returns the roof rect for clutter. */
+/** Flat roof plane with parapet walls; returns the inner roof rect for clutter. */
 export function flatRoof(c: Ctx, parapet: ParapetKind = c.st.parapet, x0 = c.pad, w = c.FW, top = c.rTop, bottom = c.fTop) {
   const s = c.s;
   const m = c.roofM;
+  const pm = c.roof2M;
   for (let y = top; y < bottom; y++)
     for (let x = x0; x < x0 + w; x++) {
-      let v = 2.1 + (fn(x, y, 9, c.seed + 7) - 0.5) * 0.8 + (h2(x, y, c.seed) - 0.5) * 0.25;
-      if (vn(x, y, 5, c.seed + 9) > 0.86) v -= 0.6; // cracks / stains
+      // lime-plastered terrace in large squares, stained and patched
+      const sq = (x - x0) % 10 === 0 || (y - top) % 8 === 0;
+      let v = 2.05 + (fn(x, y, 9, c.seed + 7) - 0.5) * 0.7 + (h2(x >> 3, y >> 3, c.seed) - 0.5) * 0.35 + (h2(x, y, c.seed) - 0.5) * 0.22;
+      if (sq) v -= 0.35;
+      if (vn(x, y, 5, c.seed + 9) > 0.86) v -= 0.55;
       s.p(x, y, tone(m, v, x, y));
     }
-  // parapet edges: top & sides thin, front thicker
-  const pm = c.roof2M;
-  s.hl(x0, x0 + w - 1, top, tone(pm, 3.4, 0, 0));
-  s.hl(x0, x0 + w - 1, top + 1, tone(pm, 2.2, 0, 0));
-  s.vl(x0, top, bottom - 1, tone(pm, 3.6, 0, 0));
-  s.vl(x0 + w - 1, top, bottom - 1, tone(pm, 2, 0, 0));
-  // inner shadow from the north and west parapets
-  s.dshade(x0 + 1, top + 2, w - 2, 3, tone(m, 0.8, 0, 0), (_x, y) => 0.6 - (y - top - 2) * 0.2);
-  s.dshade(x0 + 1, top + 2, 2, bottom - top - 2, tone(m, 0.9, 0, 0), 0.4);
-  // front parapet (part of the facade top)
-  s.hl(x0, x0 + w - 1, bottom - 1, tone(pm, 3.8, 0, 0));
-  s.hl(x0, x0 + w - 1, bottom, tone(pm, 3.2, 0, 0));
-  if (parapet === 'crenel' || parapet === 'stepped' || parapet === 'toron') merlons(c, parapet, x0, w, bottom);
-  return { x: x0, y: top, w, h: bottom - top };
+  if (parapet !== 'none' || c.st.id === 'fustat' || c.st.id === 'neolithic') {
+    // parapet walls: 3px thick, lit on the top and left
+    for (let x = x0; x < x0 + w; x++) {
+      s.p(x, top, tone(pm, 3.7, x, top));
+      s.p(x, top + 1, tone(pm, 2.8, x, top));
+      s.p(x, top + 2, tone(pm, 1.9, x, top));
+    }
+    for (let y = top; y < bottom; y++) {
+      s.p(x0, y, tone(pm, 3.8, x0, y));
+      s.p(x0 + 1, y, tone(pm, 3, x0, y));
+      s.p(x0 + w - 1, y, tone(pm, 1.5, x0, y));
+      s.p(x0 + w - 2, y, tone(pm, 2.2, x0, y));
+    }
+    // inner shadow cast by the north and west parapets
+    s.dshade(x0 + 2, top + 3, w - 4, 3, tone(m, 0.7, 0, 0), (_x, y) => 0.7 - (y - top - 3) * 0.22);
+    s.dshade(x0 + 2, top + 3, 2, bottom - top - 3, tone(m, 0.8, 0, 0), 0.45);
+  }
+  // front parapet: the top of the facade
+  s.hl(x0, x0 + w - 1, bottom - 2, tone(pm, 3.9, 0, 0));
+  s.hl(x0, x0 + w - 1, bottom - 1, tone(pm, 3.3, 0, 0));
+  s.hl(x0, x0 + w - 1, bottom, tone(pm, 2.6, 0, 0));
+  if (parapet === 'crenel' || parapet === 'stepped' || parapet === 'toron') merlons(c, parapet, x0, w, bottom - 1);
+  return { x: x0 + 2, y: top + 3, w: w - 4, h: bottom - top - 5 };
 }
 
 /** Merlons standing on the front parapet. */
@@ -700,92 +713,150 @@ export function pitchedRoof(c: Ctx, kind: RoofKind, rise: number, x0 = c.pad, w 
 
 /* ------------------------------ roof clutter ------------------------------- */
 
-/** Water jars, laundry, a rooftop room, a wind catcher, plants, pigeons. */
-export function roofClutter(c: Ctx, r: { x: number; y: number; w: number; h: number }, kinds: string[] = ['jars', 'laundry', 'room', 'catcher', 'plants']) {
+/**
+ * Roof life: water jars, laundry lines, rooftop rooms, wind catchers, light
+ * wells glowing from the courtyard below, vine pergolas, potted plants.
+ */
+export function roofClutter(c: Ctx, r: { x: number; y: number; w: number; h: number }, kinds: string[] = ['jars', 'laundry', 'room', 'catcher', 'plants', 'well', 'pergola']) {
   const s = c.s;
   const R = c.R;
-  const used: { x: number; w: number }[] = [];
-  const spot = (w: number) => {
-    for (let tries = 0; tries < 8; tries++) {
-      const x = r.x + 3 + Math.floor(R.next() * Math.max(1, r.w - w - 6));
-      if (!used.some((u) => x < u.x + u.w + 2 && x + w + 2 > u.x)) {
-        used.push({ x, w });
-        return x;
+  if (r.w < 10 || r.h < 6) return;
+  const occ: { x: number; y: number; w: number; h: number }[] = [];
+  const place = (w: number, h: number, yPref?: 'top' | 'any') => {
+    for (let tries = 0; tries < 14; tries++) {
+      const x = r.x + 1 + Math.floor(R.next() * Math.max(1, r.w - w - 2));
+      const y = yPref === 'top' ? r.y + Math.floor(R.next() * Math.max(1, Math.min(4, r.h - h))) : r.y + Math.floor(R.next() * Math.max(1, r.h - h));
+      if (x + w > r.x + r.w || y + h > r.y + r.h + 2) continue;
+      if (!occ.some((o) => x < o.x + o.w + 2 && x + w + 2 > o.x && y < o.y + o.h + 1 && y + h + 1 > o.y)) {
+        occ.push({ x, y, w, h });
+        return { x, y };
       }
     }
-    return -1;
+    return null;
   };
-  for (const k of kinds) {
-    if (R.next() < 0.35 && k !== 'room') continue;
-    if (k === 'room' && (r.w < 40 || R.next() < 0.5)) continue;
-    if (k === 'catcher' && R.next() < 0.5) continue;
+  const order = [...kinds].sort(() => R.next() - 0.5);
+  const target = Math.min(order.length, 2 + Math.floor((r.w * r.h) / 500) + (R.next() < 0.5 ? 1 : 0));
+  let placed = 0;
+  for (const k of order) {
+    if (placed >= target) break;
     switch (k) {
       case 'jars': {
-        const x = spot(8);
-        if (x < 0) break;
-        const y = r.y + 4 + Math.floor(R.next() * Math.max(1, r.h - 10));
-        for (let i = 0; i < 3; i++) {
-          const jx = x + i * 3;
-          s.ellipse(jx + 1.5, y + 2, 1.6, 2.2, (xx, yy) => tone(mat('#b06a40'), 2.2 + (xx < jx + 1 ? 0.8 : 0) - (yy - y) * 0.2, xx, yy));
-          s.p(jx + 1, y - 0, tone(mat('#b06a40'), 3.4, 0, 0));
+        const n = 2 + Math.floor(R.next() * 3);
+        const p = place(n * 3 + 1, 6);
+        if (!p) break;
+        for (let i = 0; i < n; i++) {
+          const jx = p.x + i * 3;
+          s.ellipse(jx + 1.5, p.y + 3, 1.6, 2.4, (xx, yy) => tone(mat('#b06a40'), 2.2 + (xx < jx + 1 ? 0.9 : 0) - (yy - p.y) * 0.2, xx, yy));
+          s.p(jx + 1, p.y + 1, tone(mat('#3a2420'), 1, 0, 0));
         }
+        s.dshade(p.x + 1, p.y + 6, n * 3, 1, tone(c.roofM, 0.6, 0, 0), 0.7);
+        placed++;
         break;
       }
       case 'laundry': {
-        const x = spot(14);
-        if (x < 0) break;
-        const y = r.y + 2 + Math.floor(R.next() * Math.max(1, r.h - 12));
-        s.vl(x, y, y + 7, hex('#4a3426'));
-        s.vl(x + 13, y, y + 7, hex('#4a3426'));
-        s.hl(x, x + 13, y + 1, hex('#8a7a68'));
-        const cloth = ['#e8e0d0', '#b04a3a', '#3a6a8a', '#d8b860'];
-        for (let i = 0; i < 3; i++) {
+        const lw = 12 + Math.floor(R.next() * 8);
+        const p = place(lw, 9);
+        if (!p) break;
+        s.vl(p.x, p.y, p.y + 8, hex('#4a3426'));
+        s.vl(p.x + lw - 1, p.y, p.y + 8, hex('#4a3426'));
+        s.hl(p.x, p.x + lw - 1, p.y + 1, hex('#8a7a68'));
+        const cloth = ['#e8e0d0', '#b04a3a', '#3a6a8a', '#d8b860', '#5a7a4a'];
+        for (let x = p.x + 2; x < p.x + lw - 3; x += 4) {
           const cm = mat(cloth[Math.floor(R.next() * cloth.length)]);
-          s.fill(x + 2 + i * 4, y + 2, 3, 4, cm, (xx, yy) => 2.4 - (yy - y) * 0.15 + (xx === x + 2 + i * 4 ? 0.6 : 0));
+          const ch = 3 + Math.floor(R.next() * 3);
+          s.fill(x, p.y + 2, 3, ch, cm, (xx, yy) => 2.6 - (yy - p.y) * 0.12 + (xx === x ? 0.6 : 0));
+          s.dshade(x + 1, p.y + 2 + ch + 1, 3, 2, tone(c.roofM, 0.6, 0, 0), 0.5);
         }
+        placed++;
         break;
       }
       case 'room': {
-        const w = 14 + Math.floor(R.next() * 8);
-        const x = spot(w);
-        if (x < 0) break;
-        const y = r.y + 2;
-        const hh = 12;
-        // small rooftop room: roof, facade, door
-        s.fill(x, y, w, 4, c.roofM, (xx, yy) => 2.6 + (yy === y ? 0.8 : 0));
-        s.fill(x, y + 4, w, hh - 4, c.wallM, (xx, yy) => 2.2 + (xx === x ? 0.8 : 0) - (xx === x + w - 1 ? 0.8 : 0));
-        const dx = x + Math.floor(w / 2) - 2;
-        const lit = c.night && R.next() < c.lit;
-        for (let yy = y + 6; yy < y + hh; yy++)
+        if (r.w < 30) break;
+        const w = 14 + Math.floor(R.next() * 10);
+        const p = place(w, 16, 'top');
+        if (!p) break;
+        const y = p.y;
+        const hh = 15;
+        s.fill(p.x - 1, y, w + 2, 5, c.roof2M, (xx, yy) => 2.4 + (yy === y ? 1.2 : 0) + (xx === p.x - 1 ? 0.6 : 0));
+        s.fill(p.x, y + 5, w, hh - 5, c.wallM, (xx, yy) => 2.3 + (xx === p.x ? 0.9 : 0) - (xx >= p.x + w - 2 ? 0.8 : 0) + (h2(xx, yy, c.seed) - 0.5) * 0.3);
+        const dx = p.x + Math.floor(w / 2) - 2;
+        const lit = c.night && R.next() < c.lit + 0.1;
+        for (let yy = y + 7; yy < y + hh; yy++)
           for (let xx = dx; xx < dx + 4; xx++) {
-            if (lit) warmAt(s, xx, yy, 3 - (yy - y - 6) * 0.2);
+            if (yy === y + 7 && (xx === dx || xx === dx + 3)) continue;
+            if (lit) s.e(xx, yy, tone(WARM, 3.1 - (yy - y - 7) * 0.12, xx, yy), tone(WARM, 1.4, xx, yy));
             else s.p(xx, yy, tone(mat('#2a2234'), 1.2, xx, yy));
           }
-        s.dshade(x, y + hh, w, 2, tone(c.roofM, 0.6, 0, 0), 0.6);
-        if (lit) s.light({ x: dx + 2 - c.pad, y: -(c.base - (y + hh)) + 2, z: c.base - (y + hh) + 4, r: 26, color: '#ffae58', i: 0.4 });
+        s.dshade(p.x + 1, y + hh, w + 2, 3, tone(c.roofM, 0.5, 0, 0), (_x, yy) => 0.75 - (yy - y - hh) * 0.2);
+        if (lit) s.light({ x: dx + 2 - c.pad, y: -(c.base - (y + hh)) + 2, z: c.base - (y + hh) + 4, r: 30, color: '#ffae58', i: 0.45 });
+        placed++;
         break;
       }
       case 'catcher': {
-        // wind catcher (malqaf): a box with a sloped top opening north
-        const x = spot(8);
-        if (x < 0) break;
-        const y = r.y + 1;
-        s.fill(x, y + 3, 8, 9, c.wallM, (xx) => 2.4 + (xx === x ? 0.9 : 0) - (xx === x + 7 ? 0.9 : 0));
-        s.poly([[x - 1, y + 4], [x + 9, y + 4], [x + 9, y + 1], [x - 1, y + 3]], (xx, yy) => tone(c.woodM, 2.4 + (yy === y + 1 ? 0.8 : 0), xx, yy));
-        s.rect(x + 2, y + 5, 4, 3, tone(mat('#2a2234'), 1, 0, 0));
-        s.dshade(x + 8, y + 5, 3, 8, tone(c.roofM, 0.6, 0, 0), 0.6);
+        if (c.st.id !== 'fustat') break;
+        const p = place(9, 14, 'top');
+        if (!p) break;
+        const { x, y } = p;
+        s.fill(x, y + 4, 8, 10, c.wallM, (xx) => 2.4 + (xx === x ? 0.9 : 0) - (xx === x + 7 ? 0.9 : 0));
+        s.poly([[x - 1, y + 5], [x + 9, y + 5], [x + 9, y + 1], [x - 1, y + 3]], (xx, yy) => tone(c.woodM, 2.4 + (yy <= y + 2 ? 0.9 : 0), xx, yy));
+        s.rect(x + 2, y + 6, 4, 3, tone(mat('#2a2234'), 1, 0, 0));
+        s.dshade(x + 8, y + 6, 3, 9, tone(c.roofM, 0.6, 0, 0), 0.6);
+        placed++;
+        break;
+      }
+      case 'well': {
+        // light well over an inner courtyard: lamplight rises from below
+        const w = 12 + Math.floor(R.next() * 8);
+        const h = 8 + Math.floor(R.next() * 4);
+        const p = place(w, h);
+        if (!p) break;
+        const lit = c.night && R.next() < 0.75;
+        for (let yy = p.y; yy < p.y + h; yy++)
+          for (let xx = p.x; xx < p.x + w; xx++) {
+            const edgeN = yy < p.y + 2;
+            if (edgeN) s.p(xx, yy, tone(c.wallM, 1.6, xx, yy));
+            else if (lit) s.e(xx, yy, tone(WARM, 1.2 + ((yy - p.y) / h) * 1.6 + h2(xx, yy, 2) * 0.3, xx, yy), tone(WARM, 0.5 + ((yy - p.y) / h), xx, yy));
+            else s.p(xx, yy, tone(mat('#1e1826'), 0.8 + (yy - p.y) / h, xx, yy));
+          }
+        s.hl(p.x - 1, p.x + w, p.y - 1, tone(c.roof2M, 3.6, 0, 0));
+        s.hl(p.x - 1, p.x + w, p.y + h, tone(c.roof2M, 3.2, 0, 0));
+        s.vl(p.x - 1, p.y, p.y + h, tone(c.roof2M, 3.4, 0, 0));
+        s.vl(p.x + w, p.y, p.y + h, tone(c.roof2M, 2.2, 0, 0));
+        if (lit) {
+          // a palm frond or a tree top reaching up from the courtyard
+          if (R.next() < 0.5) for (let i = 0; i < 7; i++) s.p(p.x + 2 + i, p.y + h - 2 - (i % 3), tone(mat('#3a6a3a'), 1.6 + (i % 2), 0, 0));
+          s.light({ x: p.x + w / 2 - c.pad, y: -(c.base - (p.y + h)), z: c.base - (p.y + h / 2), r: 34, color: '#ffa850', i: 0.55, flicker: 0.06 });
+        }
+        placed++;
+        break;
+      }
+      case 'pergola': {
+        const w = 14 + Math.floor(R.next() * 6);
+        const p = place(w, 10);
+        if (!p) break;
+        const wood = c.woodM;
+        for (let x = p.x; x < p.x + w; x += 3) s.vl(x, p.y, p.y + 9, tone(wood, 2.2, 0, 0));
+        for (let y = p.y; y < p.y + 10; y += 3) s.hl(p.x, p.x + w - 1, y, tone(wood, 2.8, 0, 0));
+        for (let i = 0; i < w * 3; i++) {
+          const x = p.x + Math.floor(R.next() * w);
+          const y = p.y + Math.floor(R.next() * 9);
+          s.p(x, y, tone(mat('#4a7a3a'), 1.4 + R.next() * 2, x, y));
+        }
+        s.dshade(p.x + 2, p.y + 10, w, 2, tone(c.roofM, 0.5, 0, 0), 0.6);
+        placed++;
         break;
       }
       case 'plants': {
-        const x = spot(6);
-        if (x < 0) break;
-        const y = r.y + r.h - 8 - Math.floor(R.next() * Math.max(1, r.h - 14));
-        s.rect(x + 1, y + 4, 4, 3, tone(mat('#9a5a3a'), 2.2, 0, 0));
-        for (let i = 0; i < 9; i++) {
-          const px = x + Math.floor(R.next() * 6);
-          const py = y + Math.floor(R.next() * 5);
+        const p = place(7, 8);
+        if (!p) break;
+        s.rect(p.x + 1, p.y + 5, 5, 3, tone(mat('#9a5a3a'), 2.2, 0, 0));
+        s.hl(p.x + 1, p.x + 5, p.y + 5, tone(mat('#9a5a3a'), 3.2, 0, 0));
+        for (let i = 0; i < 12; i++) {
+          const px = p.x + Math.floor(R.next() * 7);
+          const py = p.y + Math.floor(R.next() * 6);
           s.p(px, py, tone(mat('#4a7a3a'), 1.6 + R.next() * 2, px, py));
         }
+        placed++;
         break;
       }
     }

@@ -399,7 +399,7 @@ export function compileMap(m: TownMap): Compiled {
       const rw = r.w * T;
       const rh = r.h * T + 40;
       const c = crop(g.buf, rx, ry, rw, rh);
-      groundSketch.push({ id, x: rx, y: ry, c: canvasOf(toSketch(c, { seed: rx + ry, ragged: 6, grid: true })) });
+      groundSketch.push({ id, x: rx, y: ry, c: canvasOf(toSketch(c, { seed: rx + ry, ragged: 6, grid: true, edge: 0.42 })) });
       x0 = Math.min(x0, rx);
       y0 = Math.min(y0, ry);
       x1 = Math.max(x1, rx + rw);

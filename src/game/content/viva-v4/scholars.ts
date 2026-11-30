@@ -56,15 +56,40 @@ export function knownScholars(): KnownScholars {
   return map;
 }
 
-/** Capitalised words in the material the candidate saw: places and events, not citations. */
-export function contextWords(f: VivaForm): Set<string> {
+function materialText(f: VivaForm): string[] {
   const text: string[] = [];
   const walk = (v: unknown) => {
     if (typeof v === 'string') text.push(v);
     else if (Array.isArray(v)) v.forEach(walk);
-    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => k !== 'models' && k !== 'claims' && walk(x));
+    else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => k !== 'models' && k !== 'claims' && k !== 'misconceptions' && walk(x));
   };
   walk(f);
+  return text;
+}
+
+/**
+ * The known scholars, plus the dates the material itself attaches to them
+ * ("Henry A. Smith … 1887"), so that repeating the material is never taken
+ * for a misdated citation.
+ */
+export function knownFor(f: VivaForm): KnownScholars {
+  const base = knownScholars();
+  const map: KnownScholars = new Map([...base].map(([k, v]) => [k, [...v]]));
+  for (const t of materialText(f)) {
+    const years = (t.match(/(?<!\d)(1[5-9]\d\d|20\d\d)(?!\d)/g) || []).map(Number);
+    if (!years.length) continue;
+    for (const w of t.match(/[\p{Lu}][\p{L}'-]+/gu) || []) {
+      const k = w.toLowerCase();
+      const ys = map.get(k);
+      if (ys) for (const y of years) if (!ys.includes(y)) ys.push(y);
+    }
+  }
+  return map;
+}
+
+/** Capitalised words in the material the candidate saw: places and events, not citations. */
+export function contextWords(f: VivaForm): Set<string> {
+  const text = materialText(f);
   const out = new Set<string>();
   for (const t of text) for (const w of t.match(/[\p{Lu}][\p{L}'-]+/gu) || []) out.add(w.toLowerCase());
   // Names of scholars are not context, even when the material mentions them.

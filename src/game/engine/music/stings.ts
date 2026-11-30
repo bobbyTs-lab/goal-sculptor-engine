@@ -31,6 +31,9 @@ export interface Sting {
   duck: number;
 }
 
+/** Level trims for the fullest stings (measured: they peaked near -1.5 dBFS over a quiet bed). */
+const STING_GAIN: Partial<Record<StingName, number>> = { breakthrough: 0.7, final: 0.8, 'viva-pass': 0.8, chapter: 0.85, sealed: 0.85 };
+
 export interface StingCtx {
   palette: Palette;
   tempo: number;
@@ -189,6 +192,8 @@ export function composeSting(name: StingName, ctx: StingCtx): Sting {
     }
   }
   ev.sort((a, b) => a.t - b.t);
+  const g = STING_GAIN[name] ?? 1;
+  if (g !== 1) for (const e of ev) e.vel *= g;
   return { name, events: ev, dur, duck };
 }
 

@@ -146,6 +146,7 @@ export class MusicEngine {
     if (!ctx) return;
     const now = ctx.currentTime;
     const cue = this.conductor.setMood({ mood, age: opts.age, intensity: opts.intensity }, now);
+    if (this.live) this.prewarm(mood, opts.age);
     if (cue) this.renderSting('breakthrough', cue.t, cue.until, cue.palette.id, cue.tempo);
     this.startTimer();
     this.pump();
@@ -164,6 +165,24 @@ export class MusicEngine {
     if (opts.tier !== undefined) this.conductor.setTier(opts.tier);
     const sting = composeSting(name, { palette: pal, tempo: key ? pal.tempo : h.tempo, tier: this.conductor.tier });
     this.renderSting(name, t, t + sting.dur, pal.id, key ? pal.tempo : h.tempo);
+  }
+
+  /** Queue the buffers a mood's palette will need (live contexts only; offline renders stay deterministic). */
+  private prewarm(mood: Mood, age?: number | string) {
+    const v = this.voices;
+    if (!v) return;
+    const pal = this.conductor.paletteFor(mood === 'breakthrough' ? 'explore' : mood, age);
+    const notes = (lo: number, hi: number) => {
+      const out: number[] = [];
+      for (let m = lo; m <= hi; m++) if (pal.mode.includes((((m - pal.root) % 12) + 12) % 12)) out.push(m);
+      return out;
+    };
+    v.warm(pal.voices.pulse, notes(52, 84));
+    v.warm(pal.voices.bass, notes(33, 52));
+    v.warm(pal.voices.lead, notes(pal.leadRange[0], pal.leadRange[1]));
+    v.warm(pal.voices.counter, notes(48, 84));
+    v.warm(pal.voices.texture, notes(72, 98));
+    v.warm('piano', notes(48, 84));
   }
 
   setIntensity(v: number) {

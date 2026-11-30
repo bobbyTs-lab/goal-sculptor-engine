@@ -38,6 +38,7 @@ export const SOURCES: SourcesForm[] = [
       { id: 'd', text: 'That after 27 BCE his power was in practice no greater than his colleagues\'.', accept: ['cannot'] },
       { id: 'e', text: 'That the regime wanted its story displayed in the provinces, in republican language.', accept: ['establishes'] },
       { id: 'f', text: 'What ordinary people in Galatia thought of Augustus.', accept: ['cannot'] },
+      { id: 'g', text: 'That leading provincials in Galatia wished to display their loyalty to Augustus.', accept: ['suggests'] },
     ],
     written: {
       id: 'src-resgestae-w',
@@ -167,7 +168,7 @@ export const SOURCES: SourcesForm[] = [
       { id: 'a', text: 'That a well-placed friar accused the conquerors of systematic violence in the 1540s.', accept: ['establishes'] },
       { id: 'b', text: 'The exact number of Indigenous people who died in the Caribbean.', accept: ['cannot'] },
       { id: 'c', text: 'That Indigenous Caribbean peoples were by nature meek and without guile.', accept: ['cannot'] },
-      { id: 'd', text: 'That the Caribbean population fell catastrophically after 1492.', accept: ['suggests', 'establishes'] },
+      { id: 'd', text: 'That the Caribbean population fell catastrophically after 1492.', accept: ['suggests'] },
       { id: 'e', text: 'How Indigenous people themselves described the conquest.', accept: ['cannot'] },
       { id: 'f', text: 'Which arguments a reformer thought might move the Spanish court.', accept: ['establishes'] },
     ],

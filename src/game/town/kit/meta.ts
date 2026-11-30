@@ -59,7 +59,7 @@ export const PROP_META: Record<string, PropMeta> = {
   boulder: { fw: 2, fd: 1, solid: true, layer: 'object', note: 'boulder', kits: 'palaeo,andes' },
 
   /* ---------------- market & work ---------------- */
-  stall: { fw: 3, fd: 2, solid: true, layer: 'object', note: 'market stall: opts {goods: spice|cloth|pots|fruit|books|fish|bread, awning: [hex...], keeper: bool}', kits: '*' },
+  stall: { fw: 3, fd: 2, solid: true, layer: 'object', light: { z: 18, r: 56, color: '#ffb060', i: 0.75, flicker: 0.08 }, note: 'market stall: opts {goods: spice|cloth|pots|fruit|books|fish|bread, awning: [hex...], keeper: bool}', kits: '*' },
   sacks: { fw: 1, fd: 1, solid: true, layer: 'object', note: 'open sacks of goods: opts {colors}', kits: '*' },
   jars: { fw: 1, fd: 1, solid: true, layer: 'object', note: 'cluster of storage jars', kits: '*' },
   bale: { fw: 1, fd: 1, solid: true, layer: 'object', note: 'corded bales of cloth/pepper', kits: '*' },
