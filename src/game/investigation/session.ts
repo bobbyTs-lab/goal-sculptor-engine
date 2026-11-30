@@ -112,7 +112,7 @@ const toastText = (s: string) =>
     .replace(/\s+/g, ' ')
     .trim();
 
-const clip = (s: string, n = 38) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
+const clip = (s: string, n = 72) => (s.length > n ? s.slice(0, n - 1).trimEnd() + '…' : s);
 
 /**
  * Load or create the controller for a quest. State lives in

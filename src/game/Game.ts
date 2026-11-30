@@ -1472,14 +1472,18 @@ export class Game {
 
   private drawToasts() {
     const ctx = this.ctx;
-    this.toasts.forEach((tt, k) => {
+    let y0 = 24;
+    this.toasts.forEach((tt) => {
       const a = tt.t < 0.25 ? tt.t / 0.25 : tt.t > 3.1 ? (3.6 - tt.t) / 0.5 : 1;
-      const w = Math.min(W - 20, measure(tt.text) + 16);
-      const y = 24 + k * 18 - Math.round((1 - a) * 6);
+      const lines = wrapToast(tt.text, W - 36);
+      const w = Math.min(W - 20, Math.max(...lines.map((l) => measure(l))) + 16);
+      const h = 5 + lines.length * 10;
+      const y = y0 - Math.round((1 - a) * 6);
       ctx.globalAlpha = Math.max(0, a);
-      frame(ctx, (W - w) / 2, y, w, 15, tt.color);
-      drawText(ctx, tt.text, W / 2, y + 2, tt.color, { shadow: '#0a0814', align: 'center' });
+      frame(ctx, (W - w) / 2, y, w, h, tt.color);
+      lines.forEach((l, i) => drawText(ctx, l, W / 2, y + 2 + i * 10, tt.color, { shadow: '#0a0814', align: 'center' }));
       ctx.globalAlpha = 1;
+      y0 += h + 3;
     });
   }
 
@@ -1528,4 +1532,20 @@ export function roman(n: number): string {
 
 export function shadeHex(h: string, k: number) {
   return css(shade(hex(h), k));
+}
+
+/** Split a toast into at most two lines that fit `max` pixels (the second is shortened if it must be). */
+function wrapToast(text: string, max: number): string[] {
+  if (measure(text) <= max) return [text];
+  const words = text.split(' ');
+  let first = '';
+  let i = 0;
+  while (i < words.length && measure(first ? `${first} ${words[i]}` : words[i]) <= max) first = first ? `${first} ${words[i++]}` : words[i++];
+  if (!first) return [text];
+  let rest = words.slice(i).join(' ');
+  if (measure(rest) > max) {
+    while (rest.length > 4 && measure(rest + '...') > max) rest = rest.slice(0, -1);
+    rest = rest.trimEnd() + '...';
+  }
+  return rest ? [first, rest] : [first];
 }

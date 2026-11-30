@@ -216,7 +216,8 @@ describe('Stage VII: replies carry no move labels', () => {
     const chance = items.reduce((s, it) => s + it.options.filter((o) => o.correct).length / it.options.length, 0) / items.length;
     const rate = (pick: (it: Item) => number[]) => items.reduce((s, it) => s + expected(it, pick(it)), 0) / items.length;
     const report = Object.entries(BOTS).map(([n, b]) => [n, rate((it) => b(it.options, it))] as const);
-    for (const [n, r] of report) expect(r, `${n} (chance ${chance.toFixed(2)})`).toBeLessThanOrEqual(chance + 0.1);
+    if (process.env.VIVA_REPORT) console.log(`chance ${chance.toFixed(2)}; ` + report.map(([n, r]) => `${n} ${r.toFixed(2)}`).join('; '));
+    for (const [n, r] of report) expect(r, `${n} (chance ${chance.toFixed(2)})`).toBeLessThanOrEqual(chance + 0.06);
   });
 
   it('a strategy that hunts for the vocabulary of "good" moves no longer finds the best reply reliably', () => {
@@ -229,7 +230,8 @@ describe('Stage VII: replies carry no move labels', () => {
       const m = Math.max(...sc);
       return s + expected(it, sc.map((_, i) => i).filter((i) => sc[i] === m));
     }, 0);
-    expect(hits / items.length).toBeLessThanOrEqual(0.45);
+    if (process.env.VIVA_REPORT) console.log(`cue-word strategy finds the best reply in ${(100 * hits / items.length).toFixed(0)}% of rounds`);
+    expect(hits / items.length).toBeLessThanOrEqual(0.4);
   });
 
   it('still rewards reading: the best reply each round scores full marks for every thesis', () => {
@@ -310,6 +312,7 @@ describe('the reviewer\'s naive strategy still fails', () => {
         expect(outcomeOf(total, results), `forms #${k}`).toBe('refer');
         expect(total, `forms #${k}`).toBeLessThanOrEqual(41);
       }
+    if (process.env.VIVA_REPORT) console.log(`naive totals: ${totals.join(', ')}`);
     // and Stage I never rates the guesser above "Developing"
     for (const f of FORMS.synthesis as SynthesisForm[]) expect(naiveSynthesis(f), f.id).toBeLessThan(0.55);
   });

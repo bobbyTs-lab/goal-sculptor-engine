@@ -1616,3 +1616,27 @@ button.cx-ev:focus-visible {
     max-width: calc(100vw - 32px);
   }
 }
+
+/* Toasts in the Archive and the reconstructions (announced via the live region already). */
+.cx-town-toasts {
+  position: absolute;
+  top: max(52px, calc(env(safe-area-inset-top) + 44px));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  max-width: min(92vw, 640px);
+  pointer-events: none;
+  z-index: 4;
+}
+.cx-town-toast {
+  padding: 5px 12px;
+  border: 2px solid;
+  background: rgba(10, 8, 20, 0.86);
+  font-size: 14px;
+  line-height: 1.35;
+  text-align: center;
+  animation: cx-fade 0.25s ease-out;
+}

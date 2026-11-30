@@ -17,7 +17,8 @@ import { INVESTIGATIONS } from '../index';
 import { FIXTURE } from './fixture';
 import { advanceCase } from './Dev';
 import { CalibrationSummary } from './Judge';
-import { SECTIONS, stageOpen } from './common';
+import { SECTIONS } from './common';
+import { stageOpen } from './store';
 import { LINK_TYPES, MOVE_META, SOME_REGION, WRONG_LINK_HINT, authenticityNote, moveExplained, regionName, sentence, wrongLinkHint } from './meta';
 import './index';
 

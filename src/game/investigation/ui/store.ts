@@ -2,10 +2,13 @@
  * Presentation-only state the investigation UI keeps in the save, separate
  * from the controller's InvestigationState: card positions and pins on the
  * evidence board, the player's notes, who they have met, and the seminar trail.
- * Saved under `ext.investigationUi[questId]`.
+ * Saved under `ext.investigationUi[questId]`. Also read-only helpers the
+ * overlays share: the reader's signed name, and whether the seminar and the
+ * transfer task are open.
  */
 import type { Game } from '../../Game';
 import { getExt } from '../../state/save';
+import type { InvestigationController } from '../controller';
 
 export interface CardUi {
   /** Position on the board, in em (so the layout scales with text). */
@@ -47,4 +50,24 @@ export function readerName(game: Game): string | undefined {
   const story = game.save.ext?.story as { name?: unknown } | undefined;
   const n = typeof story?.name === 'string' ? story.name.trim() : '';
   return n && n !== 'Reader' ? n : undefined;
+}
+
+/**
+ * Whether the stage a goal names ('seminar' or 'transfer') is open to the
+ * player: every line of inquiry before it in the journal is done. Neither the
+ * controller nor the Archive's seminar alcove gates the seminar, so this is
+ * the moment the case itself asks for it (it becomes the current lead).
+ */
+export function stageOpen(c: InvestigationController, stage: 'seminar' | 'transfer'): boolean {
+  const goals = c.goals();
+  const at = c.q.goals.findIndex((g) => g.done === stage);
+  const before = at >= 0 ? goals.slice(0, at) : goals.filter((_, i) => c.q.goals[i].done !== 'seminar' && c.q.goals[i].done !== 'transfer');
+  return before.every((g) => g.done);
+}
+
+/** Evidence goals still open before the seminar (0 when it is the lead or later). */
+export function openBefore(c: InvestigationController, stage: 'seminar' | 'transfer'): number {
+  const goals = c.goals();
+  const at = c.q.goals.findIndex((g) => g.done === stage);
+  return (at >= 0 ? goals.slice(0, at) : goals).filter((g) => !g.done).length;
 }

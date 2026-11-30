@@ -211,14 +211,19 @@ function TownHost({ game, hud }: { game: Game; hud: boolean }) {
   const [scale, setScale] = useState(1);
   // The HUD hides during establishing sequences (their skip hint sits top-right)
   // and follows the place (the Journal button only inside an investigation).
-  const [view, setView] = useState({ cine: false, inQuest: false, goal: '' as string });
+  const [view, setView] = useState({ cine: false, inQuest: false, goal: '' as string, toasts: [] as { text: string; color: string }[] });
   useEffect(() => {
     const id = window.setInterval(() => {
       const cine = !!game.director.town?.cinematicPlaying;
       const inQuest = game.director.place?.kind === 'investigation';
       const goal = game.director.objective() || '';
-      setView((v) => (v.cine === cine && v.inQuest === inQuest && v.goal === goal ? v : { cine, inQuest, goal }));
-    }, 250);
+      // the classic canvas (where toasts are drawn) is hidden in towns, so show them here
+      const toasts = game.toasts.filter((t) => t.t < 3.4).map((t) => ({ text: t.text, color: t.color }));
+      const key = (x: { text: string }[]) => x.map((t) => t.text).join('\u0001');
+      setView((v) =>
+        v.cine === cine && v.inQuest === inQuest && v.goal === goal && key(v.toasts) === key(toasts) ? v : { cine, inQuest, goal, toasts },
+      );
+    }, 200);
     return () => window.clearInterval(id);
   }, [game]);
   const town = game.director.town;
@@ -280,6 +285,15 @@ function TownHost({ game, hud }: { game: Game; hud: boolean }) {
   return (
     <>
       <div ref={ref} className="cx-town-host" />
+      {hud && !view.cine && view.toasts.length > 0 && (
+        <div className="cx-town-toasts" aria-hidden="true">
+          {view.toasts.map((t, i) => (
+            <div key={`${i}:${t.text}`} className="cx-town-toast" style={{ borderColor: t.color, color: t.color }}>
+              {t.text}
+            </div>
+          ))}
+        </div>
+      )}
       {hud && !view.cine && view.goal && (
         <div className="cx-town-goal" role="status">
           {view.goal}

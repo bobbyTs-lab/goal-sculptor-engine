@@ -139,7 +139,10 @@ export function scoreDiagram(f: SynthesisForm, links: PlayerLink[]): Structured 
 
 /** The diagram as context for the written justification (see rubric.ts, WrittenContext). */
 export function diagramContext(f: SynthesisForm, links: PlayerLink[]): WrittenContext {
-  const judged = links.map((l) => ({ a: l.a, b: l.b, ok: judgeLink(f, l).kind !== 'unsupported' && judgeLink(f, l).kind !== 'nonsense' }));
+  const judged = links.map((l) => {
+    const k = judgeLink(f, l).kind;
+    return { a: l.a, b: l.b, ok: k !== 'unsupported' && k !== 'nonsense' };
+  });
   const contestedEnds = f.links.filter((k) => k.status === 'contested').flatMap((k) => [k.a, k.b]);
   return {
     cards: f.cards.map((c) => ({ id: c.id, label: c.label, terms: c.terms })),

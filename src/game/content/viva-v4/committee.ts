@@ -81,8 +81,8 @@ export const STAGES: StageMeta[] = [
     weight: 14,
     opener: 'The Canon needs connections, and so does your Atlas. Show me how these pieces join, and tell me which join you would not swear to.',
     rubric: [
-      { part: 'Diagram', weight: 60, what: 'Links the committee recognises, of the right kind. Links your cards cannot support cost marks; contested links earn half.' },
-      { part: 'Justification', weight: 40, what: 'A causal chain with its mechanism, specific evidence, and the link you trust least.' },
+      { part: 'Diagram', weight: 60, what: 'Links the committee recognises, of the right kind; contested links earn half. Every link the cards cannot carry costs marks, and joining a card that belongs to no chain costs more.' },
+      { part: 'Justification', weight: 40, what: 'A causal chain along links you drew, with its mechanism in more than the card labels; specific evidence doing work in a sentence; and the link you trust least.' },
     ],
   },
   {

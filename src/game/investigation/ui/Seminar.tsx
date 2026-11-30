@@ -13,12 +13,12 @@ import type { SeminarRound } from '../types';
 import { shuffled, useKeys } from '../../ui/hooks';
 import { audio } from '../../engine/audio';
 import { gradeOf } from '../../state/save';
-import { AuthLabel, CaseFile, DocSlip, Inv, MissingCase, Stamp, go, openBefore, useInv } from './common';
+import { AuthLabel, CaseFile, DocSlip, Inv, MissingCase, Stamp, go, useInv } from './common';
 import { speakerOf } from './cast';
 import { PixelIcon } from './icons';
 import { MOVE_META, UNREWARDED } from './meta';
 import { SourceDocument } from './Source';
-import { questUi } from './store';
+import { openBefore, questUi } from './store';
 
 type Phase = 'brief' | 'open' | 'round' | 'report';
 type Resp = SeminarRound['responses'][number];

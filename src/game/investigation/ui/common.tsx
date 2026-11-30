@@ -13,6 +13,7 @@ import { useKeys } from '../../ui/hooks';
 import { audio } from '../../engine/audio';
 import { burst } from '../../ui/juice';
 import { PixelIcon } from './icons';
+import { stageOpen } from './store';
 import { AUTH_META, CATEGORY_META, CERTAINTY_META, KIND_META, LADDER, authenticityNote, calibrationOffset, calibrationVerdict, listJoin, regionName } from './meta';
 
 /* --------------------------------- context --------------------------------- */
@@ -79,26 +80,6 @@ interface Section {
   label: string;
   icon: string;
   when?: (c: InvestigationController) => boolean;
-}
-
-/**
- * Whether the stage a goal names ('seminar' or 'transfer') is open to the
- * player: every line of inquiry before it in the journal is done. Neither the
- * controller nor the Archive's seminar alcove gates the seminar, so this is
- * the moment the case itself asks for it (it becomes the current lead).
- */
-export function stageOpen(c: InvestigationController, stage: 'seminar' | 'transfer'): boolean {
-  const goals = c.goals();
-  const at = c.q.goals.findIndex((g) => g.done === stage);
-  const before = at >= 0 ? goals.slice(0, at) : goals.filter((_, i) => c.q.goals[i].done !== 'seminar' && c.q.goals[i].done !== 'transfer');
-  return before.every((g) => g.done);
-}
-
-/** Evidence goals still open before the seminar (0 when it is the lead or later). */
-export function openBefore(c: InvestigationController, stage: 'seminar' | 'transfer'): number {
-  const goals = c.goals();
-  const at = c.q.goals.findIndex((g) => g.done === stage);
-  return (at >= 0 ? goals.slice(0, at) : goals).filter((g) => !g.done).length;
 }
 
 export const SECTIONS: Section[] = [
