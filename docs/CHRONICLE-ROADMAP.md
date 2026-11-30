@@ -6,6 +6,69 @@ It separates work that can be done in code from work that needs people:
 playtesters, historians, artists and learners. Scores here are claims to
 be tested, not marketing.
 
+## Current honest ratings (version 4)
+
+A fresh independent reviewer played version 4 in a browser (the opening from
+the title screen, two full investigations, every other system briefly, a
+phone viewport), wrote bots against the seminar and the Viva, and checked
+about 20 historical claims. It was not shown any earlier ratings. No
+self-rating was written down before the review arrived, so the independent
+scores are adopted as they stand; where they are lower than version 3
+(graphics), the lower score is adopted.
+
+| Metric | Independent (v4) | Adopted | The single biggest thing holding it back |
+|---|---|---|---|
+| Fun | 5 | **5** | Witty writing and satisfying evidence work, but a slow opening, sources that give their weaknesses away on a click, and (at review time) a hub that was hard to navigate and a story that ignored performance. |
+| Goal adherence | 4 | **4** | Real historian habits and real scholarship, but only 2 of 190 case sources are verbatim, most assessment is recognition, and written answers are checked by offline heuristics. First-year undergraduate in depth, not doctoral. |
+| Design | 6 | **6** | Excellent case screens (journal, board, report, claim register); at review time wayfinding, the text-size setting and phone layout had real holes. |
+| Graphics | 5 | **5** | Competent and sometimes atmospheric, but small sprites, noisy textures, low-contrast maps and (at review time) uneven pixels. Far from HD-2D. |
+| Ambition | 8 | **8** | A great deal is built and working with no image files: 12 cases with towns, Atlas, knowledge graph, library, 10 labs, an 8-stage Viva, adaptive music. Depth is uneven. |
+
+The adopted scores stay until another independent review has played the
+fixed build. Fixes made after the review are listed below; they are claims
+until someone else confirms them.
+
+### Fixed after the version 4 review
+- **Blocker: no menu inside a case.** Escape, the touch menu button and an
+  on-screen Menu button open the menu in towns; J/B and a Journal button
+  open the case journal.
+- **Unreachable desk hotspots (found in a scripted play-through).** In Ages
+  V–XII the scholarship and draft hotspots on the Archive door could never
+  be read; the door now plays them first. Tested for every case.
+- **Deductions crash.** Switching deductions with a blank selected crashed
+  every later overlay; fixed, regression-tested, and an error boundary now
+  catches any failing page.
+- **M5 hidden and stuck in the hub.** An x-ray silhouette shows the player
+  behind scenery; Vance's desk is in plain view; the gap behind the portal is
+  blocked.
+- **M6 wayfinding.** A "Next" line names the portal and the chapter; inside a
+  case it shows the current lead. Prompts never overflow.
+- **M7 (part).** A chapter's opening plays once per case.
+- **M10 (part).** On portrait phones the rotate hint no longer collides with
+  the HUD.
+- **Minor.** The HUD no longer overlaps Skip controls or overlay frames; Tab
+  moves focus; uneven pixels are gone (sharp-bilinear display); daylight maps
+  get a final contrast grade; story choices accept Enter; exports use the
+  viewer's downloads capability.
+- **In progress at the time of writing:** the seminar's move labels (M1),
+  seminar discoverability (M2), text size in case screens (M3), Library
+  classification of sources (M4), Viva scoring and feedback (M9), phone case
+  layout, story pacing and responsiveness (M7, M11), Atlas labels, and two
+  citations. This list is updated when each is verified.
+
+### Still open after the version 4 review (honest)
+- **Source questions give the answer away (M8).** Each probe reveals the
+  limitation instead of asking the player to diagnose it. A real fix needs a
+  prediction step authored for each of roughly 500 probes; it is content
+  work, not code, and has not been done.
+- **Depth of primary-source reading.** Most case sources are paraphrases,
+  composites or summaries of scholarship; very few are verbatim.
+- **Assessment of writing.** Offline heuristics cannot judge argument
+  quality; only the optional Claude examiner reads prose, and it has not
+  been validated against human markers.
+- **People.** No human playtest, no historian review, no learning study, no
+  pixel artist, no composer. These are the gates to every score above 6.
+
 ## Current honest ratings (version 3)
 
 A fresh independent reviewer played version 3 in a browser, wrote bots
