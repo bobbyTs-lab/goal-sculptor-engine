@@ -6,7 +6,8 @@ const dir = new URL("../dist-artifact/", import.meta.url);
 const js = readFileSync(new URL("chronicle.js", dir), "utf8").replace(/<\/script/gi, "<\\/script");
 const css = readFileSync(new URL("chronicle.css", dir), "utf8").replace(/<\/style/gi, "<\\/style");
 
-const html = `<title>Chronicle</title>
+const html = `<meta charset="utf-8">
+<title>Chronicle</title>
 <style>
 /* A single dark arcade world: the game commits to one look in every theme. */
 :root {

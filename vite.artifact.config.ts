@@ -15,6 +15,8 @@ export default defineConfig({
     jsxFactory: "React.createElement",
     jsxFragment: "React.Fragment",
     jsxInject: `import React from "react"`,
+    // escape non-ASCII so the inline script survives any page encoding
+    charset: "ascii",
   },
   define: {
     "process.env.NODE_ENV": JSON.stringify("production"),
