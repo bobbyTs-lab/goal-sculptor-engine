@@ -122,7 +122,7 @@ const PERC: Record<PercPiece, (sr: number, R: Rng) => Float32Array> = {
   clave: (sr, R) => modal(sr, 2400, [{ r: 1, a: 1, d: 0.08 }], 0.12, R, { click: 0.2, clickHz: 4000 }),
 };
 
-const PERC_GAIN: Partial<Record<PercPiece, number>> = { doum: 0.7, handlo: 0.7, bigdrum: 0.75, kick: 0.6, tek: 0.45, ka: 0.35, hand: 0.5, jingle: 0.3, shaker: 0.28, rattle: 0.3, hat: 0.2, tick: 0.3, tock: 0.3, anvil: 0.28, brush: 0.25, clave: 0.35, snap: 0.3, clap: 0.4, stone: 0.4, wood: 0.4 };
+const PERC_GAIN: Partial<Record<PercPiece, number>> = { doum: 0.55, handlo: 0.7, bigdrum: 0.75, kick: 0.6, tek: 0.45, ka: 0.35, hand: 0.5, jingle: 0.3, shaker: 0.28, rattle: 0.3, hat: 0.2, tick: 0.3, tock: 0.3, anvil: 0.28, brush: 0.25, clave: 0.35, snap: 0.3, clap: 0.4, stone: 0.4, wood: 0.4 };
 
 /** Harmonic amplitudes for the custom periodic waves. */
 const WAVES: Record<string, number[]> = {

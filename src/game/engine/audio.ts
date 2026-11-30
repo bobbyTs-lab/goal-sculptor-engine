@@ -531,7 +531,8 @@ export class Audio {
         this.noiseSweep(t + 0.09, 2500, 5000, 0.08, 0.06, 2);
         break;
       case 'write':
-        for (let i = 0; i < 5; i++) this.noiseSweep(t + i * 0.06 + this.R.next() * 0.02, 3000 + this.R.next() * 2000, 5000, 0.05, 0.05, 3);
+        // a quill or pen: short scratches
+        for (let i = 0; i < 5; i++) this.noiseSweep(t + i * 0.06 + this.R.next() * 0.02, 2500 + this.R.next() * 1500, 4200, 0.05, 0.3, 2);
         break;
       case 'discover':
         [0, 4, 5].forEach((d, i) => this.note('bell', hi(d, 1) + 12, t + i * 0.06, 0.3, 0.22));

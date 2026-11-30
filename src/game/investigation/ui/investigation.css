@@ -197,6 +197,10 @@
   max-height: 100%;
 }
 
+.cx-inv-folio.small .cx-inv-plate {
+  max-width: none;
+}
+
 .cx-inv-corner {
   position: absolute;
   width: 1.5em;
@@ -344,11 +348,14 @@
 .cx-inv-tab {
   flex: none;
   display: inline-flex;
+  flex-direction: column;
   align-items: center;
-  gap: 0.45em;
+  gap: 0.18em;
+  min-width: 5.6em;
   font-family: var(--pixel);
-  font-size: 0.9em;
-  padding: 0.5em 0.85em 0.55em;
+  font-size: 0.8em;
+  line-height: 1.1;
+  padding: 0.45em 0.7em 0.45em;
   color: #e8cf96;
   background: linear-gradient(180deg, #4a2e1c, #321e12);
   border: 2px solid #120a05;
@@ -363,11 +370,16 @@
   background: linear-gradient(180deg, #5c3a24, #3a2416);
 }
 
+.cx-inv-tab .cx-picon {
+  width: 1.35em;
+  height: 1.35em;
+}
+
 .cx-inv-tab.on {
   color: var(--ink);
   background: linear-gradient(180deg, #fbf1d6, #f1e3c0);
   text-shadow: none;
-  padding-bottom: 0.75em;
+  padding-bottom: 0.65em;
   margin-bottom: -2px;
   position: relative;
   z-index: 2;
@@ -445,6 +457,7 @@
 
 .cx-picon {
   flex: none;
+  display: inline-block;
   vertical-align: -0.12em;
 }
 
@@ -634,8 +647,8 @@
 
 .cx-notices {
   position: absolute;
-  top: 1em;
-  right: 1em;
+  top: 5.2em;
+  right: 1.6em;
   z-index: 40;
   display: flex;
   flex-direction: column;
@@ -967,6 +980,10 @@ button.cx-slip:hover {
   background: currentColor;
 }
 
+.cx-judgement {
+  container-type: inline-size;
+}
+
 .cx-ladder {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -1097,6 +1114,29 @@ button.cx-slip:hover {
   font-family: var(--serif);
   font-size: 0.95em;
   line-height: 1.5;
+}
+
+/* Narrow places (a side column, a phone): the ladder stands upright. */
+@container (max-width: 36em) {
+  .cx-ladder {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cx-rung {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.6em;
+    min-height: 0;
+    padding: 0.42em 0.7em;
+    text-align: left;
+    border-left: 0;
+    border-top: 1px solid rgba(43, 28, 18, 0.28);
+  }
+  .cx-rung:first-child {
+    border-top: 0;
+  }
+  .cx-rung-marks {
+    margin-left: auto;
+  }
 }
 
 /* --------------------------------- sources --------------------------------- */
@@ -2337,6 +2377,7 @@ button.cx-slip:hover {
 
 .cx-appcol ul {
   margin: 0;
+  list-style: disc;
   padding-left: 1.1em;
   font-family: var(--serif);
   font-size: 0.93em;
@@ -2414,6 +2455,7 @@ button.cx-slip:hover {
 
 .cx-cites {
   margin: 0;
+  list-style: square;
   padding-left: 1.1em;
   font-family: var(--serif);
   font-size: 0.88em;
@@ -3523,11 +3565,10 @@ button.cx-slip:hover {
   margin-bottom: 1.2em;
 }
 
-.cx-judge-stamp {
-  position: absolute;
-  right: 0.5em;
-  top: 0;
-  font-size: 1.4em;
+.cx-calsum-stamp {
+  margin-left: auto;
+  font-size: 1.25em;
+  align-self: center;
 }
 
 .cx-calsum {
@@ -4029,6 +4070,10 @@ button.cx-slip:hover {
   position: relative;
 }
 
+.cx-minutes > header {
+  padding-right: 6em;
+}
+
 .cx-minutes section {
   margin-top: 1.1em;
 }
@@ -4075,6 +4120,7 @@ button.cx-slip:hover {
 
 .cx-notes {
   margin: 0;
+  list-style: disc;
   padding-left: 1.2em;
   font-family: var(--serif);
   line-height: 1.55;
@@ -4082,6 +4128,7 @@ button.cx-slip:hover {
 
 .cx-movelog {
   margin: 0;
+  list-style: decimal;
   padding-left: 1.4em;
   font-family: var(--serif);
 }
@@ -4350,12 +4397,13 @@ button.cx-slip:hover {
 }
 
 .cx-memo-fields dt {
+  flex: none;
   font-family: var(--pixel);
   font-size: 0.72em;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--ink-2);
-  min-width: 7.5em;
+  min-width: 5.5em;
 }
 
 .cx-memo-fields dd {
@@ -4635,8 +4683,8 @@ button.cx-slip:hover {
     font-size: 1.35em;
   }
   .cx-notices {
-    top: 0.4em;
-    right: 0.4em;
+    top: 3.2em;
+    right: 0.6em;
   }
 
   /* conversation */
@@ -4698,6 +4746,27 @@ button.cx-slip:hover {
   .cx-minutes,
   .cx-memo {
     padding: 1em 1.2em;
+  }
+}
+
+/* phone landscape: the statement and the clue case side by side */
+@media (max-height: 560px) and (min-width: 700px) {
+  .cx-ded-main {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 1em;
+  }
+  .cx-ded-sheet {
+    flex: 1.2;
+    position: sticky;
+    top: 0;
+  }
+  .cx-typecase {
+    flex: 1;
+    min-width: 0;
+  }
+  .cx-cases {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

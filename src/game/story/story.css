@@ -399,6 +399,18 @@
   color: #f4f0ff;
 }
 
+.cx-st-insight {
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0 6px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #1a1426;
+  background: #9fd8c0;
+  vertical-align: 2px;
+}
+
 .cx-st-input {
   display: flex;
   gap: 10px;
@@ -655,5 +667,33 @@
   }
   .cx-st-ch {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .cx-st-where {
+    display: none;
+  }
+}
+
+@media (max-height: 520px) {
+  .cx-st-where {
+    display: none;
+  }
+  .cx-st-inner {
+    max-height: 66vh;
+    padding-top: 20px;
+  }
+  .cx-st-box {
+    min-height: 110px;
+    bottom: 8px;
+  }
+  .cx-st-actor img {
+    width: 72px;
+    height: 72px;
+  }
+  .cx-st-choices .cx-option {
+    margin: 4px 0;
+    padding: 6px 10px;
   }
 }

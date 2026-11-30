@@ -120,7 +120,7 @@ export class MusicEngine {
     };
     this.beds = { near: mk(0.18), far: mk(0.55) };
     this.stingBus = ctx.createGain();
-    this.stingBus.gain.value = MUSIC_TRIM;
+    this.stingBus.gain.value = MUSIC_TRIM * 0.5;
     this.stingBus.connect(this.host.musicBus);
     const ss = ctx.createGain();
     ss.gain.value = 0.4;
@@ -306,7 +306,9 @@ export class MusicEngine {
       for (const b of [this.beds.near, this.beds.far]) {
         b.duck.gain.cancelScheduledValues(t);
         b.duck.gain.setTargetAtTime(s.duck, t - 0.02, 0.06);
-        b.duck.gain.setTargetAtTime(1, Math.max(until, t + s.dur * 0.6), 0.6);
+        // a breakthrough hands over to explore on the bar line; other stings let the bed back in as they fade
+        if (name === 'breakthrough') b.duck.gain.setTargetAtTime(1, until, 0.25);
+        else b.duck.gain.setTargetAtTime(1, Math.max(until, t + s.dur * 0.6), 0.5);
       }
     }
     if (this.host.muted && this.live) return;

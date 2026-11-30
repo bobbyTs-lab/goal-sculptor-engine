@@ -24,7 +24,7 @@ registerOverlay('chapters', ChaptersOverlay);
 export { CAST, CAST_IDS, displayName } from './cast';
 export type { CastMember, PortraitParams } from './cast';
 export { NOTES, NOTE_BY_ID, THREAD_NOTES } from './notes';
-export { SCENES, SCENE_BY_ID, TRIGGERS, collectNote, decipherNotes, hasSeen, markSeen, sceneFor } from './script';
+export { SCENES, SCENE_BY_ID, STORY_ORDER, TRIGGERS, collectNote, decipherNotes, hasSeen, markSeen, prepareScene, sceneFor, threadCount } from './script';
 export type { StoryTrigger } from './script';
 export { STORY_KEY, freshStory, playerName, relationship, relationshipLabel, setTierSource, storyFlags, storyState, storyTier } from './state';
 export { ENDINGS, addStorySignals, prepareFinale, storyMetrics } from './endings';

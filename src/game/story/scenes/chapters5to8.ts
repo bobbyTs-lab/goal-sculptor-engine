@@ -205,6 +205,7 @@ export const AFTER_6: Scene = {
     OK('That is not twelfth century.', 'surprised'),
     TAV('That is Yusra\'s. She bought them by the dozen from a stationer who has since died of disappointment.', 'sad'),
     NOTE('n6-b'),
+    TAV('You asked whether "put down" meant a notebook. I assumed a metaphor. I apologise to you both.', 'sad', { if: { eq: ['ch6Hint', 'asked'] } }),
     TAV('She kept her doubts where documents survive. Of course she did. She trusted a storeroom of paper more than she trusted the Council. More than she trusted me, perhaps.', 'sad'),
     N('Page after page of objections to her own chapters. Arguments against the Atlas, in the Atlas\'s own hand.'),
     OK('And our pepper? Did the sea take it?', 'thinking'),

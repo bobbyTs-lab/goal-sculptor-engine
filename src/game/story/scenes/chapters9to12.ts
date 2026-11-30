@@ -71,6 +71,7 @@ export const AFTER_9: Scene = {
     OK('Well? Your harbour is in full colour, silver everywhere. Did the West rise, or did it find something China wanted?', 'amused'),
     RAM('Compared with what, Amara? Compare regions with regions: the Yangzi delta with England, not "China" with "Europe".', 'neutral'),
     OK('Priya is right, and I hate it.', 'wry'),
+    RAM('And say how thin the evidence is on each side. The Yangzi delta\'s wage series are far patchier than England\'s. We are comparing a portrait with a sketch.', 'thinking', { if: { tier: 2 } }),
     {
       who: 'raman',
       text: 'So why do some societies become powerful?',
@@ -157,6 +158,7 @@ export const BEFORE_10: Scene = {
     MIN('Now look underneath. Different ink. Thirty years later.', 'thinking'),
     { who: 'note', text: NOTE_BY_ID['n10-a'].revised as string },
     MIN('She never changed the printed edition. Only the margin.', 'sad'),
+    MIN('You talked Teodor out of "revolution" for farming, once. He has kept it for the mills. He says the cases are different. They may be. Ask him to show you.', 'wry', { if: { eq: ['ch2Title', 'transition'] } }),
     MIN('You started at the contents page on your first night. Every chapter title crossed out and rewritten. It was revision, all along. You were reading it from the beginning.', 'warm', { if: { eq: ['open', 'contents'] } }),
     MIN('I read the notebook you gave me. She was harder on herself than any of us ever were.', 'sad', { if: { eq: ['notebook', 'minerva'] } }),
     {
@@ -376,7 +378,9 @@ export const BEFORE_12: Scene = {
   lines: [
     V('I\'ve published. This morning. Twelve chapters under my own name: A Canon of the Human Past. The Council can adopt it or not.', 'resolute'),
     V('It\'s good. It\'s clear. It has my blanks in it; you\'ll find them in the plague chapter.', 'warm'),
+    V('And the preface says a trusted record is not the same thing as a single story. You said that to me in the cloister. It is credited. Page two.', 'warm', { if: { eq: ['ch5Reason', 'distinguish'] } }),
     V('I wanted to be first. I am. It\'s less fun than I expected.', 'tired'),
+    V('Funny thing about writing the present: half my sources have already written to complain about my chapter.', 'amused', { if: { tier: 2 } }),
     V('I know what she wrote. "Not the way they want." I decided she was wrong. I might be wrong about that. That is what the Viva is for.', 'thinking', { if: { eq: ['noteTo', 'vance'] } }),
     {
       who: 'narrator',
@@ -452,10 +456,32 @@ export const AFTER_12: Scene = {
       ],
     },
     NOTE('n12-c'),
+    N('Behind the endpaper your fingers find something you have never noticed: an envelope, sealed, addressed in her hand to C. You leave it where it is. It does not feel like yours to open.', { if: { flag: 'threadReady' } }),
     N('The bell, three strokes. The Great Hall, full again.', { setting: 'great-hall', weather: 'rain', stage: ['abara', 'tavernier'] }),
     AB('The Council has two texts before it: Mr Vance\'s Canon and your Atlas. We have decided to proceed as the Archive always does when it cannot decide.', 'neutral'),
     TAV('By examination.', 'amused'),
     AB('The Viva. You will defend your Atlas before a committee of the schools. Then the Council will decide what the centenary publishes, and what it seals.', 'resolute'),
+    {
+      who: 'abara',
+      text: 'You asked me once to ask again at the end, when there was something to sign. There is. Co-author?',
+      emotion: 'neutral',
+      if: { eq: ['coauthor', 'deferred'] },
+      choices: [
+        {
+          text: 'Yes, now that I know what I would be signing.',
+          set: { coauthor: true, coauthorTerms: 'late' },
+          add: { canon: 1 },
+          rel: { abara: 2 },
+          then: [AB('Then we defend it together, whatever the committee decides.', 'warm')],
+        },
+        {
+          text: 'No. The Atlas should stand on its own.',
+          set: { coauthor: false },
+          add: { plural: 1, nerve: 1 },
+          then: [AB('I thought you might say that. I would have, at your age. Thank you for making me wait for it.', 'wry')],
+        },
+      ],
+    },
     SATO('I\'m on the committee. Don\'t look at me like that, Sketch. I\'ll be fair. Horribly fair.', 'wry', { stage: ['abara', 'sato'] }),
     AB('Good luck, {name}. I mean that. I also mean to win.', 'warm', { stage: ['abara'] }),
   ],

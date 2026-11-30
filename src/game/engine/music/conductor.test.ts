@@ -96,8 +96,13 @@ describe('conductor: moods and transitions', () => {
     expect(c.mood).toBe('explore');
     expect(c.current!.moodName).toBe('explore');
     expect(c.current!.breakthroughFrom).toBeGreaterThan(0);
-    // explore begins no earlier than the end of the sting
-    expect(c.barTime(c.current!, c.current!.breakthroughFrom)).toBeGreaterThanOrEqual(cue!.t + 2 * sec.barDur - 0.06);
+    // explore enters on the first bar line at or after the sting's tonic (four beats in), on a new phrase
+    const cur = c.current!;
+    const entry = c.barTime(cur, cur.breakthroughFrom);
+    expect(entry).toBeGreaterThanOrEqual(cue!.t + 4 * (60 / sec.tempo) - 0.08);
+    expect(entry - (cue!.t + 4 * (60 / sec.tempo))).toBeLessThan(sec.barDur);
+    expect(cur.phraseOrigin).toBe(cur.breakthroughFrom);
+    expect(entry).toBeCloseTo(cue!.until, 6);
   });
 
   it('does not leak stems across many mood changes', () => {

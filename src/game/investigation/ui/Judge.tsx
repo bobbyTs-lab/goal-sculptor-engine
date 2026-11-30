@@ -12,7 +12,7 @@ import { PixelIcon } from './icons';
 import { calibrationOffset } from './meta';
 import { questUi } from './store';
 
-export function CalibrationSummary({ offs, score }: { offs: (number | null)[]; score: number }) {
+export function CalibrationSummary({ offs, score, stamp }: { offs: (number | null)[]; score: number; stamp?: React.ReactNode }) {
   const over = offs.filter((o) => o !== null && o > 0).length;
   const under = offs.filter((o) => o !== null && o < 0).length;
   const ok = offs.filter((o) => o === 0).length;
@@ -35,6 +35,7 @@ export function CalibrationSummary({ offs, score }: { offs: (number | null)[]; s
           <PixelIcon name="star" /> {over} over-confident
         </span>
       </div>
+      {stamp && <div className="cx-calsum-stamp">{stamp}</div>}
       <p className="cx-imuted">Full credit for a defensible level, half for one step away. Over- and under-confidence count alike.</p>
     </div>
   );
@@ -70,13 +71,16 @@ function Judge({ inv }: { inv: Inv }) {
           <p className="cx-iprose">
             Say how sure the evidence lets you be. A historian earns trust by claiming exactly as much as the sources bear: no more, and no less.
           </p>
-          {committed && <CalibrationSummary offs={js.map((j) => calibrationOffset(ctl.s.certainty[j.id], j.accept))} score={scored.score} />}
           {committed && (
-            <div className="cx-judge-stamp">
-              <Stamp tone="ink" still={!justNow || inv.calm}>
-                Committed
-              </Stamp>
-            </div>
+            <CalibrationSummary
+              offs={js.map((j) => calibrationOffset(ctl.s.certainty[j.id], j.accept))}
+              score={scored.score}
+              stamp={
+                <Stamp tone="ink" still={!justNow || inv.calm}>
+                  Committed
+                </Stamp>
+              }
+            />
           )}
         </header>
         <ol className="cx-judgements">

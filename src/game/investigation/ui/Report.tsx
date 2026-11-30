@@ -111,7 +111,7 @@ function Report({ inv }: { inv: Inv }) {
               <dd>{q.title}</dd>
             </div>
             <div>
-              <dt>Reconstruction</dt>
+              <dt>Place</dt>
               <dd>{q.setting}</dd>
             </div>
             <div>

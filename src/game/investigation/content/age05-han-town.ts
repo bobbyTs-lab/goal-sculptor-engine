@@ -228,7 +228,7 @@ const salt: Investigation = {
       place: 'Chang’an',
       provenance: 'Yantie lun; the passage on state iron implements is discussed and translated in Wagner (2001).',
       translation: 'Flagged paraphrase following the sense of the passage as translated and discussed by Donald B. Wagner (2001); not a quotation.',
-      text: 'The critics say that when families made iron tools privately, they took pride in their work and made what farmers needed. Now the state’s implements are mostly crude and coarse, hard and brittle, made to fill quotas, and buyers have no way to choose good from bad. Tools are scarce and dear, and some farmers go back to working the soil with wood and their hands.',
+      text: 'The critics say that when families made iron tools privately, they took pride in their work and made what farmers needed. Now the state’s implements are mostly crude and coarse, hard and brittle, made to fill quotas, and buyers have no way to choose good from bad. Tools are scarce, and dear.',
       gives: ['k-salt-quota'],
       claims: ['c-salt-tools'],
       probes: [
@@ -313,7 +313,7 @@ const salt: Investigation = {
       text: 'Loewe described later Western Han politics as a long contest between “Modernists”, who backed strong central government, active fiscal policy and the monopolies, and “Reformists”, who appealed to the moral example of antiquity and wanted the state to step back. He treated the debate of 81 BCE as a set piece in that contest.',
       claims: ['c-salt-loewe', 'c-salt-debate'],
       probes: [
-        { id: 'labels', question: 'Are the labels Han labels?', answer: 'No. “Modernist” and “Reformist” are Loewe’s terms, chosen to avoid calling one side “Legalist” and the other “Confucian”. Useful handles; modern ones.' },
+        { id: 'labels', question: 'Are the labels Han labels?', answer: 'No. “Modernist” and “Reformist” are Loewe’s terms, not Han ones. Useful handles for Han factions; modern ones.' },
       ],
     },
     {
@@ -325,7 +325,7 @@ const salt: Investigation = {
       date: '2001',
       place: 'Copenhagen',
       provenance: 'The State and the Iron Industry in Han China (2001).',
-      text: 'Wagner combined texts and archaeology. Monopoly ironworks were large blast-furnace works near cities, run with much conscript and convict labour, casting standard implements in quantity. He takes the critics’ complaints about quality seriously as evidence of how the monopoly felt to users, while noting how little the debate tells us about output.',
+      text: 'Wagner combined texts and archaeology. Monopoly ironworks were large blast-furnace works near cities, run with much conscript and convict labour, casting standard implements in quantity. He asks why the monopoly was set up, and why it provoked such strong and lasting opposition.',
       claims: ['c-salt-ironworks', 'c-salt-labour', 'c-salt-small'],
       probes: [
         { id: 'limits', question: 'Can archaeology prove the tools were worse?', answer: 'Not directly. It shows scale, method and standardisation. Whether a farmer found a share worse than the old local one is a question about use, not metal.' },

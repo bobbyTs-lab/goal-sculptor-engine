@@ -81,6 +81,7 @@ const gold: Investigation = {
     { id: 'c-gold-atlas', text: 'The Catalan Atlas of c. 1375, made in Majorca, shows a crowned ruler of Mali holding a disc of gold.', status: 'consensus', sources: [{ author: 'Attributed to Abraham Cresques', work: 'Catalan Atlas', year: 1375, locator: 'Bibliothèque nationale de France' }, GOM18] },
     { id: 'c-gold-plague', text: 'The Black Death reached Egypt in 1347–48 and caused very heavy mortality in Cairo in 1348–49; estimates of the toll vary widely.', status: 'strong', sources: [DOLS] },
     { id: 'c-gold-myth', text: 'Popular claims that Musa’s spending “ruined” Egypt’s economy go well beyond the evidence, which concerns the exchange value of gold.', status: 'strong', sources: [SCH06] },
+    { id: 'c-gold-takrur', text: 'Mamluk writers often called the rulers of Mali “kings of Takrur”, after an older kingdom on the Senegal river.', status: 'strong', sources: [LEV73, LH] },
     { id: 'c-gold-cast', text: 'Shams, Hajj Rashid, Sanba, Sunqur, Butrus, Umm Ali and Khalil, the money-changer’s day-book, the steward’s list, the baker’s slate, the porter’s story and Vance’s model are invented.', status: 'fiction', sources: [] },
   ],
 
@@ -289,7 +290,7 @@ const gold: Investigation = {
       date: '1973; Corpus 1981',
       place: 'London; Cambridge',
       provenance: 'Ancient Ghana and Mali (1973); with J. F. P. Hopkins, Corpus of Early Arabic Sources for West African History (1981).',
-      text: 'Levtzion reconstructed Mali from Arabic writers and oral tradition. Its rulers drew wealth from gold produced in Bambuk and Bure, mostly by local communities, and from the trade carried north by Muslim Mande merchants, the Wangara. With Hopkins he put the Arabic sources, al-ʿUmarī among them, into English.',
+      text: 'Levtzion reconstructed Mali from Arabic writers and oral tradition. Its rulers drew wealth from gold produced in Bambuk and Bure and from the trade carried north by Muslim Mande merchants, the Wangara. With Hopkins he put the Arabic sources, al-ʿUmarī among them, into English.',
       gives: ['k-gold-bambuk', 'k-gold-wangara'],
       claims: ['c-gold-fields'],
       probes: [
@@ -489,7 +490,7 @@ const gold: Investigation = {
       composite: true,
       look: { skin: '#a87850', robe: '#2a2a3a', trim: '#4a6a9a', hair: '#3a3a3a', hat: 'turban', prop: 'scroll', elder: true },
       anchor: 'mint',
-      brief: 'Fifties, a Christian clerk of a family long in government service; dry, exact, faintly amused by everyone who talks about money without weighing it. Explains that the mithqal is priced in silver, that silver comes and goes with Frankish ships at Alexandria and with the mint’s own policy, and that a ratio can move from either end.',
+      brief: 'Fifties, a Christian clerk at the mint; dry, exact, faintly amused by everyone who talks about money without weighing it. Explains that the mithqal is priced in silver, that silver comes and goes with Frankish ships at Alexandria and with the mint’s own policy, and that a ratio can move from either end.',
       greeting: [
         { who: 'p-gold-butrus', text: 'Do not touch the dies. Do not breathe on the scales. Otherwise, welcome to the only honest place in Cairo: here, metal is weighed, not described.' },
       ],
@@ -557,7 +558,7 @@ const gold: Investigation = {
       ],
       topics: [
         { id: 'writing', label: 'How the chapter was written', lines: [
-          { who: 'p-gold-khalil', text: 'He was not in Cairo for the visit himself. He asked the people who were: the governor of the Qarafa, who hosted the king, and merchants, and a jurist or two.' },
+          { who: 'p-gold-khalil', text: 'He wrote it years after the visit, from what people told him: the governor of the Qarafa, who hosted the king, and merchants who had traded with the Malians.' },
           { who: 'p-gold-khalil', text: 'Twelve years on, they still talk about it. Every year the robes get dearer and the gold heavier. It is a wonderful story.' },
           { who: 'wren', text: '“Every year the robes get dearer.” Write that on the inside of your eyelids.' },
         ], gives: ['k-gold-informants', 'k-gold-twelve'] },
@@ -754,7 +755,7 @@ const gold: Investigation = {
         responses: [
           { move: 'qualify', text: 'The merchants remembered their profits and the emir his royal guest; both enlarge the gold. So I trust the fall during the visit and hold the twelve years as uncertain.', quality: 2, reply: 'Good. You have narrowed your claim to what the chain can carry, and moved your position to do it.', revise: 'pos-short' },
           { move: 'evidence', text: 'The borrowing on the way home shows the gold ran out within months, which makes a twelve-year flood harder to believe.', quality: 2, reply: 'Yes: evidence from inside the same source that strains its own conclusion. Well found.' },
-          { move: 'restate', text: 'Al-Umari says the effect lasted twelve years, and he was there in Cairo to see it for himself.', quality: 0, reply: 'He was not there for the visit; he asked others. Restating his claim does not answer mine.' },
+          { move: 'restate', text: 'Al-Umari says the effect lasted twelve years, and he was a senior official in Cairo who knew the city well.', quality: 0, reply: 'He wrote years later from what others told him. Restating his claim does not answer mine.' },
         ],
       },
       {

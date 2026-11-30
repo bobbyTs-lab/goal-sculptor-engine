@@ -14,9 +14,10 @@ export function runGrain(v: Record<string, number>): SimRun {
   let M = 1; // price level
   let G = v.granary; // state stock, in months of city consumption
   let private_ = 0;
-  let pPrev = 100;
-  let pPrev2 = 100;
+  let fast = 100; // holders' sense of the price trend: fast and slow moving averages
+  let slow = 100;
   let importsDue = 0;
+  let last = 100;
   const nominal: number[] = [];
   const real: number[] = [];
   const hungry: number[] = [];
@@ -31,11 +32,16 @@ export function runGrain(v: Record<string, number>): SimRun {
     M += (v.money - M) * 0.15;
     const p0 = 100 * M;
     const monthsLeft = 12 - (t % 12);
-    const rising = Math.max(0, Math.min(1, ((pPrev - pPrev2) / pPrev2) * 3));
-    const falling = Math.max(0, Math.min(1, ((pPrev2 - pPrev) / pPrev2) * 3));
-    let release = (private_ / monthsLeft) * (1 - v.hoard * rising * 0.6 + v.hoard * falling * 0.3);
-    release = Math.max(0, Math.min(private_, release));
+    // Hoarders hold back when they think prices are rising.
+    const trend = Math.max(0, Math.min(1, ((fast - slow) / slow) * 2));
+    const hold = v.hoard * 0.4 * trend;
+    // Holders plan to spread their stock to the next harvest, keeping a little in reserve.
+    const release = Math.max(0, Math.min(private_, (private_ / (monthsLeft + 0.5)) * (1 - hold)));
     private_ -= release;
+    // Merchants bring grain if last month's price paid for the carriage; ships take time.
+    const importPrice = p0 * (1 + v.transport / 100);
+    const want = 0.6 * Math.max(0, Math.min(1, (last - importPrice) / importPrice));
+    importsDue = 0.5 * importsDue + 0.5 * want;
     let supply = release + importsDue;
     // Distribution outside the market (annona): recipients stop buying.
     let dole = 0;
@@ -46,28 +52,27 @@ export function runGrain(v: Record<string, number>): SimRun {
     const buyers = 1 - dole;
     let price = p0 * Math.pow(Math.max(0.05, supply / buyers), -1 / EPS);
     if (policy === 1) {
-      if (price > 1.15 * p0 && G > 0) {
-        const sell = Math.min(G, 0.25);
+      // Sell when dear, buy when cheap, in proportion to how far the price has strayed.
+      if (price > 1.1 * p0 && G > 0) {
+        const sell = Math.min(G, (1.5 * G) / monthsLeft, 0.3, 0.4 * (price / p0 - 1.1));
         G -= sell;
         supply += sell;
-      } else if (price < 0.92 * p0) {
-        const buy = Math.min(0.12, supply * 0.1);
+      } else if (price < 0.95 * p0) {
+        const buy = Math.min(0.1, 0.4 * (0.95 - price / p0));
         G += buy;
         supply -= buy;
       }
       price = p0 * Math.pow(Math.max(0.05, supply / buyers), -1 / EPS);
     }
     price = Math.min(price, 8 * p0);
-    // Merchants bring grain next month if the gap pays for the carriage.
-    const importPrice = p0 * (1 + v.transport / 100);
-    importsDue = 0.6 * Math.max(0, Math.min(1, (price - importPrice) / importPrice));
     const short = Math.max(0, 1 - supply / buyers);
     nominal.push(Math.round(price));
     real.push(Math.round(price / M));
     hungry.push(Math.round(short * buyers * 100));
     stock.push(Math.round(G * 100) / 100);
-    pPrev2 = pPrev;
-    pPrev = price;
+    fast = 0.5 * fast + 0.5 * (price / M);
+    slow = 0.85 * slow + 0.15 * (price / M);
+    last = price;
   }
   return {
     x: MONTHS,
@@ -79,6 +84,7 @@ export function runGrain(v: Record<string, number>): SimRun {
     ],
     stats: {
       peakReal: Math.max(...real),
+      meanReal: Math.round(real.slice(0, 12).reduce((a, b) => a + b, 0) / 12),
       peakNominal: Math.max(...nominal),
       monthsDear: real.filter((p) => p >= 150).length,
       peakHungry: Math.max(...hungry),
@@ -164,7 +170,7 @@ export const GRAIN: SimModel = {
       text: 'Under Emperor Xuan (first century BC) the official Geng Shouchang proposed "ever-normal" granaries, to buy grain when cheap and sell it when dear (Han shu 24).',
       status: 'strong',
       cites: ['swann1950'],
-      test: ({ current, values }) => (Math.round(values.policy) === 1 && values.granary >= 1 ? current.stats.peakReal < runGrain({ ...values, policy: 0 }).stats.peakReal : null),
+      test: ({ current, values }) => (Math.round(values.policy) === 1 && values.granary >= 1 ? current.stats.meanReal < runGrain({ ...values, policy: 0 }).stats.meanReal : null),
     },
     {
       id: 'f-grain-later',
@@ -201,9 +207,9 @@ export const GRAIN: SimModel = {
     {
       kind: 'predict',
       title: 'Predict',
-      text: 'In the inland town with no granary, which single change would lower the peak price most?',
+      text: 'In the inland town with no granary, which single change would most lower the average price over the year after the bad harvest?',
       preset: 'inland',
-      metric: 'peakReal',
+      metric: 'meanReal',
       goal: 'min',
       choices: [
         { id: 'transport', text: 'Halve the cost of transport', apply: { transport: 75 } },

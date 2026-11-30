@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Panel } from '../../ui/Shell';
 import type { ModuleOverlayProps } from '../../ui/registry';
 import { CHAPTER_TITLES, NOTES, THREAD_NOTES } from '../notes';
@@ -58,7 +58,9 @@ export function AtlasNotesOverlay({ game, done, props }: ModuleOverlayProps) {
   const total = NOTES.filter((n) => have(n.id)).length;
 
   const shown = ch === 'thread' ? THREAD_NOTES.filter((n) => have(n.id)) : NOTES.filter((n) => n.chapter === ch);
-  for (const n of shown) if (have(n.id)) st.read[n.id] = true;
+  useEffect(() => {
+    for (const n of shown) if (st.notes[n.id]) st.read[n.id] = true;
+  }, [shown, st]);
 
   return (
     <Panel kicker="The Unfinished Atlas" title="Halvorsen's margins" onClose={() => done(true)} wide accent="#b8864a">

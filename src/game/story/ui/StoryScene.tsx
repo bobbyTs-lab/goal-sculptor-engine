@@ -6,7 +6,7 @@ import { CAST, displayName } from '../cast';
 import { NOTE_BY_ID } from '../notes';
 import { portraitURL } from '../portraits';
 import { SceneRunner, fmt } from '../runner';
-import { SCENE_BY_ID, markSeen, sceneFor } from '../script';
+import { SCENE_BY_ID, markSeen, prepareScene } from '../script';
 import { freshStory, storyState, storyTier } from '../state';
 import type { CastId, Emotion, Line, Scene, SpeakerId, StoryState } from '../types';
 import '../story.css';
@@ -86,7 +86,8 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   const calm = !!settings?.reduceMotion;
   const cps = Math.max(10, settings?.textSpeed || 45);
 
-  const scene = useMemo(() => (replay ? SCENE_BY_ID[id] : sceneFor(id, game)), [id, replay, game]);
+  const prepared = useMemo(() => (replay ? { scene: SCENE_BY_ID[id], deciphered: [] as string[] } : prepareScene(id, game)), [id, replay, game]);
+  const scene = prepared.scene;
   // The scene plays on a working copy. It is committed only when the scene ends, so leaving
   // half-way never applies a choice twice, and a replay never rewrites what you chose.
   const state = useMemo<StoryState>(() => JSON.parse(JSON.stringify(scene ? storyState(game) : freshStory())), [scene, game]);
@@ -96,7 +97,11 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   const rerender = () => setTick((t) => t + 1);
   const [log, setLog] = useState<LogEntry[]>([]);
   const [showLog, setShowLog] = useState(false);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<string | null>(() =>
+    prepared.deciphered.length
+      ? `Your eye has sharpened: ${prepared.deciphered.length > 1 ? 'notes' : 'a note'} in Halvorsen's shorthand now legible in the Atlas.`
+      : null,
+  );
   const [card, setCard] = useState(true);
   const [talkFrame, setTalkFrame] = useState(false);
   const [nameDraft, setNameDraft] = useState(state.name || '');
@@ -360,7 +365,14 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
               {choices.map((c, k) => (
                 <button key={c.text} className="cx-btn cx-option" onClick={() => choose(k)} autoFocus={k === 0}>
                   <span className="cx-key">{k + 1}</span>
-                  <span>{fmt(c.text, name, state.flags)}</span>
+                  <span>
+                  {fmt(c.text, name, state.flags)}
+                  {c.if?.tier !== undefined && (
+                    <span className="cx-st-insight" title="Opened by what you have learned">
+                      insight
+                    </span>
+                  )}
+                </span>
                 </button>
               ))}
             </div>

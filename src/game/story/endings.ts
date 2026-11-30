@@ -149,5 +149,5 @@ export function prepareFinale(game: StoryHost): EndingId {
   return ending;
 }
 
-/** Flags that prepareFinale writes, for the "every flag used is set" check. */
-export const FINALE_FLAGS = ['ending', 'finCalibration', 'finArgument', 'finConcession', 'finThread', 'finStance'];
+/** Flags computed by code rather than set by a line (prepareFinale, and sceneFor for after-age-12). */
+export const FINALE_FLAGS = ['ending', 'finCalibration', 'finArgument', 'finConcession', 'finThread', 'finStance', 'threadReady'];

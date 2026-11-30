@@ -125,7 +125,7 @@ function Seminar({ inv }: { inv: Inv }) {
             </li>
           ))}
         </ul>
-        <button className="cx-ibtn primary" autoFocus onClick={() => setPhase('open')}>
+        <button className="cx-ibtn primary" ref={(el) => el?.focus({ preventScroll: true })} onClick={() => setPhase('open')}>
           <PixelIcon name="seminar" /> Take your seat
         </button>
       </div>
@@ -212,7 +212,7 @@ function Seminar({ inv }: { inv: Inv }) {
                 </span>
               )}
             </div>
-            <button className="cx-ibtn primary" autoFocus onClick={next}>
+            <button className="cx-ibtn primary" ref={(el) => el?.focus({ preventScroll: true })} onClick={next}>
               {ctl.s.seminar?.done ? 'Close the seminar' : 'Next objection'} <kbd>Enter</kbd>
             </button>
           </div>

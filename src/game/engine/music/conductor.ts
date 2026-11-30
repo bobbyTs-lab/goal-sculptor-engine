@@ -87,6 +87,8 @@ export interface Section {
   endBar: number;
   stems: Map<string, StemRT>;
   breakthroughFrom: number;
+  /** Bar where the current phrase grid starts (a breakthrough restarts it). */
+  phraseOrigin: number;
 }
 
 export interface MoodRequest {
@@ -166,6 +168,10 @@ export class Conductor {
   private seed: number;
   private counter = 0;
   private pending: (MoodRequest & { now: number; breakthrough?: boolean }) | null = null;
+  /** Phrase-local bar index for a section bar. */
+  local(s: Section, bar: number) {
+    return bar - s.phraseOrigin;
+  }
   private stopping = false;
 
   constructor(seed = 1) {
@@ -202,13 +208,13 @@ export class Conductor {
       const palette = cur ? cur.palette : this.paletteFor('explore', req.age);
       const tempo = cur ? cur.tempo : palette.tempo;
       const t = this.nextStep(now);
-      const barDur = (60 / tempo) * palette.meter;
-      const stingEnd = t + barDur * 2;
-      // resolve into explore at the first bar boundary after the sting
-      this.pending = { mood: 'explore', age: req.age ?? (cur && cur.palette.id !== 'archive' && cur.palette.id !== 'viva' ? cur.palette.id : undefined), intensity: req.intensity, now: stingEnd - 0.05, breakthrough: true };
+      const beat = 60 / tempo;
+      // the sting's tonic chord arrives four beats in; explore enters on the next bar line
+      const tonicAt = t + beat * 4;
+      const until = cur ? this.barTime(cur, Math.ceil((tonicAt - cur.origin) / cur.barDur - 0.02)) : tonicAt;
+      this.pending = { mood: 'explore', age: req.age ?? (cur && cur.palette.id !== 'archive' && cur.palette.id !== 'viva' ? cur.palette.id : undefined), intensity: req.intensity, now: until - 0.01, breakthrough: true };
       this.mood = 'breakthrough';
       if (!cur) this.applyPending(now);
-      const until = cur ? this.barTime(cur, Math.ceil((stingEnd - cur.origin) / cur.barDur - 1e-6)) : stingEnd;
       return { name: 'breakthrough', t, palette, tempo, until };
     }
     this.pending = { ...req, now };
@@ -271,7 +277,7 @@ export class Conductor {
     const s = this.current;
     if (!s) return { palette: PALETTES.archive, chord: { root: 0, kind: 'add9' }, tempo: PALETTES.archive.tempo };
     const bar = Math.max(0, this.barIndexAt(s, t));
-    return { palette: s.palette, chord: chordFor(s, bar), tempo: s.tempo };
+    return { palette: s.palette, chord: chordFor(s, this.local(s, bar)), tempo: s.tempo };
   }
 
   private newSection(palette: Palette, moodName: Exclude<Mood, 'breakthrough'>, origin: number): Section {
@@ -295,6 +301,7 @@ export class Conductor {
       endBar: Infinity,
       stems: new Map(),
       breakthroughFrom: -1,
+      phraseOrigin: 0,
     };
   }
 
@@ -313,9 +320,9 @@ export class Conductor {
   }
 
   /** Apply the mood to section `s` from bar `bar`. */
-  private applyMood(s: Section, moodName: Exclude<Mood, 'breakthrough'>, bar: number, fresh: boolean) {
+  private applyMood(s: Section, moodName: Exclude<Mood, 'breakthrough'>, bar: number, fadeBars?: number) {
     const def = MOOD_DEFS[moodName];
-    const fade = fresh ? Math.max(1, def.fadeBars) : def.fadeBars;
+    const fade = fadeBars ?? def.fadeBars;
     const want = this.stemsFor(s, def);
     const keys = new Set(want.map((w) => w.key));
     for (const st of s.stems.values()) if (!keys.has(st.key)) this.retarget(s, st, 0, bar, fade);
@@ -344,15 +351,19 @@ export class Conductor {
     const cur = this.current;
     if (!cur) {
       const s = this.newSection(palette, moodName, now + 0.1);
-      this.applyMood(s, moodName, 0, true);
+      this.applyMood(s, moodName, 0, p.breakthrough ? 1 : Math.max(1, MOOD_DEFS[moodName].fadeBars));
       if (p.breakthrough) s.breakthroughFrom = 0;
       this.sections.push(s);
       return;
     }
     const b = cur.nextBar;
     if (cur.palette.id === palette.id && Math.abs(cur.tempo - tempo) < 0.5) {
-      this.applyMood(cur, moodName, b, false);
-      if (p.breakthrough) cur.breakthroughFrom = b;
+      this.applyMood(cur, moodName, b, p.breakthrough ? 1 : undefined);
+      if (p.breakthrough) {
+        // the resolution starts a new phrase on the tonic
+        cur.breakthroughFrom = b;
+        cur.phraseOrigin = b;
+      }
       return;
     }
     // segue: the old section fades over two bars; the new one enters a bar later.
@@ -366,7 +377,7 @@ export class Conductor {
     for (const st of cur.stems.values()) this.retarget(cur, st, 0, b, 2);
     cur.endBar = b + 2;
     const s = this.newSection(palette, moodName, this.barTime(cur, b + 1));
-    this.applyMood(s, moodName, 0, true);
+    this.applyMood(s, moodName, 0, 1);
     if (p.breakthrough) s.breakthroughFrom = 0;
     this.sections.push(s);
   }
@@ -393,15 +404,16 @@ export class Conductor {
   private planBar(s: Section): BarPlan {
     const bar = s.nextBar++;
     const t0 = this.barTime(s, bar);
-    const chord = chordFor(s, bar);
-    const next = chordFor(s, bar + 1);
-    const pb = bar % PHRASE_BARS;
+    const lb = this.local(s, bar);
+    const chord = chordFor(s, lb);
+    const next = chordFor(s, lb + 1);
+    const pb = ((lb % PHRASE_BARS) + PHRASE_BARS) % PHRASE_BARS;
     const hr = s.mood.hr;
     const chordStart = pb % hr === 0 || bar === 0 || s.stems.size === 0;
     const plan: BarPlan = { section: s.id, bar, t0, dur: s.barDur, chord, events: [], gains: [], created: [], removed: [], tone: s.mood.tone };
     const bt = s.breakthroughFrom >= 0 && bar - s.breakthroughFrom < BREAKTHROUGH_BARS && bar >= s.breakthroughFrom ? bar - s.breakthroughFrom : -1;
-    const phrase = Math.floor(bar / PHRASE_BARS);
-    const letter = LETTERS[phrase % LETTERS.length];
+    const phrase = Math.floor(lb / PHRASE_BARS);
+    const letter = LETTERS[((phrase % LETTERS.length) + LETTERS.length) % LETTERS.length];
     const swing = s.palette.swing ?? 0;
     for (const st of [...s.stems.values()]) {
       const g0 = stemGainAt(st, bar);
@@ -418,7 +430,7 @@ export class Conductor {
       if (g0 !== g1 || bar === st.rampStart || bar === 0) plan.gains.push({ stem: st.id, t0, g0, t1: t0 + s.barDur, g1 });
       if (g0 <= 0.001 && g1 <= 0.001) continue;
       const R = rng(hash(`${s.seed}:${bar}:${st.key}`));
-      const evs = stemBar(st.def, st.voice, { palette: s.palette, mood: s.mood, moodName: s.moodName, bar, phraseBar: pb, phrase, letter, steps: s.steps, chord, nextChord: next, chordStart, chordBars: Math.min(hr - (pb % hr), PHRASE_BARS - pb) || 1, intensity: this.intensity, tier: this.tier, breakthroughBar: bt, R }, st.mem);
+      const evs = stemBar(st.def, st.voice, { palette: s.palette, mood: s.mood, moodName: s.moodName, bar, phraseBar: pb, phrase, letter, steps: s.steps, chord, nextChord: next, chordStart: chordStart || (st.from === 0 && st.rampStart === bar), chordBars: Math.min(hr - (pb % hr), PHRASE_BARS - pb) || 1, intensity: this.intensity, tier: this.tier, breakthroughBar: bt, R }, st.mem);
       for (const e of evs) {
         const swung = swing && Math.abs(e.step % 2 - 1) < 1e-6 ? e.step + swing * 2 : e.step;
         const voice: VoiceId = e.piece ? 'perc' : st.def.role === 'perc' && s.palette.kit === 'timpani' ? 'timpani' : st.voice;

@@ -39,6 +39,8 @@ export function SourceDocument({ src, compact }: { src: SourceDoc; compact?: boo
   const tilt = ((hash(src.id) % 7) - 3) * 0.18;
   const style = { ['--tilt' as string]: `${tilt}deg` };
   const ps = paras(src.text);
+  // A record reads as entries: one ruled line per sentence.
+  const rows = ps.flatMap((p) => p.split(/(?<=[.;])\s+(?=[A-Z“‘(…\[])/));
   const cls = `cx-doc ${compact ? 'compact' : ''}`;
   if (art === 'letter')
     return (
@@ -66,7 +68,7 @@ export function SourceDocument({ src, compact }: { src: SourceDoc; compact?: boo
           </span>
         </header>
         <div className="cx-doc-rows">
-          {ps.map((p, i) => (
+          {rows.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
         </div>

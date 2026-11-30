@@ -9,8 +9,8 @@
  *   'viva-before'       the night before the Viva
  *   'finale'            after the Viva: the Council's decision and epilogue
  */
-import { prepareFinale } from './endings';
-import { NOTES } from './notes';
+import { THREAD_NEEDED, prepareFinale } from './endings';
+import { NOTES, THREAD_NOTES } from './notes';
 import { CHAPTERS_1_4 } from './scenes/chapters1to4';
 import { CHAPTERS_5_8 } from './scenes/chapters5to8';
 import { CHAPTERS_9_12 } from './scenes/chapters9to12';
@@ -47,11 +47,23 @@ export const STORY_ORDER: string[] = [
  * For an 'after' scene it deciphers any shorthand notes the reader can now read.
  */
 export function sceneFor(trigger: string, game: StoryHost): Scene | undefined {
+  return prepareScene(trigger, game).scene;
+}
+
+/** sceneFor, also reporting the shorthand notes that became legible (the overlay announces them). */
+export function prepareScene(trigger: string, game: StoryHost): { scene?: Scene; deciphered: string[] } {
   const scene = SCENE_BY_ID[trigger];
-  if (!scene) return undefined;
+  if (!scene) return { deciphered: [] };
+  const deciphered = scene.phase === 'after' || scene.phase === 'finale' ? decipherNotes(game) : [];
+  if (scene.id === 'after-age-12') storyState(game).flags.threadReady = threadCount(game) >= THREAD_NEEDED;
   if (scene.phase === 'finale') prepareFinale(game);
-  if (scene.phase === 'after' || scene.phase === 'finale') decipherNotes(game);
-  return scene;
+  return { scene, deciphered };
+}
+
+/** Through-line notes collected (of 12). */
+export function threadCount(game: StoryHost): number {
+  const st = storyState(game);
+  return THREAD_NOTES.filter((n) => st.notes[n.id]).length;
 }
 
 export function hasSeen(game: StoryHost, id: string): boolean {

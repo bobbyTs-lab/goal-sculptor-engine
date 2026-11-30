@@ -16,6 +16,7 @@ export const VIVA_BEFORE: Scene = {
   lines: [
     N('The night before the Viva. The reading room is empty, which means it is full of people pretending to be passing.'),
     SATO('Passing. Obviously. Sketch: when they ask about the cave, start with the layer.', 'wry', { stage: ['minerva', 'sato'] }),
+    SATO('You conceded the hearths on your first day. I told the committee. Don\'t make that face; it was a compliment.', 'amused', { if: { eq: ['ch1', 'conceded'] } }),
     OK('Bread. Eat it. A hungry candidate concedes things she should not, and so does a hungry examiner.', 'warm', { stage: ['minerva', 'okafor'] }),
     TAV('I may not speak to a candidate before an examination. I am therefore not here. If I were here, I would say: answer the question you are asked, not the one you prepared.', 'amused', { stage: ['minerva', 'tavernier'] }),
     WREN('…Good luck.', 'neutral', { stage: ['minerva', 'wren'] }),
@@ -96,70 +97,44 @@ export const FINALE: Scene = {
 
     AB('The Council has deliberated. Its decision is this.', 'resolute', { stage: ['abara'] }),
 
-    /* ----------------------------- The Open Atlas ----------------------------- */
+    /* ----------------------------- The decision ----------------------------- */
     ...only(E('open'), [
       AB('The Council will not publish a Canon for the centenary. It will publish the Atlas, yours and hers, and open every reconstruction it cites, the contested ones first. Nothing will be sealed.', 'resolute'),
       AB('I argued against this for a year. I lost to a better argument, which is the only way I would have accepted losing.', 'sad'),
-      N('Spring. The Archive opens the Atlas to the public. There are queues in the rain.', { setting: 'dawn', weather: 'drizzle', stage: ['minerva'] }),
-      N('A child asks Minerva why the sea cave is still half in sepia.'),
-      MIN('Because nobody knows yet. Would you like to be the one who finds out?', 'warm'),
-      N('The funding committee is not impressed. The Archive\'s budget is cut by a fifth. Okafor prices the cut in loaves and pins the figure to the door of the Great Hall.'),
-      AB('I have stepped down from the Canon project. I am going back to reading sources. They are also fiction, mostly, but better written than budgets.', 'wry', { stage: ['abara'] }),
     ]),
-
-    /* ----------------------------- The Annotated Canon ----------------------------- */
     ...only(E('annotated'), [
       AB('The Council will publish the Canon under two names, mine and yours. Every chapter will carry its disputes in the text, where a reader can see them.', 'resolute'),
       WREN('And the seal?', 'neutral', { stage: ['abara', 'wren'] }),
       AB('Withdrawn. You cannot annotate a door you have locked.', 'warm'),
       TAV('One book a child can carry, with the arguments written into it. Yusra\'s method in the Provost\'s binding. I never thought I would see the day.', 'delighted', { stage: ['abara', 'tavernier'] }),
-      N('Autumn. Schools receive the Canon. Each chapter has a box headed "Where historians disagree".', { setting: 'dawn', weather: 'drizzle', stage: ['minerva'] }),
-      N('A teacher writes to the Archive: "My class argued for an hour about the farming chapter. Nobody has ever argued with a textbook in my classroom before." Minerva files the letter under Evidence.'),
-      SATO('You cut my unresolved hearths down to a note.', 'stern', { stage: ['sato'] }),
-      SATO('…It\'s a good note.', 'tired'),
     ]),
-
-    /* ----------------------------- Two Books, One Shelf ----------------------------- */
     ...only(E('two-books'), [
       AB('The Council cannot choose between Mr Vance\'s Canon and your Atlas, and has decided, narrowly, that it should not have to. Both will be published together, cross-referenced. Where they disagree, each will say so and point to the other.', 'neutral'),
       AB('No Canon. No seal. Two honest books, and a public that will have to do some reading. Heaven help us all.', 'wry'),
       V('Two books! One shelf! Mine on the left, obviously.', 'delighted', { stage: ['abara', 'vance'] }),
       MIN('Alphabetically, the Atlas goes on the left.', 'neutral', { stage: ['vance', 'minerva'] }),
       V('…Point to the Atlas.', 'amused'),
-      N('The booksellers sell them in a single slipcase. A newspaper runs the headline HISTORIANS STILL CANNOT AGREE. Okafor has it framed for the reading room.', { setting: 'dawn', weather: 'sunshower', stage: ['minerva'] }),
     ]),
-
-    /* ----------------------------- The Minority Report ----------------------------- */
     ...only(E('minority'), [
       AB('The Council adopts the Canon as its centenary text. It also accepts, by a single vote, a motion from Professor Tavernier: your Atlas will be bound into every copy as a minority report, and the reconstructions it relies on will stay open.', 'neutral'),
       AB('Your name stays on the spine. Your disputes move to the back of the book. I am sorry. It was that or lose the vote.', 'sad', { if: { eq: ['coauthor', true] } }),
       TAV('Procedure: the protection of the weak against the clever. Today the weak was you, and you were cleverer than I expected.', 'warm', { stage: ['abara', 'tavernier'] }),
-      N('Most readers never open the back half. Some do. A few write to the Archive about it every week, and Mwangi answers every letter by hand.', { setting: 'reading-room', weather: 'rain', stage: ['minerva'] }),
-      N('Someone has put a bucket under the leak in the reading-room roof. Minerva says this is what progress looks like.'),
     ]),
-
-    /* ----------------------------- The Canon Sealed, the Atlas Kept ----------------------------- */
     ...only(E('sealed'), [
       AB('The Council adopts Mr Vance\'s Canon for the centenary. The contested reconstructions it supersedes will be sealed.', 'resolute'),
       AB('Your Atlas is not among them. At my request, the Council has agreed that it stays here, in the reading room, open to any reader who signs the register.', 'sad'),
+      AB('The chapter on the Emergency stays as you argued it: in full, with the dispute on the numbers. That much I could promise, and did.', 'resolute', { if: { flag: 'abaraListened' } }),
       TAV('It was not a bad defence. It was not good enough for this Council. Those are different, and the second can be mended.', 'warm', { stage: ['abara', 'tavernier'] }),
-      N('The centenary is a success. The Canon is clear, trusted, and widely read. In every interview Vance says the same thing: "The Atlas made my book honest." He means it.', { setting: 'reading-room', weather: 'rain', stage: ['minerva'] }),
-      N('Months later, a new reader stands dripping on the old floor.'),
-      MIN('Please drip on the mat.', 'stern'),
-      MIN('That? That is the Unfinished Atlas. Would you like to see the margins?', 'warm'),
-      N('That night you write in the margin yourself, for the first time. Small, slanting, impatient. For whoever comes next.'),
     ]),
 
     /* ----------------------------- The letter to C. ----------------------------- */
-    N('Before you leave, you finally open the envelope you have felt behind the Atlas\'s endpaper for months. It is addressed, in her hand, to C.', {
+    N('The hall empties. The Provost stays behind, alone, looking at the benches. In your hand is the envelope you found behind the Atlas\'s endpaper and never opened. It is addressed, in Halvorsen\'s hand, to C.', {
       if: { flag: 'finThread' },
-      setting: 'great-hall',
-      weather: 'rain',
       stage: ['abara'],
     }),
     {
       who: 'narrator',
-      text: 'The Provost is still in the hall, alone, looking at the empty benches.',
+      text: 'What do you do with it?',
       if: { flag: 'finThread' },
       choices: [
         {
@@ -181,6 +156,35 @@ export const FINALE: Scene = {
         },
       ],
     },
+
+    /* ----------------------------- The epilogue ----------------------------- */
+    ...only(E('open'), [
+      N('Spring. The Archive opens the Atlas to the public. There are queues in the rain.', { setting: 'dawn', weather: 'drizzle', stage: ['minerva'] }),
+      N('A child asks Minerva why the sea cave is still half in sepia.'),
+      MIN('Because nobody knows yet. Would you like to be the one who finds out?', 'warm'),
+      N('The funding committee is not impressed. The Archive\'s budget is cut by a fifth. Okafor prices the cut in loaves and pins the figure to the door of the Great Hall.'),
+      AB('I have stepped down from the Canon project. I am going back to reading sources. They are also fiction, mostly, but better written than budgets.', 'wry', { stage: ['abara'] }),
+    ]),
+    ...only(E('annotated'), [
+      N('Autumn. Schools receive the Canon. Each chapter has a box headed "Where historians disagree".', { setting: 'dawn', weather: 'drizzle', stage: ['minerva'] }),
+      N('A teacher writes to the Archive: "My class argued for an hour about the farming chapter. Nobody has ever argued with a textbook in my classroom before." Minerva files the letter under Evidence.'),
+      SATO('You cut my unresolved hearths down to a note.', 'stern', { stage: ['sato'] }),
+      SATO('…It\'s a good note.', 'tired'),
+    ]),
+    ...only(E('two-books'), [
+      N('The booksellers sell them in a single slipcase. A newspaper runs the headline HISTORIANS STILL CANNOT AGREE. Okafor has it framed for the reading room.', { setting: 'dawn', weather: 'sunshower', stage: ['minerva'] }),
+    ]),
+    ...only(E('minority'), [
+      N('Most readers never open the back half. Some do. A few write to the Archive about it every week, and Mwangi answers every letter by hand.', { setting: 'reading-room', weather: 'rain', stage: ['minerva'] }),
+      N('Someone has put a bucket under the leak in the reading-room roof. Minerva says this is what progress looks like.'),
+    ]),
+    ...only(E('sealed'), [
+      N('The centenary is a success. The Canon is clear, trusted, and widely read. In every interview Vance says the same thing: "The Atlas made my book honest." He means it.', { setting: 'reading-room', weather: 'rain', stage: ['minerva'] }),
+      N('Months later, a new reader stands dripping on the old floor.'),
+      MIN('Please drip on the mat.', 'stern'),
+      MIN('That? That is the Unfinished Atlas. Would you like to see the margins?', 'warm'),
+      N('That night you write in the margin yourself, for the first time. Small, slanting, impatient. For whoever comes next.'),
+    ]),
 
     /* ----------------------------- Codas ----------------------------- */
     N('Afterwards, the cast scatters to its corners of the Archive.', { stage: ['vance'] }),

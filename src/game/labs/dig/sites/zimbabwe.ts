@@ -698,6 +698,18 @@ export const ZIMBABWE: DigSite = {
       why: 'Short-lived grain from the valley settlement: it dates that occupation, which proves to be later than the Hill\'s.',
     },
     {
+      id: 'S7',
+      context: 'A100',
+      material: 'charcoal from a grass fire lying on the abandoned floor',
+      method: 'radiocarbon',
+      lab: 'AMS',
+      c14: [230, 25],
+      curve: 'shcal20',
+      constrains: 'A103',
+      kind: 'min',
+      why: 'Someone burnt grass on top of the floor long after it went out of use. The floor is older than this fire: a minimum age. Note how the calibration splits into several ranges in recent centuries.',
+    },
+    {
       id: 'S6',
       context: 'A106',
       material: 'a potsherd from the midden',

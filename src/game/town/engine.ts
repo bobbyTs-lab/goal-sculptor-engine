@@ -159,7 +159,15 @@ export function compiled(id: string): Compiled | null {
 
 const PROMPT_KEY = 'Z';
 
-export function createTown(cb: TownCallbacks): TownEngine {
+/** Dev/QA hooks (not part of the TownEngine contract). */
+export interface TownDebug {
+  teleport(anchor: string): void;
+  moveTo(x: number, y: number): void;
+  info(): Record<string, unknown>;
+  setTime(sec: number): void;
+}
+
+export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug } {
   const [canvas, ctx] = mk(TW, TH);
   ctx.imageSmoothingEnabled = false;
   const [lightC, lctx] = mk(TW, TH);
@@ -1340,8 +1348,30 @@ export function createTown(cb: TownCallbacks): TownEngine {
     }
   }
 
+  const debug: TownDebug = {
+    teleport(id: string) {
+      if (!cur) return;
+      const p = anchorFeet(id);
+      player.x = p.x;
+      player.y = p.y;
+      snapCamera();
+    },
+    moveTo(x: number, y: number) {
+      player.x = x;
+      player.y = y;
+      snapCamera();
+    },
+    info() {
+      return { map: cur?.map.id ?? null, x: player.x, y: player.y, cam: { ...cam }, near: near?.label ?? null, lights: cur?.lights.length ?? 0, objs: cur?.objs.length ?? 0, filter: filterOK, particles: particles.length };
+    },
+    setTime(sec: number) {
+      t = sec;
+    },
+  };
+
   return {
     canvas,
+    __debug: debug,
     setup,
     update,
     render,

@@ -82,7 +82,7 @@ export const FIXTURE: Investigation = {
       purpose: 'To report a shipment and its weight',
       provenance: 'Kept by the partner; handed to you in the warehouse.',
       translation: 'Composite teaching document modelled on the business letters of the Cairo Geniza, invented for this test case.',
-      text: 'To my partner Nathan, may God keep him.\nI loaded the bale at the landing on the second day of the week and closed it with my own seal. It weighed as I have written in the margin.\nThe skiff shipped water as we pushed off, and the wrapper took a soaking, but the goods inside are sound.\nWrite to me with the Fustat price before you sell.',
+      text: 'To my partner Nathan, may God keep him. I loaded the bale at the landing on the second day of the week and closed it with my own seal. It weighed as I have written in the margin. The skiff shipped water as we pushed off, and the wrapper took a soaking, but the goods inside are sound. Write to me with the Fustat price before you sell.',
       probes: [
         { id: 'audience', question: 'Who was it written for?', answer: 'The partner who pays him his share. An agent writing to his paymaster has every reason to sound careful and blameless.' },
         { id: 'margin', question: 'Is the weight in the same hand and ink?', answer: 'No. The figure in the margin is in a darker ink, added after the letter was written.', gives: ['k-fx-later-ink'] },
@@ -102,7 +102,7 @@ export const FIXTURE: Investigation = {
       purpose: 'To record what each bale weighed on arrival',
       provenance: 'Copied for you from the warehouse daybook.',
       translation: 'Composite teaching document modelled on no single record: an invented warehouse tally for this test case.',
-      text: 'Received: one bale for Nathan. Seal whole, mark of Yahya.\nWeighed on the great scale: lighter than the letter by about a tenth.\nWrapper dry. Noted at the second hour.',
+      text: 'Received: one bale for Nathan. Seal whole, mark of Yahya. Weighed on the great scale: lighter than the letter by about a tenth. Wrapper dry. Noted at the second hour.',
       probes: [
         { id: 'when', question: 'What state was the bale in when weighed?', answer: 'The tally says the wrapper was dry. A soaked wrapper dries out over a nine-day passage.', gives: ['k-fx-damp'] },
         { id: 'interest', question: 'Does the weigher gain from either answer?', answer: 'Not obviously. He is paid by the warehouse, not by the partner or the agent: a fairly disinterested witness.' },
@@ -385,7 +385,7 @@ export const FIXTURE: Investigation = {
       purpose: 'To explain a bale that did not arrive',
       provenance: 'Invented for this test case.',
       translation: 'Composite teaching document modelled on the business letters of the Cairo Geniza, invented for this test case.',
-      text: 'To my partner, greetings.\nI am told the boat carrying your bale was robbed below the town. I was not aboard; the boatman swears to it.\nI loaded and sealed the bale myself, as always. Do not blame me for what the river brings.',
+      text: 'To my partner, greetings. I am told the boat carrying your bale was robbed below the town. I was not aboard; the boatman swears to it. I loaded and sealed the bale myself, as always. Do not blame me for what the river brings.',
       probes: [
         { id: 'witness', question: 'Did the writer see the robbery?', answer: 'No. He says “I am told” and “the boatman swears”: he reports what others say.' },
         { id: 'stake', question: 'What does the writer stand to lose?', answer: 'His share, and his name with his partner, if the loss is judged his fault.' },

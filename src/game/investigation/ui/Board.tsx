@@ -15,6 +15,7 @@ import { hash } from '../../engine/rng';
 import { audio } from '../../engine/audio';
 import { CaseFile, Inv, MissingCase, go, useInv } from './common';
 import { PixelIcon } from './icons';
+import { speakerOf } from './cast';
 import { KIND_META, LINK_META, LINK_TYPES } from './meta';
 import { CardUi, questUi } from './store';
 
@@ -151,7 +152,7 @@ function Board({ inv }: { inv: Inv }) {
   const cards: CardDef[] = useMemo(
     () => [
       ...ctl.knownSources().map((s) => ({ id: s.id, kind: 'source' as const, title: s.title, sub: `${s.creator} · ${s.date}`, src: s })),
-      ...q.hypotheses.map((h) => ({ id: h.id, kind: 'hypothesis' as const, title: h.statement, sub: h.heldBy ? `Held by ${h.heldBy}` : 'A working hypothesis', hyp: h })),
+      ...q.hypotheses.map((h) => ({ id: h.id, kind: 'hypothesis' as const, title: h.statement, sub: h.heldBy ? `Held by ${speakerOf(q, h.heldBy).name}` : 'A working hypothesis', hyp: h })),
     ],
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [ctl, q, ctl.s.known.length],
@@ -195,7 +196,7 @@ function Board({ inv }: { inv: Inv }) {
       const id = c.dataset.card!;
       const h = c.offsetHeight / fs;
       next[id] = h;
-      if (!heights[id] || Math.abs(heights[id] - h) > 0.05) changed = true;
+      if (heights[id] === undefined || Math.abs(heights[id] - h) > 0.05) changed = true;
     });
     if (changed) setHeights(next);
   });

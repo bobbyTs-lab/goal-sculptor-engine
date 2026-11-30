@@ -43,7 +43,7 @@ export function runPlague(v: Record<string, number>): SimRun {
     } else {
       // Recovery between outbreaks; faster when food is plentiful, slower when crowded.
       const room = Math.max(0, 1 - N / (N0 * 1.05));
-      N *= 1 + (v.recovery / 100) * (0.3 + room) * Math.min(1.5, w);
+      N *= 1 + (v.recovery / 100) * 1.3 * room * Math.min(1.5, w);
     }
   }
   const at = (arr: number[], y: number) => arr[y - 1300];

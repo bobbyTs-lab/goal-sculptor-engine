@@ -353,3 +353,21 @@ describe('endings', () => {
     expect(st.flags.finThread).toBe(true);
   });
 });
+
+describe('portraits', () => {
+  it('every cast member renders with paintPortrait (or the owl), and every emotion changes the face', async () => {
+    const { paintCastPortrait, FACES } = await import('./portraits');
+    const diff = (a: Uint8ClampedArray, b: Uint8ClampedArray) => a.some((v, i) => v !== b[i]);
+    for (const id of CAST_IDS) {
+      const base = paintCastPortrait(id, 'neutral');
+      expect(base.w).toBe(32);
+      expect(base.h).toBe(32);
+      let opaque = 0;
+      for (let i = 3; i < base.data.length; i += 4) if (base.data[i] > 0) opaque++;
+      expect(opaque, id).toBeGreaterThan(300);
+      const changed = Object.keys(FACES).filter((e) => e !== 'neutral' && diff(paintCastPortrait(id, e as never).data, base.data));
+      expect(changed.length, id).toBeGreaterThanOrEqual(id === 'minerva' ? 6 : 10);
+      expect(diff(paintCastPortrait(id, 'neutral', true).data, base.data), `${id} talks`).toBe(true);
+    }
+  });
+});

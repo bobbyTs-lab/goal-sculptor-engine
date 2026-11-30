@@ -46,7 +46,7 @@ const pepper: Investigation = {
     'Fustat at night under the late Fatimid caliphate. Tall mud-brick and fired-brick houses of four or five storeys with carved wooden screens and wind-catchers; lime-washed walls warm in lamplight; palm-trunk beams; the Nile black and silver with moonlight, lateen-rigged river boats at the quay; across the water the dome over the Nilometer on Roda island. Oil lamps in niches, braziers, a deep indigo sky. People: Jewish, Muslim and Christian merchants in turbans and long robes, porters in short tunics, women in wraps and veils on the roofs, children. Sketch regions start as sepia line drawings and resolve into colour.',
 
   premise: [
-    { who: 'minerva', text: 'Fustat, around 1140. Old Cairo, beside the Nile, where a synagogue storeroom kept every scrap of writing for eight centuries.' },
+    { who: 'minerva', text: 'Fustat, around 1140. Old Cairo, beside the Nile, where a synagogue storeroom kept discarded writings for centuries.' },
     { who: 'okafor', text: 'A Fustat merchant put money into a voyage to India. The pepper was bought on the Malabar coast and shipped by way of Aden. It never arrived.' },
     { who: 'okafor', text: 'His travelling partner wrote three words that matter: “the sea took it”. The merchant says the man is a thief.' },
     { who: 'tavernier', text: 'Which makes this a question about institutions, my dear. Letters, partnerships, courts. How did anyone trust anyone across two seas and a desert?' },
@@ -351,7 +351,7 @@ const pepper: Investigation = {
       date: '1967',
       place: 'Princeton',
       provenance: 'A Mediterranean Society, vol. 1: Economic Foundations (1967); see also Letters of Medieval Jewish Traders (1973).',
-      text: 'Goitein argued that much long-distance trade ran on “formal friendship”: merchants who were not partners performed services for one another, selling, buying and forwarding without commission, in the expectation of the same in return. Formal partnerships and commendas existed beside it.',
+      text: 'Goitein argued that much long-distance trade ran on “formal friendship”: merchants who were not partners performed services for one another, selling, buying and forwarding for one another in the expectation of the same in return. Formal partnerships and commendas existed beside it.',
       claims: ['c-pepper-friendship', 'c-pepper-partnership'],
       probes: [
         { id: 'how', question: 'Who checked that friends behaved?', answer: 'Other friends, mostly, through letters; and, when it went wrong, courts. Goitein described the practice; how it was enforced is what later scholars fought over.' },
@@ -381,7 +381,7 @@ const pepper: Investigation = {
       date: '2012',
       place: 'Economic History Review',
       provenance: '“Contract enforcement, institutions, and social capital: the Maghribi traders reappraised” (2012).',
-      text: 'Edwards and Ogilvie went back to the documents Greif cited and argued that none shows a coalition imposing collective punishment. The traders used formal legal mechanisms, Jewish and Islamic, and did business with people outside any closed group. Trusted networks existed, but they were not exclusive.',
+      text: 'Edwards and Ogilvie went back to the documents Greif cited and argued that none shows a coalition imposing collective punishment. The traders used courts and other formal legal mechanisms, and did business with people outside any closed group. Trusted networks existed, but they were not exclusive.',
       claims: ['c-pepper-eo'],
       probes: [
         { id: 'reply', question: 'Did Greif concede?', answer: 'No. He replied, defending his reading. The exchange is a real, unresolved scholarly dispute.' },
@@ -870,7 +870,7 @@ const pepper: Investigation = {
     question: 'Did merchants like Barakat enforce trust mainly through a reputational coalition, or through courts, law and other formal mechanisms?',
     briefing: [
       'In 1989 the economist Avner Greif read Geniza letters of eleventh-century “Maghribi” traders as evidence of a coalition: merchants hired one another as agents and collectively refused to deal with cheats. Reputation made courts unnecessary. He developed the argument in a book in 2006.',
-      'In 2012 Jeremy Edwards and Sheilagh Ogilvie returned to the documents and found no case of such collective punishment, but much use of Jewish and Islamic courts and of partners outside any closed group. The same year Jessica Goldberg showed merchants combining gossip, letters and court testimony as circumstances changed.',
+      'In 2012 Jeremy Edwards and Sheilagh Ogilvie returned to the documents and found no case of such collective punishment, but much use of courts and formal legal mechanisms, and of partners outside any closed group. The same year Jessica Goldberg showed merchants combining gossip, letters and court testimony as circumstances changed.',
       'Behind them all stands S. D. Goitein, who in 1967 described trade among “formal friends” who performed services for one another. Your case is a single partnership of the 1140s. Use it carefully.',
     ],
     positions: [
