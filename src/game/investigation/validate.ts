@@ -89,6 +89,7 @@ export function validateInvestigation(q: Investigation): string[] {
   if (q.seminar.rounds.length < 3) errs.push(`${Q}: seminar needs ≥3 rounds`);
   q.seminar.rounds.forEach((r, i) => {
     if (!r.responses.some((x) => x.quality === 2)) errs.push(`${Q}: seminar round ${i} has no strong response`);
+    r.responses.forEach((x, k) => (x.move === 'dismiss' || x.move === 'restate') && x.quality > 0 && errs.push(`${Q}: seminar round ${i} response ${k} rewards ${x.move}`));
     if (r.evidence && !q.sources.some((s) => s.id === r.evidence)) errs.push(`${Q}: seminar round ${i} cites unknown source`);
   });
   if (q.transfer.nextStep.filter((x) => x.best).length !== 1) errs.push(`${Q}: transfer needs exactly one best next step`);

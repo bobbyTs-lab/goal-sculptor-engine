@@ -21,7 +21,7 @@ type SessionModule = {
   getController: (g: Game, questId: string) => InvestigationController;
   onInvestigationEvent?: (fn: (e: { type: string; quest: string }) => void) => () => void;
 };
-type StoryModule = { sceneFor?: (trigger: string, game: Game) => string | null };
+type StoryModule = { sceneFor?: (trigger: string, game: Game) => string | { id: string } | null | undefined };
 
 const one = <T>(m: Record<string, T>): T | undefined => Object.values(m)[0];
 const townMod = one(import.meta.glob<TownModule>('./town/engine.ts', { eager: true }));
@@ -245,7 +245,8 @@ export class Director {
 
   /** Play a story scene for a trigger if the story module has one. */
   playStory(trigger: string, then?: () => void): boolean {
-    const id = storyMod?.sceneFor?.(trigger, this.game);
+    const sc = storyMod?.sceneFor?.(trigger, this.game);
+    const id = typeof sc === 'string' ? sc : sc?.id;
     if (!id || !getOverlay('story-scene')) {
       then?.();
       return false;

@@ -1061,9 +1061,9 @@ const q: Investigation = {
         by: 'sato',
         objection: 'The first team dug here for years and found no houses. Why should new trenches overrule old ones?',
         responses: [
-          { move: 'evidence', text: 'Because the old trenches were aimed at the enclosures. The deep sounding, the rectangular buildings and the cisterns lie elsewhere. The absence came from where they dug.', quality: 2, reply: 'Right. Absence in a trench is a fact about the trench. Remember that the next time someone says “nothing was found”.' },
-          { move: 'dismiss', text: 'New evidence always beats old evidence.', quality: 0, reply: 'Newer is not truer. The question is which trench could see what.' },
-          { move: 'restate', text: 'The new team says it is a settlement, so it is a settlement.', quality: 1, reply: 'You have swapped one authority for another. Give me their evidence.' },
+          { move: 'evidence', text: 'The old trenches targeted the enclosures. The deep sounding, houses and cisterns lie elsewhere: the absence came from where they dug.', quality: 2, reply: 'Right. Absence in a trench is a fact about the trench. Remember that the next time someone says “nothing was found”.' },
+          { move: 'dismiss', text: 'Methods have improved since the 1990s: modern recording finds traces of houses that the first team simply could not have seen.', quality: 0, reply: 'Better methods help, but the houses were not invisible; they were elsewhere. The question is which trench could see what.' },
+          { move: 'restate', text: 'The current excavators, who know the site better than anyone, now call it a settlement, and their judgement should outweigh their predecessor’s.', quality: 0, reply: 'You have swapped one authority for another. A judgement is not evidence; give me theirs.' },
         ],
       },
       {
@@ -1071,9 +1071,9 @@ const q: Investigation = {
         evidence: 's-gob-grinding',
         objection: 'More than seven thousand food-processing tools, standardised, clustered by the houses. That’s a kitchen, not a cathedral. Admit it’s a village.',
         responses: [
-          { move: 'qualify', text: 'Daily cooking, yes. But no large storage, and seasonal peaks the authors link to work feasts. The count shows a lot of grinding over centuries; it cannot give me a year-round population.', quality: 2, reply: 'Hm. Fine. I was counting tools and calling it people. I’ll take “lived-in” and leave “village” on the table.', revise: 'pos-gob-revised' },
-          { move: 'concede', text: 'Agreed: it was a permanent village, all year round.', quality: 1, reply: 'Flattering, but you’ve claimed more than my own number shows.' },
-          { move: 'dismiss', text: 'Counting stones is not archaeology.', quality: 0, reply: 'Counting stones is exactly archaeology. Ask Sato; she counts everything.' },
+          { move: 'qualify', text: 'Daily cooking, yes. But with no large storage and seasonal work feasts, the count shows centuries of grinding, not a year-round population.', quality: 2, reply: 'Hm. Fine. I was counting tools and calling it people. I’ll take “lived-in” and leave “village” on the table.', revise: 'pos-gob-revised' },
+          { move: 'concede', text: 'Agreed: seven thousand tools by the houses mean a permanent village, occupied year-round, with the great enclosures serving as its temples.', quality: 1, reply: 'Flattering, but you’ve claimed more than my own number shows.' },
+          { move: 'dismiss', text: 'Tools can be carried in for feasts and dumped in fills, so counting them probably tells us nothing about who lived on the hill.', quality: 0, reply: 'These were found by the buildings, not only in fills. Counting stones is archaeology; ask Sato, she counts everything.' },
         ],
       },
       {
@@ -1081,26 +1081,26 @@ const q: Investigation = {
         objection: '“Temple” assumes priests, gods and a line between sacred and everyday. Whose institution are you describing: theirs or ours?',
         responses: [
           { move: 'clarify', text: 'Ours. I would say “special communal buildings with ritual use”. Whether there were priests or gods, the stones do not say.', quality: 2, reply: 'Admirably exact. Institutions must be shown, not named into existence.' },
-          { move: 'counterexample', text: 'Nevalı Çori had a cult building inside a village, so temples and villages went together.', quality: 1, reply: 'A useful comparison, but you have kept the word “cult” without examining it.' },
-          { move: 'restate', text: 'Everyone calls it the world’s first temple.', quality: 0, reply: 'Everyone once called the Earth the centre of the heavens.' },
+          { move: 'counterexample', text: 'Nevalı Çori had a cult building inside a village, so temples and villages went together here as well, probably with priests.', quality: 1, reply: 'A useful comparison, but you have kept the word “cult” without examining it.' },
+          { move: 'restate', text: 'Everyone from the excavators to the guidebooks calls it the world’s first temple; the name is established and useful.', quality: 0, reply: 'Everyone once called the Earth the centre of the heavens.' },
         ],
       },
       {
         by: 'okafor',
         objection: 'Follow the grain. Wild cereals, ground in bulk, eaten at once, with nothing stored. Who fed the builders, and how often?',
         responses: [
-          { move: 'evidence', text: 'Grinding tools and cooking troughs show large-scale cereal processing; the lack of storage suggests food made for immediate use, perhaps at seasonal work feasts that drew extra hands.', quality: 2, reply: 'Good. You let the grain tell you about labour and seasons. That is economic history in a Stone Age kitchen.' },
-          { move: 'concede', text: 'I cannot say anything about the economy of foragers.', quality: 1, reply: 'You can say quite a lot. Tools and troughs are economic evidence.' },
-          { move: 'dismiss', text: 'Economics is irrelevant to ritual sites.', quality: 0, reply: 'Somebody ground that grain. Ritual has a supply chain.' },
+          { move: 'evidence', text: 'Grinding tools and cooking troughs show cereal processing on a large scale; with nothing stored, food was eaten at once, perhaps at work feasts.', quality: 2, reply: 'Good. You let the grain tell you about labour and seasons. That is economic history in a Stone Age kitchen.' },
+          { move: 'concede', text: 'Foragers had no economy in your sense: no markets, no wages, no surplus, so asking who fed the builders imports our categories.', quality: 1, reply: 'Exchange without markets is still an economy. Tools and troughs are economic evidence; use them.' },
+          { move: 'dismiss', text: 'Pilgrims would have brought and ground their own grain at the gatherings, so the tools tell us about visiting crowds, not about anyone living there.', quality: 0, reply: 'Then the pilgrims needed thousands of standardised tools left by the houses. Ritual has a supply chain too.' },
         ],
       },
       {
         by: 'wren',
         objection: 'Your settlement rests on a few trenches across a very large mound. What evidence would change your mind?',
         responses: [
-          { move: 'clarify', text: 'If the domestic buildings proved later than the enclosures, or the grinding tools proved to come only from feast deposits, I would move back towards a gathering place.', quality: 2, reply: 'A position that names its own refutation. That is the best kind.' },
-          { move: 'restate', text: 'Nothing would change my mind; the evidence is clear.', quality: 0, reply: 'Then it is a creed, not a conclusion.' },
-          { move: 'qualify', text: 'More digging might change details, but not the overall picture.', quality: 1, reply: 'Possibly. But say which details would matter.' },
+          { move: 'clarify', text: 'If the houses proved later than the enclosures, or the grinding tools came only from feast deposits, I would move back towards a gathering place.', quality: 2, reply: 'A position that names its own refutation. That is the best kind.' },
+          { move: 'restate', text: 'Nothing reasonable would change my mind now: cisterns, houses and tools all agree, and the case no longer rests on any one trench.', quality: 0, reply: 'Then it is a creed, not a conclusion.' },
+          { move: 'qualify', text: 'More digging might change the details, such as dates and numbers, but it could never overturn a picture built on so many independent kinds of evidence.', quality: 1, reply: 'Possibly. But say which details would matter.' },
         ],
       },
     ],
@@ -1150,9 +1150,9 @@ const q: Investigation = {
     ],
     nextStep: [
       { text: 'Check whether the oven, bins and burials belong to the same phase of the building before naming the room.', best: true, feedback: 'Yes. Like the Göbekli fill, a room is a sequence; decide what was contemporary before deciding what it was.' },
-      { text: 'Accept the excavator’s label, since the excavator saw the room and you did not.', best: false, feedback: 'Excavators’ observations are precious; their labels are interpretations to be tested.' },
-      { text: 'Count the paintings and burials and call the room a shrine if they outnumber the ovens.', best: false, feedback: 'Counting categories you have not defined only repeats the label in numbers.' },
-      { text: 'Compare it with Göbekli Tepe, and give it whatever function the enclosures had.', best: false, feedback: 'Analogy suggests questions. It cannot transfer an answer between sites a thousand years and hundreds of kilometres apart.' },
+      { text: 'Accept the excavator’s label, since the excavator saw the whole room in the ground and you have only the notes.', best: false, feedback: 'Excavators’ observations are precious; their labels are interpretations to be tested.' },
+      { text: 'Count the paintings, horns and burials, and call the room a shrine if together they outnumber the ovens and bins.', best: false, feedback: 'Counting categories you have not defined only repeats the label in numbers.' },
+      { text: 'Compare it with Göbekli Tepe, and give it whatever function the enclosures probably had, since both are Anatolian.', best: false, feedback: 'Analogy suggests questions. It cannot transfer an answer between sites a thousand years and hundreds of kilometres apart.' },
     ],
   },
 

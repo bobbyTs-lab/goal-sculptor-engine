@@ -89,6 +89,12 @@ const q: Investigation = {
       sources: [{ author: 'A. F. P. Hulsewé', work: 'Remnants of Ch’in Law', year: 1985 }],
     },
     {
+      id: 'c-qin-hanlaw',
+      text: 'The early Han kept much of Qin law, as excavated statutes show.',
+      status: 'consensus',
+      sources: [{ author: 'A. F. P. Hulsewé', work: 'Remnants of Ch’in Law', year: 1985 }],
+    },
+    {
       id: 'c-qin-sima',
       text: 'Sima Qian (c. 145–c. 86 BCE), Grand Historian at the Han court, completed the Shiji about a century after the events of 213–212 BCE.',
       status: 'strong',
@@ -381,7 +387,7 @@ const q: Investigation = {
         { id: 'exempt', question: 'Would the 213 order have touched these?', answer: 'Hardly. Law was the state’s own, and almanacs for divination were exempt. This is the library the order wanted officials to have.' },
         { id: 'select', question: 'Does one tomb show what people read?', answer: 'It shows what one official chose to be buried with. Tombs select. Absence of the Odes here proves nothing either way.' },
       ],
-      claims: ['c-qin-shuihudi', 'c-qin-chengdan'],
+      claims: ['c-qin-shuihudi', 'c-qin-chengdan', 'c-qin-hanlaw'],
     },
     {
       id: 's-qin-liye',
@@ -415,7 +421,7 @@ const q: Investigation = {
       probes: [
         { id: 'style', question: 'What tradition does this language belong to?', answer: 'Kern showed it draws on the ritual hymns of the classical tradition, the same tradition as the Odes. The court spoke the language of the books it restricted.', gives: ['k-qin-goodgov'] },
       ],
-      claims: ['c-qin-stele'],
+      claims: ['c-qin-stele', 'c-qin-unification'],
     },
     {
       id: 's-qin-kern',
@@ -776,7 +782,7 @@ const q: Investigation = {
       composite: true,
       look: { skin: '#e8c4a0', robe: '#5a2a2a', trim: '#d8b060', hair: '#2a2020', hat: 'cap', prop: 'scroll' },
       anchor: 'han-annex',
-      brief: 'An imagined echo of an archivist at the Han court in the time of Emperor Wu, who has seen the Grand Historian at work. Knows the Shiji’s account, Jia Yi’s essay, and the stories of scholars who restored lost texts. Believes Qin was cruel, as everyone at the Han court does. Knows nothing written after his own time. Withholds, until pressed, that the Grand Historian’s sources for Qin were few and partly oral.',
+      brief: 'An imagined echo of an archivist at the Han court in the time of Emperor Wu, who has seen the Grand Historian at work. Knows the Shiji’s account, Jia Yi’s essay, and the stories of scholars who restored lost texts. Believes Qin was cruel, as everyone at the Han court does. Knows nothing written after his own time. Withholds, until pressed, his unease that the Grand Historian’s sources for Qin were limited.',
       greeting: [
         { who: 'p-qin-han', text: 'Welcome to the library of the Han, where everything the Qin tried to burn has been lovingly restored. Mostly. Some of it. Sit.' },
       ],
@@ -821,7 +827,7 @@ const q: Investigation = {
           label: 'What were the Grand Historian’s sources for Qin?',
           requires: ['b-qin-chronicler'],
           lines: [
-            { who: 'p-qin-han', text: '(uncomfortably) Some Qin records survived. Some court memorials. And what old men told him. Much burned in the war, you understand. Not in the order. In the war.' },
+            { who: 'p-qin-han', text: '(uncomfortably) What he could find. Records that survived, memorials, what old men remembered. Much burned in the war, you understand. Not only in the order. In the war.' },
           ],
         },
       ],
@@ -1087,18 +1093,18 @@ const q: Investigation = {
         by: 'tavernier',
         objection: 'The order reads like a genuine administrative document: categories, exemptions, a deadline, graded penalties. Is that not a mark of authenticity?',
         responses: [
-          { move: 'qualify', text: 'It supports the outline: the penalties, tattooing and wall-building, are known Qin punishments. It does not show how strictly the order was enforced, or where.', quality: 2, reply: 'Exactly the right size of claim. Form tells you about the document; it does not tell you about the bonfires.' },
-          { move: 'restate', text: 'It is in the Shiji, so it is authentic.', quality: 0, reply: 'Being in a book is not a test. Tell me what makes this passage credible.' },
-          { move: 'dismiss', text: 'Administrative detail is easily invented by a later writer.', quality: 1, reply: 'Some is. This kind, matching a legal system known only from excavation, is harder to invent. Weigh it.' },
+          { move: 'qualify', text: 'It supports the outline: tattooing and wall-building are known Qin punishments. It cannot show how strictly the order was enforced, or where.', quality: 2, reply: 'Exactly the right size of claim. Form tells you about the document; it does not tell you about the bonfires.' },
+          { move: 'restate', text: 'It is in the Shiji, our fullest history of Qin, written by the court’s own Grand Historian, so the passage can be taken as authentic exactly as it stands.', quality: 0, reply: 'Being in a book is not a test. Tell me what makes this passage credible.' },
+          { move: 'qualify', text: 'Administrative detail is exactly what a skilled later writer might add to make an invented order sound official.', quality: 1, reply: 'Some is. This kind, matching a legal system known only from excavation, is harder to invent. Weigh it.' },
         ],
       },
       {
         by: 'wren',
         objection: 'Your only detailed witness wrote a century later, at a court that justified itself by Qin’s cruelty. Why not simply discard him?',
         responses: [
-          { move: 'distinguish', text: 'Bias tells me where to press, not what to throw away. Some details cut against a pure tyrant story: the erudites kept their books; the purge began with elixir-sellers. Those are worth more.', quality: 2, reply: 'Details that work against an author’s interest are the gold in a biased source. Good.' },
-          { move: 'concede', text: 'Agreed: he is too biased to use.', quality: 1, reply: 'Then you have no history of these years at all. That is a price, not a method.' },
-          { move: 'dismiss', text: 'Sima Qian was the greatest Chinese historian; he would not distort.', quality: 0, reply: 'Greatness and purpose coexist. Every historian writes from somewhere.' },
+          { move: 'distinguish', text: 'Bias tells me where to press, not what to throw away. Details that cut against a tyrant story, like the erudites’ exemption, are worth most.', quality: 2, reply: 'Details that work against an author’s interest are the gold in a biased source. Good.' },
+          { move: 'concede', text: 'Agreed: a court historian writing for Qin’s conquerors cannot be trusted on Qin, so we should rely on the excavated documents alone instead.', quality: 1, reply: 'Excavated documents never mention the order at all. Discard him and you have no history of these years: a price, not a method.' },
+          { move: 'dismiss', text: 'Sima Qian was the greatest historian of his age, and his care with sources is famous, so he would not bend his account of Qin.', quality: 0, reply: 'Greatness and purpose coexist. Every historian writes from somewhere.' },
         ],
       },
       {
@@ -1106,18 +1112,18 @@ const q: Investigation = {
         evidence: 's-qin-shuihudi',
         objection: 'Tombs full of Qin writing: law, almanacs, chronicles. Doesn’t the ground show the burning was a myth?',
         responses: [
-          { move: 'qualify', text: 'It shows practical and legal texts were safe, as the order itself said, and that Qin governed by writing. Tombs choose their texts, so the absence of the Odes proves nothing. The ground tests some layers of the story, not all.', quality: 2, reply: 'Good. The trowel can check the exemptions. It cannot check the bonfire.', revise: 'pos-qin-layered' },
-          { move: 'restate', text: 'Yes: no Odes in the tomb, so nothing was burned.', quality: 0, reply: 'An argument from one coffin’s silence. Tombs are not libraries.' },
-          { move: 'concede', text: 'Archaeology cannot speak to this at all.', quality: 1, reply: 'It can speak to quite a lot of it, as you will find if you let it.' },
+          { move: 'qualify', text: 'It shows the order spared legal and practical texts, as it said, and that Qin ruled by writing. Tombs choose their texts: missing Odes prove nothing.', quality: 2, reply: 'Good. The trowel can check the exemptions. It cannot check the bonfire.', revise: 'pos-qin-layered' },
+          { move: 'restate', text: 'Yes: an official’s tomb from these very years holds law and almanacs but not a single Ode, so the classics were plainly not in wide circulation to burn.', quality: 0, reply: 'An argument from one coffin’s silence. Tombs are not libraries.' },
+          { move: 'concede', text: 'Very little: a tomb shows what one man took to his grave, and the order concerned books in the capital, far to the north.', quality: 1, reply: 'The order applied across the empire, and the tomb tests its exemptions. The ground speaks to more than you allow.' },
         ],
       },
       {
         by: 'provost',
         objection: 'The public knows this story. Why unsettle it? The Canon must be clear, or people will stop listening to historians altogether.',
         responses: [
-          { move: 'clarify', text: 'Clear is not the same as simple. “The Qin ordered private copies of certain books burned and purged scholars at court; later tradition made it a war on all learning” is clear, and true.', quality: 2, reply: '(a pause) That is printable. I had not expected the careful version to be shorter than the myth.' },
-          { move: 'dismiss', text: 'The public is simply wrong, and the Canon should say so.', quality: 0, reply: 'Telling people they are wrong is not the same as telling them what is right.' },
-          { move: 'concede', text: 'Keep the familiar story; people need something simple.', quality: 1, reply: 'Generous to me, unkind to the evidence. I suspect you do not believe it.' },
+          { move: 'clarify', text: 'Clear is not simple: “Qin burned private copies of some books and purged scholars at court; later tellers made it a war on learning.”', quality: 2, reply: '(a pause) That is printable. I had not expected the careful version to be shorter than the myth.' },
+          { move: 'dismiss', text: 'The public is simply wrong, and the Canon’s duty is to correct the record bluntly and at once, whatever readers find unsettling about it.', quality: 0, reply: 'Telling people they are wrong is not the same as telling them what is right.' },
+          { move: 'concede', text: 'Keep the familiar story in the main text and put the doubts in a footnote; the readers who care about such doubts will probably find them there.', quality: 1, reply: 'Generous to me, unkind to the evidence. A footnote nobody reads is a polite way of sealing the doubt.' },
         ],
       },
     ],
@@ -1165,10 +1171,10 @@ const q: Investigation = {
       { id: 'tj-qin-wording', statement: 'We have the inscription’s exact original wording.', accept: ['plausible', 'uncertain'], why: 'The Shiji’s transcriptions of the steles are often thought close to the originals, but the stone is lost and cannot be checked.' },
     ],
     nextStep: [
-      { text: 'Compare its rules with excavated Qin statutes on marriage and adultery, to see whether proclamation and law agree.', best: true, feedback: 'Yes: test the chronicle against documents made for different purposes, as you did with Shuihudi.' },
-      { text: 'Accept it as a description of Qin family life, since it is an official text.', best: false, feedback: 'Official texts describe what officials wanted. That is valuable, and it is not the same thing.' },
-      { text: 'Dismiss it as Han invention, since it survives only in the Shiji.', best: false, feedback: 'Transmission through a biased source calls for testing, not automatic rejection.' },
-      { text: 'Count the moral terms in it to measure how strict Qin society was.', best: false, feedback: 'A word count measures the inscription’s rhetoric, not the society’s practice.' },
+      { text: 'Compare its rules with excavated Qin statutes on marriage and adultery to see if proclamation and law agree.', best: true, feedback: 'Yes: test the chronicle against documents made for different purposes, as you did with Shuihudi.' },
+      { text: 'Accept it as a description of family life in the south-east, since an official text records what the law required.', best: false, feedback: 'Official texts describe what officials wanted. That is valuable, and it is not the same thing.' },
+      { text: 'Dismiss it as Han invention, since it survives only in the Shiji and the Han wished to show Qin as harsh.', best: false, feedback: 'Transmission through a biased source calls for testing, not automatic rejection.' },
+      { text: 'Count the moral terms in it, and compare the total with other steles, to measure how strict Qin society had become.', best: false, feedback: 'A word count measures the inscription’s rhetoric, not the society’s practice.' },
     ],
   },
 

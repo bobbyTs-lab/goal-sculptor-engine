@@ -1092,9 +1092,9 @@ const q: Investigation = {
         by: 'sato',
         objection: 'Before we argue about dates: how do you know the red is paint at all? Caves stain themselves red. There is a seam of it in the side wall.',
         responses: [
-          { move: 'evidence', text: 'The pigment study: the red differs in texture and composition from the cave’s own colourant and was brought in, and it was applied at least twice.', quality: 2, reply: 'Good. That is archaeology, not hope. Notice it confirms people, not which people.' },
-          { move: 'dismiss', text: 'Everyone accepts it is paint; it was published in Science.', quality: 0, reply: 'A journal’s name is not an analysis. Give me the analysis.' },
-          { move: 'concede', text: 'Fair. It could all be natural staining, so the case collapses.', quality: 1, reply: 'You folded too fast. Someone has tested this. Use the test.' },
+          { move: 'evidence', text: 'The pigment study: it differs in texture and composition from the cave’s own colourant, was brought in, and was applied at least twice.', quality: 2, reply: 'Good. That is archaeology, not hope. Notice it confirms people, not which people.' },
+          { move: 'dismiss', text: 'It sits exactly where the crusts were sampled, in neat dots and streaks, and the dating team, who know this cave best, treated it as paint.', quality: 0, reply: 'Where the red sits is not what the red is, and the daters were not testing pigment. Give me an analysis.' },
+          { move: 'concede', text: 'Fair. It may be natural staining, like the seam in the side wall, so until someone proves otherwise the dates tell us nothing.', quality: 1, reply: 'You folded too fast. Someone has tested this. Use the test.' },
         ],
       },
       {
@@ -1102,18 +1102,18 @@ const q: Investigation = {
         evidence: 's-ard-pons',
         objection: 'At Nerja, crusts over rock art gave ages that rose as their uranium fell, the signature of uranium loss. The authors see the same pattern at Ardales, Maltravieso and La Pasiega. What survives of your position?',
         responses: [
-          { move: 'qualify', text: 'Then the oldest single dates drop from probable to plausible. The younger cluster and the ordered sub-samples still need explaining, and radiocarbon and mineral checks are the test.', quality: 2, reply: 'That I can work with: confident where several lines agree, cautious where one sample carries the weight.', revise: 'pos-ard-calibrated' },
-          { move: 'restate', text: 'The dates are over 64,800 years. That is what the samples say.', quality: 0, reply: 'Saying the number again does not tell me how it was made. The objection is about the instrument, not the reading.' },
-          { move: 'counterexample', text: 'Nerja is a different cave; its problems need not apply here.', quality: 1, reply: 'Partly true. But they report the same pattern in these caves’ own data, so “different cave” is not enough.' },
+          { move: 'qualify', text: 'Then the oldest single dates become plausible, not probable. The younger cluster and ordered sub-samples still need explaining; cross-dating is the test.', quality: 2, reply: 'That I can work with: confident where several lines agree, cautious where one sample carries the weight.', revise: 'pos-ard-calibrated' },
+          { move: 'restate', text: 'The samples were measured in a leading laboratory, and the ages are over 64,800 years; a pattern found in some other cave cannot change a measurement.', quality: 0, reply: 'Saying the number again does not tell me how it was made. The objection is about the instrument, not the reading.' },
+          { move: 'counterexample', text: 'Nerja is a different cave with different water; its uranium problem need not apply here, and these crusts were never resampled.', quality: 1, reply: 'Partly true. But they report the same pattern in these caves’ own data, so “different cave” is not enough.' },
         ],
       },
       {
         by: 'vance',
         objection: 'Here’s my number. Even the sceptics’ recalculation lands near 47,000. Modern humans reach Bajondillo only about 45,000 to 43,000 years ago. So Neanderthals either way. Done?',
         responses: [
-          { move: 'distinguish', text: 'Attribution by absence depends on how complete the map is. Mandrin put a modern human in France near 54,000. At 47,000 the gap is too thin to lean on; at 65,000 it is wide.', quality: 2, reply: 'That’s fair. I was treating the arrival date as a wall, not a frontier. The big dates carry the argument; the small ones don’t.' },
-          { move: 'concede', text: 'Yes. The arithmetic settles it either way.', quality: 1, reply: 'Generous of you, but you let me skate past Mandrin. I’d have caught you on it.' },
-          { move: 'dismiss', text: 'Numbers cannot settle questions about people.', quality: 0, reply: 'They can settle some. This one they can narrow. Try again with the frontier in mind.' },
+          { move: 'distinguish', text: 'Absence depends on the map. Mandrin put a modern human in France near 54,000. At 47,000 the gap is too thin to lean on; at 65,000 it is wide.', quality: 2, reply: 'That’s fair. I was treating the arrival date as a wall, not a frontier. The big dates carry the argument; the small ones don’t.' },
+          { move: 'concede', text: 'Yes: if even the sceptics’ lower figure predates Bajondillo, the attribution survives whichever date is right, so the dating dispute hardly matters.', quality: 1, reply: 'Generous of you, but you let me skate past Mandrin. I’d have caught you on it.' },
+          { move: 'dismiss', text: 'No: dates describe calcite, not people, so no sum of dates can tell us who painted, and we should stop trying to attribute the marks.', quality: 0, reply: 'Dates cannot name a painter, but they can rule some out. Try again with the frontier in mind.' },
         ],
       },
       {
@@ -1121,8 +1121,8 @@ const q: Investigation = {
         objection: 'One more. You keep saying “art”. The pigment team call these markings of selected places. What exactly are you claiming?',
         responses: [
           { move: 'clarify', text: 'Deliberate marking of a chosen formation, repeated over time. Whether it was art, and what it meant, the evidence cannot say.', quality: 2, reply: 'Good. Claim the act, not the meaning. The meaning is not in the calcite.' },
-          { move: 'restate', text: 'Cave painting is art by definition.', quality: 0, reply: 'Then your definition is doing the archaeology for you.' },
-          { move: 'evidence', text: 'The shells from Aviones show Neanderthals were symbolic, so this is art as well.', quality: 1, reply: 'It shows they could make symbols. It does not tell you what these marks were.' },
+          { move: 'restate', text: 'Painting on cave walls is what we mean by cave art, so calling it art is plain description, not interpretation.', quality: 0, reply: 'Then your definition is doing the archaeology for you.' },
+          { move: 'evidence', text: 'The shells from Aviones show that Neanderthals made symbols with pigment, so these marks were surely art in the same symbolic sense.', quality: 1, reply: 'It shows they could make symbols. It does not tell you what these marks were.' },
         ],
       },
     ],
@@ -1169,8 +1169,8 @@ const q: Investigation = {
       { id: 'tj-ard-painter', statement: 'Modern humans painted it.', accept: ['plausible'], why: 'Modern humans were probably in the region by then, but no bones or tools tie this painting to a particular kind of human.' },
     ],
     nextStep: [
-      { text: 'Date more crusts over the same figure in ordered sub-samples, and test them for uranium loss.', best: true, feedback: 'Yes: replication and a closed-system test, the two things the Ardales debate taught you to ask for.' },
-      { text: 'Radiocarbon-date the red pigment itself, which would give the painting’s age directly.', best: false, feedback: 'Red iron-oxide pigment contains no carbon to date. That is why crusts are used at all.' },
+      { text: 'Date more crusts over the same figure, in ordered sub-samples, and test for uranium loss.', best: true, feedback: 'Yes: replication and a closed-system test, the two things the Ardales debate taught you to ask for.' },
+      { text: 'Radiocarbon-date the red pigment itself, which would probably give the painting’s age directly.', best: false, feedback: 'Red iron-oxide pigment contains no carbon to date. That is why crusts are used at all.' },
       { text: 'Compare the pig’s style with dated European animals to place it in a single sequence.', best: false, feedback: 'Style cannot carry a date across continents and tens of thousands of years.' },
       { text: 'Announce it as the oldest art now, and revise the claim if an older date appears.', best: false, feedback: 'Revision is healthy, but announcing a “first” from one minimum age is how Canons go wrong.' },
     ],
