@@ -6,6 +6,7 @@ import { audio } from '../engine/audio';
 import { TYPE_LABEL } from './catalogue';
 import { search } from './search';
 import { download, fileStamp } from './doc';
+import { outcomeMessage } from '../ui/download';
 import { REPORT_NOTICE, reportsJson, validReport } from './reports';
 import { uid, type Report, type Severity } from './state';
 import { closeOrBack, openModule, useLibrary } from './nav';
@@ -76,8 +77,9 @@ export function ReportsPane({ game, refRecord, onUsed, openRecord }: { game: Gam
 
   const exportJson = () => {
     if (!lib.reports.length) return setMsg('No reports to export yet.');
-    const ok = download(`chronicle-reports-${fileStamp()}.json`, reportsJson(cat, lib.reports), 'application/json;charset=utf-8');
-    setMsg(ok ? 'Exported as JSON.' : 'This browser could not save the file.');
+    void download(`chronicle-reports-${fileStamp()}.json`, reportsJson(cat, lib.reports), 'application/json;charset=utf-8').then((o) =>
+      setMsg(outcomeMessage(o, 'Exported as JSON.')),
+    );
   };
 
   return (

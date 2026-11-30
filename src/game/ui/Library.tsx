@@ -12,6 +12,7 @@ import { AskPanel } from './Ask';
 import { missedQuestions } from './questions';
 import { getOverlay } from './registry';
 import { useKeys } from './hooks';
+import { offerFile, outcomeMessage } from './download';
 
 type Done = (completed: boolean) => void;
 
@@ -399,6 +400,7 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
   const [s, setS] = useState({ ...game.save.settings });
   const [confirm, setConfirm] = useState(false);
   const [msg, setMsg] = useState('');
+  const [saveText, setSaveText] = useState<string | null>(null);
   const upd = (patch: Partial<typeof s>) => {
     const n = { ...s, ...patch };
     setS(n);
@@ -438,12 +440,11 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
         <button
           className="cx-btn"
           onClick={() => {
-            const blob = new Blob([exportSave(game.save)], { type: 'application/json' });
-            const a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = `chronicle-save-${new Date().toISOString().slice(0, 10)}.json`;
-            a.click();
-            URL.revokeObjectURL(a.href);
+            const text = exportSave(game.save);
+            void offerFile(`chronicle-save-${new Date().toISOString().slice(0, 10)}.json`, text, 'application/json').then((o) => {
+              setMsg(outcomeMessage(o, 'Save exported. Keep the file somewhere safe.'));
+              if (o === 'unavailable' || o === 'failed') setSaveText(text);
+            });
           }}
         >
           Export save
@@ -482,6 +483,15 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
         </button>
       </div>
       {msg && <div className="cx-feedback neutral" style={{ marginLeft: 0 }}>{msg}</div>}
+      {saveText && (
+        <textarea
+          readOnly
+          value={saveText}
+          aria-label="Your save as text. Select it all and copy it somewhere safe."
+          onFocus={(e) => e.currentTarget.select()}
+          style={{ width: '100%', minHeight: 90, marginTop: 8, fontFamily: 'monospace', fontSize: 11 }}
+        />
+      )}
       <div className="cx-sep" />
       {!confirm ? (
         <button className="cx-btn" onClick={() => setConfirm(true)}>

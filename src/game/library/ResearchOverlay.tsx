@@ -10,6 +10,7 @@ import { ageLabel, TYPE_LABEL } from './catalogue';
 import { search } from './search';
 import { bibliography, citation, isPrimary } from './bib';
 import { download, fileStamp, toHtml, toMarkdown, type Block } from './doc';
+import { outcomeMessage } from '../ui/download';
 import {
   CERTAINTY_LABEL,
   FIELDS,
@@ -224,19 +225,19 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
 
   const exportDossier = (fmt: 'md' | 'html') => {
     const d = dossierDoc(cat, rs);
-    const ok =
+    const job =
       fmt === 'md'
         ? download(`chronicle-dossier-${fileStamp()}.md`, toMarkdown(d), 'text/markdown;charset=utf-8')
         : download(`chronicle-dossier-${fileStamp()}.html`, toHtml(d), 'text/html;charset=utf-8');
-    setMsg(ok ? 'Dossier exported.' : 'This browser could not save the file.');
+    void job.then((o) => setMsg(outcomeMessage(o, 'Dossier exported.')));
   };
   const exportPortfolio = (fmt: 'md' | 'html') => {
     const d = portfolioDoc(cat, game.save);
-    const ok =
+    const job =
       fmt === 'md'
         ? download(`chronicle-portfolio-${fileStamp()}.md`, toMarkdown(d), 'text/markdown;charset=utf-8')
         : download(`chronicle-portfolio-${fileStamp()}.html`, toHtml(d), 'text/html;charset=utf-8');
-    setMsg(ok ? 'Portfolio exported.' : 'This browser could not save the file.');
+    void job.then((o) => setMsg(outcomeMessage(o, 'Portfolio exported.')));
   };
   const submitDossier = () => {
     const finished = Date.now();

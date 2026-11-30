@@ -12,6 +12,7 @@ import { note } from '../model';
 import { ChoiceView, ClassifyView, EvidenceView, OrderView, RecallView, WriteView, type ViewResult } from '../ItemViews';
 import { KIND_LABEL, type EvalItem, type Form } from './items';
 import { checkItems, diagnosticItems, markTaken, recordItemResult } from './plan';
+import { offerFile, outcomeMessage } from '../../ui/download';
 import { exportStudy, formFor, setConsent, study, withdraw, RETENTION_DELAY_DAYS, type Phase } from './study';
 
 const ACCENT = '#a8d0c0';
@@ -347,20 +348,9 @@ export function StudyOverlay({ game, done, props }: ModuleOverlayProps) {
   const doExport = () => {
     const text = exportStudy(game);
     setJson(text);
-    try {
-      const blob = new Blob([text], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `chronicle-study-${st.pid}.json`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 2000);
-      setMsg('The file has been prepared. If no download started, copy the text below.');
-    } catch {
-      setMsg('Copy the text below to save it.');
-    }
+    void offerFile(`chronicle-study-${st.pid}.json`, text, 'application/json').then((o) =>
+      setMsg(o === 'saved' ? 'The file has been saved. You can also copy the text below.' : `${outcomeMessage(o)} The text is below.`),
+    );
   };
   const copy = async () => {
     try {

@@ -17,6 +17,7 @@ import { SKILL_DISCIPLINE } from '../learning/catalogue';
 import { onLabEvent } from '../labs';
 import '../modules';
 import { connectCloudSave } from '../state/cloud';
+import { prepareDownloads } from './download';
 import { isStandalone } from './env';
 import './chronicle.css';
 
@@ -60,6 +61,7 @@ export default function ChronicleApp() {
       }
     });
     void connectCloudSave(g);
+    void prepareDownloads();
     const prevTitle = document.title;
     if (!isStandalone()) document.title = 'CHRONICLE — A History of the World';
     return () => {

@@ -5,6 +5,7 @@
  * escaped once, in one place.
  */
 import { esc } from './text';
+import { offerFile, viewerSafeName, type FileOutcome } from '../ui/download';
 
 export type Block =
   | { t: 'h1' | 'h2' | 'h3'; text: string }
@@ -239,23 +240,12 @@ ${parts.join('\n')}
 `;
 }
 
-/** Offer a file to the viewer via a Blob download. */
-export function download(filename: string, text: string, type = 'text/plain;charset=utf-8') {
-  try {
-    const blob = new Blob([text], { type });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = filename;
-    a.rel = 'noopener';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-    return true;
-  } catch {
-    return false;
-  }
+/**
+ * Offer a file to the viewer: the claude.ai `downloads` capability inside the
+ * artifact viewer, an anchor download elsewhere. Resolves to the outcome.
+ */
+export function download(filename: string, text: string, type = 'text/plain;charset=utf-8'): Promise<FileOutcome> {
+  return offerFile(viewerSafeName(filename), text, type);
 }
 
 export function fileStamp(d = new Date()): string {

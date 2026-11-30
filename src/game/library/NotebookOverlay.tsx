@@ -7,6 +7,7 @@ import type { CatRecord } from './catalogue';
 import { ageLabel, TYPE_LABEL } from './catalogue';
 import { search } from './search';
 import { download, fileStamp } from './doc';
+import { outcomeMessage } from '../ui/download';
 import { allTags, attachLabel, filterNotes, noteCites, notebookBibtex, notebookMarkdown, notebookText, parseTags } from './notebook';
 import { uid, type Note, type NoteAttach } from './state';
 import { closeOrBack, openModule, useLibrary } from './nav';
@@ -107,13 +108,13 @@ export function NotebookPane({
   const exportAs = (kind: 'md' | 'txt' | 'bib') => {
     const all = lib.notes;
     if (!all.length) return setMsg('Nothing to export yet.');
-    const ok =
+    const job =
       kind === 'md'
         ? download(`chronicle-notebook-${fileStamp()}.md`, notebookMarkdown(cat, all), 'text/markdown;charset=utf-8')
         : kind === 'txt'
           ? download(`chronicle-notebook-${fileStamp()}.txt`, notebookText(cat, all))
           : download(`chronicle-bibliography-${fileStamp()}.bib`, notebookBibtex(cat, all), 'application/x-bibtex;charset=utf-8');
-    setMsg(ok ? 'Exported.' : 'This browser could not save the file.');
+    void job.then((o) => setMsg(outcomeMessage(o, 'Exported.')));
   };
 
   const attachOptions: { label: string; value: string }[] = [
@@ -307,7 +308,7 @@ export function NotebookPane({
           Export plain text
         </button>
         <button className="cx-brass quiet" onClick={() => exportAs('bib')}>
-          Bibliography (BibTeX)
+          Bibliography (BibTeX text)
         </button>
       </div>
     </>
