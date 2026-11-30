@@ -82,7 +82,7 @@ export default function ChronicleApp() {
   return (
     <div
       className={`cx-root ${settings?.readableFont ? 'cx-readable' : ''} ${settings?.reduceMotion ? 'cx-calm' : ''}`}
-      style={sceneUrl ? ({ ['--scene' as string]: `url(${sceneUrl})` } as React.CSSProperties) : undefined}
+      style={{ ...(sceneUrl ? { ['--scene' as string]: `url(${sceneUrl})` } : {}), ['--cx-text-scale' as string]: String(settings?.textScale ?? 1) } as React.CSSProperties}
     >
       <div className="cx-sr" aria-live="polite">
         {spoken}

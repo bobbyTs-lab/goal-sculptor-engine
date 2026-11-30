@@ -1539,3 +1539,8 @@ button.cx-ev:focus-visible {
   cursor: pointer;
   color: #f2d27a;
 }
+
+/* Text scaling (Settings): scales every overlay panel. */
+.cx-overlay > .cx-panel {
+  zoom: var(--cx-text-scale, 1);
+}

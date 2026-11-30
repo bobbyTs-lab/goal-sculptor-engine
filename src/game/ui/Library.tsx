@@ -5,7 +5,7 @@ import { Game, ALL_CARDS, roman, CardRef } from '../Game';
 import { SCENES } from '../world/scenes';
 import { audio } from '../engine/audio';
 import { buildQueue, review, intervalFor, Grade, DAY } from '../state/srs';
-import { rankOf, resetSave } from '../state/save';
+import { rankOf, resetSave, exportSave, importSave, backupSave } from '../state/save';
 import { Panel } from './Shell';
 import { isStandalone } from './env';
 import { AskPanel } from './Ask';
@@ -397,6 +397,7 @@ export function ToolkitOverlay({ game, done }: { game: Game; done: Done }) {
 export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
   const [s, setS] = useState({ ...game.save.settings });
   const [confirm, setConfirm] = useState(false);
+  const [msg, setMsg] = useState('');
   const upd = (patch: Partial<typeof s>) => {
     const n = { ...s, ...patch };
     setS(n);
@@ -418,6 +419,67 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
       {row('Readable serif font', <input type="checkbox" checked={s.readableFont} onChange={(e) => upd({ readableFont: e.target.checked })} />)}
       {row('CRT scanlines', <input type="checkbox" checked={s.scanlines} onChange={(e) => upd({ scanlines: e.target.checked })} />)}
       {row('Reduce motion', <input type="checkbox" checked={s.reduceMotion} onChange={(e) => upd({ reduceMotion: e.target.checked })} />)}
+      {row(
+        `Text size ${Math.round((s.textScale ?? 1) * 100)}%`,
+        <input type="range" min={0.85} max={1.6} step={0.05} value={s.textScale ?? 1} onChange={(e) => upd({ textScale: +e.target.value })} aria-label="Text size" />,
+      )}
+      {row(
+        'Academic detail',
+        <select value={s.density ?? 'calm'} onChange={(e) => upd({ density: e.target.value as 'calm' | 'detailed' })} aria-label="Academic detail while exploring">
+          <option value="calm">Calm: details on request</option>
+          <option value="detailed">Detailed: show apparatus everywhere</option>
+        </select>,
+      )}
+      <div className="cx-sep" />
+      <div className="cx-kicker">Your save</div>
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', margin: '6px 0 10px' }}>
+        <button
+          className="cx-btn"
+          onClick={() => {
+            const blob = new Blob([exportSave(game.save)], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `chronicle-save-${new Date().toISOString().slice(0, 10)}.json`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+          }}
+        >
+          Export save
+        </button>
+        <label className="cx-btn" style={{ cursor: 'pointer' }}>
+          Import save…
+          <input
+            type="file"
+            accept="application/json,.json"
+            style={{ display: 'none' }}
+            onChange={async (e) => {
+              const f = e.target.files?.[0];
+              if (!f) return;
+              try {
+                const d = importSave(await f.text());
+                Object.assign(game.save, d);
+                game.persist();
+                setMsg('Save imported. It takes full effect when you return to the globe.');
+              } catch (err) {
+                setMsg(err instanceof Error ? err.message : 'That file could not be read.');
+              }
+            }}
+          />
+        </label>
+        <button
+          className="cx-btn"
+          onClick={() => {
+            const b = backupSave();
+            if (!b) return setMsg('No earlier backup exists yet. One is kept automatically each day you play.');
+            Object.assign(game.save, b);
+            game.persist();
+            setMsg('Restored the automatic backup from an earlier day.');
+          }}
+        >
+          Restore yesterday's backup
+        </button>
+      </div>
+      {msg && <div className="cx-feedback neutral" style={{ marginLeft: 0 }}>{msg}</div>}
       <div className="cx-sep" />
       {!confirm ? (
         <button className="cx-btn" onClick={() => setConfirm(true)}>

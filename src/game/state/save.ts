@@ -11,6 +11,10 @@ export interface Settings {
   readableFont: boolean;
   scanlines: boolean;
   reduceMotion: boolean;
+  /** Overlay text scale, 0.85–1.6. */
+  textScale: number;
+  /** 'calm' hides academic detail during exploration; 'detailed' shows it. */
+  density: 'calm' | 'detailed';
 }
 
 export interface AnswerRecord {
@@ -63,6 +67,8 @@ export const DEFAULT_SETTINGS: Settings = {
   readableFont: false,
   scanlines: false,
   reduceMotion: false,
+  textScale: 1,
+  density: 'calm',
 };
 
 export function freshSave(): SaveData {
@@ -102,9 +108,40 @@ export function loadSave(): SaveData {
 
 export function writeSave(d: SaveData) {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(d));
+    const json = JSON.stringify(d);
+    localStorage.setItem(SAVE_KEY, json);
+    // a daily backup, so one bad session can be undone
+    const day = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem(SAVE_KEY + '_backup_day') !== day) {
+      const prev = localStorage.getItem(SAVE_KEY);
+      if (prev) localStorage.setItem(SAVE_KEY + '_backup', prev);
+      localStorage.setItem(SAVE_KEY + '_backup_day', day);
+    }
   } catch {
     /* storage may be unavailable (private mode); the game still runs */
+  }
+}
+
+/** The save as a downloadable JSON string. */
+export function exportSave(d: SaveData): string {
+  return JSON.stringify({ format: 'chronicle-save', version: 4, exported: new Date().toISOString(), data: d }, null, 1);
+}
+
+/** Parse an exported save; throws on anything that is not one. */
+export function importSave(text: string): SaveData {
+  const o = JSON.parse(text);
+  const d = o && o.format === 'chronicle-save' ? o.data : o;
+  if (!d || typeof d !== 'object' || !('stationsDone' in d) || !('settings' in d)) throw new Error('Not a CHRONICLE save file.');
+  return { ...freshSave(), ...d, settings: { ...DEFAULT_SETTINGS, ...(d.settings || {}) } };
+}
+
+/** Yesterday's (or older) automatic backup, if any. */
+export function backupSave(): SaveData | null {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY + '_backup');
+    return raw ? importSave(raw) : null;
+  } catch {
+    return null;
   }
 }
 
@@ -122,9 +159,6 @@ export const RANKS = [
   { min: 6, title: 'Master of the Archive' },
   { min: 9, title: 'Doctoral Candidate' },
 ];
-
-/** After a failed Viva the committee reconvenes after this long. */
-export const VIVA_COOLDOWN_MS = 30 * 60_000;
 
 export const GATE_PASS = 0.55;
 

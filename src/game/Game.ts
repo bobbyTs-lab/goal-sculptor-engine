@@ -13,7 +13,7 @@ import { hex, shade, mix, css } from './engine/color';
 import { Input } from './engine/input';
 import { audio } from './engine/audio';
 import { rng } from './engine/rng';
-import { loadSave, writeSave, SaveData, rankOf, gradeOf, GATE_PASS, VIVA_COOLDOWN_MS } from './state/save';
+import { loadSave, writeSave, SaveData, rankOf, gradeOf, GATE_PASS } from './state/save';
 import { review as srsReview, Grade, countDue } from './state/srs';
 
 export type OverlayReq =
@@ -661,13 +661,6 @@ export class Game {
       if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id] && weak.length) {
         audio.sfx('cancel');
         this.toast(`The committee wants a C or better at every Gate: Age ${weak.map((a) => roman(a.num)).join(', ')}`, '#f0a8b8');
-        return;
-      }
-      const v = this.save.viva;
-      const wait = v && !v.passed ? v.at + VIVA_COOLDOWN_MS - Date.now() : 0;
-      if (wait > 0) {
-        audio.sfx('cancel');
-        this.toast(`The committee reconvenes in ${Math.ceil(wait / 60_000)} min. Review your cards and mend your mistakes.`, '#c8c0e0');
         return;
       }
       if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id]) {
