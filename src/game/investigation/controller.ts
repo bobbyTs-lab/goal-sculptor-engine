@@ -278,7 +278,8 @@ export class InvestigationController {
     const sm = this.s.seminar;
     if (!sm) return { score: 0, position: '', notes: [] };
     const max = this.q.seminar.rounds.length * 2;
-    const got = sm.moves.reduce((s, m) => s + m.quality, 0);
+    // Dismissing or merely restating never earns credit, whatever the authored quality.
+    const got = sm.moves.reduce((s, m) => s + (m.move === 'dismiss' || m.move === 'restate' ? 0 : m.quality), 0);
     const pos = this.q.seminar.positions.find((p) => p.id === sm.position);
     const notes: string[] = [];
     const count = (m: Move) => sm.moves.filter((x) => x.move === m && x.quality === 2).length;

@@ -14,10 +14,13 @@ import type { DialogueLine } from './investigation/types';
 import { INVESTIGATIONS, investigationById } from './investigation';
 import { getExt } from './state/save';
 import { getOverlay } from './ui/registry';
-import { maybeOfferDiagnostic, offerRecollection } from './learning';
+import { maybeOfferDiagnostic, offerRecollection, offerPostChapterCheck } from './learning';
 
 type TownModule = { createTown: (cb: TownCallbacks) => TownEngine };
-type SessionModule = { getController: (g: Game, questId: string) => InvestigationController };
+type SessionModule = {
+  getController: (g: Game, questId: string) => InvestigationController;
+  onInvestigationEvent?: (fn: (e: { type: string; quest: string }) => void) => () => void;
+};
 type StoryModule = { sceneFor?: (trigger: string, game: Game) => string | null };
 
 const one = <T>(m: Record<string, T>): T | undefined => Object.values(m)[0];
@@ -42,6 +45,16 @@ export class Director {
 
   constructor(game: Game) {
     this.game = game;
+    // When a case closes: the after-chapter scene, then the optional post-chapter check.
+    sessionMod?.onInvestigationEvent?.((e) => {
+      if (e.type !== 'finished') return;
+      const q = investigationById(e.quest);
+      if (!q) return;
+      this.refresh();
+      window.setTimeout(() => {
+        this.playStory(`after-age-${q.age}`, () => offerPostChapterCheck(this.game, q.age));
+      }, 400);
+    });
   }
 
   get available(): boolean {

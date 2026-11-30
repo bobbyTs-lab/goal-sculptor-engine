@@ -4,5 +4,6 @@
  */
 import './ui/Narration';
 import './learning';
+import './investigation/ui';
 
 export {};

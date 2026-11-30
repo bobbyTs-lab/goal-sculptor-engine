@@ -306,25 +306,29 @@ function Board({ inv }: { inv: Inv }) {
     if (e.button !== 0) return;
     const p = posOf(id);
     drag.current = { id, sx: e.clientX, sy: e.clientY, ox: p.x, oy: p.y, moved: false };
+    // Capture at once so a fast drag is not lost. Capture retargets the click to
+    // the card itself, so a press without movement selects the card in onCardUp.
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const onCardMove = (e: React.PointerEvent) => {
     const d = drag.current;
     if (!d) return;
     const dx = e.clientX - d.sx;
     const dy = e.clientY - d.sy;
-    // Capture only once it is a drag, so a plain click still reaches the card's button.
-    if (!d.moved && Math.hypot(dx, dy) > 5) {
-      d.moved = true;
-      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    }
+    if (!d.moved && Math.hypot(dx, dy) > 5) d.moved = true;
     if (d.moved && !posOf(d.id).pinned) setLive({ [d.id]: { x: Math.max(0, d.ox + dx / unit), y: Math.max(0, d.oy + dy / unit) } });
   };
   const onCardUp = () => {
     const d = drag.current;
     drag.current = null;
-    if (!d || !d.moved) return;
+    if (!d) return;
     suppress.current = true;
     window.setTimeout(() => (suppress.current = false), 0);
+    if (!d.moved) {
+      select(d.id);
+      surface.current?.querySelector<HTMLElement>(`${cardSel(d.id)} .cx-card-main`)?.focus({ preventScroll: true });
+      return;
+    }
     if (posOf(d.id).pinned) {
       setMsg({ kind: 'info', text: 'That card is pinned. Unpin it to move it.' });
       return;
@@ -340,21 +344,20 @@ function Board({ inv }: { inv: Inv }) {
     e.stopPropagation();
     if (e.button !== 0) return;
     threadFrom.current = { id, moved: false, sx: e.clientX, sy: e.clientY };
+    // Down and up land on the handle itself, so its click still fires.
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const onThreadMove = (e: React.PointerEvent) => {
     const t = threadFrom.current;
     if (!t) return;
-    if (!t.moved && Math.hypot(e.clientX - t.sx, e.clientY - t.sy) > 5) {
-      t.moved = true;
-      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    }
+    if (!t.moved && Math.hypot(e.clientX - t.sx, e.clientY - t.sy) > 5) t.moved = true;
     if (t.moved) setThread({ from: t.id, to: toEm(e.clientX, e.clientY) });
   };
   const onThreadUp = (e: React.PointerEvent) => {
     const t = threadFrom.current;
     threadFrom.current = null;
     setThread(null);
-    if (!t || !t.moved) return;
+    if (!t || !t.moved) return; // a plain click: onClick selects
     suppress.current = true;
     window.setTimeout(() => (suppress.current = false), 0);
     const el = document.elementFromPoint(e.clientX, e.clientY) as HTMLElement | null;
@@ -396,6 +399,8 @@ function Board({ inv }: { inv: Inv }) {
   const picking = !!(sel.a && sel.b);
   const pickerKeys = (e: KeyboardEvent) => {
     if (!picking) return;
+    const tag = (e.target as HTMLElement | null)?.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
     const n = Number(e.key);
     if (n >= 1 && n <= LINK_TYPES.length) {
       e.preventDefault();

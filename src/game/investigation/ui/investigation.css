@@ -1385,7 +1385,7 @@ button.cx-slip:hover {
   height: 100%;
   object-fit: cover;
   image-rendering: pixelated;
-  filter: sepia(0.55) saturate(1.1) brightness(0.95);
+  filter: sepia(0.85) saturate(1.15) brightness(0.92);
 }
 
 .cx-doc-art.empty {

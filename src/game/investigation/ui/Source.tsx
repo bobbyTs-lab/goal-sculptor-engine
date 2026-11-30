@@ -40,7 +40,7 @@ export function SourceDocument({ src, compact }: { src: SourceDoc; compact?: boo
   const style = { ['--tilt' as string]: `${tilt}deg` };
   const ps = paras(src.text);
   // A record reads as entries: one ruled line per sentence.
-  const rows = ps.flatMap((p) => p.split(/(?<=[.;])\s+(?=[A-Z“‘(…\[])/));
+  const rows = ps.flatMap((p) => p.split(/(?<=[.;])\s+(?=[A-Z“‘(…[])/));
   const cls = `cx-doc ${compact ? 'compact' : ''}`;
   if (art === 'letter')
     return (

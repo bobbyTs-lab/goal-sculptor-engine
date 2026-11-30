@@ -114,15 +114,13 @@ function Deduce({ inv }: { inv: Inv }) {
   const down = (e: React.PointerEvent, id: string) => {
     if (solved || e.button !== 0) return;
     press.current = { id, sx: e.clientX, sy: e.clientY, moved: false };
+    // Down and up land on the token itself, so a plain click still fires.
+    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
   };
   const move = (e: React.PointerEvent) => {
     const p = press.current;
     if (!p) return;
-    // Capture only once it is a drag, so a plain click still reaches the button.
-    if (!p.moved && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 6) {
-      p.moved = true;
-      (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
-    }
+    if (!p.moved && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 6) p.moved = true;
     if (p.moved) setDrag({ id: p.id, x: e.clientX, y: e.clientY });
   };
   const up = (e: React.PointerEvent) => {
