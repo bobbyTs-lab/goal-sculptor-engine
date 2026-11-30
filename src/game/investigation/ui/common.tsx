@@ -27,6 +27,8 @@ export interface Inv {
   /** Reduced motion: from the game setting or the system preference. */
   calm: boolean;
   readable: boolean;
+  /** Settings → Academic detail is "Everywhere": open the apparatus by default. */
+  detailed: boolean;
 }
 
 export interface BackRef {
@@ -52,7 +54,7 @@ export function useInv(p: ModuleOverlayProps): Inv | null {
   const qid = q?.id;
   useEffect(() => onControllerChange((id) => id === qid && force()), [qid]);
   if (!q || !ctl) return null;
-  return { game: p.game, done: p.done, q, ctl, props, calm: prefersCalm(p.game), readable: !!p.game.save.settings.readableFont };
+  return { game: p.game, done: p.done, q, ctl, props, calm: prefersCalm(p.game), readable: !!p.game.save.settings.readableFont, detailed: p.game.save.settings.density === 'detailed' };
 }
 
 /** Open another investigation overlay for the same quest. */

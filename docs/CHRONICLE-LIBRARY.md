@@ -38,7 +38,7 @@ item, from the content and nothing else:
 | Record | Id | From |
 | --- | --- | --- |
 | Primary source | `src:<station>` | v3 source stations |
-| Investigation document | `isrc:<source>` | investigation sources and held-out transfer documents |
+| Investigation document, classified by `classifySource()` as one of: **Primary source** (made at the time, or an object from it), **Scholarship (secondary)** (modern studies, including laboratory measurements), **Composite teaching document** (written for the game, modelled on real records) or **In-game fiction** (the Canon drafts and tallies of the Archive's world) | `isrc:<source>` | investigation sources and held-out transfer documents |
 | Evidence card | `ev:<card>` | v3 Casebook cards |
 | Scholarly work | `work:<surname>\|<year>\|<title words>` | Age readings, Gate and seminar scholars, investigation seminar scholars, claim citations |
 | Historian | `sch:<name>` | Gate, seminar and investigation-seminar scholars |
@@ -155,7 +155,10 @@ always open**, with separate saved state. Ten steps:
    significant (says why it matters, engages a debate, asks why or how).
 3. Choose at least three sources, two of them primary, with reasons.
 4. Assess at least two works of scholarship: supports, challenges or frames.
-5. Build a bibliography: classify each entry primary or secondary, then check.
+5. Build a bibliography: classify each entry primary, secondary or not a real
+   source (composites and in-game fiction), then check; the step explains each
+   answer and does not move on until every entry is filed correctly.
+   Composites and fiction never count towards "two primary sources".
 6. Weigh the field's competing explanations against named evidence.
 7. Pin every card to a mini board: supports, complicates, context.
 8. Write a provisional thesis (reason, qualification, scope) and state a

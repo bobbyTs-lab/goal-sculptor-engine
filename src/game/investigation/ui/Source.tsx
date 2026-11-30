@@ -10,7 +10,7 @@ import { paintSourceArt } from '../../engine/sourceArt';
 import { hash } from '../../engine/rng';
 import { AuthLabel, CaseFile, Inv, MissingCase, Token, go, useInv } from './common';
 import { PixelIcon } from './icons';
-import { KIND_META } from './meta';
+import { KIND_META, STATUS_META } from './meta';
 
 const artCache = new Map<string, string>();
 function objectArt(src: SourceDoc): string {
@@ -221,6 +221,7 @@ function SourceView({ inv }: { inv: Inv }) {
       <aside className="cx-source-side">
         <AuthLabel src={src} />
         <CatalogueCard src={src} />
+        <SourceClaims inv={inv} src={src} />
         <Probes inv={inv} src={src} />
         <SourceClues inv={inv} src={src} />
         {inQuest && (
@@ -245,5 +246,34 @@ export function SourceOverlay(p: ModuleOverlayProps) {
     <CaseFile inv={inv} section="inv-source" title={src?.title || 'Source'} kicker={src ? `Source · ${KIND_META[src.kind].label} · ${src.date}` : 'Source'}>
       <SourceView inv={inv} />
     </CaseFile>
+  );
+}
+
+/**
+ * The claim-register entries this source's background rests on, with their
+ * status. Open by default when Settings → Academic detail is "Everywhere".
+ */
+function SourceClaims({ inv, src }: { inv: Inv; src: SourceDoc }) {
+  const cs = (src.claims || []).map((id) => inv.q.claims.find((c) => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c);
+  if (!cs.length) return null;
+  return (
+    <details className="cx-srcclaims" open={inv.detailed}>
+      <summary>
+        What this rests on: {cs.length} {cs.length === 1 ? 'claim' : 'claims'} in the register
+      </summary>
+      <ol className="cx-claims">
+        {cs.map((c) => (
+          <li key={c.id} className={`cx-claim st-${c.status}`}>
+            <span className={`cx-status st-${c.status}`} title={STATUS_META[c.status].gloss}>
+              {STATUS_META[c.status].label}
+            </span>
+            <p className="cx-claim-text">
+              {c.text}
+              {c.note ? <span className="cx-imuted"> {c.note}</span> : null}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </details>
   );
 }

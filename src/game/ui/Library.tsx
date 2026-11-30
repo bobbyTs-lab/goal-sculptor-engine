@@ -435,10 +435,10 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
           aria-label="Academic detail while exploring"
           style={{ font: 'inherit', fontSize: 15, color: '#f4f0ff', background: '#1c1940', border: '2px solid #a8a0d0', padding: '4px 8px', colorScheme: 'dark', flex: '0 1 auto', minWidth: 0, maxWidth: 360 }}
         >
-          <option value="calm" title="Calm: sources, claims and notes open when you ask" style={{ color: '#f4f0ff', background: '#1c1940' }}>
+          <option value="calm" title="Calm: academic detail stays out of the way while you explore, until you ask for it" style={{ color: '#f4f0ff', background: '#1c1940' }}>
             On request
           </option>
-          <option value="detailed" title="Detailed: the apparatus is shown everywhere" style={{ color: '#f4f0ff', background: '#1c1940' }}>
+          <option value="detailed" title="Detailed: academic detail is shown while you explore" style={{ color: '#f4f0ff', background: '#1c1940' }}>
             Everywhere
           </option>
         </select>,
@@ -584,7 +584,7 @@ export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open
 
 export function AboutOverlay({ done }: { done: Done }) {
   return (
-    <Panel accent="#a8c8ff" kicker="About CHRONICLE" title="What this game is, how it teaches, and its limits" onClose={() => done(true)}>
+    <Panel accent="#a8c8ff" kicker="About CHRONICLE" title="Design and limits" onClose={() => done(true)}>
       <div className="cx-prose">
         <p>
           You are a new reader at the Archive, which rebuilds past places from evidence. You inherit the Unfinished Atlas of the late Dr Yusra Halvorsen, while the Archive’s

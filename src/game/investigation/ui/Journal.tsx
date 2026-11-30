@@ -137,7 +137,7 @@ function People({ inv }: { inv: Inv }) {
                   {c.role} · <i>{c.composite ? 'a composite character' : 'a historical person'}</i>
                 </div>
                 {heard.length > 0 && (
-                  <details className="cx-heard">
+                  <details className="cx-heard" open={inv.detailed}>
                     <summary>
                       Heard about: {heard.map((t) => t.label).join('; ')}
                     </summary>

@@ -44,7 +44,7 @@ export function DevOverlay({ game, done }: ModuleOverlayProps) {
     resetSessions();
     game.persist();
   };
-  const inv = { game, done, q: FIXTURE, ctl: getController(game, FIXTURE)!, props: {}, calm: prefersCalm(game), readable: game.save.settings.readableFont };
+  const inv = { game, done, q: FIXTURE, ctl: getController(game, FIXTURE)!, props: {}, calm: prefersCalm(game), readable: game.save.settings.readableFont, detailed: game.save.settings.density === 'detailed' };
   return (
     <Scrim inv={inv}>
       <div className="cx-inv-folio small" role="dialog" aria-modal="true" aria-label="Investigation dev launcher">
