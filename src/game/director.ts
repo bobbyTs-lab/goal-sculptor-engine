@@ -14,6 +14,7 @@ import type { DialogueLine } from './investigation/types';
 import { INVESTIGATIONS, investigationById } from './investigation';
 import { getExt } from './state/save';
 import { getOverlay } from './ui/registry';
+import { maybeOfferDiagnostic, offerRecollection } from './learning';
 
 type TownModule = { createTown: (cb: TownCallbacks) => TownEngine };
 type SessionModule = { getController: (g: Game, questId: string) => InvestigationController };
@@ -86,7 +87,7 @@ export class Director {
     if (!this.st.prologueSeen) {
       this.st.prologueSeen = true;
       this.game.persist();
-      this.playStory('prologue');
+      this.playStory('prologue', () => maybeOfferDiagnostic(this.game));
     }
     return true;
   }
@@ -103,7 +104,7 @@ export class Director {
     const c = this.controller(questId);
     const first = c && c.s.known.length === 0 && c.s.topicsSeen.length === 0;
     if (first) {
-      this.playStory(`before-age-${q.age}`, () => this.narrate(q.premise, q.title));
+      this.playStory(`before-age-${q.age}`, () => this.narrate(q.premise, q.title, () => offerRecollection(this.game, 'chapter-start', [`age:${q.age}`, q.title])));
     }
     return true;
   }

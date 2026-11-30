@@ -12,6 +12,7 @@ import { CompsOverlay } from './Comps';
 import { MistakesOverlay } from './Mistakes';
 import { AgeSummary } from './Summary';
 import { getOverlay } from './registry';
+import { connectLearning } from '../learning';
 import '../modules';
 import { connectCloudSave } from '../state/cloud';
 import { isStandalone } from './env';
@@ -45,6 +46,7 @@ export default function ChronicleApp() {
     g.onChange = () => force();
     g.onSpeak = (t) => setSpoken(t);
     g.start();
+    connectLearning(g);
     void connectCloudSave(g);
     const prevTitle = document.title;
     if (!isStandalone()) document.title = 'CHRONICLE — A History of the World';

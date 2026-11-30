@@ -5,6 +5,8 @@ import { SCENES, W, H } from './world/scenes';
 import { buildScene, BuiltScene } from './world/build';
 import { SceneRuntime, motion } from './world/runtime';
 import { drawGlobe } from './world/globe';
+import { fromV3Answer, fromV3Review, offerRecollection, offerPostChapterCheck } from './learning';
+import { investigationById } from './investigation';
 import { Director } from './director';
 import { lightSprite, sceneLight, type SceneLight } from './engine/lighting';
 import { paintApprentice, paintNpc, paintPortrait, paintOwl, paintOwlPortrait, paintGate, paintRelic, paintPlinth } from './engine/sprites';
@@ -245,7 +247,11 @@ export class Game {
 
   /* ------------------------------ overlays ------------------------------ */
 
+  /** Kind (or module id) of the overlay most recently opened. */
+  lastOverlay = '';
+
   openOverlay(req: OverlayReq) {
+    this.lastOverlay = req.kind === 'module' ? req.id : req.kind;
     this.overlayOpen = true;
     this.input.clear();
     this.input.enabled = false;
@@ -261,6 +267,11 @@ export class Game {
     this.afterOverlay = null;
     if (cb) cb(!!result?.completed);
     if (this.mode === 'town') this.director.refresh();
+    // At a natural pause, perhaps bring back something learned earlier (never after menus).
+    if (!this.overlayOpen) {
+      const n = this.mode === 'world' ? this.age?.num : this.director.place?.kind === 'investigation' ? investigationById(this.director.place.quest)?.age : undefined;
+      offerRecollection(this, 'overlay-close', n ? [`age:${n}`] : [], { closed: this.lastOverlay });
+    }
   }
 
   /* ------------------------------ v4 modes ------------------------------ */
@@ -295,6 +306,7 @@ export class Game {
     const prev = this.save.answers[qid];
     if (!prev) {
       this.save.answers[qid] = { attempts: 1, firstCorrect: correct, correct, skill };
+      fromV3Answer(this, qid, correct, skill, { persist: false });
       if (correct) this.save.insight += 10;
       this.streak = correct ? this.streak + 1 : 0;
       if (correct && (this.streak === 3 || this.streak === 5 || this.streak % 10 === 0)) {
@@ -321,6 +333,7 @@ export class Game {
 
   gradeCard(id: string, g: Grade) {
     this.save.srs[id] = srsReview(this.save.srs[id], g, Date.now());
+    fromV3Review(this, id, g, { persist: false });
     this.persist();
   }
 
@@ -412,6 +425,7 @@ export class Game {
           this.persist();
           this.toast(`New skill · ${SKILLS[age.skill].name}`, '#ffe08a');
           audio.sfx('unlock');
+          offerRecollection(this, 'chapter-start', [`age:${age.num}`, age.title]);
         };
         this.openOverlay({ kind: 'lesson', age });
       });
@@ -568,6 +582,7 @@ export class Game {
             }
             this.leaveToMap();
             if (first) this.sel = Math.min(AGES.length - 1, age.num);
+            window.setTimeout(() => offerPostChapterCheck(this, age.num), 1500);
           };
           this.openOverlay({ kind: 'summary', age, first });
         });

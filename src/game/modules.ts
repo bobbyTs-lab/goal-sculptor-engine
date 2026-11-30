@@ -3,5 +3,6 @@
  * Integration-owned: add a module here once it exists.
  */
 import './ui/Narration';
+import './learning';
 
 export {};
