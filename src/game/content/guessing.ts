@@ -4,6 +4,7 @@
  * the history, and by a style classifier trained on other Ages.
  */
 import { AGES, VIVA } from './index';
+import { INVESTIGATIONS } from '../investigation';
 import type { Option } from './types';
 
 export type Item = { where: string; id: string; prompt: string; ctx: string; options: Option[] };
@@ -31,6 +32,15 @@ export function items(): Item[] {
       if (s.kind === 'source' || s.kind === 'debate' || s.kind === 'seminar') s.questions.filter((q) => !q.multi).forEach((q) => add(q.id, q.prompt, q.options));
       if (s.kind === 'challenge' && s.challenge.type === 'perspective') add(`${s.id}-recon`, s.challenge.prompt, s.challenge.reconstructions);
     }
+  }
+  // v4 investigations: each seminar round (strong responses count as right) and the transfer's next step.
+  for (const q of INVESTIGATIONS) {
+    const where = `Age ${q.age}`;
+    const brief = q.seminar.briefing.join(' ');
+    q.seminar.rounds.forEach((r, i) =>
+      out.push({ where, id: `${q.id}-sem-${i}`, prompt: r.objection, ctx: brief, options: r.responses.map((x) => ({ text: x.text, correct: x.quality === 2, feedback: x.reply })) }),
+    );
+    out.push({ where, id: `${q.id}-next`, prompt: q.transfer.title, ctx: q.transfer.source.text, options: q.transfer.nextStep.map((x) => ({ text: x.text, correct: x.best, feedback: x.feedback })) });
   }
   VIVA.questions.filter((q) => !q.multi).forEach((q) => out.push({ where: 'Viva', id: q.id, prompt: q.prompt, ctx: '', options: q.options }));
   VIVA.dissertations.forEach((d) => {
