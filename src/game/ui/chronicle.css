@@ -1544,3 +1544,9 @@ button.cx-ev:focus-visible {
 .cx-overlay > .cx-panel {
   zoom: var(--cx-text-scale, 1);
 }
+
+.cx-town-host {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}

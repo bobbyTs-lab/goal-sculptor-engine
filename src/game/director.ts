@@ -1,0 +1,262 @@
+/**
+ * The v4 director: runs the explorable reconstructions (the Archive hub and
+ * each Age's investigation), routes what the player interacts with to the
+ * right overlay, and moves the story along. The classic twelve-Age game stays
+ * reachable through the old galleries.
+ *
+ * Modules are discovered with import.meta.glob so the game still runs if one
+ * is missing.
+ */
+import type { Game } from './Game';
+import type { TownCallbacks, TownEngine, TownTarget } from './town/types';
+import type { InvestigationController } from './investigation/controller';
+import type { DialogueLine } from './investigation/types';
+import { INVESTIGATIONS, investigationById } from './investigation';
+import { getExt } from './state/save';
+import { getOverlay } from './ui/registry';
+
+type TownModule = { createTown: (cb: TownCallbacks) => TownEngine };
+type SessionModule = { getController: (g: Game, questId: string) => InvestigationController };
+type StoryModule = { sceneFor?: (trigger: string, game: Game) => string | null };
+
+const one = <T>(m: Record<string, T>): T | undefined => Object.values(m)[0];
+const townMod = one(import.meta.glob<TownModule>('./town/engine.ts', { eager: true }));
+const sessionMod = one(import.meta.glob<SessionModule>('./investigation/session.ts', { eager: true }));
+const storyMod = one(import.meta.glob<StoryModule>('./story/index.ts', { eager: true }));
+
+export type Place = { kind: 'archive' } | { kind: 'investigation'; quest: string };
+
+interface DirectorState {
+  prologueSeen: boolean;
+  scenesSeen: string[];
+  /** Quest whose portal is open in the Archive. */
+  current?: string;
+}
+
+export class Director {
+  readonly game: Game;
+  town: TownEngine | null = null;
+  place: Place | null = null;
+  near: string | null = null;
+
+  constructor(game: Game) {
+    this.game = game;
+  }
+
+  get available(): boolean {
+    return !!townMod;
+  }
+
+  get st(): DirectorState {
+    return getExt<DirectorState>(this.game.save, 'director', () => ({ prologueSeen: false, scenesSeen: [] }));
+  }
+
+  /** The chapter the player is on: the first investigation not yet finished. */
+  currentQuest(): string | undefined {
+    const inv = getExt<Record<string, { finished?: boolean }>>(this.game.save, 'investigations', () => ({}));
+    return INVESTIGATIONS.find((q) => !inv[q.id]?.finished)?.id ?? INVESTIGATIONS[INVESTIGATIONS.length - 1]?.id;
+  }
+
+  controller(questId: string): InvestigationController | null {
+    return sessionMod ? sessionMod.getController(this.game, questId) : null;
+  }
+
+  private ensureTown(): TownEngine | null {
+    if (!townMod) return null;
+    if (!this.town) {
+      this.town = townMod.createTown({
+        onInteract: (t) => this.interact(t),
+        onNear: (label) => {
+          this.near = label;
+          if (label) this.game.announce(`${label}. Press Z.`);
+        },
+      });
+    }
+    return this.town;
+  }
+
+  /* ------------------------------ places ------------------------------ */
+
+  enterArchive(spawn?: string) {
+    const t = this.ensureTown();
+    if (!t) return false;
+    this.place = { kind: 'archive' };
+    t.setup({ map: 'archive', actors: [], spots: this.archiveSpots(), resolved: [], reduceMotion: !!this.game.save.settings.reduceMotion, spawn });
+    this.game.enterTownMode();
+    if (!this.st.prologueSeen) {
+      this.st.prologueSeen = true;
+      this.game.persist();
+      this.playStory('prologue');
+    }
+    return true;
+  }
+
+  enterInvestigation(questId: string) {
+    const q = investigationById(questId);
+    const t = this.ensureTown();
+    if (!q || !t) return false;
+    this.place = { kind: 'investigation', quest: questId };
+    this.st.current = questId;
+    this.game.persist();
+    this.refresh();
+    this.game.enterTownMode();
+    const c = this.controller(questId);
+    const first = c && c.s.known.length === 0 && c.s.topicsSeen.length === 0;
+    if (first) {
+      this.playStory(`before-age-${q.age}`, () => this.narrate(q.premise, q.title));
+    }
+    return true;
+  }
+
+  leaveTown() {
+    this.place = null;
+    this.game.leaveTownMode();
+  }
+
+  /** Re-send actors, spots and resolved regions to the town (after any change). */
+  refresh() {
+    const t = this.town;
+    const p = this.place;
+    if (!t || !p) return;
+    if (p.kind === 'archive') {
+      t.setup({ map: 'archive', actors: [], spots: this.archiveSpots(), resolved: [], reduceMotion: !!this.game.save.settings.reduceMotion });
+      return;
+    }
+    const q = investigationById(p.quest);
+    const c = this.controller(p.quest);
+    if (!q) return;
+    t.setup({
+      map: q.map,
+      actors: q.characters.map((ch) => ({ id: ch.id, name: ch.name, look: ch.look, anchor: ch.anchor, wander: 1, bubble: c ? c.hasNews(ch.id) : true })),
+      spots: [
+        ...q.hotspots.filter((h) => !c || c.knowsAll(h.requires)).map((h) => ({ anchor: h.anchor, label: h.label, fresh: !!c && !(h.gives || []).every((g) => c.knows(g)) })),
+        { anchor: 'archive-door', label: 'Return to the Archive' },
+      ],
+      resolved: c ? c.resolvedRegions() : [],
+      reduceMotion: !!this.game.save.settings.reduceMotion,
+    });
+  }
+
+  archiveSpots() {
+    const has = (id: string) => !!getOverlay(id);
+    const spots = [
+      { anchor: 'portal', label: this.currentQuest() ? `Enter the reconstruction · ${investigationById(this.currentQuest()!)?.setting ?? ''}` : 'The portal is dark' },
+      { anchor: 'board', label: 'The evidence board' },
+      { anchor: 'classic', label: 'The old galleries · the classic twelve Ages' },
+      { anchor: 'council', label: 'The Council chamber · the Viva' },
+      { anchor: 'minerva', label: 'Minerva' },
+      { anchor: 'rival', label: "Teodor Vance's desk" },
+    ];
+    if (has('atlas')) spots.push({ anchor: 'atlas', label: 'The Atlas' });
+    if (has('library')) spots.push({ anchor: 'library', label: 'The Library' });
+    if (has('labs')) spots.push({ anchor: 'labs', label: 'The laboratories' });
+    if (has('progress')) spots.push({ anchor: 'study', label: "Your study · the Reader's Ledger" });
+    if (has('inv-seminar')) spots.push({ anchor: 'seminar', label: 'The seminar alcove' });
+    return spots;
+  }
+
+  /* --------------------------- interactions --------------------------- */
+
+  interact(t: TownTarget) {
+    const g = this.game;
+    const p = this.place;
+    if (!p) return;
+    if (p.kind === 'archive') {
+      const quest = this.currentQuest();
+      const open = (id: string, props?: Record<string, unknown>) => (getOverlay(id) ? (g.openOverlay({ kind: 'module', id, props }), true) : false);
+      switch (t.kind === 'anchor' ? t.id : '') {
+        case 'portal':
+          if (quest) this.enterInvestigation(quest);
+          return;
+        case 'atlas':
+          open('atlas', { focusAge: quest ? investigationById(quest)?.age : undefined });
+          return;
+        case 'board':
+          if (quest) open('inv-board', { quest });
+          return;
+        case 'seminar':
+          if (quest) open('inv-seminar', { quest });
+          return;
+        case 'library':
+          open('library');
+          return;
+        case 'labs':
+          open('labs');
+          return;
+        case 'study':
+          if (!open('progress')) open('notebook');
+          return;
+        case 'classic':
+          this.leaveTown();
+          g.goToClassic();
+          return;
+        case 'council':
+          g.tryViva();
+          return;
+        case 'minerva':
+          if (!this.playStory('minerva')) g.openOverlay({ kind: 'ask', context: 'In the Archive reading room, beside Minerva.' });
+          return;
+        case 'rival':
+          this.playStory('rival');
+          return;
+      }
+      return;
+    }
+    const q = investigationById(p.quest);
+    if (!q) return;
+    if (t.kind === 'npc') {
+      g.openOverlay({ kind: 'module', id: 'inv-talk', props: { quest: q.id, character: t.id } });
+      return;
+    }
+    if (t.id === 'archive-door') {
+      this.enterArchive('portal');
+      return;
+    }
+    const h = q.hotspots.find((x) => x.anchor === t.id);
+    const c = this.controller(q.id);
+    if (h && (!c || c.knowsAll(h.requires))) {
+      this.narrate(h.lines, h.label, () => {
+        if (c) c.learn(h.gives);
+        this.refresh();
+      });
+    }
+  }
+
+  /** Show lines in the narration overlay, then continue. */
+  narrate(lines: DialogueLine[], title: string, then?: () => void) {
+    if (!lines.length) return then?.();
+    this.game.afterOverlay = () => then?.();
+    this.game.openOverlay({ kind: 'module', id: 'narration', props: { lines, title } });
+  }
+
+  /** Play a story scene for a trigger if the story module has one. */
+  playStory(trigger: string, then?: () => void): boolean {
+    const id = storyMod?.sceneFor?.(trigger, this.game);
+    if (!id || !getOverlay('story-scene')) {
+      then?.();
+      return false;
+    }
+    if (!this.st.scenesSeen.includes(id)) this.st.scenesSeen.push(id);
+    this.game.persist();
+    this.game.afterOverlay = () => then?.();
+    this.game.openOverlay({ kind: 'module', id: 'story-scene', props: { scene: id } });
+    return true;
+  }
+
+  /* ------------------------------ frame ------------------------------- */
+
+  update(dt: number) {
+    if (!this.town) return;
+    this.town.setPaused(this.game.overlayOpen);
+    this.town.update(dt, this.game.input);
+  }
+
+  render() {
+    this.town?.render();
+  }
+
+  destroy() {
+    this.town?.destroy();
+    this.town = null;
+  }
+}

@@ -5,6 +5,7 @@ import { SCENES, W, H } from './world/scenes';
 import { buildScene, BuiltScene } from './world/build';
 import { SceneRuntime, motion } from './world/runtime';
 import { drawGlobe } from './world/globe';
+import { Director } from './director';
 import { lightSprite, sceneLight, type SceneLight } from './engine/lighting';
 import { paintApprentice, paintNpc, paintPortrait, paintOwl, paintOwlPortrait, paintGate, paintRelic, paintPlinth } from './engine/sprites';
 import { drawText, drawTitle, wrap, LINE_H, cellCount, measure, ellipsize } from './engine/font';
@@ -40,7 +41,7 @@ export type OverlayReq =
   | { kind: 'archive' }
   | { kind: 'ask'; context?: string };
 
-type Mode = 'title' | 'map' | 'world';
+type Mode = 'title' | 'map' | 'world' | 'town';
 
 interface Dialogue {
   lines: { who: string; role?: string; text: string; look?: Look | 'owl'; imagined?: boolean; speaker?: string }[];
@@ -112,6 +113,8 @@ export class Game {
   rt: SceneRuntime | null = null;
   /** How characters are lit in the current scene. */
   light: SceneLight | null = null;
+  /** v4: explorable reconstructions, the Archive hub and investigations. */
+  director: Director = new Director(this);
   px = 60;
   facing = 1;
   walkDist = 0;
@@ -175,6 +178,13 @@ export class Game {
       // dev-only handle for QA scripts
       (window as unknown as { __chronicle: Game }).__chronicle = this;
       const q = new URLSearchParams(location.search);
+      // ?quest=<investigation id> or ?town=archive jumps into a reconstruction
+      const quest = q.get('quest');
+      const town = q.get('town');
+      if (quest || town) {
+        this.started = true;
+        window.setTimeout(() => (quest ? this.director.enterInvestigation(quest) : this.director.enterArchive()), 0);
+      }
       const n = Number(q.get('age'));
       const age = AGES.find((a) => a.num === n);
       if (age) {
@@ -192,6 +202,7 @@ export class Game {
     this.input.detach();
     this.canvas.removeEventListener('pointerdown', this.onPointerDown);
     this.canvas.removeEventListener('pointermove', this.onPointerMove);
+    this.director.destroy();
     audio.stop();
   }
 
@@ -249,6 +260,31 @@ export class Game {
     const cb = this.afterOverlay;
     this.afterOverlay = null;
     if (cb) cb(!!result?.completed);
+    if (this.mode === 'town') this.director.refresh();
+  }
+
+  /* ------------------------------ v4 modes ------------------------------ */
+
+  enterTownMode() {
+    this.mode = 'town';
+    this.onChange();
+  }
+
+  leaveTownMode() {
+    if (this.mode === 'town') this.mode = 'map';
+    this.onChange();
+  }
+
+  /** The classic twelve-Age game (the old galleries). */
+  goToClassic() {
+    this.mode = 'map';
+    this.onChange();
+  }
+
+  /** Enter the Viva if the committee will sit; otherwise explain why not. */
+  tryViva() {
+    this.sel = AGES.length;
+    this.tryEnter();
   }
 
   afterOverlay: ((completed: boolean) => void) | null = null;
@@ -565,6 +601,10 @@ export class Game {
       const m = audio.toggleMute();
       this.toast(m ? 'Sound off' : 'Sound on', '#c8d0e0');
     }
+    if (this.mode === 'town') {
+      this.director.update(dt);
+      return;
+    }
     if (this.overlayOpen) {
       this.rt?.update(dt, this.cam, 1);
       return;
@@ -606,7 +646,9 @@ export class Game {
       audio.sfx('confirm');
       audio.play(SCENES.archive.music, 999);
       this.started = true;
-      this.iriswipe(() => (this.mode = 'map'));
+      this.iriswipe(() => {
+        if (!this.director.enterArchive()) this.mode = 'map';
+      });
     }
   }
 
@@ -855,7 +897,11 @@ export class Game {
     const ctx = this.ctx;
     this.hits = [];
     ctx.imageSmoothingEnabled = false;
-    if (this.mode === 'title') this.drawTitle();
+    if (this.mode === 'town') {
+      this.director.render();
+      ctx.fillStyle = '#05040e';
+      ctx.fillRect(0, 0, W, H);
+    } else if (this.mode === 'title') this.drawTitle();
     else if (this.mode === 'map') this.drawMap();
     else this.drawWorld();
     this.drawToasts();

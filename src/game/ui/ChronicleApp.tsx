@@ -1,6 +1,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react';
 import { Game, OverlayReq } from '../Game';
 import { W, H } from '../world/scenes';
+import { TW, TH } from '../town/types';
 import type { Action } from '../engine/input';
 import { QuestionOverlay, SourceOverlay, ChallengeOverlay, DebateOverlay, SeminarOverlay } from './Learning';
 import { ReviewOverlay, CodexOverlay, ToolkitOverlay, SettingsOverlay, MenuOverlay, AboutOverlay, ArchiveHub, LessonCard } from './Library';
@@ -87,7 +88,13 @@ export default function ChronicleApp() {
       <div className="cx-sr" aria-live="polite">
         {spoken}
       </div>
-      <canvas ref={canvasRef} className="cx-canvas" style={{ width: W * scale, height: H * scale }} aria-label="CHRONICLE game screen" />
+      <canvas
+        ref={canvasRef}
+        className="cx-canvas"
+        style={{ width: W * scale, height: H * scale, display: game?.mode === 'town' ? 'none' : 'block' }}
+        aria-label="CHRONICLE game screen"
+      />
+      {game?.mode === 'town' && <TownHost game={game} />}
       {settings?.scanlines && <div className="cx-scanlines" style={{ width: W * scale, height: H * scale }} />}
       {touch && portrait && !overlay && <div className="cx-rotate">Turn your phone sideways for a bigger view</div>}
       {touch && !overlay && (
@@ -164,4 +171,34 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
         />
       );
   }
+}
+
+/** Mounts the reconstruction canvas (TW×TH), scaled to fit like the classic canvas. */
+function TownHost({ game }: { game: Game }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(1);
+  const town = game.director.town;
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || !town) return;
+    town.canvas.className = 'cx-canvas';
+    town.canvas.setAttribute('aria-label', 'CHRONICLE reconstruction');
+    el.replaceChildren(town.canvas);
+  }, [town]);
+  useEffect(() => {
+    const fit = () => {
+      const s = Math.min(window.innerWidth / TW, window.innerHeight / TH);
+      setScale(s >= 2 ? Math.floor(s) : s);
+    };
+    fit();
+    window.addEventListener('resize', fit);
+    return () => window.removeEventListener('resize', fit);
+  }, []);
+  useEffect(() => {
+    if (town) {
+      town.canvas.style.width = `${TW * scale}px`;
+      town.canvas.style.height = `${TH * scale}px`;
+    }
+  }, [town, scale]);
+  return <div ref={ref} className="cx-town-host" />;
 }
