@@ -10,6 +10,8 @@ import { AskOverlay } from './Ask';
 import { CompsOverlay } from './Comps';
 import { MistakesOverlay } from './Mistakes';
 import { AgeSummary } from './Summary';
+import { getOverlay } from './registry';
+import '../modules';
 import { connectCloudSave } from '../state/cloud';
 import { isStandalone } from './env';
 import './chronicle.css';
@@ -115,6 +117,10 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
       return <ChallengeOverlay game={game} age={req.age} station={req.station} done={close} />;
     case 'debate':
       return <DebateOverlay game={game} age={req.age} station={req.station} done={close} />;
+    case 'module': {
+      const M = getOverlay(req.id);
+      return M ? <M game={game} done={close} props={req.props} /> : null;
+    }
     case 'lesson':
       return <LessonCard age={req.age} done={close} />;
     case 'summary':

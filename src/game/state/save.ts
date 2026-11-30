@@ -49,6 +49,8 @@ export interface SaveData {
   viva?: { passed: boolean; score: number; at: number };
   /** The dissertation topic of the last failed Viva; it is rested for the next attempt. */
   vivaLastTopic?: string;
+  /** v4 module state, one slice per module (atlas, learning, labs, library, investigations…). */
+  ext?: Record<string, unknown>;
   settings: Settings;
   lastAge?: string;
   days: string[]; // ISO dates the player studied
@@ -137,4 +139,11 @@ export function rankOf(d: SaveData): string {
   let t = RANKS[0].title;
   for (const r of RANKS) if (done >= r.min) t = r.title;
   return t;
+}
+
+/** Read a module's save slice, creating it with `init` the first time. */
+export function getExt<T>(d: SaveData, key: string, init: () => T): T {
+  d.ext = d.ext || {};
+  if (d.ext[key] === undefined) d.ext[key] = init();
+  return d.ext[key] as T;
 }

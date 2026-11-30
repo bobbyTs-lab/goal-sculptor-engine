@@ -24,6 +24,7 @@ export type OverlayReq =
   | { kind: 'seminar'; age: Age; station: SeminarStation }
   | { kind: 'summary'; age: Age; first: boolean }
   | { kind: 'lesson'; age: Age }
+  | { kind: 'module'; id: string; props?: Record<string, unknown> }
   | { kind: 'review'; mode: 'gate' | 'archive'; age?: Age }
   | { kind: 'menu' }
   | { kind: 'codex'; focus?: string }
