@@ -3,7 +3,7 @@ import type { Game, OverlayReq } from '../Game';
 import { getExt } from '../state/save';
 import { audio } from '../engine/audio';
 import { Panel } from './Shell';
-import { aiError, useSample, type SampleFn } from './ai';
+import { aiError, getSample, type SampleFn } from './ai';
 import { burst } from './juice';
 import { portraitFor } from './portraits';
 import {
@@ -130,6 +130,23 @@ type Phase = 'sealed' | 'chamber' | 'draw' | 'intro' | 'stage' | 'between' | 'or
 
 const nameOf = (w: Speaker) => (w === 'minerva' ? 'Minerva' : w === 'halvorsen' ? 'Dr Yusra Halvorsen, in the margin' : COMMITTEE[w].name);
 
+/**
+ * The Claude `sample` function, or false when unavailable. (ai.ts's
+ * useSample stores the function with setState(fn), which React treats as
+ * an updater and calls; this hook wraps it instead.)
+ */
+function useSampleFn(): SampleFn | false | null {
+  const [s, setS] = useState<{ fn: SampleFn | false } | null>(null);
+  useEffect(() => {
+    let live = true;
+    getSample().then((fn) => live && setS({ fn: typeof fn === 'function' ? fn : false }));
+    return () => {
+      live = false;
+    };
+  }, []);
+  return s ? s.fn : null;
+}
+
 const isDev = (() => {
   try {
     return !!import.meta.env?.DEV;
@@ -144,7 +161,7 @@ const isDev = (() => {
 
 export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; onPass: () => void }) {
   const calm = !!game.save.settings.reduceMotion;
-  const sample = useSample();
+  const sample = useSampleFn();
   const vs = useMemo<VivaState>(() => {
     const r = repairState(getExt(game.save, VIVA_EXT_KEY, initVivaState) as VivaState);
     game.save.ext![VIVA_EXT_KEY] = r;
@@ -257,6 +274,11 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
     begin(true);
   };
 
+  const root = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    root.current?.closest('.cx-body')?.scrollTo({ top: 0 });
+  }, [phase, idx]);
+
   const progress = Math.min(1, (phase === 'confer' || phase === 'verdict' || phase === 'report' ? STAGE_ORDER.length : idx) / STAGE_ORDER.length);
   const active: Speaker | null = phase === 'confer' ? null : say.who;
   const compact = phase === 'stage' || phase === 'oral';
@@ -282,8 +304,8 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
 
   return (
     <Panel wide accent="#ffe08a" kicker="The Viva · a game examination, not an accredited doctorate" title={title} onClose={() => done(false)} closeLabel={phase === 'report' ? 'Leave' : 'Withdraw'}>
-      <div className="cx-vv">
-        <Chamber active={active} compact={compact} large={phase === 'chamber' || phase === 'verdict'} progress={progress} stage={phase === 'report' || phase === 'verdict' ? 8 : idx} out={phase === 'confer'} dim={phase === 'confer'} records={records.length} />
+      <div className="cx-viva" ref={root}>
+        <Chamber active={active} compact={compact} large={phase === 'chamber' || phase === 'verdict'} progress={progress} stage={phase === 'chamber' || phase === 'draw' || phase === 'sealed' ? -1 : phase === 'report' || phase === 'verdict' || phase === 'confer' ? 8 : idx} out={phase === 'confer'} dim={phase === 'confer'} records={records.length} />
         {phase !== 'stage' && phase !== 'report' && <Say who={say.who} text={say.text} calm={calm} key={say.text} />}
 
         {phase === 'sealed' && (
@@ -314,7 +336,7 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
 
         {phase === 'draw' && forms && (
           <div>
-            <div className="cx-vv-card">
+            <div className="cx-viva-card">
               <h4>Your papers</h4>
               <ol style={{ margin: 0, paddingLeft: 22 }}>
                 {STAGES.map((s) => (
@@ -335,9 +357,9 @@ export function VivaOverlay({ game, done, onPass }: { game: Game; done: Done; on
 
         {phase === 'intro' && meta && form && (
           <div>
-            <div className="cx-vv-card">
+            <div className="cx-viva-card">
               <h4>How {COMMITTEE[meta.examiner].short} marks this stage</h4>
-              <div className="cx-vv-rubric">
+              <div className="cx-viva-rubric">
                 {meta.rubric.map((r) => (
                   <RubricRow key={r.part} w={r.weight} part={r.part} what={r.what} />
                 ))}
@@ -396,37 +418,37 @@ const roman = (n: number) => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VII
 function Chamber({ active, compact, large, progress, stage, out, dim, records }: { active: Speaker | null; compact: boolean; large: boolean; progress: number; stage: number; out: boolean; dim: boolean; records: number }) {
   const candle = Math.round(34 - 26 * progress);
   return (
-    <div className={`cx-vv-chamber ${compact ? 'compact' : ''} ${large && !compact ? 'large' : ''} ${dim ? 'dim' : ''}`} aria-hidden={compact ? undefined : false}>
+    <div className={`cx-viva-chamber ${compact ? 'compact' : ''} ${large && !compact ? 'large' : ''} ${dim ? 'dim' : ''}`}>
       {!compact && (
-        <div className="cx-vv-wall" aria-hidden>
-          <div className="cx-vv-shelf" style={{ left: '3%' }} />
-          <div className="cx-vv-window" style={{ left: '22%' }} />
-          <div className="cx-vv-window" style={{ right: '22%' }} />
-          <div className="cx-vv-shelf" style={{ right: '3%' }} />
-          <div className={`cx-vv-owl ${active === 'minerva' ? 'speaking' : ''}`} style={{ right: 'calc(3% + 34px)' }} title="Minerva" />
+        <div className="cx-viva-wall" aria-hidden>
+          <div className="cx-viva-shelf" style={{ left: '3%' }} />
+          <div className="cx-viva-window" style={{ left: '22%' }} />
+          <div className="cx-viva-window" style={{ right: '22%' }} />
+          <div className="cx-viva-shelf" style={{ right: '3%' }} />
+          <div className={`cx-viva-owl ${active === 'minerva' ? 'speaking' : ''}`} style={{ right: 'calc(3% + 34px)' }} title="Minerva" />
         </div>
       )}
-      <div className="cx-vv-seats" role="list" aria-label="The examining committee">
+      <div className="cx-viva-seats" role="list" aria-label="The examining committee">
         {SEATING.map((id) => {
           const e = COMMITTEE[id];
           const on = active === id;
           return (
-            <div key={id} role="listitem" className={`cx-vv-seat ${on ? 'on' : ''} ${out ? 'out' : ''} ${id === 'provost' ? 'chair' : ''}`} aria-current={on ? 'true' : undefined}>
+            <div key={id} role="listitem" className={`cx-viva-seat ${on ? 'on' : ''} ${out ? 'out' : ''} ${id === 'provost' ? 'chair' : ''}`} aria-current={on ? 'true' : undefined}>
               <img src={portraitFor(e.name, e.look)} alt={`${e.name}${on ? ', speaking' : ''}`} />
-              <div className="cx-vv-plate">{e.short}</div>
-              <div className="cx-vv-school">{id === 'provost' ? 'Chair' : e.school.split(':')[0].split(',')[0]}</div>
+              <div className="cx-viva-plate">{e.short}</div>
+              <div className="cx-viva-school">{id === 'provost' ? 'Chair' : e.school.split(':')[0].split(',')[0]}</div>
             </div>
           );
         })}
       </div>
-      <div className="cx-vv-table" aria-hidden>
-        <div className="cx-vv-atlas" />
-        <div className="cx-vv-candle" style={{ left: '12%', height: compact ? Math.round(candle / 2) : candle }} />
-        <div className="cx-vv-candle" style={{ right: '12%', height: compact ? Math.round(candle / 2) : candle }} />
+      <div className="cx-viva-table" aria-hidden>
+        <div className="cx-viva-atlas" />
+        <div className="cx-viva-candle" style={{ left: '4%', height: compact ? Math.round(candle / 2) : candle }} />
+        <div className="cx-viva-candle" style={{ right: '4%', height: compact ? Math.round(candle / 2) : candle }} />
       </div>
-      <div className="cx-vv-track" aria-label={`Stage ${Math.min(stage + 1, 8)} of 8`}>
+      <div className="cx-viva-track" aria-label={stage < 0 ? 'Eight stages' : `Stage ${Math.min(stage + 1, 8)} of 8`}>
         {STAGES.map((s, i) => (
-          <span key={s.id} className={`cx-vv-seal ${i < Math.max(stage, records) ? 'done' : i === stage ? 'now' : ''}`} title={s.title}>
+          <span key={s.id} className={`cx-viva-seal ${i < Math.max(stage, records) ? 'done' : i === stage ? 'now' : ''}`} title={s.title}>
             {s.numeral}
           </span>
         ))}
@@ -457,7 +479,7 @@ function useTypewriter(text: string, calm: boolean) {
 function Say({ who, text, calm }: { who: Speaker; text: string; calm: boolean }) {
   const { shown, done, skip } = useTypewriter(text, calm);
   return (
-    <div className="cx-vv-say" onClick={skip} aria-live="polite">
+    <div className="cx-viva-say" onClick={skip} aria-live="polite">
       <span className="who">{nameOf(who)}</span>
       <span className="cx-sr">{text}</span>
       <span aria-hidden>
@@ -495,9 +517,9 @@ function ChamberIntro({ game, vs, opening, setOpening, dev, ai, onBegin }: { gam
         </div>
       ) : (
         <>
-          <div className="cx-vv-card">
+          <div className="cx-viva-card">
             <h4>The examination</h4>
-            <div className="cx-vv-rubric">
+            <div className="cx-viva-rubric">
               {STAGES.map((s) => (
                 <RubricRow key={s.id} w={s.weight} part={`${s.numeral}. ${s.title}`} what={`${COMMITTEE[s.examiner].short} examines ${s.skills.join(' and ')}.`} />
               ))}
@@ -507,7 +529,7 @@ function ChamberIntro({ game, vs, opening, setOpening, dev, ai, onBegin }: { gam
               {ai && ' An optional oral question follows the defence.'}
             </p>
           </div>
-          <div className="cx-vv-honest">{NOT_A_DOCTORATE}</div>
+          <div className="cx-viva-honest">{NOT_A_DOCTORATE}</div>
           {attempts > 0 && (
             <p className="cx-muted" style={{ fontSize: 15 }}>
               You have sat the Viva {attempts} time{attempts > 1 ? 's' : ''}. Papers you have not yet seen are drawn first; there is no waiting period between attempts.
@@ -578,12 +600,12 @@ function Bins<T extends string>({ items, bins, value, onChange, label }: { items
   return (
     <div role="group" aria-label={label}>
       {items.map((it, i) => (
-        <div className="cx-vv-row" key={it.id}>
+        <div className="cx-viva-row" key={it.id}>
           <div>
             <span className="cx-muted">{i + 1}. </span>
             {it.text}
           </div>
-          <div className="cx-vv-seg" role="radiogroup" aria-label={`Statement ${i + 1}`}>
+          <div className="cx-viva-seg" role="radiogroup" aria-label={`Statement ${i + 1}`}>
             {bins.map((b) => (
               <button
                 key={b.id}
@@ -614,7 +636,7 @@ function WrittenStep({ form, task, ai, onDone, lead }: { form: VivaForm; task: W
   const ok = n >= task.minWords && n <= task.maxWords * 1.25;
   if (marking) return <SelfMark form={form} task={task} text={text} onBack={() => setMarking(false)} onDone={(marks, result) => onDone({ taskId: task.id, text, marks, result })} />;
   return (
-    <div className="cx-vv-card">
+    <div className="cx-viva-card">
       <h4>Written answer</h4>
       {lead}
       <p className="cx-prompt" style={{ fontSize: 19 }}>
@@ -625,7 +647,7 @@ function WrittenStep({ form, task, ai, onDone, lead }: { form: VivaForm; task: W
       </p>
       <textarea className="cx-input cx-essay" rows={7} value={text} onChange={(e) => setText(e.target.value)} placeholder="Write as you would answer aloud…" aria-label={task.prompt} />
       <div style={{ display: 'flex', gap: 10, alignItems: 'center', marginTop: 8, flexWrap: 'wrap' }}>
-        <span className={`cx-vv-words ${ok ? 'ok' : ''}`}>
+        <span className={`cx-viva-words ${ok ? 'ok' : ''}`}>
           {n} words {n < task.minWords ? `(at least ${task.minWords})` : n > task.maxWords * 1.25 ? `(at most ${task.maxWords})` : ''}
         </span>
         <button
@@ -650,12 +672,12 @@ function SelfMark({ form, task, text, onBack, onDone }: { form: VivaForm; task: 
   const [marks, setMarks] = useState<Marks>({});
   const complete = task.criteria.every((c) => marks[c] !== undefined);
   return (
-    <div className="cx-vv-card">
+    <div className="cx-viva-card">
       <h4>Mark your own paper</h4>
       <p style={{ marginTop: 0 }}>
         For each criterion, point to the sentence that does it, or say honestly that none does. The committee will check that the sentence you choose really carries it. Nothing is shown until the verdict.
       </p>
-      <ol className="cx-vv-sentences">
+      <ol className="cx-viva-sentences">
         {sentences.map((s, i) => (
           <li key={i}>
             <b>S{i + 1}</b>
@@ -664,11 +686,11 @@ function SelfMark({ form, task, text, onBack, onDone }: { form: VivaForm; task: 
         ))}
       </ol>
       {task.criteria.map((c) => (
-        <div className="cx-vv-row" key={c}>
+        <div className="cx-viva-row" key={c}>
           <div>
             <b>{CRITERIA[c].label}.</b> <span className="cx-muted">{CRITERIA[c].what}</span>
           </div>
-          <div className="cx-vv-seg" role="radiogroup" aria-label={CRITERIA[c].label}>
+          <div className="cx-viva-seg" role="radiogroup" aria-label={CRITERIA[c].label}>
             {sentences.map((_, i) => (
               <button key={i} className="cx-btn" role="radio" aria-checked={marks[c] === i} aria-pressed={marks[c] === i} aria-label={`Sentence ${i + 1}`} onClick={() => setMarks({ ...marks, [c]: i })}>
                 S{i + 1}
@@ -713,17 +735,42 @@ function SynthesisTask({ form, ai, onDone }: StageProps<SynthesisForm>) {
   const [step, setStep] = useState<'board' | 'write'>('board');
   const board = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 800, h: 420 });
+  const [boxes, setBoxes] = useState<Record<string, { w: number; h: number }>>({});
   useEffect(() => {
     const el = board.current;
     if (!el) return;
-    const upd = () => setSize({ w: el.clientWidth, h: el.clientHeight });
+    const upd = () => {
+      setSize({ w: el.clientWidth, h: el.clientHeight });
+      const b: Record<string, { w: number; h: number }> = {};
+      el.querySelectorAll<HTMLElement>('[data-card]').forEach((n) => (b[n.dataset.card!] = { w: n.offsetWidth, h: n.offsetHeight }));
+      setBoxes(b);
+    };
     upd();
     const ro = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(upd) : null;
     ro?.observe(el);
     return () => ro?.disconnect();
   }, [step]);
   const card = (id: string) => form.cards.find((c) => c.id === id)!;
+  /** On narrow screens the board becomes a grid of cards; links are listed below it. */
+  const narrow = size.w < 560;
   const pt = (id: string) => ({ x: (card(id).x / 100) * size.w, y: (card(id).y / 100) * size.h });
+  /** The visible part of a link: from the edge of one card to the edge of the other. */
+  const edge = (a: string, b: string) => {
+    const A = pt(a);
+    const Bp = pt(b);
+    const dx = Bp.x - A.x;
+    const dy = Bp.y - A.y;
+    const k = (id: string) => {
+      const s = boxes[id] || { w: 150, h: 60 };
+      return Math.min(Math.abs(dx) > 0.5 ? (s.w / 2 + 6) / Math.abs(dx) : Infinity, Math.abs(dy) > 0.5 ? (s.h / 2 + 6) / Math.abs(dy) : Infinity);
+    };
+    const ka = k(a);
+    const kb = k(b);
+    if (ka + kb >= 0.98) return { s: A, e: Bp, m: { x: (A.x + Bp.x) / 2, y: (A.y + Bp.y) / 2 }, hidden: true };
+    const st = { x: A.x + dx * ka, y: A.y + dy * ka };
+    const en = { x: Bp.x - dx * kb, y: Bp.y - dy * kb };
+    return { s: st, e: en, m: { x: (st.x + en.x) / 2, y: (st.y + en.y) / 2 }, hidden: false };
+  };
   const click = (id: string) => {
     audio.sfx('select');
     if (!from) setFrom(id);
@@ -748,8 +795,8 @@ function SynthesisTask({ form, ai, onDone }: StageProps<SynthesisForm>) {
           <p className="cx-muted" style={{ fontSize: 15, margin: '0 0 4px' }}>
             Choose a card, then a second card, then the kind of link. Not every card belongs in the story. Draw the links you can defend, including any you are unsure of.
           </p>
-          <div className="cx-vv-board" ref={board}>
-            <svg aria-hidden>
+          <div className={`cx-viva-board ${narrow ? 'narrow' : ''}`} ref={board}>
+            {!narrow && <svg aria-hidden>
               <defs>
                 {LINKS.map((l) => (
                   <marker key={l.id} id={`vv-arrow-${l.id}`} viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
@@ -758,29 +805,34 @@ function SynthesisTask({ form, ai, onDone }: StageProps<SynthesisForm>) {
                 ))}
               </defs>
               {links.map((l, i) => {
-                const a = pt(l.a);
-                const b = pt(l.b);
-                const m = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+                const g = edge(l.a, l.b);
                 const st = LINKS.find((x) => x.id === l.type)!;
+                if (g.hidden) return null;
                 return (
                   <g key={i}>
-                    <polyline points={`${a.x},${a.y} ${m.x},${m.y} ${b.x},${b.y}`} fill="none" stroke="#0a0814" strokeWidth={6} />
-                    <polyline points={`${a.x},${a.y} ${m.x},${m.y} ${b.x},${b.y}`} fill="none" stroke={st.colour} strokeWidth={3} strokeDasharray={st.dash} markerMid={l.type === 'parallels' ? undefined : `url(#vv-arrow-${l.type})`} />
-                    <text x={m.x} y={m.y - 9} textAnchor="middle" fontSize={13} fill={st.colour} stroke="#0a0814" strokeWidth={3} paintOrder="stroke" fontFamily="inherit">
-                      {st.label}
-                    </text>
+                    <line x1={g.s.x} y1={g.s.y} x2={g.e.x} y2={g.e.y} stroke="#0a0814" strokeWidth={6} />
+                    <line x1={g.s.x} y1={g.s.y} x2={g.e.x} y2={g.e.y} stroke={st.colour} strokeWidth={3} strokeDasharray={st.dash} markerEnd={l.type === 'parallels' ? undefined : `url(#vv-arrow-${l.type})`} />
                   </g>
                 );
               })}
-            </svg>
+            </svg>}
+            {!narrow && links.map((l, i) => {
+              const g = edge(l.a, l.b);
+              const st = LINKS.find((x) => x.id === l.type)!;
+              return (
+                <span key={i} className="cx-viva-edge" style={{ left: g.m.x, top: g.m.y, color: st.colour, borderColor: st.colour }} aria-hidden>
+                  {st.label}
+                </span>
+              );
+            })}
             {form.cards.map((c) => (
-              <button key={c.id} className="cx-vv-node" style={{ left: `${c.x}%`, top: `${c.y}%` }} aria-pressed={from === c.id || to === c.id} onClick={() => click(c.id)} aria-label={`${c.label}. ${c.detail}`}>
+              <button key={c.id} data-card={c.id} className="cx-viva-node" style={narrow ? undefined : { left: `${c.x}%`, top: `${c.y}%` }} aria-pressed={from === c.id || to === c.id} onClick={() => click(c.id)} aria-label={`${c.label}. ${c.detail}`}>
                 <b>{c.label}</b>
                 <small>{c.detail}</small>
               </button>
             ))}
           </div>
-          <div className="cx-vv-linkbar" aria-live="polite">
+          <div className="cx-viva-linkbar" aria-live="polite">
             {!from && <span className="cx-muted">Choose the first card.</span>}
             {from && !to && (
               <span>
@@ -814,7 +866,7 @@ function SynthesisTask({ form, ai, onDone }: StageProps<SynthesisForm>) {
               </button>
             )}
           </div>
-          <ul className="cx-vv-links" aria-label="Your links">
+          <ul className="cx-viva-links" aria-label="Your links">
             {links.map((l, i) => (
               <li key={i}>
                 <span>
@@ -856,7 +908,7 @@ function SourceDoc({ form }: { form: SourcesForm }) {
   const s = form.source;
   return (
     <div>
-      <div className="cx-vv-meta">
+      <div className="cx-viva-meta">
         <div>
           <b>Made by</b>
           {s.creator}
@@ -877,8 +929,8 @@ function SourceDoc({ form }: { form: SourcesForm }) {
       <div className="cx-parchment">
         <div style={{ fontWeight: 600, marginBottom: 6 }}>{s.title}</div>
         {s.segments.map((g, i) => (
-          <p key={i} className={g.verbatim ? 'cx-vv-verbatim' : 'cx-vv-paraphrase'} style={{ margin: '6px 0' }}>
-            <span className="cx-vv-tag">{g.verbatim ? 'verbatim' : 'paraphrase'}</span>
+          <p key={i} className={g.verbatim ? 'cx-viva-verbatim' : 'cx-viva-paraphrase'} style={{ margin: '6px 0' }}>
+            <span className="cx-viva-tag">{g.verbatim ? 'verbatim' : 'paraphrase'}</span>
             {g.where && <span style={{ fontSize: 14, opacity: 0.75 }}>{g.where}: </span>}
             {g.verbatim ? `“${g.text}”` : g.text}
           </p>
@@ -905,7 +957,7 @@ function SourceTask({ form, ai, onDone }: StageProps<SourcesForm>) {
     <div>
       <SourceDoc form={form} />
       {step === 'read' ? (
-        <div className="cx-vv-card">
+        <div className="cx-viva-card">
           <h4>What can this document show?</h4>
           <p className="cx-muted" style={{ fontSize: 15, marginTop: 0 }}>
             For each statement: does the document establish it, only suggest it, or lie beyond it?
@@ -946,16 +998,16 @@ function AuthTask({ form, ai, onDone }: StageProps<AuthenticationForm>) {
     <div>
       <p className="cx-prompt">{form.title}</p>
       <p>{form.exhibit}</p>
-      {form.translation && <p className="cx-vv-honest">{form.translation}</p>}
+      {form.translation && <p className="cx-viva-honest">{form.translation}</p>}
       {step === 'examine' ? (
         <>
-          <div className="cx-vv-card" style={form.authenticity === 'composite' ? { background: 'rgba(242,226,184,0.1)' } : undefined}>
+          <div className="cx-viva-card" style={form.authenticity === 'composite' ? { background: 'rgba(242,226,184,0.1)' } : undefined}>
             <h4>{form.authenticity === 'composite' ? 'The letter, phrase by phrase' : 'The case file'}</h4>
             <Bins label="Observations" items={form.observations} bins={MARKS} value={marks} onChange={setMarks} />
           </div>
-          <div className="cx-vv-card">
+          <div className="cx-viva-card">
             <h4>Your verdict</h4>
-            <div className="cx-vv-seg" role="radiogroup" aria-label="Verdict">
+            <div className="cx-viva-seg" role="radiogroup" aria-label="Verdict">
               {VERDICT_LABELS.map((v) => (
                 <button key={v.id} className="cx-btn" role="radio" aria-checked={verdict === v.id} aria-pressed={verdict === v.id} onClick={() => (setVerdict(v.id), audio.sfx('select'))}>
                   {v.label}
@@ -983,7 +1035,7 @@ function HistTask({ form, ai, onDone }: StageProps<HistoriographyForm>) {
   const { a, b } = form.schools;
   const all = form.claims4.every((c) => claims[c.id]) && form.evidence.every((e) => ev[e.id]);
   const School = ({ s, k }: { s: typeof a; k: string }) => (
-    <div className="cx-vv-card" style={{ flex: '1 1 260px' }}>
+    <div className="cx-viva-card" style={{ flex: '1 1 260px' }}>
       <h4>
         School {k}: {s.name}
       </h4>
@@ -1007,7 +1059,7 @@ function HistTask({ form, ai, onDone }: StageProps<HistoriographyForm>) {
       </div>
       {step === 'sort' ? (
         <>
-          <div className="cx-vv-card">
+          <div className="cx-viva-card">
             <h4>Who argues what?</h4>
             <Bins
               label="Attribute each claim"
@@ -1021,7 +1073,7 @@ function HistTask({ form, ai, onDone }: StageProps<HistoriographyForm>) {
               onChange={setClaims}
             />
           </div>
-          <div className="cx-vv-card">
+          <div className="cx-viva-card">
             <h4>What does each piece of evidence favour?</h4>
             <Bins
               label="Weigh each piece of evidence"
@@ -1069,7 +1121,7 @@ function MethodTask({ form, ai, onDone }: StageProps<MethodForm>) {
       </p>
       {step === 'design' ? (
         <>
-          <div className="cx-vv-card">
+          <div className="cx-viva-card">
             <h4>What the investigation needs</h4>
             <ul style={{ margin: 0, paddingLeft: 20 }}>
               {form.needs.map((n) => (
@@ -1087,7 +1139,7 @@ function MethodTask({ form, ai, onDone }: StageProps<MethodForm>) {
           {form.tools.map((t) => {
             const p = picks.find((x) => x.tool === t.id);
             return (
-              <div key={t.id} className="cx-vv-card" style={p ? { borderColor: 'var(--vv-gold)' } : undefined}>
+              <div key={t.id} className="cx-viva-card" style={p ? { borderColor: 'var(--vv-gold)' } : undefined}>
                 <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
                   <button className="cx-btn" aria-pressed={!!p} onClick={() => toggle(t.id)} style={{ minWidth: 110 }}>
                     {p ? '■ Chosen' : '□ Choose'}
@@ -1101,7 +1153,7 @@ function MethodTask({ form, ai, onDone }: StageProps<MethodForm>) {
                 </div>
                 {p && (
                   <div style={{ marginTop: 8 }}>
-                    <div className="cx-vv-seg" role="radiogroup" aria-label={`What ${t.label} can show`}>
+                    <div className="cx-viva-seg" role="radiogroup" aria-label={`What ${t.label} can show`}>
                       <span className="cx-muted" style={{ fontSize: 14, alignSelf: 'center' }}>
                         Use it for:
                       </span>
@@ -1127,9 +1179,14 @@ function MethodTask({ form, ai, onDone }: StageProps<MethodForm>) {
               </div>
             );
           })}
-          <button className="cx-btn primary" disabled={!complete} onClick={() => setStep('write')}>
-            Justify the design
-          </button>
+          <div style={{ display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
+            <button className="cx-btn primary" disabled={!complete} onClick={() => setStep('write')}>
+              Justify the design
+            </button>
+            <span className="cx-muted" style={{ fontSize: 15 }}>
+              {spent} of {form.budget} days spent · choose at least two sources, and give each a use and a limit
+            </span>
+          </div>
         </>
       ) : (
         <WrittenStep form={form} task={form.written} ai={ai} onDone={(w) => onDone({ structured: scoreMethod(form, picks), written: [w] })} />
@@ -1152,7 +1209,7 @@ function CompareTask({ form, ai, onDone }: StageProps<ComparisonForm>) {
       <p className="cx-muted">{form.framing}</p>
       {step === 'sort' ? (
         <>
-          <div className="cx-vv-card">
+          <div className="cx-viva-card">
             <h4>Place each feature</h4>
             <Bins
               label="Sort the features"
@@ -1236,7 +1293,7 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
       <div>
         <p className="cx-prompt">{form.question}</p>
         <p className="cx-muted">{form.briefing}</p>
-        <div className="cx-vv-card">
+        <div className="cx-viva-card">
           <h4>Take a position</h4>
           {form.positions.map((p) => (
             <button key={p.id} className={`cx-btn cx-option ${start === p.id ? 'picked' : ''}`} aria-pressed={start === p.id} onClick={() => (setStart(p.id), audio.sfx('select'))}>
@@ -1249,7 +1306,7 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
             <input className="cx-input" style={{ width: '100%', marginTop: 4 }} value={own} onChange={(e) => setOwn(e.target.value)} placeholder="My thesis is that…" />
           </label>
         </div>
-        <div className="cx-vv-card">
+        <div className="cx-viva-card">
           <h4>Your brief: evidence you may bring</h4>
           <ol style={{ margin: 0, paddingLeft: 22, fontSize: 16 }}>
             {form.cards.map((c) => (
@@ -1273,7 +1330,7 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
 
   return (
     <div>
-      <div className="cx-vv-thesis" aria-live="polite">
+      <div className="cx-viva-thesis" aria-live="polite">
         <span className="cx-kicker">Your thesis{pos?.endsWith('r') ? ' · revised' : ''}</span>
         <div>{thesis(pos)}</div>
       </div>
@@ -1283,7 +1340,7 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
       </p>
       {!reply ? (
         <>
-          <div className="cx-vv-moves" role="radiogroup" aria-label="Your reasoning move">
+          <div className="cx-viva-moves" role="radiogroup" aria-label="Your reasoning move">
             {MOVES.map((m) => (
               <button key={m.id} className="cx-btn" role="radio" aria-checked={move === m.id} aria-pressed={move === m.id} onClick={() => (setMove(m.id), audio.sfx('select'))}>
                 {move === m.id ? '■ ' : ''}
@@ -1293,7 +1350,7 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
             ))}
           </div>
           {needsCard && (
-            <div className="cx-vv-card">
+            <div className="cx-viva-card">
               <h4>Which evidence?</h4>
               {form.cards.map((c) => (
                 <button key={c.id} className={`cx-btn cx-option ${cardId === c.id ? 'picked' : ''}`} aria-pressed={cardId === c.id} onClick={() => setCardId(c.id)}>
@@ -1304,7 +1361,7 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
             </div>
           )}
           {canRevise && pos && !pos.endsWith('r') && (
-            <label className="cx-vv-card" style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
+            <label className="cx-viva-card" style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
               <input type="checkbox" checked={revise} onChange={(e) => setRevise(e.target.checked)} />
               <span>
                 Revise my thesis to: <i>{thesis(pos + 'r')}</i>
@@ -1335,9 +1392,9 @@ function CalibrationTask({ form, onDone }: StageProps<CalibrationForm>) {
   const all = form.statements.every((s) => ans[s.id]);
   return (
     <div>
-      <div className="cx-vv-card">
+      <div className="cx-viva-card">
         <h4>The ladder</h4>
-        <div className="cx-vv-rubric">
+        <div className="cx-viva-rubric">
           {LADDER.map((l, i) => (
             <RubricRow key={l.id} w={5 - i} part={l.label} what={l.what} />
           ))}
@@ -1421,7 +1478,7 @@ function noteFor(r: StageResult): string {
 function Pips({ score }: { score: number }) {
   const n = Math.round(score * 5);
   return (
-    <span className="cx-vv-pips" aria-hidden>
+    <span className="cx-viva-pips" aria-hidden>
       {[0, 1, 2, 3, 4].map((i) => (
         <i key={i} className={i < n ? 'on' : ''} />
       ))}
@@ -1431,13 +1488,21 @@ function Pips({ score }: { score: number }) {
 
 function VerdictView({ final, calm, setSay, onReport }: { final: Final; calm: boolean; setSay: (s: { who: Speaker; text: string }) => void; onReport: () => void }) {
   const [n, setN] = useState(calm ? final.results.length : 0);
+  const [risen, setRisen] = useState(calm);
   const v = VERDICTS[final.outcome];
   const all = n >= final.results.length;
+  const stamp = useRef<HTMLDivElement>(null);
   useEffect(() => {
+    if (all && !risen) {
+      setSay({ who: 'provost', text: 'The Provost rises. The room is very quiet.' });
+      const t = window.setTimeout(() => setRisen(true), 1600);
+      return () => window.clearTimeout(t);
+    }
     if (all) {
       setSay({ who: 'provost', text: `${v.line}` });
       audio.sfx(v.passed ? 'unlock' : 'cancel');
       if (v.passed) burst();
+      stamp.current?.scrollIntoView({ block: 'center', behavior: calm ? 'auto' : 'smooth' });
       return;
     }
     const r = final.results[n];
@@ -1448,16 +1513,16 @@ function VerdictView({ final, calm, setSay, onReport }: { final: Final; calm: bo
       setN((x) => x + 1);
     }, 1500);
     return () => window.clearTimeout(t);
-  }, [n, all]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [n, all, risen]); // eslint-disable-line react-hooks/exhaustive-deps
   return (
     <div>
-      <div className="cx-vv-notes">
+      <div className="cx-viva-notes">
         {final.results.slice(0, n).map((r) => {
           const m = stageMeta(r.stage);
           const e = COMMITTEE[m.examiner];
           const b = bandOf(r.score);
           return (
-            <div key={r.stage} className="cx-vv-note">
+            <div key={r.stage} className="cx-viva-note">
               <img src={portraitFor(e.name, e.look)} alt={e.name} />
               <div>
                 <b>
@@ -1467,7 +1532,7 @@ function VerdictView({ final, calm, setSay, onReport }: { final: Final; calm: bo
                   {noteFor(r)}
                 </div>
               </div>
-              <span className={`cx-vv-band ${b.id}`}>
+              <span className={`cx-viva-band ${b.id}`}>
                 {b.label}
                 <Pips score={r.score} />
               </span>
@@ -1479,14 +1544,19 @@ function VerdictView({ final, calm, setSay, onReport }: { final: Final; calm: bo
         <button className="cx-btn" onClick={() => setN(final.results.length)}>
           Hear all the notes at once
         </button>
+      ) : !risen ? (
+        <p className="cx-muted" style={{ textAlign: 'center', fontStyle: 'italic' }}>
+          The Provost rises.
+        </p>
       ) : (
-        <div style={{ textAlign: 'center' }}>
-          <div className={`cx-vv-stamp ${v.passed ? 'pass' : ''}`} role="status">
+        <div style={{ textAlign: 'center' }} ref={stamp}>
+          <div className={`cx-viva-stamp ${v.passed ? 'pass' : ''}`} role="status">
             {v.stamp}
           </div>
           <div className="cx-title" style={{ fontSize: 26, marginTop: 6 }}>
             {v.title}
           </div>
+          <p style={{ maxWidth: 620, margin: '6px auto' }}>{v.line}</p>
           <div className="cx-title" style={{ fontSize: 40, color: v.passed ? '#ffe08a' : '#f0b8a8' }}>
             {final.total}%
           </div>
@@ -1517,7 +1587,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
   ];
   return (
     <div className="cx-prose">
-      <div className="cx-vv-card">
+      <div className="cx-viva-card">
         <h4>
           {v.title} · {final.total}%
         </h4>
@@ -1535,7 +1605,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
                     {COMMITTEE[m.examiner].short}
                   </td>
                   <td style={{ padding: '4px 6px', textAlign: 'right' }}>
-                    <span className={`cx-vv-band ${b.id}`}>{b.label}</span>
+                    <span className={`cx-viva-band ${b.id}`}>{b.label}</span>
                   </td>
                 </tr>
               );
@@ -1547,7 +1617,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
                   Abara
                 </td>
                 <td style={{ padding: '4px 6px', textAlign: 'right' }}>
-                  <span className={`cx-vv-band ${bandOf(final.oral).id}`}>{bandOf(final.oral).label}</span>
+                  <span className={`cx-viva-band ${bandOf(final.oral).id}`}>{bandOf(final.oral).label}</span>
                 </td>
               </tr>
             )}
@@ -1559,7 +1629,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
       </div>
 
       {strengths.length > 0 && (
-        <div className="cx-vv-card">
+        <div className="cx-viva-card">
           <h4>What was strong</h4>
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             {strengths.map((s) => (
@@ -1569,7 +1639,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
         </div>
       )}
       {improve.length > 0 && (
-        <div className="cx-vv-card">
+        <div className="cx-viva-card">
           <h4>What to work on</h4>
           <ul style={{ margin: 0, paddingLeft: 20 }}>
             {improve.map((s) => (
@@ -1592,7 +1662,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
         </div>
       )}
       {weakest.length > 0 && (
-        <div className="cx-vv-card">
+        <div className="cx-viva-card">
           <h4>Where to practise</h4>
           {weakest.map((r) => (
             <div key={r.stage} style={{ margin: '6px 0' }}>
@@ -1614,7 +1684,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
         </div>
       )}
 
-      <div className="cx-vv-card">
+      <div className="cx-viva-card">
         <h4>Epilogue</h4>
         {ep.map((l) => (
           <p key={l.text}>
@@ -1623,7 +1693,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
           </p>
         ))}
         <p>
-          <i>{dims.conceded ? EPILOGUE.vance.high : EPILOGUE.vance.low}</i>
+          <i>{v.passed ? EPILOGUE.vance.high : EPILOGUE.vance.low}</i>
         </p>
         {v.passed && (
           <>
@@ -1631,13 +1701,16 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
               <b className="cx-gold">Minerva: </b>
               {EPILOGUE.halvorsen[0].text}
             </p>
-            <div className="cx-vv-margin">{EPILOGUE.halvorsen[1].text}</div>
+            <div className="cx-viva-margin">
+              {EPILOGUE.halvorsen[1].text}
+              <div style={{ textAlign: 'right', fontSize: 15, marginTop: 6 }}>Y. H., in the margin of the Unfinished Atlas</div>
+            </div>
           </>
         )}
       </div>
 
       {final.marked !== 'ai' && (
-        <details className="cx-vv-card">
+        <details className="cx-viva-card">
           <summary>
             <b>What the offline marking could not judge</b>
           </summary>
@@ -1650,7 +1723,7 @@ function ReportView({ game, final, onPass, onRetake, onLeave, unseen }: { game: 
           </ul>
         </details>
       )}
-      <div className="cx-vv-honest">{NOT_A_DOCTORATE}</div>
+      <div className="cx-viva-honest">{NOT_A_DOCTORATE}</div>
 
       <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginTop: 14 }}>
         {v.passed && (
@@ -1714,7 +1787,7 @@ export function DiplomaOverlay({ game, done }: { game: Game; done: Done }) {
         <p>
           <b className="cx-gold">Minerva: </b>So begin there. Every Age holds a reading list, from first steps to specialist debates. Follow their footnotes, and look for the question no one has yet answered.
         </p>
-        <p className="cx-vv-honest">{NOT_A_DOCTORATE}</p>
+        <p className="cx-viva-honest">{NOT_A_DOCTORATE}</p>
       </div>
     </Panel>
   );

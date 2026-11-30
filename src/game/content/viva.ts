@@ -1,5 +1,12 @@
 import type { Viva } from './types';
 
+/**
+ * The v3 Viva's multiple-choice bank. Since v4 the Viva overlay
+ * (src/game/ui/Viva.tsx) examines through constructed stages and alternate
+ * forms in ./viva-v4 and does not draw on these items. They stay because
+ * the game's VIVA entry and the guessing guard (guessing.test.ts) use them.
+ */
+
 export const viva: Viva = {
   intro: [
     { who: 'Minerva', text: 'The Archive has one last room: a long table, three chairs, and on the table every notebook you have filled. The examiners are echoes too — but their questions are real.' },

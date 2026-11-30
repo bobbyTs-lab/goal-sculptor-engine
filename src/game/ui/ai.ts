@@ -37,7 +37,8 @@ export function useSample(): SampleFn | null | false {
   const [s, setS] = useState<SampleFn | null | false>(null);
   useEffect(() => {
     let live = true;
-    getSample().then((fn) => live && setS(fn || false));
+    // A function passed to setState is treated as an updater, so wrap it.
+    getSample().then((fn) => live && setS(() => fn || false));
     return () => {
       live = false;
     };
