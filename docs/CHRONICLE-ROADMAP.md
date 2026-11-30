@@ -50,11 +50,33 @@ until someone else confirms them.
   moves focus; uneven pixels are gone (sharp-bilinear display); daylight maps
   get a final contrast grade; story choices accept Enter; exports use the
   viewer's downloads capability.
-- **In progress at the time of writing:** the seminar's move labels (M1),
-  seminar discoverability (M2), text size in case screens (M3), Library
-  classification of sources (M4), Viva scoring and feedback (M9), phone case
-  layout, story pacing and responsiveness (M7, M11), Atlas labels, and two
-  citations. This list is updated when each is verified.
+- **M1 seminar gameable by labels.** Replies show no move label until
+  answered; the move made is then revealed and explained. The Viva's defence
+  stage works the same way.
+- **M2 seminar and transfer hard to find.** Their tabs appear when the stage
+  opens; the lead says where to go, with a button.
+- **M3 text size.** Every case screen scales (17px to 27.2px at 160%).
+- **M4 Library mislabelled sources.** Every case document is classified as a
+  primary source, scholarship, a composite or in-game fiction (102 / 63 / 55
+  / 6), in the catalogue, citations and the research campaign.
+- **M7 slow opening.** The prologue takes 23–25 screens before control (was
+  64–66); chapter openings no longer repeat the premise.
+- **M9 Viva.** Stage I credits only defensible links and checks that the
+  writing engages with them; feedback on over- or under-claiming follows
+  what the candidate actually chose. The reviewer's naive strategy now scores
+  20–32% (was 41%).
+- **M10 phone.** Case tabs wrap; the talk box no longer clips.
+- **M11 story ignores performance.** After-chapter scenes read each case's
+  grades: a strong chapter wins the race point; calibration is remarked on;
+  the running score is computed; the finale weighs case results.
+- **Citations.** Ardales: the 2018 *Science* comment has four authors
+  (corrected). Silver ship: an unverifiable 1589 "sixteen ships for Luzon"
+  figure was removed.
+- **Minor items** 2–7, 9 and 12–17: Atlas labels, settings contrast,
+  menu fit, About page, the Skip key, region ids, source notes, report
+  grades and name, truncation, Tab, the dev route. Toasts were invisible in
+  towns (now shown); "Academic detail" did nothing (it now opens each
+  source's claim-register entries).
 
 ### Still open after the version 4 review (honest)
 - **Source questions give the answer away (M8).** Each probe reveals the
@@ -66,6 +88,16 @@ until someone else confirms them.
 - **Assessment of writing.** Offline heuristics cannot judge argument
   quality; only the optional Claude examiner reads prose, and it has not
   been validated against human markers.
+- **Little tension.** Wrong threads only lower a precision figure; the
+  seminar and the Viva can be resat freely (by design, but it costs stakes).
+- **Viva limits.** Spotting a mechanism in written answers is still a
+  word-count stand-in (a fluent, wrong mechanism can pass); card names are
+  matched by word lists; picking defence replies by "give-ground" wording
+  finds the best one in 38% of rounds against 29% by chance.
+- **Breadth.** Twelve cases, twelve classic Ages and a 671-record library
+  are a curated sampler of world history, not coverage of it.
+- **Research campaign.** A ten-step scaffold with rule-based checks; it opens
+  only after Age XII.
 - **People.** No human playtest, no historian review, no learning study, no
   pixel artist, no composer. These are the gates to every score above 6.
 
