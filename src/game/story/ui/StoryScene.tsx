@@ -1,0 +1,463 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import type { ModuleOverlayProps } from '../../ui/registry';
+import { useKeys } from '../../ui/hooks';
+import { backdropURL, BH, BW, paintBackdrop } from '../backdrop';
+import { CAST, displayName } from '../cast';
+import { NOTE_BY_ID } from '../notes';
+import { portraitURL } from '../portraits';
+import { SceneRunner, fmt } from '../runner';
+import { SCENE_BY_ID, markSeen, sceneFor } from '../script';
+import { freshStory, storyState, storyTier } from '../state';
+import type { CastId, Emotion, Line, Scene, SpeakerId, StoryState } from '../types';
+import '../story.css';
+
+interface LogEntry {
+  who: SpeakerId | 'choice';
+  name: string;
+  text: string;
+}
+
+const isCast = (id: SpeakerId): id is CastId => id !== 'narrator' && id !== 'note' && id !== 'player';
+
+function accentOf(who: SpeakerId): string {
+  if (isCast(who)) return CAST[who].accent;
+  if (who === 'note') return '#b8864a';
+  if (who === 'player') return '#9fd0ff';
+  return '#e8c060';
+}
+
+/** The typewriter: reveals `text` at `cps` characters a second; instant when `instant`. */
+function useTyped(text: string, cps: number, instant: boolean) {
+  const [n, setN] = useState(instant ? text.length : 0);
+  const timer = useRef(0);
+  useEffect(() => {
+    if (instant) {
+      setN(text.length);
+      return;
+    }
+    setN(0);
+    const start = performance.now();
+    timer.current = window.setInterval(() => {
+      const k = Math.min(text.length, Math.floor(((performance.now() - start) / 1000) * cps));
+      setN(k);
+      if (k >= text.length) window.clearInterval(timer.current);
+    }, 24);
+    return () => window.clearInterval(timer.current);
+  }, [text, cps, instant]);
+  const finish = () => {
+    window.clearInterval(timer.current);
+    setN(text.length);
+  };
+  return { shown: text.slice(0, n), complete: n >= text.length, finish };
+}
+
+function Rain({ setting, weather }: { setting: Scene['setting']; weather: Scene['weather'] }) {
+  if (weather === 'clear') return null;
+  const { glass } = paintBackdrop(setting, weather);
+  return (
+    <>
+      {glass.map((r, i) => {
+        const arch = setting !== 'cloister' && setting !== 'roof';
+        const rx = (r.w / 2 / r.w) * 100;
+        const ry = (r.w / 2 / r.h) * 100;
+        return (
+          <div
+            key={i}
+            className={`cx-st-rain ${weather === 'rain' ? '' : 'light'}`}
+            aria-hidden
+            style={{
+              left: `${(r.x / BW) * 100}%`,
+              top: `${(r.y / BH) * 100}%`,
+              width: `${(r.w / BW) * 100}%`,
+              height: `${(r.h / BH) * 100}%`,
+              borderRadius: arch ? `${rx}% ${rx}% 0 0 / ${ry}% ${ry}% 0 0` : undefined,
+            }}
+          />
+        );
+      })}
+    </>
+  );
+}
+
+export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
+  const id = String(props?.scene ?? 'prologue');
+  const replay = !!props?.replay;
+  const settings = game.save.settings;
+  const calm = !!settings?.reduceMotion;
+  const cps = Math.max(10, settings?.textSpeed || 45);
+
+  const scene = useMemo(() => (replay ? SCENE_BY_ID[id] : sceneFor(id, game)), [id, replay, game]);
+  // The scene plays on a working copy. It is committed only when the scene ends, so leaving
+  // half-way never applies a choice twice, and a replay never rewrites what you chose.
+  const state = useMemo<StoryState>(() => JSON.parse(JSON.stringify(scene ? storyState(game) : freshStory())), [scene, game]);
+  const runner = useMemo(() => (scene ? new SceneRunner(scene, { state, tier: storyTier(game) }) : null), [scene, state, game]);
+
+  const [, setTick] = useState(0);
+  const rerender = () => setTick((t) => t + 1);
+  const [log, setLog] = useState<LogEntry[]>([]);
+  const [showLog, setShowLog] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [card, setCard] = useState(true);
+  const [talkFrame, setTalkFrame] = useState(false);
+  const [nameDraft, setNameDraft] = useState(state.name || '');
+  const lastLine = useRef<Line | null>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  // keep the portraits standing just above the dialogue box, however tall it grows
+  useLayoutEffect(() => {
+    const box = boxRef.current;
+    const root = rootRef.current;
+    if (!box || !root) return;
+    const set = () => root.style.setProperty('--st-box-h', `${box.offsetHeight}px`);
+    set();
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(set);
+    ro.observe(box);
+    return () => ro.disconnect();
+  });
+  const finished = useRef(false);
+
+  const name = state.name || 'Reader';
+  const line = runner?.line || null;
+  const text = line ? fmt(line.text, name, state.flags) : '';
+  const typed = useTyped(text, cps, calm || card);
+  const choices = runner?.choices() || [];
+
+  // record each new line in the backlog, and surface new notes (guarded by lastLine, so it runs once per line)
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    if (!runner || !line || lastLine.current === line) return;
+    lastLine.current = line;
+    setLog((l) => [...l, { who: line.who, name: displayName(line.who, name), text }]);
+    const fresh = runner.takeNotes();
+    if (fresh.length) {
+      const n = NOTE_BY_ID[fresh[fresh.length - 1]];
+      setToast(`Margin note added to the Atlas: ${n?.page || ''}`);
+    }
+  });
+
+  useEffect(() => {
+    if (!toast) return;
+    const t = window.setTimeout(() => setToast(null), 3200);
+    return () => window.clearTimeout(t);
+  }, [toast]);
+
+  useEffect(() => {
+    if (calm) {
+      setCard(false);
+      return;
+    }
+    const t = window.setTimeout(() => setCard(false), 2300);
+    return () => window.clearTimeout(t);
+  }, [calm]);
+
+  // the speaker's mouth moves while the text types
+  useEffect(() => {
+    if (calm || typed.complete) {
+      setTalkFrame(false);
+      return;
+    }
+    const t = window.setInterval(() => setTalkFrame((f) => !f), 130);
+    return () => window.clearInterval(t);
+  }, [calm, typed.complete, line]);
+
+  const finish = useCallback(() => {
+    if (finished.current) return;
+    finished.current = true;
+    if (!replay && scene) {
+      const real = storyState(game);
+      real.flags = state.flags;
+      real.rel = state.rel;
+      real.counters = state.counters;
+      real.notes = { ...real.notes, ...state.notes };
+      real.name = state.name;
+      markSeen(game, scene.id);
+      game.persist?.();
+    }
+    done(true);
+  }, [done, game, replay, scene, state]);
+
+  useEffect(() => {
+    if (runner?.done) finish();
+  });
+
+  const advance = useCallback(() => {
+    if (!runner || runner.done || showLog) return;
+    if (card) {
+      setCard(false);
+      return;
+    }
+    if (!typed.complete) {
+      typed.finish();
+      return;
+    }
+    if (line?.input || runner.waiting()) return;
+    runner.advance();
+    rerender();
+  }, [runner, showLog, card, typed, line]);
+
+  const choose = (k: number) => {
+    if (!runner || !typed.complete) return;
+    const c = runner.choices()[k];
+    if (!c) return;
+    setLog((l) => [...l, { who: 'choice', name: name, text: c.text }]);
+    runner.choose(k);
+    rerender();
+  };
+
+  const submitName = () => {
+    const clean = nameDraft
+      .replace(/[^\p{L}\p{M}' .-]/gu, '')
+      .trim()
+      .slice(0, 24);
+    state.name = clean || 'Reader';
+    runner?.advance();
+    rerender();
+  };
+
+  /** Fast-forward to the next choice, the register, or the end. */
+  const skip = () => {
+    if (!runner) return;
+    setCard(false);
+    for (let guard = 0; guard < 400 && !runner.done && !runner.waiting() && !runner.line?.input; guard++) {
+      const l = runner.line!;
+      runner.advance();
+      if (runner.line && runner.line !== l) {
+        const nl = runner.line;
+        setLog((lg) => [
+          ...lg,
+          {
+            who: nl.who,
+            name: displayName(nl.who, name),
+            text: fmt(nl.text, name, state.flags),
+          },
+        ]);
+        lastLine.current = nl;
+        const fresh = runner.takeNotes();
+        if (fresh.length) setToast(`Margin note added to the Atlas: ${NOTE_BY_ID[fresh[fresh.length - 1]]?.page || ''}`);
+      }
+    }
+    rerender();
+  };
+
+  const leave = () => done(false);
+
+  useKeys(
+    {
+      Enter: (e) => {
+        if (line?.input) return;
+        e.preventDefault();
+        advance();
+      },
+      ' ': (e) => {
+        e.preventDefault();
+        advance();
+      },
+      z: () => advance(),
+      Z: () => advance(),
+      l: () => setShowLog((s) => !s),
+      L: () => setShowLog((s) => !s),
+      s: () => !showLog && skip(),
+      S: () => !showLog && skip(),
+      Escape: () => (showLog ? setShowLog(false) : undefined),
+      '1': () => choose(0),
+      '2': () => choose(1),
+      '3': () => choose(2),
+      '4': () => choose(3),
+    },
+    [advance, showLog, line, choices.length, typed.complete],
+  );
+
+  if (!scene || !runner) {
+    return (
+      <div className="cx-overlay" role="dialog" aria-modal="true" aria-label="Story">
+        <div className="cx-panel">
+          <div className="cx-body">There is no scene called “{id}”.</div>
+          <div className="cx-foot">
+            <button className="cx-btn" onClick={() => done(false)}>
+              Close
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const who = line?.who || 'narrator';
+  const emotion: Emotion = line?.emotion || 'neutral';
+  const stage = runner.stage.filter(isCast);
+  if (line && isCast(who) && !stage.includes(who)) stage.push(who);
+  const kind = who === 'note' ? 'note' : who === 'narrator' ? 'narrator' : who === 'player' ? 'player' : 'cast';
+  const page = line?.note ? NOTE_BY_ID[line.note]?.page : undefined;
+  const plateName = displayName(who, name);
+  const waiting = typed.complete && choices.length > 0;
+
+  return (
+    <div className="cx-st" ref={rootRef} role="dialog" aria-modal="true" aria-label={`${scene.kicker}: ${scene.title}`}>
+      <img className="cx-st-bg" src={backdropURL(runner.setting, runner.weather)} alt="" aria-hidden />
+      <Rain setting={runner.setting} weather={runner.weather} />
+      <div className="cx-st-vignette" aria-hidden />
+
+      <div className="cx-st-where" aria-hidden>
+        {scene.kicker}
+        <span>{scene.title}</span>
+      </div>
+
+      <div className="cx-st-controls">
+        <button className="cx-btn small" onClick={() => setShowLog(true)} aria-label="Show the conversation so far (L)">
+          Log <span className="cx-muted">L</span>
+        </button>
+        <button className="cx-btn small" onClick={skip} aria-label="Skip to the next choice (S)" disabled={waiting || !!line?.input}>
+          Skip <span className="cx-muted">S</span>
+        </button>
+        <button className="cx-btn small" onClick={leave} aria-label="Leave this scene for now">
+          Leave
+        </button>
+      </div>
+
+      <div className="cx-st-stage" aria-hidden>
+        {stage.map((sid) => {
+          const on = sid === who;
+          return (
+            <div key={sid} className={`cx-st-actor ${on ? 'on' : ''}`} style={{ ['--accent' as string]: CAST[sid].accent }}>
+              <img src={portraitURL(sid, on ? emotion : 'neutral', on && talkFrame)} alt="" />
+              <div className="cx-st-plinth" />
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        ref={boxRef}
+        className={`cx-st-box ${kind} ${waiting ? 'choosing' : ''} ${line?.input ? 'input' : ''}`}
+        style={{ ['--accent' as string]: accentOf(who) }}
+        onClick={() => !waiting && !line?.input && advance()}
+      >
+        {plateName && (
+          <div className="cx-st-plate">
+            {plateName}
+            {kind === 'cast' && <em>{emotion === 'neutral' ? '' : emotion}</em>}
+            {kind === 'note' && page && <em>{page}</em>}
+          </div>
+        )}
+        <div className="cx-st-inner">
+          <div className="cx-sr" aria-live="polite">
+            {plateName ? `${plateName}${kind === 'cast' && emotion !== 'neutral' ? `, ${emotion}` : ''}: ` : ''}
+            {text}
+          </div>
+          <div className="cx-st-text" aria-hidden>
+            {kind === 'note' && <img src={portraitURL('halvorsen', 'neutral')} alt="" />}
+            <span>
+              {kind === 'note' ? '“' : ''}
+              {typed.shown}
+              {kind === 'note' && typed.complete ? '”' : ''}
+            </span>
+          </div>
+
+          {waiting && (
+            <div className="cx-st-choices" role="group" aria-label="Your response">
+              {choices.map((c, k) => (
+                <button key={c.text} className="cx-btn cx-option" onClick={() => choose(k)} autoFocus={k === 0}>
+                  <span className="cx-key">{k + 1}</span>
+                  <span>{fmt(c.text, name, state.flags)}</span>
+                </button>
+              ))}
+            </div>
+          )}
+
+          {typed.complete && line?.input === 'name' && (
+            <form
+              className="cx-st-input"
+              onSubmit={(e) => {
+                e.preventDefault();
+                submitName();
+              }}
+            >
+              <label className="cx-sr" htmlFor="cx-st-name">
+                Your name for the register
+              </label>
+              <input
+                id="cx-st-name"
+                autoFocus
+                value={nameDraft}
+                maxLength={24}
+                placeholder="Reader"
+                onChange={(e) => setNameDraft(e.target.value)}
+                autoComplete="off"
+              />
+              <button className="cx-btn primary" type="submit">
+                Sign the register
+              </button>
+            </form>
+          )}
+
+          {!waiting && !line?.input && (
+            <div className="cx-st-more">
+              <button
+                className="cx-btn small"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  advance();
+                }}
+                aria-label={typed.complete ? 'Continue' : 'Show the whole line'}
+              >
+                {typed.complete ? 'Continue' : 'Show all'} <span className="cx-muted">↵</span>
+              </button>
+              {typed.complete && (
+                <span className="cx-st-caret" aria-hidden>
+                  ▼
+                </span>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {toast && (
+        <div className="cx-st-toast" role="status">
+          ✎ {toast}
+        </div>
+      )}
+
+      {card && (
+        <div className="cx-st-card" onClick={() => setCard(false)} aria-hidden>
+          <div className="k">{scene.kicker}</div>
+          <div className="r" />
+          <div className="t">{scene.title}</div>
+        </div>
+      )}
+
+      {showLog && (
+        <div className="cx-st-log" onClick={() => setShowLog(false)}>
+          <div className="cx-panel" role="dialog" aria-modal="true" aria-label="Conversation log" onClick={(e) => e.stopPropagation()}>
+            <div className="cx-head">
+              <div>
+                <div className="cx-kicker">{scene.kicker}</div>
+                <div className="cx-title">The conversation so far</div>
+              </div>
+              <button className="cx-btn small cx-close" onClick={() => setShowLog(false)} autoFocus>
+                Close <span className="cx-muted">Esc</span>
+              </button>
+            </div>
+            <div className="cx-body">
+              {log.map((e, i) => (
+                <div key={i} className={`cx-st-log-entry ${e.who}`}>
+                  {e.who === 'choice' ? (
+                    <>
+                      <b>{e.name}:</b> {e.text}
+                    </>
+                  ) : (
+                    <>
+                      {e.name && <b style={{ color: accentOf(e.who as SpeakerId) }}>{e.name}:</b>} {e.text}
+                    </>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,200 @@
+import type { AuthenticationForm } from './types';
+
+/**
+ * Stage III: source criticism and authentication. Real cases (Piltdown,
+ * the Vinland Map, "Chief Seattle's speech") and one clearly labelled
+ * composite with planted anachronisms. None of these appears in play; the
+ * Donation of Constantine, which Age VI already teaches, is deliberately
+ * not used.
+ */
+
+export const AUTHENTICATION: AuthenticationForm[] = [
+  {
+    stage: 'authentication',
+    id: 'auth-kaffa',
+    theme: 'plague',
+    title: 'A merchant\'s letter from Kaffa, dated 1347',
+    exhibit: 'A letter offered to the Archive as the words of a Venetian merchant on the Black Sea at the start of the Great Mortality. Mark each phrase.',
+    authenticity: 'composite',
+    translation: 'Composite teaching document modelled on merchants\' letters of the fourteenth century. It is not a real letter; it was written for this examination with deliberate errors.',
+    observations: [
+      { id: 'o1', text: '"To my brother in Venice, from Kaffa on the Black Sea, in the year of Our Lord 1347:"', accept: ['consistent'] },
+      { id: 'o2', text: '"the pestilence has come among the Tatars who besiege the town, and many die each day."', accept: ['consistent'] },
+      { id: 'o3', text: '"Men here already call it the Black Death,"', accept: ['decisive'] },
+      { id: 'o4', text: '"and the Greeks of the Byzantine court will not let our galleys through the straits."', accept: ['decisive', 'suspicious'] },
+      { id: 'o5', text: '"Grain is dear, and the price of pepper has doubled."', accept: ['consistent'] },
+      { id: 'o6', text: '"I send you a sack of maize, a new grain from the Indies, from the Genoese stores."', accept: ['decisive'] },
+      { id: 'o7', text: '"Written in haste on paper, for parchment cannot be had."', accept: ['consistent'] },
+      { id: 'o8', text: '"Pray for us, and keep my ledger safe until I return."', accept: ['consistent'] },
+    ],
+    verdict: 'forged',
+    written: {
+      id: 'auth-kaffa-w',
+      prompt: 'Which detail settles it, and why? Then say what that detail cannot tell us.',
+      minWords: 25,
+      maxWords: 120,
+      criteria: ['test', 'limits'],
+      anchors: [
+        { id: 'name', terms: ['black death', 'name', 'term', 'centuries later', 'later name'] },
+        { id: 'byzantine', terms: ['byzantine', 'romans', 'rhōmaioi', 'rhomaioi', '1557', 'wolf', 'label'] },
+        { id: 'maize', terms: ['maize', 'corn', 'americas', 'new world', 'columbus', '1492', 'columbian'] },
+        { id: 'date', terms: ['1347', 'fourteenth', '14th', 'anachronis', 'date'] },
+        { id: 'pestilence', terms: ['pestilence', 'plague', 'kaffa', 'black sea', 'tatars'] },
+      ],
+      minAnchors: 2,
+      misconceptions: [
+        { id: 'paper', pattern: '\\bpaper\\b[^.]{0,40}\\b(not|wasn\'t|was not|unknown|un-?available)\\b[^.]{0,20}\\b(yet|used|known|available|invented|in use)\\b', note: 'Calls paper anachronistic; it was in use long before 1347.' },
+        { id: 'kaffa', pattern: '\\b(plague|pestilence)\\b[^.]{0,30}\\b(never|had not|hadn\'t|did not) (yet )?(reach|reached|arrive|come)', note: 'Denies that the pandemic had reached the Black Sea; it had by 1346.' },
+        { id: 'who', pattern: '\\b(proves?|shows?|tells us)\\b[^.]{0,20}\\b(who|exactly when) (forged|wrote|made) it\\b', unless: '\\b(not|cannot|can\'t|doesn\'t|does not)\\b', note: 'Claims an anachronism shows who forged a document, or exactly when.' },
+      ],
+      models: [
+        'The maize settles it. Maize is an American crop and reached Eurasia only after 1492, so no merchant in 1347 could send a sack of it. "Black Death" is almost as damning, since the name became common only centuries later, and "Byzantine" is a label popularised in the sixteenth century. These details show the letter was written long after 1347; they cannot tell us who wrote it, when exactly, or why.',
+      ],
+    },
+    claims: [
+      { text: 'The pandemic reached the Black Sea by 1346; "Black Death" became common only centuries later.', status: 'consensus', basis: 'v3-content', sources: [{ author: 'Bruce M. S. Campbell', work: 'The Great Transition: Climate, Disease and Society in the Late-Medieval World', year: 2016 }] },
+      { text: '"Byzantine" was popularised by Hieronymus Wolf in 1557; its people called themselves Romans.', status: 'consensus', basis: 'v3-content', sources: [] },
+      { text: 'Maize is an American crop that spread across Eurasia after 1492.', status: 'consensus', basis: 'v3-content', sources: [{ author: 'Alfred W. Crosby', work: 'The Columbian Exchange: Biological and Cultural Consequences of 1492', year: 1972 }] },
+      { text: 'Paper was in use in the Islamic world from the eighth and ninth centuries and long before 1347 in Europe (red herring).', status: 'consensus', basis: 'v3-content', sources: [{ author: 'Jonathan M. Bloom', work: 'Paper Before Print: The History and Impact of Paper in the Islamic World', year: 2001 }] },
+    ],
+  },
+  {
+    stage: 'authentication',
+    id: 'auth-piltdown',
+    theme: 'deep-past',
+    title: '"Piltdown Man", announced 1912',
+    exhibit: 'Skull and jaw fragments from a gravel pit at Piltdown in Sussex, presented as Eoanthropus dawsoni, "Dawson\'s dawn man". Mark each observation.',
+    authenticity: 'case-file',
+    observations: [
+      { id: 'o1', text: 'Announced at Burlington House in London on 18 December 1912 by Arthur Smith Woodward of the British Museum (Natural History) and the amateur antiquarian Charles Dawson.', accept: ['consistent'] },
+      { id: 'o2', text: 'A large, human-like braincase with an ape-like jaw: just the "missing link" many British scientists expected.', accept: ['suspicious'] },
+      { id: 'o3', text: 'The jaw comes from an orangutan; the skull fragments are human.', accept: ['decisive'] },
+      { id: 'o4', text: 'Every specimen is stained brown, loaded with gravel fragments and patched with filling material in the same way, including those from a second site, "Piltdown II".', accept: ['decisive'] },
+      { id: 'o5', text: 'The pieces were found in a gravel pit, together with animal bones and stone tools.', accept: ['consistent', 'suspicious'] },
+      { id: 'o6', text: 'Meanwhile many anatomists, such as Sir Arthur Keith, disregarded Raymond Dart\'s small-brained "Taung Child" from South Africa.', accept: ['suspicious', 'consistent'] },
+    ],
+    verdict: 'forged',
+    written: {
+      id: 'auth-piltdown-w',
+      prompt: 'Which observation settles it, and why? Then say what that observation cannot tell us.',
+      minWords: 25,
+      maxWords: 120,
+      criteria: ['test', 'limits'],
+      anchors: [
+        { id: 'orangutan', terms: ['orangutan', 'orang-utan', 'ape', 'jaw', 'mandible'] },
+        { id: 'stain', terms: ['stain', 'brown', 'gravel', 'filling', 'patched', 'same way', 'same method', 'modus operandi'] },
+        { id: 'dna', terms: ['dna', 'genetic', 'spectroscop', 'analysis', 'tests'] },
+        { id: 'site', terms: ['piltdown ii', 'second site', 'both sites'] },
+        { id: 'people', terms: ['dawson', 'woodward', 'forger', 'hoaxer'] },
+        { id: 'expect', terms: ['missing link', 'expected', 'expectation', 'preconceived'] },
+      ],
+      minAnchors: 2,
+      misconceptions: [
+        { id: 'alone', pattern: '\\b(dna|tests?|analysis|evidence)\\b[^.]{0,30}\\b(proves?|proved|shows?|showed|confirms?)\\b[^.]{0,20}\\bdawson (acted|worked) alone\\b', note: 'Says the tests prove the forger acted alone; that remains uncertain.' },
+        { id: 'skull', pattern: '\\b(skull|cranium|braincase)\\b[^.]{0,20}\\b(was|is|came|comes) (from )?(an? )?(orangutan|ape)\\b', note: 'Swaps the parts: the jaw is orangutan, the skull human.' },
+        { id: 'genuine', pattern: '\\b(genuine|real|authentic) (fossil|ancestor|missing link|hominid)\\b', unless: '\\b(not|never|no|wasn\'t|isn\'t|fake|seemed|looked like|as if)\\b', note: 'Treats Piltdown as a genuine fossil.' },
+      ],
+      scholars: ['Dawson', 'Woodward', 'Keith', 'Dart', 'Weiner', 'De Groote'],
+      models: [
+        'The orangutan jaw settles it: a human braincase and an ape\'s jaw cannot come from one ancient creature, so someone put them together. The identical staining, gravel packing and filling on every specimen, from both Piltdown sites, points to one forger, most likely Dawson. What these tests cannot tell us is whether he acted alone, or exactly why: the method links the pieces, not the motives.',
+      ],
+    },
+    claims: [
+      { text: 'Announced 18 December 1912 at Burlington House by Smith Woodward; a human cranium and a modern orangutan jaw, stained brown; Dart\'s Taung Child disregarded by many including Keith.', status: 'consensus', basis: 'scite', sources: [{ author: 'Francis Thackeray', work: '"The Piltdown case: Further questions", South African Journal of Science', year: 2016 }] },
+      { text: 'A single orangutan specimen and at least two human specimens; the same modus operandi across Piltdown I and II links them to a single forger, Charles Dawson; whether he acted alone is uncertain.', status: 'strong', basis: 'scite', sources: [{ author: 'Isabelle De Groote et al.', work: '"New genetic and morphological evidence suggests a single hoaxer created \'Piltdown man\'", Royal Society Open Science', year: 2016 }] },
+    ],
+  },
+  {
+    stage: 'authentication',
+    id: 'auth-vinland',
+    theme: 'norse',
+    title: 'The Vinland Map',
+    exhibit: 'A world map on parchment, bound with a medieval text called the Tartar Relation, showing "Vinland" across the Atlantic, and offered as a fifteenth-century map. Mark each observation.',
+    authenticity: 'case-file',
+    observations: [
+      { id: 'o1', text: 'Radiocarbon dating places the parchment in the fifteenth century.', accept: ['consistent'] },
+      { id: 'o2', text: 'It shows land west of Greenland; Norse people really did reach Newfoundland, where wood was cut in 1021.', accept: ['consistent'] },
+      { id: 'o3', text: 'Under the black lines of the drawing runs a yellowish line containing anatase, a form of titanium dioxide.', accept: ['decisive'] },
+      { id: 'o4', text: 'Anatase of this kind was available as a pigment only after about 1920, and has not been found on medieval artefacts.', accept: ['decisive'] },
+      { id: 'o5', text: 'The ink of the Tartar Relation, bound with the map, is different: probably iron-gall ink with a little carbon.', accept: ['suspicious', 'decisive'] },
+      { id: 'o6', text: 'Its documented history begins only in the twentieth century.', accept: ['suspicious'] },
+    ],
+    verdict: 'forged',
+    written: {
+      id: 'auth-vinland-w',
+      prompt: 'Which observation settles it, and why? Then say what that observation cannot tell us.',
+      minWords: 25,
+      maxWords: 120,
+      criteria: ['test', 'limits'],
+      anchors: [
+        { id: 'anatase', terms: ['anatase', 'titanium', 'pigment', '1920', 'twentieth-century pigment', 'modern pigment'] },
+        { id: 'ink', terms: ['ink', 'line', 'yellow', 'black lines', 'drawing'] },
+        { id: 'parchment', terms: ['parchment', 'radiocarbon', 'carbon dat', 'fifteenth', '15th'] },
+        { id: 'relation', terms: ['tartar relation', 'bound with', 'companion'] },
+        { id: 'provenance', terms: ['history', 'provenance', 'ownership', 'record', 'twentieth century'] },
+        { id: 'norse', terms: ['norse', 'vinland', 'newfoundland', '1021', 'greenland'] },
+      ],
+      minAnchors: 2,
+      misconceptions: [
+        { id: 'radiocarbon', pattern: '\\b(radiocarbon|carbon dat\\w*)\\b[^.]{0,50}\\b(proves?|shows?|confirms?|establish\\w*)\\b[^.]{0,30}\\b(map|drawing|ink)\\b[^.]{0,15}\\b(is|was)\\b[^.]{0,10}\\b(genuine|medieval|authentic|old)\\b', note: 'Takes the parchment\'s date for the drawing\'s: old parchment can carry new ink.' },
+        { id: 'norse-never', pattern: '\\b(norse|vikings?)\\b[^.]{0,20}\\b(never|did not|didn\'t) (reach|reached|get to|land)', note: 'Denies the Norse reached North America; they reached Newfoundland.' },
+      ],
+      scholars: ['McCrone', 'Brown', 'Clark', 'Olin', 'Towe', 'Harbottle'],
+      models: [
+        'The anatase settles it. The drawing\'s black lines sit over a yellowish line containing anatase, a titanium pigment available only after about 1920 and unknown on medieval artefacts, so the drawing is modern even though the parchment is fifteenth-century. The radiocarbon date is consistent with a genuine map but only dates the parchment. The test cannot tell us who drew it, when exactly, or why; nor does it say anything against the Norse voyages, which are proved by other evidence.',
+      ],
+    },
+    claims: [
+      { text: 'McCrone Associates (1972–74) reported anatase in the ink, available only after 1920; Yale announced in 1974 that the map was "probably a modern forgery".', status: 'consensus', basis: 'scite', sources: [{ author: 'G. Harbottle', work: '"The Vinland Map: A Critical Review of Archaeometric Research on Its Authenticity", Archaeometry', year: 2008 }] },
+      { text: 'Raman microprobe: black carbon ink over a yellow line containing anatase; Tartar Relation ink probably iron gallotannate with some carbon; a modern (post-1923) origin strongly indicated.', status: 'strong', basis: 'scite', sources: [{ author: 'Katherine L. Brown & Robin J. H. Clark', work: '"Analysis of Pigmentary Materials on the Vinland Map and Tartar Relation by Raman Microprobe Spectroscopy", Analytical Chemistry', year: 2002 }] },
+      { text: 'Radiocarbon confirms a fifteenth-century parchment; a minority view (Olin 2003) argued anatase could arise in medieval inks, answered by Towe (2004).', status: 'minority', basis: 'scite', sources: [{ author: 'Jacqueline S. Olin', work: '"Evidence That the Vinland Map Is Medieval", Analytical Chemistry', year: 2003 }, { author: 'Kenneth M. Towe', work: '"The Vinland Map Ink Is NOT Medieval", Analytical Chemistry', year: 2004 }] },
+      { text: 'Its documented history begins only in the twentieth century.', status: 'strong', basis: 'unverified-hedged', sources: [] },
+      { text: 'Wood at L\'Anse aux Meadows was cut in 1021.', status: 'consensus', basis: 'v3-content', sources: [] },
+    ],
+  },
+  {
+    stage: 'authentication',
+    id: 'auth-seattle',
+    theme: 'americas',
+    title: '"Chief Seattle\'s speech"',
+    exhibit: 'A speech widely quoted as the words of Seattle (Si\'ahl), leader of the Duwamish and Suquamish peoples, said to have been delivered in the 1850s. Is it his? Mark each observation.',
+    authenticity: 'case-file',
+    observations: [
+      { id: 'o1', text: 'Seattle was a real leader who dealt with American settlers in the 1850s; the city of Seattle bears his name.', accept: ['consistent'] },
+      { id: 'o2', text: 'Seattle spoke his own language, Lushootseed; any English text is at best a translation.', accept: ['suspicious', 'decisive'] },
+      { id: 'o3', text: 'The first printed text appeared in a Seattle newspaper in 1887, written by Henry A. Smith, nearly thirty years after the speech.', accept: ['decisive'] },
+      { id: 'o4', text: 'The 1887 text is written in ornate English oratory of the kind Smith\'s readers admired.', accept: ['suspicious'] },
+      { id: 'o5', text: 'Versions popular since the 1970s add long passages about the sky, the earth and the web of life that are not in Smith\'s 1887 text at all.', accept: ['decisive'] },
+      { id: 'o6', text: 'Some of the words express grief at the loss of land and people.', accept: ['consistent'] },
+    ],
+    verdict: 'misattributed',
+    written: {
+      id: 'auth-seattle-w',
+      prompt: 'Which observation settles it, and why? Then say what that observation cannot tell us.',
+      minWords: 25,
+      maxWords: 120,
+      criteria: ['test', 'limits'],
+      anchors: [
+        { id: 'smith', terms: ['smith', '1887', 'newspaper', 'thirty years', '30 years', 'decades later'] },
+        { id: 'language', terms: ['lushootseed', 'translat', 'interpret', 'his own language', 'english'] },
+        { id: 'modern', terms: ['1970s', 'modern version', 'later version', 'added', 'rewrit', 'sky', 'web of life'] },
+        { id: 'style', terms: ['ornate', 'oratory', 'victorian', 'style', 'nineteenth-century english'] },
+        { id: 'seattle', terms: ['seattle', "si'ahl", 'duwamish', 'suquamish'] },
+      ],
+      minAnchors: 2,
+      misconceptions: [
+        { id: 'never-existed', pattern: '\\b(seattle|he|si\'ahl)\\b[^.]{0,10}\\b(never|did not|didn\'t) (exist|live)', note: 'Denies that Seattle existed; he was a real leader.' },
+        { id: 'wrote', pattern: '\\b(seattle|he|si\'ahl)\\b[^.]{0,10}\\b(wrote|published|printed)\\b[^.]{0,20}\\b(speech|text|it)\\b', unless: '\\b(not|never|didn\'t|did not)\\b', note: 'Has Seattle writing or publishing the text himself.' },
+        { id: 'no-speech', pattern: '\\b(proves?|shows?|proved)\\b[^.]{0,20}\\b(no speech|never (spoke|gave|made)|speech never)\\b', unless: '\\b(not|cannot|can\'t|doesn\'t|does not)\\b', note: 'Claims the evidence proves no speech was given; it shows only that the words we have are not reliably his.' },
+      ],
+      scholars: ['Smith', 'Furtwangler', 'Perry'],
+      models: [
+        'Smith\'s 1887 newspaper text settles the attribution: it was written nearly thirty years after the speech, in English, by a settler, from a speech given in Lushootseed, so the words are Smith\'s reconstruction rather than Seattle\'s. The popular modern versions are further still, adding passages that are not even in Smith. None of this proves Seattle gave no speech, or that nothing of his meaning survives; it means we cannot quote these words as his.',
+      ],
+    },
+    claims: [
+      { text: 'The famous speech attributed to Seattle was penned by Henry Smith nearly thirty years after its delivery.', status: 'strong', basis: 'scite', sources: [{ author: 'Todd Hannon', work: 'Review of "Chief Seattle" (dir. B. J. Bullert, 2000), Educational Media Reviews Online', year: 2018 }] },
+      { text: 'Seattle spoke Lushootseed; popular 1970s versions add passages absent from Smith\'s text.', status: 'strong', basis: 'unverified-hedged', sources: [] },
+    ],
+  },
+];

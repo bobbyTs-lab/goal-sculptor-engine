@@ -1,0 +1,516 @@
+import type { Scene } from '../types';
+import { AB, MIN, MW, N, NOTE, OK, RAM, SATO, TAV, V, WREN } from './dsl';
+
+/* ================================ V. Empires of the Classical World ================================ */
+
+export const BEFORE_5: Scene = {
+  id: 'before-age-5',
+  phase: 'before',
+  age: 5,
+  kicker: 'Chapter V · Before',
+  title: 'Follow the Grain',
+  setting: 'reading-room',
+  weather: 'rain',
+  stage: ['okafor', 'vance'],
+  theme: 'collapse',
+  recap: 'The Council paired you with Vance for the classical empires, with Okafor on the bread. His lead curve met her grain prices.',
+  lines: [
+    N('Okafor arrives with a basket and sets it between you and Vance like a judge laying down a gavel.'),
+    OK('Bread. Sit. You are both too thin to argue properly.', 'warm'),
+    OK('The Council has paired you for Rome and its neighbours. Vance on the numbers, you on the Atlas, me on the bread. Follow the grain.'),
+    V('You went to the Council about my chapter. I\'ve decided to forgive you. It took four days, which is how long the chapter took.', 'wry', { if: { eq: ['ch3Raised', 'council'] } }),
+    V('I\'ve a curve from the Greenland ice. Lead pollution climbs with Roman silver mining and dips with plagues and wars. You can watch the empire breathe.', 'delighted'),
+    OK('You can watch the empire\'s smelters breathe. Lead tells you about silver. It tells you nothing about who ate.', 'wry'),
+    V('A proxy\'s a proxy. It\'s the best year-by-year series we have.'),
+    OK('My aunt used to say: the best ruler in the house is still not a scale.', 'amused'),
+    OK('And beware the word "decline". Ask: decline for whom, and compared with when?', 'thinking', { if: { tier: 1 } }),
+    {
+      who: 'okafor',
+      text: 'So. How will you two work?',
+      emotion: 'neutral',
+      choices: [
+        {
+          text: 'Split it: Vance takes the curve, I take the texts, we meet in the middle.',
+          set: { ch5Work: 'split' },
+          rel: { vance: 1 },
+          then: [V('Meet in the middle. Like grown-ups. Who are you?', 'amused')],
+        },
+        {
+          text: 'Together: test his curve against every text, and every text against his curve.',
+          set: { ch5Work: 'together' },
+          add: { calibration: 1 },
+          rel: { vance: 2, okafor: 1 },
+          then: [V('…That\'s double the work.', 'tired'), OK('That is the work.', 'warm')],
+        },
+        {
+          text: 'Start from bread: grain prices and wages first, then see whether the curve agrees.',
+          set: { ch5Work: 'grain' },
+          rel: { okafor: 2 },
+          then: [OK('Finally, somebody with an appetite.', 'delighted')],
+        },
+      ],
+    },
+    N('At the port on the plate, a note:', { setting: 'atlas-desk' }),
+    NOTE('n5-a'),
+  ],
+};
+
+export const AFTER_5: Scene = {
+  id: 'after-age-5',
+  phase: 'after',
+  age: 5,
+  kicker: 'Chapter V · After',
+  title: 'Why the Canon',
+  setting: 'cloister',
+  weather: 'rain',
+  stage: ['okafor', 'vance'],
+  theme: 'collapse',
+  recap: 'At midnight in the cloister Vance told you why he wants the Canon: his grandfather, a burned land register, and eleven years of proving a farm existed.',
+  lines: [
+    OK('Good work, both of you. Your port is in colour to the warehouse doors. Halvorsen left a note on that plate; read it before you sleep. Now go home.', 'warm'),
+    NOTE('n5-c'),
+    N('Neither of you goes home. The cloister drips. Vance is quiet, which is new.', { stage: ['vance'] }),
+    V('You said "you\'re on", that first night. Look at us now. Sharing bread like peasants in a wage series.', 'amused', { if: { eq: ['race', 'accepted'] } }),
+    V('You wanted us to check each other\'s work, that first night. Turns out that\'s what friends are. Who knew.', 'warm', { if: { eq: ['race', 'together'] } }),
+    V('You said history isn\'t a race. I\'ve been keeping score anyway. You\'re doing alarmingly well.', 'wry', { if: { eq: ['race', 'declined'] } }),
+    V('Can I tell you something? We\'re friends now. I\'ve decided. You may appeal.', 'warm'),
+    V('My grandfather farmed for forty years. Then the land register burned. A fire in a ministry, nobody\'s fault. He spent eleven years proving his farm had existed: witnesses, tax receipts, a wedding photograph with a fence in the background.', 'sad'),
+    V('Paper won in the end. The right paper. So when people sneer at the Canon, at "authority" and "one story", I think: some people need the record to be clear, and trusted, and signed. That\'s why. Now you know.', 'resolute'),
+    {
+      who: 'narrator',
+      text: 'The rain fills the silence for a while.',
+      choices: [
+        {
+          text: '"That\'s a better reason than mine."',
+          set: { ch5Reason: 'moved' },
+          add: { candour: 1 },
+          rel: { vance: 2 },
+          then: [V('What\'s yours?', 'thinking'), N('You tell him you\'ll let him know when you have one.'), V('Fair.', 'warm')],
+        },
+        {
+          text: '"A trusted record isn\'t the same thing as a single story, though."',
+          set: { ch5Reason: 'distinguish' },
+          add: { nerve: 1, plural: 1 },
+          rel: { vance: 1 },
+          then: [V('No. It isn\'t.', 'thinking'), V('Hm. Don\'t make me think at midnight. It\'s unkind.', 'tired')],
+        },
+        {
+          text: '"Thank you for telling me."',
+          set: { ch5Reason: 'thanks' },
+          add: { care: 1 },
+          rel: { vance: 1 },
+          then: [V('Don\'t tell Sato. She\'ll start calling me "Sentiment" instead of "Decimal".', 'amused')],
+        },
+      ],
+    },
+    V('So. Did Rome fall? For the Canon. One sentence.', 'neutral'),
+    {
+      who: 'vance',
+      text: 'Go on.',
+      emotion: 'amused',
+      choices: [
+        {
+          text: '"In the west, for most people, yes: fewer coins, rarer roof tiles, cruder pots, even smaller cattle."',
+          set: { ch5Rome: 'fell' },
+          add: { nerve: 1 },
+          rel: { okafor: 1 },
+          then: [V('The material case. Okafor would sign it in gravy.', 'warm')],
+        },
+        {
+          text: '"It transformed. Institutions changed hands more often than they ended."',
+          set: { ch5Rome: 'transformed' },
+          add: { plural: 1 },
+          then: [V('The late-antique answer. Lovely. Try telling it to someone whose roof tiles stopped coming.', 'wry')],
+        },
+        {
+          text: '"Both, depending on where you stand and what you measure."',
+          set: { ch5Rome: 'both' },
+          add: { calibration: 1 },
+          then: [V('You\'d make a terrible newspaper columnist.', 'amused'), V('That was a compliment.', 'warm')],
+        },
+      ],
+    },
+    N('On the forum plate, a line you had missed:', { setting: 'atlas-desk' }),
+    NOTE('n5-b'),
+  ],
+};
+
+/* ================================ VI. Crossroads of Faith and Trade ================================ */
+
+export const BEFORE_6: Scene = {
+  id: 'before-age-6',
+  phase: 'before',
+  age: 6,
+  kicker: 'Chapter VI · Before',
+  title: 'A Midden With a Theology',
+  setting: 'atlas-desk',
+  weather: 'rain',
+  stage: ['okafor', 'tavernier'],
+  theme: 'who-writes',
+  recap: 'Okafor and Tavernier sent you to Fustat, c. 1140, after a consignment of pepper the agent says "the sea took". Tavernier remembered that Halvorsen spent years there, "looking for something she had put down".',
+  lines: [
+    N('The Atlas falls open at Fustat. It always does.'),
+    N('It fell open here on your first night, too, with a peppercorn in the gutter. It is still there.', { if: { eq: ['open', 'falls'] } }),
+    OK('Fustat. Old Cairo. Pepper from India, flax from Egypt, letters from everywhere. A merchant\'s paradise and a historian\'s luck.', 'delighted'),
+    TAV('Luck with an institution behind it. The synagogue kept a storeroom, a geniza, for writings that might bear the name of God. Rather than destroy them, they kept them. For centuries.', 'neutral'),
+    OK('And since a contract or a shopping list might bear God\'s name, they kept those too. Prices! Wages! Debts! Generations of people complaining about the cost of everything.', 'delighted'),
+    TAV('It is not a heap, Amara. It is an archive with a theology.', 'stern'),
+    OK('It is a midden with a theology. Hana will say so.', 'amused'),
+    OK('Your case: a partner\'s pepper, shipped from India by way of Aden, never reached Fustat. The agent writes, "The sea took it." Perhaps it did. Prices in Aden that season were… interesting.', 'thinking'),
+    TAV('Mind the survival bias. What the geniza kept is what one community, in one building, chose not to destroy. A wonderful window. A window, all the same.', 'thinking', { if: { tier: 2 } }),
+    TAV('Yusra spent more time in this reconstruction than in any other. She said she was looking for something she had put down.', 'sad'),
+    {
+      who: 'narrator',
+      text: 'Okafor is already packing bread for the journey, metaphorical or not.',
+      choices: [
+        {
+          text: '"Put down? Like a mislaid notebook?"',
+          set: { ch6Hint: 'asked' },
+          add: { calibration: 1 },
+          then: [TAV('She said it as one says it of a burden. I assumed a metaphor. With Yusra one should never assume a metaphor.', 'thinking')],
+        },
+        {
+          text: '"Let\'s follow the pepper."',
+          set: { ch6Hint: 'pepper' },
+          rel: { okafor: 1 },
+          then: [OK('Good. Merchants first, ghosts after supper. She left you a note on the market, of course.', 'warm'), NOTE('n6-c')],
+        },
+        {
+          text: '"The book itself keeps falling open here. That\'s a kind of witness."',
+          if: { eq: ['open', 'falls'] },
+          set: { ch6Hint: 'falls' },
+          add: { calibration: 1 },
+          rel: { tavernier: 1 },
+          then: [TAV('Then note it as such: a worn binding is evidence of use. Of whose use, and why, is another matter.', 'surprised')],
+        },
+      ],
+    },
+    NOTE('n6-a'),
+  ],
+};
+
+export const AFTER_6: Scene = {
+  id: 'after-age-6',
+  phase: 'after',
+  age: 6,
+  kicker: 'Chapter VI · After',
+  title: 'Where Documents Survive',
+  setting: 'geniza',
+  weather: 'clear',
+  stage: ['okafor', 'tavernier'],
+  theme: 'who-writes',
+  recap: 'In the reconstruction\'s geniza you found Halvorsen\'s hidden notebook: she kept her doubts where documents survive.',
+  lines: [
+    N('In the reconstruction\'s storeroom, behind a fragment of a marriage contract, your hand closes on something that is not a fragment: a notebook bound in green cloth, centuries newer than anything around it.'),
+    OK('That is not twelfth century.', 'surprised'),
+    TAV('That is Yusra\'s. She bought them by the dozen from a stationer who has since died of disappointment.', 'sad'),
+    NOTE('n6-b'),
+    TAV('She kept her doubts where documents survive. Of course she did. She trusted a storeroom of paper more than she trusted the Council. More than she trusted me, perhaps.', 'sad'),
+    N('Page after page of objections to her own chapters. Arguments against the Atlas, in the Atlas\'s own hand.'),
+    OK('And our pepper? Did the sea take it?', 'thinking'),
+    TAV('The documents establish what they establish. Which is, as usual, less than we wanted and more than we deserved.', 'wry'),
+    OK('I will admit something. I came here thinking it was all prices. These letters are full of reputation: who is trusted, who is shamed in front of whom. That is material too. You cannot eat it, but you can starve without it.', 'thinking'),
+    {
+      who: 'narrator',
+      text: 'A loose page is tucked inside the back cover.',
+      choices: [
+        {
+          text: 'Read on.',
+          add: { calibration: 1 },
+          then: [NOTE('n6-e'), OK('She would have made a terrible merchant and a superb judge.', 'amused')],
+        },
+        {
+          text: 'Close it, for now. It deserves a proper reading.',
+          add: { care: 1 },
+          then: [TAV('Quite right. One does not read a friend\'s doubts standing up.', 'warm')],
+        },
+      ],
+    },
+    {
+      who: 'narrator',
+      text: 'Who should see the notebook first?',
+      choices: [
+        {
+          text: 'Minerva. She will know what to do with it.',
+          set: { notebook: 'minerva' },
+          rel: { minerva: 1 },
+          then: [TAV('Minerva will know what not to do with it, which is rarer.', 'warm')],
+        },
+        {
+          text: 'No one yet. I will read it myself first.',
+          set: { notebook: 'kept' },
+          add: { nerve: 1 },
+          then: [OK('Read it with food. Doubt on an empty stomach is only indigestion.', 'warm')],
+        },
+        {
+          text: 'The Provost. It belongs in the record.',
+          set: { notebook: 'abara' },
+          add: { candour: 1 },
+          rel: { abara: 1 },
+          then: [TAV('It does. Whether the record is ready for it is another matter.', 'concerned')],
+        },
+      ],
+    },
+    N('Back in the reading room, Minerva is waiting on the Atlas stand, very still.', { setting: 'reading-room', weather: 'rain', stage: ['minerva'] }),
+    MIN('I knew there was a notebook. She told me once that she had put her doubts "somewhere safe". I did not know where. I did not look.', 'sad'),
+    MIN('I am not sure, now, whether that was respect or cowardice.', 'sad'),
+    MIN('You kept her last note between us. I will keep this between us too, if you like.', 'warm', { if: { eq: ['noteTo', 'kept'] } }),
+  ],
+};
+
+/* ================================ VII. The Mongol Storm and the Great Mortality ================================ */
+
+export const BEFORE_7: Scene = {
+  id: 'before-age-7',
+  phase: 'before',
+  age: 7,
+  kicker: 'Chapter VII · Before',
+  title: 'One Number',
+  setting: 'great-hall',
+  weather: 'rain',
+  stage: ['vance', 'raman'],
+  theme: 'decisions',
+  recap: 'Vance unveiled a beautiful model of the Great Mortality that gives one death rate for half a continent. His old supervisor, Dr Raman, asked where its numbers came from.',
+  lines: [
+    N('Vance presents to a full hall: a model of the Great Mortality sweeping from the steppe to the Atlantic across one animated map.'),
+    V('One model. Spread along trade routes, mortality by city size, calibrated on the best-recorded places. Out comes one number for the whole of western Eurasia.', 'delighted'),
+    RAM('Calibrated on which places, Teodor?', 'thinking'),
+    V('The well-documented ones. Italian cities, English manors, some French and Spanish towns.'),
+    RAM('And everywhere else?'),
+    V('Extrapolated. Carefully.'),
+    RAM('"Carefully" is doing a great deal of lifting in that sentence.', 'wry'),
+    N('The hall laughs. Vance laughs too, a beat late.'),
+    RAM('Ask what the model would say if the records came from different cities. If the answer changes a great deal, the model is mostly the records.', 'neutral', { if: { tier: 1 } }),
+    {
+      who: 'narrator',
+      text: 'Vance catches your eye across the hall.',
+      choices: [
+        {
+          text: 'Nod. It is a strong model; let\'s see where it holds.',
+          set: { ch7First: 'open' },
+          rel: { vance: 1 },
+          then: [V('A friend in the hall. Thank you.', 'warm')],
+        },
+        {
+          text: 'Frown. One number for half a continent already worries you.',
+          set: { ch7First: 'worried' },
+          add: { calibration: 1 },
+          rel: { raman: 1 },
+          then: [RAM('Good. Hold on to that worry. Take it to the evidence, not to the bar.', 'warm')],
+        },
+      ],
+    },
+    N('On the caravan road in the Atlas:', { setting: 'atlas-desk' }),
+    NOTE('n7-a'),
+  ],
+};
+
+export const AFTER_7: Scene = {
+  id: 'after-age-7',
+  phase: 'after',
+  age: 7,
+  kicker: 'Chapter VII · After',
+  title: 'Wren Stands Up',
+  setting: 'great-hall',
+  weather: 'rain',
+  stage: ['vance', 'raman'],
+  theme: 'decisions',
+  recap: 'You showed where Vance\'s plague model stops being evidence and becomes assumption. Tobias Wren stood up at a review for the first time anyone could remember.',
+  lines: [
+    N('The Council\'s review. Your reconstruction shows where Vance\'s model and the records agree, and where there are no records at all: only the model, talking to itself.'),
+    V('Go on. Say it. I can take it in public. I\'ve practised in the mirror.', 'wry'),
+    {
+      who: 'narrator',
+      text: 'How do you show the limits?',
+      choices: [
+        {
+          text: '"It\'s strongest where the records are and silent where they aren\'t. There, the number is your assumption, not a finding."',
+          set: { ch7: 'limits' },
+          add: { calibration: 2 },
+          rel: { raman: 1 },
+          then: [V('…Yes. The map\'s coloured in everywhere. It shouldn\'t be.', 'concerned')],
+        },
+        {
+          text: '"Give ranges where you give single numbers, and leave blank what nobody counted."',
+          set: { ch7: 'ranges' },
+          add: { calibration: 1 },
+          rel: { vance: 1 },
+          then: [V('Leave blanks. On my beautiful map.', 'sad'), V('Fine. Blanks.', 'resolute')],
+        },
+        {
+          text: '"The model is wrong. Bin it."',
+          set: { ch7: 'bin' },
+          add: { overclaim: 1, nerve: 1 },
+          rel: { vance: -1 },
+          then: [RAM('Not wrong. Overconfident. Those are different, and the difference is the whole of my job.', 'stern')],
+        },
+      ],
+    },
+    N('At the back of the hall someone stands. It takes the room a moment to recognise him. Tobias Wren has never stood up at a review.', { stage: ['vance', 'wren'] }),
+    WREN('May I ask one question.', 'neutral'),
+    WREN('In the places with no records: if your model were wrong there, how would you know?'),
+    N('Silence.'),
+    V('…I wouldn\'t.', 'tired'),
+    WREN('Then say so. On the map. That is all.'),
+    N('He sits down. The hall breathes out.'),
+    V('Point to you. And to him. Is there a column for "humiliated, but improved"?', 'wry', { inc: { 'score-you': 1 } }),
+    WREN('You were right to say it. You were right to say it kindly, too.', 'warm', { stage: ['wren'], if: { ne: ['ch7', 'bin'] } }),
+    WREN('You were right that something was wrong. You were wrong about what. It happens to all of us; it happened to me this morning.', 'neutral', { stage: ['wren'], if: { eq: ['ch7', 'bin'] } }),
+    WREN('People will use his number to plan for the next epidemic. That is why it matters. A wrong certainty is worse than an honest blank.', 'thinking'),
+    N('On the map of the dead in the Atlas:', { setting: 'atlas-desk' }),
+    NOTE('n7-b'),
+    {
+      who: 'narrator',
+      text: 'Wren is leaving, as quietly as he came.',
+      choices: [
+        {
+          text: 'Ask him why he stood up today.',
+          rel: { wren: 1 },
+          then: [
+            WREN('Because it was a good model. Bad models do not need me.', 'neutral', { stage: ['wren'] }),
+            N('He nods at the Atlas. On the facing page:'),
+            NOTE('n7-c'),
+          ],
+        },
+        {
+          text: 'Go and find Vance instead.',
+          rel: { vance: 1 },
+          then: [V('I\'m fine. I\'m great. I\'m going to sit in a dark room with my error bars.', 'tired', { stage: ['vance'] }), V('Thank you. Genuinely. Go away.', 'warm')],
+        },
+      ],
+    },
+  ],
+};
+
+/* ================================ VIII. Empires of Sun and Stone ================================ */
+
+export const BEFORE_8: Scene = {
+  id: 'before-age-8',
+  phase: 'before',
+  age: 8,
+  kicker: 'Chapter VIII · Before',
+  title: 'One Narrative of Conquest',
+  setting: 'great-hall',
+  weather: 'rain',
+  stage: ['abara', 'wren'],
+  theme: 'agency',
+  recap: 'The Provost wanted one teachable narrative of the conquest of Mexico. Wren asked whose. Mwangi counted the tellings.',
+  lines: [
+    AB('The schools want a conquest chapter they can teach. One narrative. Clear causes, clear sequence. Children are not served by a seminar.', 'resolute'),
+    WREN('Whose narrative?', 'neutral'),
+    AB('The best-supported one.'),
+    WREN('Supported by whom?'),
+    AB('Tobias, you are doing the thing.', 'amused'),
+    WREN('I am always doing the thing.'),
+    MW('May I? I\'ve counted the tellings.', 'warm', { stage: ['abara', 'wren', 'mwangi'] }),
+    MW('The letters of the man who won, written to the king who would judge him. The memories of the elders whose city was destroyed, written down decades later. The Tlaxcalans, who fought beside him and remembered it as their war too. Which one is the narrative, Provost?', 'neutral'),
+    WREN('And none of them is neutral. Good. Now we can work.', 'thinking', { if: { tier: 2 } }),
+    {
+      who: 'abara',
+      text: 'Then tell me what you would put in front of a class of twelve-year-olds.',
+      emotion: 'neutral',
+      choices: [
+        {
+          text: 'One narrative, with every dispute marked inside it.',
+          set: { ch8Plan: 'marked' },
+          add: { canon: 1 },
+          rel: { abara: 1 },
+          then: [AB('That I can work with.', 'warm'), WREN('Mark them properly.', 'neutral')],
+        },
+        {
+          text: 'Several accounts side by side, and a guide to how they disagree.',
+          set: { ch8Plan: 'several' },
+          add: { plural: 1 },
+          rel: { wren: 1, mwangi: 1 },
+          then: [AB('A classroom will drown in that.', 'concerned'), MW('A classroom will learn to swim.', 'amused')],
+        },
+        {
+          text: 'Start from the people who were there, and work outwards.',
+          set: { ch8Plan: 'people' },
+          add: { plural: 1, care: 1 },
+          rel: { mwangi: 2 },
+          then: [MW('Now you\'re speaking my language.', 'delighted')],
+        },
+      ],
+    },
+    N('On the causeway in the Atlas:', { setting: 'atlas-desk' }),
+    NOTE('n8-a'),
+  ],
+};
+
+export const AFTER_8: Scene = {
+  id: 'after-age-8',
+  phase: 'after',
+  age: 8,
+  kicker: 'Chapter VIII · After',
+  title: 'A Great Sentence, Withdrawn',
+  setting: 'reading-room',
+  weather: 'rain',
+  stage: ['vance', 'wren'],
+  theme: 'agency',
+  recap: 'Vance publicly withdrew his favourite sentence, "a few hundred Spaniards toppled an empire", and rewrote the conquest as, in large part, an Indigenous war.',
+  lines: [
+    V('I\'ve something to show you. It\'s embarrassing. Brace.', 'tired'),
+    V('My first conquest draft, from before I met you: "A few hundred Spaniards toppled an empire." I believed it. It\'s a great sentence.'),
+    V('It leaves out the tens of thousands of Indigenous allies, Tlaxcalans above all, who fought the Mexica for their own reasons. And the smallpox of 1520, which swept the city and killed its new ruler.', 'concerned'),
+    V('So I\'ve withdrawn it. Publicly. The draft now says the siege was, in large part, an Indigenous war, in which a few hundred Spaniards were one side\'s dangerous new allies.', 'resolute'),
+    WREN('That is also one narrative.', 'neutral'),
+    V('…Yes. A better-supported one.', 'thinking'),
+    WREN('Better. Not final.', 'neutral'),
+    V('Nothing\'s final with you.', 'wry'),
+    WREN('No.'),
+    SATO('For the record, Decimal, the archaeology of the siege backs you up. Write that down before I change my mind.', 'amused', { if: { rel: ['sato', 2] }, stage: ['vance', 'wren', 'sato'] }),
+    {
+      who: 'vance',
+      text: 'Well? Say something. I feel naked.',
+      emotion: 'tired',
+      choices: [
+        {
+          text: '"That took courage. Most people defend their best sentences to the death."',
+          set: { ch8Revise: 'praise' },
+          rel: { vance: 2 },
+          then: [V('It was a great sentence. I\'ll miss it. I might name a cat after it.', 'warm')],
+        },
+        {
+          text: '"Careful not to swing too far. Spanish steel, horses and ambition mattered too."',
+          set: { ch8Revise: 'balance' },
+          add: { calibration: 1, nerve: 1 },
+          rel: { wren: 1 },
+          then: [WREN('Yes. Revision is not reversal.', 'warm'), V('Write that on my card.', 'amused')],
+        },
+        {
+          text: '"Make sure you\'re not just swapping one hero for another."',
+          set: { ch8Revise: 'whose' },
+          add: { plural: 1 },
+          rel: { wren: 1 },
+          then: [WREN('…I will be quiet now. You are doing it for me.', 'amused')],
+        },
+      ],
+    },
+    V('Funny. I used to think history was made by the man in the middle of the painting. Now I think he\'s mostly the man the painter was paid to put there.', 'thinking'),
+    WREN('Sometimes he is the one who decides. Sometimes. That is the question, not the answer.', 'neutral'),
+    N('By the lake on the plate:', { setting: 'atlas-desk' }),
+    NOTE('n8-b'),
+    {
+      who: 'narrator',
+      text: 'Vance is rereading his new draft, lips moving.',
+      choices: [
+        {
+          text: 'Ask him who is still missing from it.',
+          add: { care: 1 },
+          then: [
+            V('Malintzin. The interpreter. Everybody talks about her, and she barely speaks in the sources.', 'thinking', { stage: ['vance'] }),
+            NOTE('n8-c'),
+          ],
+        },
+        {
+          text: 'Let him read in peace.',
+          rel: { vance: 1 },
+          then: [N('After a while he slides the draft across to you without a word. In the margin, in his neat capitals: CHECK ME.')],
+        },
+      ],
+    },
+  ],
+};
+
+export const CHAPTERS_5_8: Scene[] = [BEFORE_5, AFTER_5, BEFORE_6, AFTER_6, BEFORE_7, AFTER_7, BEFORE_8, AFTER_8];
