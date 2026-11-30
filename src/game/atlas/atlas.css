@@ -657,6 +657,13 @@
 }
 
 @media (max-width: 600px) and (orientation: portrait) {
+  /* the title gets its own line, above the tools, instead of being squeezed out */
+  .cx-atlas-head {
+    flex-wrap: wrap;
+  }
+  .cx-atlas-titles {
+    flex: 1 1 100%;
+  }
   .cx-atlas-body {
     grid-template-columns: 1fr;
     grid-template-rows: minmax(200px, 1fr) minmax(0, 1fr);

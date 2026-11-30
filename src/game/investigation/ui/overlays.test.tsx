@@ -251,20 +251,21 @@ describe('inv-judge', () => {
 });
 
 describe('inv-seminar', () => {
+  const reply = (text: RegExp) => screen.getByRole('button', { name: text });
   it('revises the position visibly and never rewards dismissal', () => {
     show('inv-seminar');
     fireEvent.click(screen.getByRole('button', { name: /Take your seat/ }));
     fireEvent.click(screen.getByRole('button', { name: /A closed coalition kept agents honest/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Distinguish/ }));
+    fireEvent.click(reply(/Two jobs: letters spread news/));
     expect(screen.getByText(/Your position shifts/)).toBeInTheDocument();
     expect(document.querySelector('.cx-pos-current')!.textContent).toMatch(/Several props worked together/);
     expect(document.querySelector('.cx-pos-trail s')!.textContent).toMatch(/A closed coalition/);
     fireEvent.click(screen.getByRole('button', { name: /Next objection/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Dismiss/ }));
+    fireEvent.click(reply(/That is a question for philosophers/));
     expect(screen.getByText('The objection still stands.')).toBeInTheDocument();
     expect(screen.queryByText('The room leans in.')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: /Next objection/ }));
-    fireEvent.click(screen.getByRole('button', { name: /Qualify/ }));
+    fireEvent.click(reply(/Then I will claim less/));
     fireEvent.click(screen.getByRole('button', { name: /Close the seminar/ }));
     expect(screen.getByText('Minutes of the seminar')).toBeInTheDocument();
     expect(screen.getByText(/dismissed an objection instead of answering it/)).toBeInTheDocument();

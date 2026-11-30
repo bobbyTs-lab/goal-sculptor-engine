@@ -5,7 +5,7 @@
  */
 import type { Catalogue } from './catalogue';
 import { ageLabel } from './catalogue';
-import { bibliography, citation } from './bib';
+import { bibliography, citation, INVENTED_HEADING } from './bib';
 import type { Doc, Block } from './doc';
 import { toMarkdown, toText } from './doc';
 import type { Note, NoteAttach } from './state';
@@ -77,10 +77,11 @@ export function notebookDoc(cat: Catalogue, notes: Note[], opts: { title?: strin
   }
   const ids = sorted.flatMap(noteCites);
   const bib = bibliography(cat, ids);
-  if (bib.primary.length || bib.secondary.length) {
+  if (bib.primary.length || bib.secondary.length || bib.invented.length) {
     blocks.push({ t: 'h2', text: 'Bibliography' });
     if (bib.primary.length) blocks.push({ t: 'h3', text: 'Primary sources' }, { t: 'ul', items: bib.primary.map(citation) });
     if (bib.secondary.length) blocks.push({ t: 'h3', text: 'Scholarship and reference' }, { t: 'ul', items: bib.secondary.map(citation) });
+    if (bib.invented.length) blocks.push({ t: 'h3', text: INVENTED_HEADING }, { t: 'ul', items: bib.invented.map(citation) });
   }
   return {
     title: opts.title || 'My CHRONICLE notebook',

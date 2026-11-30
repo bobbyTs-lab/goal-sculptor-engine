@@ -6,15 +6,16 @@ import { audio } from '../engine/audio';
 import { CERTAINTY_ORDER } from '../investigation/controller';
 import type { Certainty, Move } from '../investigation/types';
 import type { CatRecord } from './catalogue';
-import { ageLabel, TYPE_LABEL } from './catalogue';
+import { ageLabel, CLASS_NOTE, TYPE_LABEL } from './catalogue';
 import { search } from './search';
-import { bibliography, citation, isPrimary } from './bib';
+import { BIB_CLASS_LABEL, bibClassOf, bibliography, citation, isPrimary, type BibClass } from './bib';
 import { download, fileStamp, toHtml, toMarkdown, type Block } from './doc';
 import { outcomeMessage } from '../ui/download';
 import {
   CERTAINTY_LABEL,
   FIELDS,
   MOVES,
+  SOURCE_TYPES,
   STEPS,
   catalogueContext,
   checkQuestion,
@@ -59,6 +60,13 @@ function Checks({ title, items }: { title: string; items: { ok: boolean; label: 
       ))}
     </div>
   );
+}
+
+/** Why a record files where it does, for the bibliography check. */
+function bibFeedback(r: CatRecord): string {
+  if (r.type === 'source' || r.type === 'study' || r.type === 'composite' || r.type === 'fiction') return CLASS_NOTE[r.type];
+  if (r.type === 'evidence') return bibClassOf(r) === 'primary' ? 'A card that restates a record made at the time, or describes an object from it.' : 'A card that summarises later scholarship or data.';
+  return 'A later interpretation, summary or reference work.';
 }
 
 function Choice<T extends string>({ value, options, onChange, label }: { value?: T; options: { id: T; label: string }[]; onChange: (v: T) => void; label: string }) {
@@ -213,7 +221,7 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
   const pickRecords = (kind: 'sources' | 'scholarship'): CatRecord[] => {
     if (!field) return [];
     if (q.trim().length > 1)
-      return search(cat, q, { types: kind === 'sources' ? ['source', 'evidence'] : ['work'] }, { visible })
+      return search(cat, q, { types: kind === 'sources' ? SOURCE_TYPES : ['work'] }, { visible })
         .hits.map((h) => h.rec)
         .slice(0, 40);
     return suggestions(cat, field, visible, kind);
@@ -443,7 +451,7 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                               <div className="t">{r.title}</div>
                               <div className="m">
                                 {TYPE_LABEL[r.type]}
-                                {isPrimary(r) ? ' (primary)' : ''} · {r.creator || 'creator not recorded'} · {r.date || ''} · {r.ages.map(ageLabel).join(', ')}
+                                {r.type === 'evidence' ? (isPrimary(r) ? ' (primary)' : ' (secondary)') : ''} · {r.creator || 'creator not recorded'} · {r.date || ''} · {r.ages.map(ageLabel).join(', ')}
                               </div>
                               {step === 2 && on && (
                                 <input
@@ -539,10 +547,13 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                 {step === 4 && (
                   <>
                     <h3>5. Construct a bibliography</h3>
-                    <p className="hint">Classify each item as a primary source or secondary work, then check. Evidence cards that summarise scholarship or data count as secondary.</p>
+                    <p className="hint">
+                      File each item as a primary source, a secondary work, or not a real source (a composite teaching document or in-game fiction), then check. Evidence cards that
+                      summarise scholarship or data count as secondary.
+                    </p>
                     {chosen.map((r) => {
                       const v = rs.bibClass[r.id];
-                      const right = isPrimary(r) ? 'primary' : 'secondary';
+                      const right = bibClassOf(r);
                       return (
                         <div key={r.id} className="cx-lpick">
                           <div>
@@ -554,17 +565,18 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                                   color: v === right ? '#3f7d4e' : '#9a5a1c',
                                 }}
                               >
-                                {v === right ? '✓ ' : '✗ '}
-                                {right === 'primary' ? 'Made at the time, or an object from it.' : 'A later interpretation, summary or compiled data.'}
+                                {v === right ? '✓ Right: ' : `✗ Not ${BIB_CLASS_LABEL[v].toLowerCase()}: `}
+                                {bibFeedback(r)}
                               </div>
                             )}
                           </div>
-                          <Choice<'primary' | 'secondary'>
+                          <Choice<BibClass>
                             label={`Classify ${r.title}`}
                             value={v}
                             options={[
-                              { id: 'primary', label: 'Primary' },
-                              { id: 'secondary', label: 'Secondary' },
+                              { id: 'primary', label: BIB_CLASS_LABEL.primary },
+                              { id: 'secondary', label: BIB_CLASS_LABEL.secondary },
+                              { id: 'invented', label: BIB_CLASS_LABEL.invented },
                             ]}
                             onChange={(x) =>
                               update((st) => {

@@ -5,7 +5,7 @@
  */
 import type { Age, DebateStation, SeminarStation } from '../content/types';
 import type { CatRecord, Catalogue } from './catalogue';
-import { ageLabel } from './catalogue';
+import { ageLabel, isDocument } from './catalogue';
 import { fmtRange, parseDateRange } from './dates';
 import { fold } from './text';
 
@@ -23,6 +23,7 @@ export function chronology(cat: Catalogue, age: Age, visible: (r: CatRecord) => 
   const items: ChronoItem[] = [];
   for (const r of cat.records) {
     if (!r.ages.includes(age.num) || !r.made || !visible(r)) continue;
+    // Primary sources only: scholarship is later, and composites and fiction are not events.
     if (r.type !== 'source' && r.type !== 'evidence' && r.type !== 'case') continue;
     if (r.investigation && r.collection.startsWith('Held-out')) continue;
     // Scholarship published long after the Age is not part of its chronology.
@@ -152,17 +153,18 @@ export function bioText(cat: Catalogue, r: CatRecord): string[] {
   return out;
 }
 
-/* --------------------------- primary-source collections --------------------------- */
+/* ----------------------- source collections and case files ----------------------- */
 
 export interface CollectionShelf {
   name: string;
   records: CatRecord[];
 }
 
+/** Documents grouped by collection. A case file mixes kinds: group them with `byClass`. */
 export function sourceCollections(cat: Catalogue, visible: (r: CatRecord) => boolean = () => true): CollectionShelf[] {
   const by = new Map<string, CatRecord[]>();
   for (const r of cat.records) {
-    if (r.type !== 'source' || !visible(r)) continue;
+    if (!isDocument(r) || !visible(r)) continue;
     const k = r.collection;
     by.set(k, [...(by.get(k) || []), r]);
   }
@@ -176,6 +178,19 @@ export function sourceCollections(cat: Catalogue, visible: (r: CatRecord) => boo
       const cb = b.name.startsWith('Classic Archive') ? 1 : 0;
       return ca - cb || a.name.localeCompare(b.name);
     });
+}
+
+const CLASS_ORDER = ['source', 'study', 'composite', 'fiction'] as const;
+const CLASS_HEADING: Record<(typeof CLASS_ORDER)[number], string> = {
+  source: 'Primary sources',
+  study: 'Scholarship (secondary)',
+  composite: 'Composite teaching documents (not real sources)',
+  fiction: 'In-game fiction (not real works)',
+};
+
+/** A collection's documents, split by what they are, in a fixed order. */
+export function byClass(records: CatRecord[]): { heading: string; records: CatRecord[] }[] {
+  return CLASS_ORDER.map((c) => ({ heading: CLASS_HEADING[c], records: records.filter((r) => r.type === c) })).filter((g) => g.records.length);
 }
 
 /* ------------------------------ reading lists ------------------------------ */

@@ -4,8 +4,8 @@ import { getOverlay } from '../ui/registry';
 import { drawGlobe } from '../world/globe';
 import { hash } from '../engine/rng';
 import type { CatRecord, Catalogue } from './catalogue';
-import { ageLabel, roman } from './catalogue';
-import { biographies, bioText, chronology, essay, readingList, sourceCollections } from './shelves';
+import { ageLabel, roman, TYPE_LABEL } from './catalogue';
+import { biographies, bioText, byClass, chronology, essay, readingList, sourceCollections } from './shelves';
 import { GUIDES } from './guides';
 import { GLOSSARY, type GlossaryEntry } from './glossary';
 import { SYNONYMS } from './synonyms';
@@ -71,7 +71,7 @@ export function Shelves({ game, cat, visible, openRecord }: { game: Game; cat: C
 
   return (
     <div className="cx-shelves">
-      <Shelf label="Primary-source collections">
+      <Shelf label="Source collections and case files">
         {cols.map((c) => (
           <Spine
             key={c.name}
@@ -136,25 +136,33 @@ function BookPage({
   switch (book.kind) {
     case 'collection': {
       const c = sourceCollections(cat, visible).find((x) => x.name === book.name);
+      const caseFile = /^(Case file|Held-out document):/.test(book.name);
       return (
         <>
-          <div className="kick">Primary-source collection</div>
+          <div className="kick">{caseFile ? 'Case file' : 'Source collection'}</div>
           <h2>{book.name}</h2>
           <p>
-            {book.name.startsWith('Classic Archive')
-              ? 'Sources the Archive presents in this Age without naming a published collection for them.'
-              : 'A published collection or series named in the content. Remember that a collection is named by whoever assembled it.'}
+            {caseFile
+              ? 'The documents of an investigation, sorted by what they are. A case file holds primary sources beside later scholarship, composite teaching documents and in-game fiction: only the first are records made at the time.'
+              : book.name.startsWith('Classic Archive')
+                ? 'Sources the Archive presents in this Age without naming a published collection for them.'
+                : 'A published collection or series named in the content. Remember that a collection is named by whoever assembled it.'}
           </p>
-          <ul>
-            {c?.records.map((r) => (
-              <li key={r.id}>
-                <RecLink cat={cat} id={r.id} openRecord={openRecord}>
-                  {r.title}
-                </RecLink>{' '}
-                — {r.creator}, {r.date}
-              </li>
-            ))}
-          </ul>
+          {byClass(c?.records || []).map((g) => (
+            <section key={g.heading}>
+              <h3>{g.heading}</h3>
+              <ul>
+                {g.records.map((r) => (
+                  <li key={r.id}>
+                    <RecLink cat={cat} id={r.id} openRecord={openRecord}>
+                      {r.title}
+                    </RecLink>{' '}
+                    — {r.creator}, {r.date} <span className="cx-lclass">({TYPE_LABEL[r.type]})</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
         </>
       );
     }

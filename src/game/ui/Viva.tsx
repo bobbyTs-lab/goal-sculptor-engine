@@ -16,8 +16,10 @@ import {
   LADDER,
   LIMIT_TAGS,
   MOVES,
+  MOVE_MADE,
   MOVE_REPLIES,
   NOT_A_DOCTORATE,
+  OFFLINE_NOTE,
   OPENING,
   SEATING,
   STAGES,
@@ -47,6 +49,8 @@ import {
   scoreComparison,
   scoreDefence,
   scoreDiagram,
+  diagramContext,
+  SOURCE_BIN_LABELS,
   scoreHistoriography,
   scoreMethod,
   scoreSourceBins,
@@ -86,9 +90,12 @@ import {
   type VivaForm,
   type VivaState,
   type WeighBin,
+  type WrittenContext,
   type WrittenResult,
   type WrittenTask,
+  type DefenceReply,
 } from '../content/viva-v4';
+import { shuffled } from './hooks';
 import '../content/viva-v4/chamber.css';
 
 /**
@@ -115,6 +122,8 @@ interface StageRecord {
   formId: string;
   structured: Structured;
   written: WrittenEntry[];
+  /** Stage I: the diagram, so that the justification can be checked against the links drawn. */
+  links?: PlayerLink[];
   defence?: { question: string; start: string; final: string; own: string; log: string[] };
 }
 
@@ -629,12 +638,12 @@ function Bins<T extends string>({ items, bins, value, onChange, label }: { items
 }
 
 /** Write, then (offline) mark it yourself against the rubric. */
-function WrittenStep({ form, task, ai, onDone, lead }: { form: VivaForm; task: WrittenTask; ai: boolean; onDone: (e: WrittenEntry) => void; lead?: ReactNode }) {
+function WrittenStep({ form, task, ai, onDone, lead, wctx }: { form: VivaForm; task: WrittenTask; ai: boolean; onDone: (e: WrittenEntry) => void; lead?: ReactNode; wctx?: WrittenContext }) {
   const [text, setText] = useState('');
   const [marking, setMarking] = useState(false);
   const n = wordsOf(text).length;
   const ok = n >= task.minWords && n <= task.maxWords * 1.25;
-  if (marking) return <SelfMark form={form} task={task} text={text} onBack={() => setMarking(false)} onDone={(marks, result) => onDone({ taskId: task.id, text, marks, result })} />;
+  if (marking) return <SelfMark form={form} task={task} text={text} wctx={wctx} onBack={() => setMarking(false)} onDone={(marks, result) => onDone({ taskId: task.id, text, marks, result })} />;
   return (
     <div className="cx-viva-card">
       <h4>Written answer</h4>
@@ -667,7 +676,7 @@ function WrittenStep({ form, task, ai, onDone, lead }: { form: VivaForm; task: W
   );
 }
 
-function SelfMark({ form, task, text, onBack, onDone }: { form: VivaForm; task: WrittenTask; text: string; onBack: () => void; onDone: (m: Marks, r: WrittenResult) => void }) {
+function SelfMark({ form, task, text, wctx, onBack, onDone }: { form: VivaForm; task: WrittenTask; text: string; wctx?: WrittenContext; onBack: () => void; onDone: (m: Marks, r: WrittenResult) => void }) {
   const sentences = useMemo(() => splitSentences(text), [text]);
   const [marks, setMarks] = useState<Marks>({});
   const complete = task.criteria.every((c) => marks[c] !== undefined);
@@ -677,6 +686,17 @@ function SelfMark({ form, task, text, onBack, onDone }: { form: VivaForm; task: 
       <p style={{ marginTop: 0 }}>
         For each criterion, point to the sentence that does it, or say honestly that none does. The committee will check that the sentence you choose really carries it. Nothing is shown until the verdict.
       </p>
+      <details className="cx-viva-offline">
+        <summary>
+          <b>An offline check, not an examiner.</b> <span className="cx-muted">What it can and cannot judge</span>
+        </summary>
+        <p>{OFFLINE_NOTE}</p>
+        <ul>
+          {AUTOMATION_LIMITS.map((x) => (
+            <li key={x}>{x}</li>
+          ))}
+        </ul>
+      </details>
       <ol className="cx-viva-sentences">
         {sentences.map((s, i) => (
           <li key={i}>
@@ -710,7 +730,7 @@ function SelfMark({ form, task, text, onBack, onDone }: { form: VivaForm; task: 
           className="cx-btn primary"
           style={{ marginLeft: 'auto' }}
           disabled={!complete}
-          onClick={() => onDone(marks, offlineScore(text, task, marks, knownFor(form), contextWords(form)))}
+          onClick={() => onDone(marks, offlineScore(text, task, marks, knownFor(form), contextWords(form), wctx))}
         >
           Hand it in
         </button>
@@ -793,7 +813,7 @@ function SynthesisTask({ form, ai, onDone }: StageProps<SynthesisForm>) {
       {step === 'board' ? (
         <>
           <p className="cx-muted" style={{ fontSize: 15, margin: '0 0 4px' }}>
-            Choose a card, then a second card, then the kind of link. Not every card belongs in the story. Draw the links you can defend, including any you are unsure of.
+            Choose a card, then a second card, then the kind of link. Not every card belongs in the story. Draw the links you can defend, including any you are unsure of; a link the cards cannot carry counts against you.
           </p>
           <div className={`cx-viva-board ${narrow ? 'narrow' : ''}`} ref={board}>
             {!narrow && <svg aria-hidden>
@@ -895,7 +915,8 @@ function SynthesisTask({ form, ai, onDone }: StageProps<SynthesisForm>) {
               </button>
             </p>
           }
-          onDone={(w) => onDone({ structured: scoreDiagram(form, links), written: [w] })}
+          wctx={diagramContext(form, links)}
+          onDone={(w) => onDone({ structured: scoreDiagram(form, links), written: [w], links })}
         />
       )}
     </div>
@@ -943,11 +964,7 @@ function SourceDoc({ form }: { form: SourcesForm }) {
   );
 }
 
-const SOURCE_BINS: { id: SourceBin; label: string }[] = [
-  { id: 'establishes', label: 'Establishes' },
-  { id: 'suggests', label: 'Suggests only' },
-  { id: 'cannot', label: 'Cannot show' },
-];
+const SOURCE_BINS: { id: SourceBin; label: string }[] = (['establishes', 'suggests', 'cannot'] as SourceBin[]).map((id) => ({ id, label: SOURCE_BIN_LABELS[id] }));
 
 function SourceTask({ form, ai, onDone }: StageProps<SourcesForm>) {
   const [bins, setBins] = useState<Record<string, SourceBin | undefined>>({});
@@ -1243,11 +1260,13 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
   const [round, setRound] = useState(-1);
   const [pos, setPos] = useState<string | null>(null);
   const [responses, setResponses] = useState<DefenceResponse[]>([]);
-  const [move, setMove] = useState<DefenceResponse['move'] | null>(null);
-  const [cardId, setCardId] = useState<string | null>(null);
-  const [revise, setRevise] = useState(false);
+  /** The reply chosen this round (its id). Replies are shown unlabelled. */
+  const [pick, setPick] = useState<string | null>(null);
   const [words, setWords] = useState('');
-  const [reply, setReply] = useState<string | null>(null);
+  /** After answering: the reply given and the examiner's response. */
+  const [answered, setAnswered] = useState<{ reply: DefenceReply; line: string } | null>(null);
+  /** After giving ground: adopt the narrower thesis? null while undecided. */
+  const [revise, setRevise] = useState<boolean | null>(null);
   const [log, setLog] = useState<string[]>([]);
   const thesis = (id: string | null) => {
     if (!id) return '';
@@ -1255,36 +1274,43 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
     return id.endsWith('r') ? p.revised || p.text : p.text;
   };
   const o = round >= 0 ? form.objections[round] : null;
+  const replies = useMemo(() => (o ? shuffled(o.replies, `${form.id}|${round}|${start}`) : []), [o, form.id, round, start]);
   useEffect(() => {
     if (o) setSay({ who: o.by, text: o.text });
     else setSay({ who: 'provost', text: form.briefing });
   }, [round]); // eslint-disable-line react-hooks/exhaustive-deps
-  const needsCard = !!MOVES.find((m) => m.id === move)?.card;
-  const canRevise = move === 'concede' || move === 'qualify';
-  const ready = !!move && (!needsCard || !!cardId);
+  const gives = (r: DefenceReply) => r.move === 'concede' || r.move === 'qualify';
+  const deciding = !!answered && !!pos && gives(answered.reply) && !pos.endsWith('r');
 
   const submit = () => {
-    if (!o || !move || !pos) return;
-    const r: DefenceResponse = { move, card: needsCard ? cardId || undefined : undefined, revise: canRevise && revise, words: words.trim() || undefined };
-    const next = [...responses, r];
-    setResponses(next);
-    const newPos = canRevise && revise && !pos.endsWith('r') ? pos + 'r' : pos;
-    setPos(newPos);
-    const line = MOVE_REPLIES[o.by][moveClass(move)];
-    setReply(line);
-    setLog([...log, `${COMMITTEE[o.by].short}: ${o.text} | Candidate: ${MOVES.find((m) => m.id === move)!.label}${r.card ? ` (${form.cards.find((c) => c.id === r.card)?.text})` : ''}${r.revise ? `, revising to "${thesis(newPos)}"` : ''}${r.words ? `: "${r.words}"` : ''}`]);
+    const r = o?.replies.find((x) => x.id === pick);
+    if (!o || !r || !pos) return;
+    const line = MOVE_REPLIES[o.by][moveClass(r.move)];
+    setAnswered({ reply: r, line });
+    setRevise(gives(r) && !pos.endsWith('r') ? null : false);
     setSay({ who: o.by, text: line });
     audio.sfx('confirm');
   };
   const nextRound = () => {
-    setReply(null);
-    setMove(null);
-    setCardId(null);
-    setRevise(false);
+    if (!o || !pos || !answered) return;
+    const r = answered.reply;
+    const rev = !!revise && gives(r) && !pos.endsWith('r');
+    const resp: DefenceResponse = { move: r.move, card: r.card, revise: rev, words: words.trim() || undefined, reply: r.id };
+    const next = [...responses, resp];
+    const newPos = rev ? pos + 'r' : pos;
+    const label = MOVES.find((m) => m.id === r.move)?.label || r.move;
+    const entry = `${COMMITTEE[o.by].short}: ${o.text} | Candidate (${label.toLowerCase()}): "${r.text}"${rev ? `, revising to "${thesis(newPos)}"` : ''}${resp.words ? `; in their own words: "${resp.words}"` : ''}`;
+    const nextLog = [...log, entry];
+    setResponses(next);
+    setPos(newPos);
+    setLog(nextLog);
+    setAnswered(null);
+    setPick(null);
     setWords('');
+    setRevise(null);
     if (round + 1 >= form.objections.length) {
-      const s = scoreDefence(form, start!, responses);
-      onDone({ structured: s, written: [], defence: { question: form.question, start: thesis(start), final: thesis(s.final), own, log } });
+      const sc = scoreDefence(form, start!, next);
+      onDone({ structured: sc, written: [], defence: { question: form.question, start: thesis(start), final: thesis(sc.final), own, log: nextLog } });
     } else setRound(round + 1);
   };
 
@@ -1334,52 +1360,66 @@ function DefenceTask({ form, setSay, onDone, calm }: StageProps<DefenceForm>) {
         <span className="cx-kicker">Your thesis{pos?.endsWith('r') ? ' · revised' : ''}</span>
         <div>{thesis(pos)}</div>
       </div>
-      {o && <Say who={o.by} text={reply || o.text} calm={calm} key={(reply || o.text) + round} />}
+      {o && <Say who={o.by} text={answered?.line || o.text} calm={calm} key={(answered?.line || o.text) + round} />}
       <p className="cx-muted" style={{ fontSize: 14, marginTop: 0 }}>
         Objection {round + 1} of {form.objections.length}
       </p>
-      {!reply ? (
+      {!answered ? (
         <>
-          <div className="cx-viva-moves" role="radiogroup" aria-label="Your reasoning move">
-            {MOVES.map((m) => (
-              <button key={m.id} className="cx-btn" role="radio" aria-checked={move === m.id} aria-pressed={move === m.id} onClick={() => (setMove(m.id), audio.sfx('select'))}>
-                {move === m.id ? '■ ' : ''}
-                {m.label}
-                <small>{m.what}</small>
-              </button>
-            ))}
-          </div>
-          {needsCard && (
-            <div className="cx-viva-card">
-              <h4>Which evidence?</h4>
-              {form.cards.map((c) => (
-                <button key={c.id} className={`cx-btn cx-option ${cardId === c.id ? 'picked' : ''}`} aria-pressed={cardId === c.id} onClick={() => setCardId(c.id)}>
-                  <span className="cx-key">{cardId === c.id ? '■' : '□'}</span>
-                  <span>{c.text}</span>
+          <div className="cx-viva-card">
+            <h4>Your reply</h4>
+            <p className="cx-muted" style={{ fontSize: 14, marginTop: 0 }}>
+              Choose what you would say. The replies are not labelled: read them against your thesis and the objection.
+            </p>
+            <div role="radiogroup" aria-label="Your reply">
+              {replies.map((r) => (
+                <button key={r.id} className={`cx-btn cx-option ${pick === r.id ? 'picked' : ''}`} role="radio" aria-checked={pick === r.id} aria-pressed={pick === r.id} onClick={() => (setPick(r.id), audio.sfx('select'))}>
+                  <span className="cx-key">{pick === r.id ? '■' : '□'}</span>
+                  <span>{r.text}</span>
                 </button>
               ))}
             </div>
-          )}
-          {canRevise && pos && !pos.endsWith('r') && (
-            <label className="cx-viva-card" style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-              <input type="checkbox" checked={revise} onChange={(e) => setRevise(e.target.checked)} />
-              <span>
-                Revise my thesis to: <i>{thesis(pos + 'r')}</i>
-              </span>
-            </label>
-          )}
+          </div>
           <label style={{ display: 'block', margin: '8px 0', fontSize: 15 }}>
-            Say it in your own words (optional):
+            Add something in your own words (optional, for the record):
             <input className="cx-input" style={{ width: '100%', marginTop: 4 }} value={words} onChange={(e) => setWords(e.target.value)} placeholder="With respect, …" />
           </label>
-          <button className="cx-btn primary" disabled={!ready} onClick={submit}>
+          <button className="cx-btn primary" disabled={!pick} onClick={submit}>
             Answer {o ? COMMITTEE[o.by].short : ''}
           </button>
         </>
       ) : (
-        <button className="cx-btn primary" onClick={nextRound} autoFocus>
-          {round + 1 >= form.objections.length ? 'Rest your case' : 'The next objection'}
-        </button>
+        <>
+          <div className="cx-viva-reply">
+            <span className="cx-kicker">You said</span>
+            <div>&ldquo;{answered.reply.text}&rdquo;</div>
+          </div>
+          <div className="cx-viva-made" role="status">
+            <span className="cx-kicker">The move you made</span>
+            <div>
+              <b>{MOVES.find((m) => m.id === answered.reply.move)?.label}.</b> {MOVE_MADE[answered.reply.move]}
+            </div>
+          </div>
+          {deciding && (
+            <div className="cx-viva-card" role="group" aria-label="Revise your thesis?">
+              <h4>You gave ground. Revise your thesis?</h4>
+              <p style={{ marginTop: 0 }}>
+                <i>{thesis(pos + 'r')}</i>
+              </p>
+              <div className="cx-viva-seg">
+                <button className="cx-btn" aria-pressed={revise === true} onClick={() => (setRevise(true), audio.sfx('select'))}>
+                  {revise === true ? '■ ' : ''}Adopt the narrower thesis
+                </button>
+                <button className="cx-btn" aria-pressed={revise === false} onClick={() => (setRevise(false), audio.sfx('select'))}>
+                  {revise === false ? '■ ' : ''}Keep my thesis as it stands
+                </button>
+              </div>
+            </div>
+          )}
+          <button className="cx-btn primary" onClick={nextRound} disabled={revise === null} autoFocus={!deciding}>
+            {round + 1 >= form.objections.length ? 'Rest your case' : 'The next objection'}
+          </button>
+        </>
       )}
     </div>
   );
@@ -1429,17 +1469,19 @@ async function grade(recs: StageRecord[], sample: SampleFn | null): Promise<Stag
       if (!task) continue;
       const known = knownFor(f);
       const ctx = contextWords(f);
+      const wctx = f.stage === 'synthesis' && r.links ? diagramContext(f, r.links) : undefined;
+      const material = f.stage === 'synthesis' && r.links ? `${materialOf(f)}\nThe candidate's diagram (judge the justification against these links):\n${r.links.map((l) => `- ${f.cards.find((c) => c.id === l.a)?.label} ${l.type} ${f.cards.find((c) => c.id === l.b)?.label}`).join('\n')}` : materialOf(f);
       let result: WrittenResult | null = null;
       if (sample) {
         try {
-          const g = await sample.json<AiGrade>(aiPrompt(task, COMMITTEE[stageMeta(r.stage).examiner].name, materialOf(f), w.text), { modelTier: 'complex' });
-          result = combineAi(w.text, task, g, known, ctx);
+          const g = await sample.json<AiGrade>(aiPrompt(task, COMMITTEE[stageMeta(r.stage).examiner].name, material, w.text), { modelTier: 'complex' });
+          result = combineAi(w.text, task, g, known, ctx, wctx);
         } catch (e) {
           aiError(e);
           result = null;
         }
       }
-      if (!result) result = autoScore(w.text, task, known, ctx);
+      if (!result) result = autoScore(w.text, task, known, ctx, wctx);
       written.push({ ...w, result });
     }
     out.push({ ...r, written });

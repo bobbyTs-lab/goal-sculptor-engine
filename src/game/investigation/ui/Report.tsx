@@ -10,6 +10,7 @@ import { finishInvestigation } from '../session';
 import { audio } from '../../engine/audio';
 import { CaseFile, Inv, MissingCase, Stamp, go, useInv } from './common';
 import { speakerOf } from './cast';
+import { readerName } from './store';
 import { PixelIcon } from './icons';
 
 const pct = (x: number) => `${Math.round(x * 100)}%`;
@@ -30,7 +31,7 @@ function Report({ inv }: { inv: Inv }) {
 
   const solved = q.deductions.filter((d) => ctl.s.solved.includes(d.id));
   const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const rows: { label: string; score: number; text: JSX.Element; open?: () => void }[] = [
+  const rows: { label: string; score: number; text: JSX.Element; open?: () => void; review: string }[] = [
     {
       label: 'Deductions',
       score: r.deductions,
@@ -49,12 +50,14 @@ function Report({ inv }: { inv: Inv }) {
         </>
       ),
       open: () => go(inv, 'inv-deduce'),
+      review: 'Review the deductions',
     },
     {
       label: 'Calibration',
       score: r.calibration,
       text: <>Conclusions stated with {pct(r.calibration)} calibration: claiming what the evidence bears, no more and no less.</>,
       open: () => go(inv, 'inv-judge'),
+      review: 'Review the conclusions',
     },
     {
       label: 'Seminar',
@@ -67,18 +70,20 @@ function Report({ inv }: { inv: Inv }) {
         <>Not yet held.</>
       ),
       open: ctl.s.seminar ? () => go(inv, 'inv-seminar') : undefined,
+      review: 'Review the seminar',
     },
     {
       label: 'Transfer',
       score: r.transfer,
       text: ctl.s.transfer?.done ? (
         <>
-          A held-out document judged with {pct(tr.calibration)} calibration; {tr.stepBest ? 'the best next step chosen.' : 'a weaker next step chosen.'}
+          A held-out document judged with {pct(tr.calibration)} calibration, and {tr.stepBest ? 'the best next step chosen' : 'a weaker next step chosen'}. The two count equally.
         </>
       ) : (
         <>Not yet attempted.</>
       ),
       open: ctl.s.transfer ? () => go(inv, 'inv-transfer') : undefined,
+      review: 'Review the transfer task',
     },
     {
       label: 'Evidence board',
@@ -89,8 +94,10 @@ function Report({ inv }: { inv: Inv }) {
         </>
       ),
       open: () => go(inv, 'inv-board'),
+      review: 'Review the evidence board',
     },
   ];
+  const name = readerName(game);
 
   return (
     <CaseFile inv={inv} section="inv-report" title={complete ? 'Case closed' : 'Case report'} kicker={`Report to the Archive · ${q.title}`}>
@@ -116,7 +123,7 @@ function Report({ inv }: { inv: Inv }) {
             </div>
             <div>
               <dt>Reader</dt>
-              <dd>New reader of the Archive</dd>
+              <dd>{name || 'New reader of the Archive'}</dd>
             </div>
             <div>
               <dt>Filed</dt>
@@ -126,17 +133,20 @@ function Report({ inv }: { inv: Inv }) {
           <ol className="cx-memo-rows">
             {rows.map((row) => (
               <li key={row.label}>
-                <div className="cx-memo-label">{row.label}</div>
+                <h4 className="cx-memo-label">{row.label}</h4>
                 <div className="cx-memo-text">
-                  {row.text}
+                  <div className="cx-inv-memo-line">{row.text}</div>{' '}
                   {row.open && (
-                    <button className="cx-linkbtn" onClick={row.open}>
+                    <button className="cx-linkbtn" onClick={row.open} aria-label={row.review}>
                       review
                     </button>
                   )}
                 </div>
-                <div className="cx-margin-grade" aria-label={`Grade ${gradeOf(row.score)}`}>
-                  {gradeOf(row.score)}
+                <div className="cx-inv-grade-cell">
+                  <span className="cx-sr">Grade: </span>
+                  <span className="cx-margin-grade">{gradeOf(row.score)}</span>
+                  <span className="cx-sr">, </span>
+                  <span className="cx-inv-grade-pct">{pct(row.score)}</span>
                 </div>
               </li>
             ))}
@@ -165,7 +175,7 @@ function Report({ inv }: { inv: Inv }) {
               </Stamp>
             ) : (
               <p className="cx-imuted">
-                The Archive files a case once its seminar and its transfer task are done.
+                The Archive files a case once its seminar and its transfer task are done.{' '}
                 {!ctl.s.seminar?.done && (
                   <button className="cx-linkbtn" onClick={() => go(inv, 'inv-seminar')}>
                     Go to the seminar

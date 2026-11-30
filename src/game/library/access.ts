@@ -6,6 +6,7 @@
  */
 import type { SaveData } from '../state/save';
 import type { CatRecord, Catalogue } from './catalogue';
+import { isDocument } from './catalogue';
 import { investigationStates } from './state';
 
 export function makeVisible(save: SaveData, cat: Catalogue): (r: CatRecord) => boolean {
@@ -24,7 +25,7 @@ export function makeVisible(save: SaveData, cat: Catalogue): (r: CatRecord) => b
     const hit = memo.get(r.id);
     if (hit !== undefined) return hit;
     let ok = true;
-    if (r.type === 'source' && r.investigation) {
+    if (isDocument(r) && r.investigation) {
       const sid = r.id.replace(/^isrc:/, '');
       ok = r.collection.startsWith('Held-out') ? finished(r.investigation) || transferDone(r.investigation) : knows(r.investigation, sid);
     } else if (r.type === 'claim' && r.investigation) {

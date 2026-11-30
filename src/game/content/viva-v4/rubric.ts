@@ -14,6 +14,13 @@
  *   fabricated    a citation the game cannot match to a real scholar or year
  *   misconception a known factual error or misattribution, stated as fact
  *   overclaim     certainty the material cannot carry, with no limit stated
+ *   stuffed       names and dates piled up without connective reasoning
+ *
+ * Stage I adds a context: the links the candidate drew. Then a causal chain
+ * counts only if its sentence names both ends of a link they drew that the
+ * committee can defend, and says more than the card labels; a "least sure"
+ * sentence must name a card from the diagram; and an answer that asserts a
+ * link the cards cannot carry, or ignores the diagram, is capped.
  *
  * WHAT AUTOMATION CANNOT ASSESS (shown to the candidate, too): see
  * AUTOMATION_LIMITS below.
@@ -29,7 +36,13 @@ export const AUTOMATION_LIMITS: string[] = [
   'Whether a real-sounding work exists, if its author is already known to the Archive: a real scholar with an invented title can slip through.',
   'Style, precision and economy of prose, which a human examiner would weigh.',
   'Honesty in self-assessment. The checks stop you claiming credit your words do not support, but they cannot make you claim less than you could.',
+  'Links nobody anticipated. In the synthesis, only links the committee listed in advance earn credit; a defensible link it did not foresee is marked as unsupported.',
+  'Whether a mechanism is the right one. The checks see that your chain says more than the card labels and names both ends of a link you drew; they cannot tell whether what it says is true.',
 ];
+
+/** One line for the candidate wherever the offline check is used. */
+export const OFFLINE_NOTE =
+  'This is an offline check, not an examiner. It can see whether the sentence you point to is about this material (and, in the synthesis, the links you drew) and carries the kind of reasoning the criterion asks for. It cannot tell whether your history is true or your reasoning sound.';
 
 /* ------------------------------- the rubric -------------------------------- */
 
@@ -136,7 +149,7 @@ export const MARKERS = {
     ),
   ),
   overclaim: re(B('proves?|proved|proven|certainly|undoubtedly|definitely|unquestionably|beyond (?:any |all )?doubt|obviously|without (?:a )?doubt|indisputabl\\w*|irrefutabl\\w*|conclusively|for certain|absolutely')),
-  negator: /(?<![\p{L}])(not|cannot|can't|never|no|none|nothing|nor|hardly|doesn't|does not|don't|didn't|isn't|wasn't|neither)(?![\p{L}])/iu,
+  negator: /(?<![\p{L}])(not|cannot|can't|never|no|none|nothing|nor|hardly|doesn't|does not|don't|didn't|isn't|wasn't|neither|rather than|short of|less than|far from)(?![\p{L}])/iu,
   establish: re(B('shows?|showed|establish\\w*|tells? us|reveals?|records?|documents?|confirms?|evidence (?:that|of|for)|demonstrates?|attests?|can show|good evidence|reliable (?:for|on|as)|we learn|we can trust|trust it for|is evidence')),
   purpose: re(
     B(
@@ -148,6 +161,23 @@ export const MARKERS = {
   check: re(B('check\\w*|test\\w*|corroborat\\w*|cross-check\\w*|compar\\w*|against|independent\\w*|triangulat\\w*|agree\\w*|converge\\w*|confirm\\w*|pair\\w*|together|two clocks|match\\w*')),
   test: re(B("settles?|settled|decisive|gives? (?:it|the game) away|anachronis\\w*|could not|couldn't|cannot have|impossible|only after|not until|too late|later than|after 1492|centuries later|decades later|so the|which means|because|proves?|shows? that")),
 };
+
+/** Any reasoning marker at all: what turns a list of names and dates into an argument. */
+export function hasConnective(sentence: string): boolean {
+  return [MARKERS.causal, MARKERS.contrast, MARKERS.limit, MARKERS.evaluation, MARKERS.establish, MARKERS.purpose, MARKERS.check, MARKERS.test].some((r) => r.test(sentence));
+}
+
+/**
+ * Optional context for a written task. In Stage I it is the diagram the
+ * candidate drew, judged against the committee's set of links.
+ */
+export interface WrittenContext {
+  cards: { id: string; label: string; terms: string[] }[];
+  /** The candidate's links; `ok` when the committee can defend the link from the cards. */
+  links: { a: string; b: string; ok: boolean }[];
+  /** Cards a "least sure" sentence may name: those in the diagram, and the ends of contested links. */
+  uncertain: string[];
+}
 
 export interface Analysis {
   words: number;
@@ -163,6 +193,13 @@ export interface Analysis {
   misconceptions: { id: string; note: string; sentence: number }[];
   overclaims: number[];
   scholarsBySentence: string[][];
+  /** Anchor groups plus numbers per sentence, and whether the sentence has any reasoning marker. */
+  keywordsBySentence: number[];
+  connectiveBySentence: boolean[];
+  /** With a context: the cards each sentence names, and how many of its words go beyond card labels and connectives. */
+  ctx?: WrittenContext;
+  cardsBySentence?: string[][];
+  mechanismBySentence?: number[];
 }
 
 export interface FoundCitation {
@@ -246,7 +283,7 @@ function scholarsIn(sentence: string, names: string[]): string[] {
   return names.filter((n) => new RegExp(`(?<![\\p{L}])${escapeRe(n)}(?![\\p{L}])`, 'u').test(s));
 }
 
-export function analyse(text: string, task: WrittenTask, known: KnownScholars, context: Set<string> = new Set()): Analysis {
+export function analyse(text: string, task: WrittenTask, known: KnownScholars, context: Set<string> = new Set(), wctx?: WrittenContext): Analysis {
   const sentences = splitSentences(text);
   const words = wordsOf(text);
   const fn = words.filter((w) => FUNCTION.has(w)).length;
@@ -265,6 +302,19 @@ export function analyse(text: string, task: WrittenTask, known: KnownScholars, c
     }
   });
   const overclaims = sentences.map((s, i) => (isOverclaim(s) ? i : -1)).filter((i) => i >= 0);
+  const keywordsBySentence = sentences.map((s, i) => anchorsBySentence[i].length + new Set(normalise(s).match(/\d+/g) || []).size);
+  const connectiveBySentence = sentences.map(hasConnective);
+  let cardsBySentence: string[][] | undefined;
+  let mechanismBySentence: number[] | undefined;
+  if (wctx) {
+    const labelWords = new Set(wctx.cards.flatMap((c) => wordsOf(c.label)));
+    cardsBySentence = sentences.map((s) => anchorsIn(s, wctx.cards.map((c) => ({ id: c.id, terms: c.terms }))));
+    mechanismBySentence = sentences.map((s) => {
+      // what is left once card labels, linking verbs, hedges and talk about the diagram itself are removed
+      const stripped = normalise(s).replace(new RegExp(MARKERS.causal.source, 'giu'), ' ').replace(new RegExp(MARKERS.limit.source, 'giu'), ' ');
+      return wordsOf(stripped).filter((w) => w.length > 2 && !FUNCTION.has(w) && !labelWords.has(w) && !/^\d/.test(w) && !CONNECTIVE_WORDS.has(w)).length;
+    });
+  }
   return {
     words: words.length,
     sentences,
@@ -277,7 +327,25 @@ export function analyse(text: string, task: WrittenTask, known: KnownScholars, c
     misconceptions,
     overclaims,
     scholarsBySentence: sentences.map((s) => scholarsIn(s, names)),
+    keywordsBySentence,
+    connectiveBySentence,
+    ctx: wctx,
+    cardsBySentence,
+    mechanismBySentence,
   };
+}
+
+/** Linking verbs that say THAT one thing led to another without saying how. */
+const CONNECTIVE_WORDS = new Set(
+  'made possible possibly caused causes cause led leads lead leading enabled enables allowed allows resulted results brought produced produces created creates mattered matters meant shaped helped turn turned connected linked link links chain chains mechanism evidence strongest strong weakest least sure trust claim diagram card cards arrow probable improbable certain'.split(' '),
+);
+
+/** Drawn links whose two ends a sentence names, split by whether the committee can defend them. */
+export function linksNamed(a: Analysis, i: number): { ok: number; bad: number } {
+  const cards = new Set(a.cardsBySentence?.[i] || []);
+  const out = { ok: 0, bad: 0 };
+  for (const l of a.ctx?.links || []) if (cards.has(l.a) && cards.has(l.b)) out[l.ok ? 'ok' : 'bad']++;
+  return out;
 }
 
 /** "proves", "certainly"… not negated nearby ("does not prove", "cannot be certain"). */
@@ -299,8 +367,30 @@ function scholarNames(task: WrittenTask, known: KnownScholars): string[] {
 
 export type Level = 0 | 1 | 2;
 
-/** How well one sentence meets one criterion, from the words alone. */
+/** How well one sentence meets one criterion: the words, then (in Stage I) the diagram. */
 export function criterionLevel(c: CriterionId, i: number, a: Analysis, task: WrittenTask): Level {
+  const lv = wordLevel(c, i, a, task);
+  if (!a.ctx || !lv) return lv;
+  const cards = a.cardsBySentence?.[i] || [];
+  const drawn = new Set(a.ctx.links.flatMap((l) => [l.a, l.b]));
+  switch (c) {
+    case 'chain': {
+      // the chain must run along a link the candidate drew and the committee can defend, and say how
+      const named = linksNamed(a, i);
+      if (named.bad && !named.ok) return 0;
+      return named.ok && (a.mechanismBySentence?.[i] || 0) >= 3 ? lv : (Math.min(lv, 1) as Level);
+    }
+    case 'evidence':
+      return cards.some((x) => drawn.has(x)) ? lv : (Math.min(lv, 1) as Level);
+    case 'limits':
+      return cards.some((x) => a.ctx!.uncertain.includes(x)) ? lv : (Math.min(lv, 1) as Level);
+    default:
+      return lv;
+  }
+}
+
+/** How well one sentence meets one criterion, from the words alone. */
+function wordLevel(c: CriterionId, i: number, a: Analysis, task: WrittenTask): Level {
   const s = a.sentences[i];
   if (s === undefined) return 0;
   const anc = a.anchorsBySentence[i] || [];
@@ -324,7 +414,8 @@ export function criterionLevel(c: CriterionId, i: number, a: Analysis, task: Wri
     case 'chain':
       return has(MARKERS.causal) && n >= 2 ? 2 : (has(MARKERS.causal) && n >= 1) || n >= 3 ? 1 : 0;
     case 'evidence':
-      return n >= 2 ? 2 : n === 1 ? 1 : 0;
+      // evidence doing work: specific material inside a sentence that reasons with it
+      return n >= 2 && a.connectiveBySentence[i] ? 2 : n >= 1 ? 1 : 0;
     case 'historiography': {
       const sch = a.scholarsBySentence[i]?.length || 0;
       return sch && n ? 2 : sch ? 1 : 0;
@@ -345,10 +436,13 @@ export function criterionLevel(c: CriterionId, i: number, a: Analysis, task: Wri
   }
 }
 
-export type Flag = 'keyword-list' | 'generic' | 'jargon' | 'fabricated' | 'misdated' | 'misconception' | 'overclaim' | 'short';
+export type Flag = 'keyword-list' | 'stuffed' | 'generic' | 'jargon' | 'fabricated' | 'misdated' | 'misconception' | 'overclaim' | 'short' | 'unsupported-link' | 'off-diagram';
 
 export const FLAG_NOTES: Record<Flag, string> = {
   'keyword-list': 'Reads as a list of terms rather than sentences that argue. Keywords earn nothing on their own.',
+  stuffed: 'Piles up names and dates without saying how they connect. Specifics earn credit only when a sentence reasons with them.',
+  'unsupported-link': 'Asserts a link the cards cannot carry. A chain is only as strong as the mechanism that joins its ends.',
+  'off-diagram': 'Does not engage the links you drew. Justify the diagram you made, end to end.',
   generic: 'Could have been written about almost any document or case. Tie every claim to this material.',
   jargon: 'Theory vocabulary is standing in for engagement with the evidence.',
   fabricated: 'Cites a scholar or work the committee cannot verify. Cite only what you can stand behind.',
@@ -403,6 +497,16 @@ export function flagsOf(a: Analysis, task: WrittenTask): Flag[] {
   if (a.misconceptions.length) f.push('misconception');
   if (a.overclaims.length) f.push('overclaim');
   if (a.words < task.minWords) f.push('short');
+  // keyword density without connective reasoning
+  const keyed = a.keywordsBySentence.map((k, i) => (k >= 2 ? i : -1)).filter((i) => i >= 0);
+  const bare = keyed.filter((i) => !a.connectiveBySentence[i]);
+  if (!a.listLike && bare.length >= 2 && bare.length * 2 >= keyed.length) f.push('stuffed');
+  if (a.ctx) {
+    const drawn = new Set(a.ctx.links.flatMap((l) => [l.a, l.b]));
+    if (!(a.cardsBySentence || []).some((cs) => cs.some((x) => drawn.has(x)))) f.push('off-diagram');
+    // a link the cards cannot carry, asserted (not offered as the one the candidate trusts least)
+    if (a.sentences.some((s, i) => linksNamed(a, i).bad && MARKERS.causal.test(s) && !MARKERS.limit.test(s))) f.push('unsupported-link');
+  }
   return f;
 }
 
@@ -423,7 +527,8 @@ export function finish(task: WrittenTask, a: Analysis, per: Partial<Record<Crite
   if (flags.includes('misconception') || flags.includes('fabricated')) score = Math.min(score, 0.5);
   const limitsFailed = task.criteria.includes('limits') && !out.limits;
   if (flags.includes('overclaim') && limitsFailed) score = Math.min(score, 0.5);
-  if (flags.includes('generic') || flags.includes('jargon')) score = Math.min(score, 0.25);
+  if (flags.includes('stuffed') || flags.includes('unsupported-link')) score = Math.min(score, 0.5);
+  if (flags.includes('generic') || flags.includes('jargon') || flags.includes('off-diagram')) score = Math.min(score, 0.25);
   if (flags.includes('keyword-list')) score = 0;
   const notes: string[] = [];
   for (const f of flags) if (f !== 'overclaim' || limitsFailed) notes.push(FLAG_NOTES[f]);
@@ -433,8 +538,8 @@ export function finish(task: WrittenTask, a: Analysis, per: Partial<Record<Crite
 }
 
 /** Offline marking: the candidate's self-assessment, verified sentence by sentence. */
-export function offlineScore(text: string, task: WrittenTask, marks: Marks, known: KnownScholars, context?: Set<string>): WrittenResult {
-  const a = analyse(text, task, known, context);
+export function offlineScore(text: string, task: WrittenTask, marks: Marks, known: KnownScholars, context?: Set<string>, wctx?: WrittenContext): WrittenResult {
+  const a = analyse(text, task, known, context, wctx);
   const per: Partial<Record<CriterionId, Level>> = {};
   for (const c of task.criteria) {
     const i = marks[c];
@@ -444,9 +549,9 @@ export function offlineScore(text: string, task: WrittenTask, marks: Marks, know
 }
 
 /** Fully automatic marking (used for tests, and when an AI call fails after the self-assessment step was skipped). */
-export function autoScore(text: string, task: WrittenTask, known: KnownScholars, context?: Set<string>): WrittenResult {
-  const a = analyse(text, task, known, context);
-  return offlineScore(text, task, autoMarks(a, task), known, context);
+export function autoScore(text: string, task: WrittenTask, known: KnownScholars, context?: Set<string>, wctx?: WrittenContext): WrittenResult {
+  const a = analyse(text, task, known, context, wctx);
+  return offlineScore(text, task, autoMarks(a, task), known, context, wctx);
 }
 
 /* ------------------------------ the AI examiner ----------------------------- */
@@ -499,8 +604,8 @@ export interface AiGrade {
 }
 
 /** Combine the AI examiner's grade with the deterministic guards that no grader may override. */
-export function combineAi(text: string, task: WrittenTask, g: AiGrade, known: KnownScholars, context?: Set<string>): WrittenResult {
-  const a = analyse(text, task, known, context);
+export function combineAi(text: string, task: WrittenTask, g: AiGrade, known: KnownScholars, context?: Set<string>, wctx?: WrittenContext): WrittenResult {
+  const a = analyse(text, task, known, context, wctx);
   const per: Partial<Record<CriterionId, Level>> = {};
   for (const c of task.criteria) per[c] = Math.max(0, Math.min(2, Math.round(Number(g.scores?.[c]) || 0))) as Level;
   const aiFlags = Array.isArray(g.flags) ? g.flags.map(String) : [];

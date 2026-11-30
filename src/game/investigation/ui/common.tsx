@@ -13,7 +13,7 @@ import { useKeys } from '../../ui/hooks';
 import { audio } from '../../engine/audio';
 import { burst } from '../../ui/juice';
 import { PixelIcon } from './icons';
-import { AUTH_META, CATEGORY_META, CERTAINTY_META, KIND_META, LADDER, calibrationOffset, calibrationVerdict, listJoin, regionName } from './meta';
+import { AUTH_META, CATEGORY_META, CERTAINTY_META, KIND_META, LADDER, authenticityNote, calibrationOffset, calibrationVerdict, listJoin, regionName } from './meta';
 
 /* --------------------------------- context --------------------------------- */
 
@@ -81,15 +81,38 @@ interface Section {
   when?: (c: InvestigationController) => boolean;
 }
 
+/**
+ * Whether the stage a goal names ('seminar' or 'transfer') is open to the
+ * player: every line of inquiry before it in the journal is done. Neither the
+ * controller nor the Archive's seminar alcove gates the seminar, so this is
+ * the moment the case itself asks for it (it becomes the current lead).
+ */
+export function stageOpen(c: InvestigationController, stage: 'seminar' | 'transfer'): boolean {
+  const goals = c.goals();
+  const at = c.q.goals.findIndex((g) => g.done === stage);
+  const before = at >= 0 ? goals.slice(0, at) : goals.filter((_, i) => c.q.goals[i].done !== 'seminar' && c.q.goals[i].done !== 'transfer');
+  return before.every((g) => g.done);
+}
+
+/** Evidence goals still open before the seminar (0 when it is the lead or later). */
+export function openBefore(c: InvestigationController, stage: 'seminar' | 'transfer'): number {
+  const goals = c.goals();
+  const at = c.q.goals.findIndex((g) => g.done === stage);
+  return (at >= 0 ? goals.slice(0, at) : goals).filter((g) => !g.done).length;
+}
+
 export const SECTIONS: Section[] = [
   { id: 'inv-journal', label: 'Journal', icon: 'journal' },
   { id: 'inv-board', label: 'Board', icon: 'board' },
   { id: 'inv-deduce', label: 'Deductions', icon: 'deduce' },
   { id: 'inv-judge', label: 'Conclusions', icon: 'judge' },
-  { id: 'inv-seminar', label: 'Seminar', icon: 'seminar', when: (c) => !!c.s.seminar },
-  { id: 'inv-transfer', label: 'Transfer', icon: 'transfer', when: (c) => !!c.s.transfer || !!c.s.seminar?.done },
+  { id: 'inv-seminar', label: 'Seminar', icon: 'seminar', when: (c) => !!c.s.seminar || stageOpen(c, 'seminar') },
+  { id: 'inv-transfer', label: 'Transfer', icon: 'transfer', when: (c) => !!c.s.transfer || !!c.s.seminar?.done || stageOpen(c, 'transfer') },
   { id: 'inv-report', label: 'Report', icon: 'report', when: (c) => !!c.s.transfer?.done },
 ];
+
+/** Plain text of a heading node, for a tooltip when it is too long to show whole. */
+const plain = (n: ReactNode): string | undefined => (typeof n === 'string' || typeof n === 'number' ? String(n) : undefined);
 
 /** The darkened, lamplit scene every investigation overlay sits on. */
 export function Scrim({ inv, children, className = '' }: { inv: Inv; children: ReactNode; className?: string }) {
@@ -141,8 +164,10 @@ export function CaseFile(props: {
         <i className="cx-inv-corner br" aria-hidden />
         <header className="cx-inv-head">
           <div className="cx-inv-plate">
-            <div className="cx-inv-kicker">{props.kicker ?? inv.q.setting}</div>
-            <h2 className="cx-inv-title" id={titleId}>
+            <div className="cx-inv-kicker" title={plain(props.kicker ?? inv.q.setting)}>
+              {props.kicker ?? inv.q.setting}
+            </div>
+            <h2 className="cx-inv-title" id={titleId} title={plain(props.title)}>
               {props.title}
             </h2>
           </div>
@@ -211,7 +236,7 @@ export function Moments({ inv, blocking }: { inv: Inv; blocking?: { current: boo
     <>
       <div className="cx-notices" aria-live="polite">
         {notes.map((n) => (
-          <div key={n.key} className="cx-notice">
+          <div key={n.key} className="cx-notice" title={n.text}>
             <PixelIcon name={n.kind === 'Source' ? 'letter' : 'quill'} />
             <span>
               <b>{n.kind === 'Source' ? 'Source found' : 'Clue noted'}</b> {n.text}
@@ -240,7 +265,7 @@ export function BreakthroughMoment({ inv, b, onClose }: { inv: Inv; b: Breakthro
     },
     [onClose],
   );
-  const regions = (b.resolves || []).map(regionName);
+  const regions = [...new Set((b.resolves || []).map(regionName))];
   return (
     <div className="cx-moment" role="alertdialog" aria-modal="true" aria-labelledby={`${id}-t`} aria-describedby={`${id}-d`}>
       <div className="cx-moment-card">
@@ -278,12 +303,6 @@ export function Stamp({ children, tone = 'ink', still }: { children: ReactNode; 
   return <span className={`cx-istamp ${tone} ${still ? 'still' : ''}`}>{children}</span>;
 }
 
-/** "Composite teaching document modelled on X" → "Modelled on X", to avoid saying it twice. */
-const modelledOn = (t: string) => {
-  const s = t.replace(/^composite teaching (document|object)[,:]?\s*/i, '');
-  return s.charAt(0).toUpperCase() + s.slice(1);
-};
-
 export function AuthLabel({ src }: { src: SourceDoc }) {
   const m = AUTH_META[src.authenticity];
   return (
@@ -291,11 +310,7 @@ export function AuthLabel({ src }: { src: SourceDoc }) {
       <Stamp tone={src.authenticity === 'composite' ? 'red' : 'ink'} still>
         {m.stamp}
       </Stamp>
-      <p>
-        {m.plain}
-        {src.translation && src.authenticity !== 'composite' && src.authenticity !== 'object' ? ` Translation: ${src.translation}.` : ''}
-        {src.authenticity === 'composite' && src.translation ? ` ${modelledOn(src.translation)}` : ''}
-      </p>
+      <p>{authenticityNote(src)}</p>
     </div>
   );
 }

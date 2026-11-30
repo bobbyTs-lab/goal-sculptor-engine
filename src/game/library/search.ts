@@ -241,10 +241,13 @@ export function search(cat: Catalogue, query: string, filters: Filters = {}, opt
     source: 0,
     case: 1,
     evidence: 2,
-    work: 3,
-    scholar: 4,
-    claim: 5,
-    codex: 6,
+    composite: 3,
+    study: 4,
+    work: 5,
+    scholar: 6,
+    claim: 7,
+    fiction: 8,
+    codex: 9,
   };
   const hits = matched
     .filter((h) => passes(h.rec, filters))

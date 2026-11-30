@@ -4,7 +4,7 @@
  * overlays.
  */
 import type { CatRecord, Catalogue } from './catalogue';
-import { ageLabel, TYPE_LABEL } from './catalogue';
+import { ageLabel, CLASS_NOTE, isInvented, TYPE_LABEL } from './catalogue';
 import { fmtRange } from './dates';
 import { SYNONYMS } from './synonyms';
 import { callNumber } from './nav';
@@ -35,6 +35,7 @@ const AUTH: Record<string, string> = {
   paraphrase: 'Close paraphrase, not a quotation',
   description: 'A description of an object or site',
   composite: 'Composite teaching document: not a real source',
+  fiction: 'In-game fiction: written for the game, not a real work',
   scholarship: 'A summary of scholarship',
 };
 
@@ -61,7 +62,7 @@ export function RecordFolio({
   if (r.place) rows.push(['Place', r.place]);
   if (r.repository) rows.push(['Repository', r.repository]);
   rows.push(['Collection', r.collection]);
-  if (r.translation) rows.push(['Translation', r.translation]);
+  if (r.translation) rows.push([isInvented(r) ? 'About the text' : 'Translation', r.translation]);
   if (r.authenticity) rows.push(['Text', AUTH[r.authenticity] || r.authenticity]);
   if (r.fn) rows.push(['Function', r.fn]);
   if (r.subjects.length) rows.push(['Subjects', r.subjects.join('; ')]);
@@ -146,9 +147,11 @@ export function RecordFolio({
         </section>
       )}
       <p className="cx-lnotice">
-        {r.type === 'source' && r.authenticity === 'composite'
-          ? 'A composite teaching document, modelled on real ones: it is labelled so that it is never mistaken for a real source.'
-          : 'Quoted only as the content quotes it, under the translation named above. Checked against published scholarship; historian review is pending.'}
+        {r.type === 'composite' || r.type === 'fiction'
+          ? `${CLASS_NOTE[r.type]} It is labelled so that it is never mistaken for a real source.`
+          : r.type === 'study'
+            ? `${CLASS_NOTE.study} Summarised as the content summarises it; read the study itself before citing it. Historian review is pending.`
+            : 'Quoted only as the content quotes it, under the translation named above. Checked against published scholarship; historian review is pending.'}
       </p>
     </article>
   );

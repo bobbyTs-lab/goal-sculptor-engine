@@ -6,6 +6,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ModuleOverlayProps } from '../../ui/registry';
 import { audio } from '../../engine/audio';
+import { gradeOf } from '../../state/save';
 import { commitJudgements } from '../session';
 import { CalibrationNote, CaseFile, Inv, Ladder, MissingCase, Stamp, useInv } from './common';
 import { PixelIcon } from './icons';
@@ -17,12 +18,16 @@ export function CalibrationSummary({ offs, score, stamp }: { offs: (number | nul
   const under = offs.filter((o) => o !== null && o < 0).length;
   const ok = offs.filter((o) => o === 0).length;
   const pct = Math.round(score * 100);
-  const word = score >= 0.85 ? 'Finely judged' : score >= 0.7 ? 'Well judged' : score >= 0.5 ? 'Uneven' : 'Poorly calibrated';
+  // One grade scale everywhere (the case report uses the same letters).
+  const grade = gradeOf(score);
+  const word = { A: 'Finely judged', B: 'Well judged', C: 'Uneven' }[grade] || 'Poorly calibrated';
   return (
     <div className="cx-calsum">
       <div className="cx-calsum-score">
         <span className="cx-calsum-word">{word}</span>
-        <span className="cx-calsum-pct">calibration {pct}%</span>
+        <span className="cx-calsum-pct">
+          calibration {pct}% · grade {grade}
+        </span>
       </div>
       <div className="cx-calsum-tally">
         <span>

@@ -6,8 +6,8 @@
 import type { Age, DebateStation, SeminarStation } from '../content/types';
 import type { Certainty, Move } from '../investigation/types';
 import type { CatRecord, Catalogue } from './catalogue';
-import { ageLabel } from './catalogue';
-import { bibliography, bibtexEntry, citation, isPrimary } from './bib';
+import { ageLabel, isDocument } from './catalogue';
+import { bibClassOf, bibliography, bibtexEntry, citation, INVENTED_HEADING, isPrimary } from './bib';
 import type { Block, Doc } from './doc';
 import { regionsIn } from './places';
 import { search } from './search';
@@ -196,11 +196,16 @@ export function suggestions(cat: Catalogue, field: Field, visible: (r: CatRecord
       if (r.type === 'work' && visible(r) && r.appearances.some((a) => ages.has(a.age) && /Reading list/.test(a.role)) && r.subjects.some((s) => field.subjects.includes(s))) ids.add(r.id);
     return [...ids].map((id) => cat.byId.get(id)!).slice(0, 40);
   }
+  // Primary sources first, then evidence cards, scholarship, composites and fiction.
+  const rank = (r: CatRecord) => ['source', 'evidence', 'study', 'composite', 'fiction'].indexOf(r.type);
   return cat.records
-    .filter((r) => (r.type === 'source' || r.type === 'evidence') && visible(r) && r.subjects.some((s) => field.subjects.includes(s)))
-    .sort((a, b) => Number(b.type === 'source') - Number(a.type === 'source') || (a.ages[0] || 0) - (b.ages[0] || 0))
+    .filter((r) => (isDocument(r) || r.type === 'evidence') && visible(r) && r.subjects.some((s) => field.subjects.includes(s)))
+    .sort((a, b) => Number(isPrimary(b)) - Number(isPrimary(a)) || rank(a) - rank(b) || (a.ages[0] || 0) - (b.ages[0] || 0))
     .slice(0, 60);
 }
+
+/** Record types the "find sources" step offers: every document, and evidence cards. */
+export const SOURCE_TYPES: CatRecord['type'][] = ['source', 'study', 'composite', 'fiction', 'evidence'];
 
 /* ------------------------------ question checker ------------------------------ */
 
@@ -260,7 +265,7 @@ export function checkQuestion(cat: Catalogue, q: string, significance: string, f
   const content = ws.filter((w) => !isStop(w) && w.length > 3);
   const counts = new Map<string, { r: CatRecord; n: number }>();
   for (const w of content.slice(0, 10)) {
-    for (const h of search(cat, w, { types: ['source', 'evidence'] }, { visible }).hits) {
+    for (const h of search(cat, w, { types: SOURCE_TYPES }, { visible }).hits) {
       const c = counts.get(h.rec.id) || { r: h.rec, n: 0 };
       c.n++;
       counts.set(h.rec.id, c);
@@ -435,12 +440,19 @@ export function criticisms(cat: Catalogue, rs: ResearchState): Criticism[] {
       text: 'You rely on a close paraphrase. Have you checked the full translation before building on its wording?',
       hint: 'Clarify which points rest on wording and which on content; name the translation to check.',
     });
-  if (srcs.some((r) => r.authenticity === 'composite'))
+  if (srcs.some((r) => r.type === 'composite'))
     out.push({
       id: 'composite',
       by: CRITICS[1],
       text: 'One of your documents is a composite teaching document. It cannot carry evidential weight outside the game.',
       hint: 'Concede it, and say which real records it was modelled on.',
+    });
+  if (srcs.some((r) => r.type === 'fiction'))
+    out.push({
+      id: 'fiction',
+      by: CRITICS[2],
+      text: 'One of your documents is in-game fiction, written by a member of the Archive who does not exist. What does it show, beyond what its author believed?',
+      hint: 'Concede that it is not evidence, and rest the point on a real source or a published study.',
     });
   if (out.length < 3)
     out.push({
@@ -643,10 +655,11 @@ export function dossierDoc(cat: Catalogue, rs: ResearchState, ages: Age[] = cat.
   B.push({ t: 'h2', text: 'Bibliography' });
   if (bib.primary.length) B.push({ t: 'h3', text: 'Primary sources' }, { t: 'ul', items: bib.primary.map(citation) });
   if (bib.secondary.length) B.push({ t: 'h3', text: 'Secondary works and reference' }, { t: 'ul', items: bib.secondary.map(citation) });
+  if (bib.invented.length) B.push({ t: 'h3', text: INVENTED_HEADING }, { t: 'ul', items: bib.invented.map(citation) });
   if (bib.bibtex) B.push({ t: 'h3', text: 'BibTeX-like entries' }, { t: 'pre', text: bib.bibtex });
   B.push({
     t: 'note',
-    text: `Every item cited is a record in CHRONICLE's catalogue, drawn from ${ages.length} Ages${cat.investigations.length ? ` and ${cat.investigations.length} investigation${cat.investigations.length === 1 ? '' : 's'}` : ''}. Composite teaching documents are labelled as such and are not real sources.`,
+    text: `Every item cited is a record in CHRONICLE's catalogue, drawn from ${ages.length} Ages${cat.investigations.length ? ` and ${cat.investigations.length} investigation${cat.investigations.length === 1 ? '' : 's'}` : ''}. Composite teaching documents and in-game fiction are labelled as such and are not real sources.`,
   });
   return {
     title: rs.question ? `Dossier: ${rs.question}` : 'Research dossier',
@@ -678,8 +691,12 @@ export function stepReady(cat: Catalogue, rs: ResearchState, step: number): { ok
       return rs.scholarship.length >= 2 ? { ok: true, why: '' } : { ok: false, why: 'Assess at least two works of scholarship.' };
     case 4: {
       const ids = [...rs.sources.map((s) => s.id), ...rs.scholarship.map((s) => s.id)];
-      const done = ids.every((id) => rs.bibClass[id]);
-      return done ? { ok: true, why: '' } : { ok: false, why: 'Classify every entry as primary or secondary.' };
+      if (!ids.every((id) => rs.bibClass[id])) return { ok: false, why: 'Classify every entry: primary, secondary, or not a real source.' };
+      const wrong = ids.filter((id) => {
+        const r = cat.byId.get(id);
+        return r && rs.bibClass[id] !== bibClassOf(r);
+      }).length;
+      return wrong ? { ok: false, why: `${wrong} entr${wrong === 1 ? 'y is' : 'ies are'} misfiled. Check your classification and correct ${wrong === 1 ? 'it' : 'them'}.` } : { ok: true, why: '' };
     }
     case 5:
       return Object.keys(rs.explanations).length >= 2 ? { ok: true, why: '' } : { ok: false, why: 'Weigh at least two explanations.' };

@@ -103,6 +103,12 @@ export interface SynthesisCard {
   id: string;
   label: string;
   detail: string;
+  /**
+   * Words that show a sentence is about THIS card (lower-case, matched at
+   * word starts, like anchor terms). Used to check that a justification
+   * engages the endpoints of the links the candidate drew.
+   */
+  terms: string[];
   /** Layout on the diagram, 0–100 in each axis. */
   x: number;
   y: number;
@@ -245,9 +251,25 @@ export interface DefencePosition {
   revised?: string;
 }
 
+/**
+ * A concrete reply the candidate can give. The move it makes is SECURE: it
+ * is never shown before answering (labels let a player choose by vocabulary
+ * instead of by reading), and is named only after the reply is given.
+ */
+export interface DefenceReply {
+  id: string;
+  text: string;
+  /** SECURE until answered. */
+  move: Move;
+  /** For evidence and counterexample replies: the brief card the reply brings. */
+  card?: string;
+}
+
 export interface Objection {
   by: Exclude<ExaminerId, 'provost'>;
   text: string;
+  /** The replies offered, shown shuffled and unlabelled. */
+  replies: DefenceReply[];
   /** SECURE: positions this objection soundly damages. */
   hits: string[];
   /** SECURE: cards that answer it for positions it does not damage. */

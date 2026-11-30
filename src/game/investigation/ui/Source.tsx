@@ -124,7 +124,7 @@ export function CatalogueCard({ src }: { src: SourceDoc }) {
     ['Audience', src.audience],
     ['Purpose', src.purpose],
     ['Provenance', src.provenance],
-    ['Translation', src.translation],
+    ['Wording', src.translation],
   ];
   return (
     <section className="cx-catcard" aria-label="Catalogue card">

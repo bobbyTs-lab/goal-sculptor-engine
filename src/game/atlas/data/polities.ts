@@ -140,6 +140,7 @@ export const POLITIES: Polity[] = [
     sources: ['shaw'], nodes: ['kg-pyramids'],
   }),
   P('pol-indus', 'Harappan (Indus) civilisation', 'culture', -2600, -1900, 'c. 2600–1900 BCE', 70.5, 27.5, 550, 250, {
+    short: 'Harappan',
     naming: 'scholarly', nameNote: 'Named after Harappa, the first site excavated; what its people called themselves is unknown. Mesopotamian texts name a trading partner, Meluhha, probably this region.', region: 'south-asia', status: 'consensus',
     lobes: [L(68.1, 27.3, 300), L(72.9, 30.6, 300), L(70.2, 23.9, 250), L(76.1, 29.2, 220)],
     summary: 'Larger in area than Egypt and Mesopotamia combined: planned cities, standardised bricks and weights, drains, and a script that remains undeciphered.',

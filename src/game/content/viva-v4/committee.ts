@@ -163,7 +163,7 @@ export const STAGES: StageMeta[] = [
     weight: 16,
     opener: 'Now the Atlas itself. Take a position. Four of us will try to take it from you. You may give ground. You may not pretend.',
     rubric: [
-      { part: 'Reasoning moves', weight: 100, what: 'For each objection, a move that fits: concede or qualify when it lands, answer with evidence or a distinction when it does not. Revising your thesis is allowed and can be wise.' },
+      { part: 'Reasoning moves', weight: 100, what: 'For each objection, the reply that fits: give ground when it lands on your thesis, answer it with evidence or a distinction when it does not. Replies carry no labels; read them. After you answer, the committee names the move you made. Revising your thesis is allowed and can be wise.' },
     ],
   },
   {
@@ -175,7 +175,7 @@ export const STAGES: StageMeta[] = [
     weight: 10,
     opener: 'Last. For each statement, tell me how sure a careful historian may be. Not how sure you feel. How sure the evidence allows.',
     rubric: [
-      { part: 'Calibration', weight: 100, what: 'Each statement on the right rung; one rung away earns half.' },
+      { part: 'Calibration', weight: 100, what: 'Each statement on the right rung; one rung away earns half. Every statement on the same rung shows no calibration, and earns at most 40%.' },
     ],
   },
 ];
@@ -238,6 +238,18 @@ export const MOVE_REPLIES: Record<Exclude<ExaminerId, 'provost'>, Record<'give' 
 
 export const moveClass = (m: Move): keyof (typeof MOVE_REPLIES)['okafor'] =>
   m === 'concede' || m === 'qualify' ? 'give' : m === 'counterexample' || m === 'evidence' ? 'evidence' : m === 'distinguish' || m === 'clarify' ? 'distinguish' : m === 'restate' ? 'hold' : 'dismiss';
+
+/** Named only after the candidate has answered: what the reply did, in one line. */
+export const MOVE_MADE: Record<Move, string> = {
+  concede: 'You granted the point and gave ground.',
+  qualify: 'You narrowed your claim so that the point no longer defeats it.',
+  counterexample: 'You answered with a case meant to break the objection.',
+  evidence: 'You met the objection with evidence from your brief. Evidence counts only if it answers this objection, not a neighbouring one.',
+  distinguish: 'You argued that the objection concerns a different claim or case from yours.',
+  clarify: 'You defined your terms so that the objection misfires.',
+  restate: 'You held your position and said it again. Restating is not answering.',
+  dismiss: 'You waved the objection away. Even a weak objection deserves an answer.',
+};
 
 export const MOVES: { id: Move; label: string; what: string; card?: boolean }[] = [
   { id: 'concede', label: 'Concede', what: 'Grant the point and give ground.' },

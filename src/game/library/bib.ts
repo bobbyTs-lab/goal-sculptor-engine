@@ -3,7 +3,7 @@
  * records: nothing is cited that the catalogue does not hold.
  */
 import type { CatRecord, Catalogue } from './catalogue';
-import { leadName } from './catalogue';
+import { isDocument, leadName, modelledOn } from './catalogue';
 import { fold, words, isStop } from './text';
 
 /** A readable citation in a Chicago-like style. */
@@ -14,9 +14,15 @@ export function citation(r: CatRecord): string {
     const c = b.container ? (b.kind === 'incollection' ? `, in ${b.container}` : `, ${b.container}`) : '';
     return `${b.authors}, ${t}${c} (${b.year}).`;
   }
-  if (r.type === 'source') {
+  if (r.type === 'composite' || r.type === 'fiction') {
+    const parts = [r.creator, `"${r.title}"`].filter(Boolean);
+    const what = r.type === 'fiction' ? 'In-game fiction (CHRONICLE), not a real work' : 'Composite teaching document (CHRONICLE), not a real source';
+    const basis = modelledOn(r.translation);
+    return `${parts.join(', ')}. ${what}${basis ? `; modelled on ${basis}` : ''}.`;
+  }
+  if (isDocument(r)) {
     const parts = [r.creator, `"${r.title}"`, r.date].filter(Boolean);
-    const tr = r.translation ? ` Translation: ${r.translation}.` : '';
+    const tr = r.translation ? ` Translation: ${r.translation.replace(/\.+$/, '')}.` : '';
     const where = r.repository ? ` Held: ${r.repository}.` : '';
     return `${parts.join(', ')}.${tr}${where}`;
   }
@@ -27,11 +33,23 @@ export function citation(r: CatRecord): string {
   return `${r.title}.`;
 }
 
-export function isPrimary(r: CatRecord): boolean {
-  if (r.type === 'source') return true;
-  if (r.type === 'evidence') return r.docType !== 'Scholarly finding' && r.docType !== 'Data or measurement';
-  return false;
+/** How a bibliography files a record. Composites and in-game fiction are not real sources. */
+export type BibClass = 'primary' | 'secondary' | 'invented';
+
+export const BIB_CLASS_LABEL: Record<BibClass, string> = {
+  primary: 'Primary',
+  secondary: 'Secondary',
+  invented: 'Not a real source',
+};
+
+export function bibClassOf(r: CatRecord): BibClass {
+  if (r.type === 'source') return 'primary';
+  if (r.type === 'composite' || r.type === 'fiction') return 'invented';
+  if (r.type === 'evidence') return r.docType !== 'Scholarly finding' && r.docType !== 'Data or measurement' ? 'primary' : 'secondary';
+  return 'secondary';
 }
+
+export const isPrimary = (r: CatRecord): boolean => bibClassOf(r) === 'primary';
 
 function bibKey(r: CatRecord, used: Set<string>): string {
   const who =
@@ -63,23 +81,31 @@ export function bibtexEntry(r: CatRecord, used = new Set<string>()): string {
     f.push(['title', r.title]);
     if (r.date) f.push(['date', r.date]);
     if (r.made && r.made.from >= 0) f.push(['year', String(r.made.from)]);
-    if (r.translation) f.push(['note', `Translation: ${r.translation}`]);
+    const what = r.type === 'fiction' ? 'In-game fiction (CHRONICLE), not a real work' : r.type === 'composite' ? 'Composite teaching document (CHRONICLE), not a real source' : '';
+    const basis = modelledOn(r.translation);
+    if (what) f.push(['note', `${what}${basis ? `; modelled on ${basis}` : ''}.`]);
+    else if (r.translation) f.push(['note', `Translation: ${r.translation}`]);
     if (r.repository) f.push(['howpublished', `Held: ${r.repository}`]);
-    if (r.type === 'source' && r.collection && !r.collection.startsWith('Classic Archive')) f.push(['series', r.collection]);
+    if (isDocument(r) && r.collection && !r.collection.startsWith('Classic Archive')) f.push(['series', r.collection]);
   }
   f.push(['keywords', `CHRONICLE catalogue ${r.id}`]);
   return `@${type}{${key},\n${f.map(([k, v]) => `  ${k} = {${bibEsc(v)}}`).join(',\n')}\n}`;
 }
 
-export function bibliography(cat: Catalogue, ids: string[]): { primary: CatRecord[]; secondary: CatRecord[]; bibtex: string } {
+export function bibliography(cat: Catalogue, ids: string[]): { primary: CatRecord[]; secondary: CatRecord[]; invented: CatRecord[]; bibtex: string } {
   const recs = [...new Set(ids)].map((id) => cat.byId.get(id)).filter((r): r is CatRecord => !!r);
   const sortKey = (r: CatRecord) =>
     fold(leadName(r.creator || r.title))
       .split(/\s+/)
       .pop() || '';
-  const primary = recs.filter(isPrimary).sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
-  const secondary = recs.filter((r) => !isPrimary(r)).sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+  const of = (c: BibClass) => recs.filter((r) => bibClassOf(r) === c).sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
+  const primary = of('primary');
+  const secondary = of('secondary');
+  const invented = of('invented');
   const used = new Set<string>();
-  const bibtex = [...primary, ...secondary].map((r) => bibtexEntry(r, used)).join('\n\n');
-  return { primary, secondary, bibtex };
+  const bibtex = [...primary, ...secondary, ...invented].map((r) => bibtexEntry(r, used)).join('\n\n');
+  return { primary, secondary, invented, bibtex };
 }
+
+/** The heading a bibliography gives its third group. */
+export const INVENTED_HEADING = 'Composite teaching documents and in-game fiction (not real sources)';

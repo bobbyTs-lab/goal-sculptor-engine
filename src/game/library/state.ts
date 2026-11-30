@@ -53,8 +53,8 @@ export interface ResearchState {
   significance: string;
   sources: { id: string; why: string }[];
   scholarship: { id: string; stance: Stance; note: string }[];
-  /** Primary/secondary classification the player gave each bibliography entry. */
-  bibClass: Record<string, 'primary' | 'secondary'>;
+  /** How the player filed each bibliography entry: primary, secondary, or not a real source. */
+  bibClass: Record<string, 'primary' | 'secondary' | 'invented'>;
   explanations: Record<
     string,
     {

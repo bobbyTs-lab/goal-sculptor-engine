@@ -12,11 +12,25 @@ import { EVIDENCE_CREATORS, REPOSITORY_PATTERNS, SOURCE_META } from './metadata'
 import { docTypeOfEvidence, docTypeOfSourceKind, functionOfSourceDoc, FUNCTIONS, subjectsFor } from './vocab';
 import { fold, words, isStop } from './text';
 import { SYN_INDEX } from './synonyms';
+import { CAST } from '../story/cast';
 
-export type RecordType = 'source' | 'evidence' | 'work' | 'scholar' | 'codex' | 'claim' | 'case';
+/**
+ * What a catalogued document is. A case file holds more than primary
+ * sources, and the Library must never blur the difference:
+ *   source     a primary source: made at the time, or an object from it;
+ *   study      scholarship (secondary): a later study's argument, findings or data;
+ *   composite  a composite teaching document, written for the game and modelled on real records;
+ *   fiction    in-game fiction: written by a fictional member of the Archive.
+ */
+export type SourceClass = 'source' | 'study' | 'composite' | 'fiction';
+
+export type RecordType = SourceClass | 'evidence' | 'work' | 'scholar' | 'codex' | 'claim' | 'case';
 
 export const TYPE_LABEL: Record<RecordType, string> = {
   source: 'Primary source',
+  study: 'Scholarship (secondary)',
+  composite: 'Composite teaching document',
+  fiction: 'In-game fiction',
   evidence: 'Evidence card',
   work: 'Scholarly work',
   scholar: 'Historian',
@@ -24,6 +38,53 @@ export const TYPE_LABEL: Record<RecordType, string> = {
   claim: 'Claim',
   case: 'Case file',
 };
+
+/** One line on what each class of document is, for folios and feedback. */
+export const CLASS_NOTE: Record<SourceClass, string> = {
+  source: 'A primary source: made at the time, or an object from it.',
+  study: 'Scholarship, a secondary work: a later study’s argument, findings or data, not a record made at the time.',
+  composite: 'A composite teaching document: written for the game and modelled on real records. It is not a real source; cite the records it was modelled on.',
+  fiction: 'In-game fiction: written for the game in the voice of a fictional member of the Archive. It is not a real work.',
+};
+
+/** Record types that are documents (from a station or a case file). */
+export const DOCUMENT_TYPES: RecordType[] = ['source', 'study', 'composite', 'fiction'];
+
+export const isDocument = (r: { type: RecordType }) => DOCUMENT_TYPES.includes(r.type);
+
+/** Composites and in-game fiction: never evidence outside the game. */
+export const isInvented = (r: { type: RecordType }) => r.type === 'composite' || r.type === 'fiction';
+
+/** The fictional member of the Archive (story/cast.ts) a creator line names, if any. */
+export function castMemberIn(creator: string): string | undefined {
+  return Object.values(CAST).find((c) => {
+    const sur = c.name.split(/\s+/).pop() || '';
+    return sur.length > 3 && new RegExp(`\\b${sur}\\b`).test(creator);
+  })?.name;
+}
+
+/** Text before this year is an early interpretation: a primary source for its own time. */
+const EARLY_TEXT_BEFORE = 1500;
+/** Measurements published from this year are modern research, not records of the period. */
+const MODERN_DATA_FROM = 1900;
+/**
+ * Documents the rules below would misfile, with the reason.
+ * s-ard-inventory: a published 2021 summary of the cave's inventories, which
+ * also attributes the art; it is research about the marks, not a mark.
+ */
+const STUDY_OVERRIDES = new Set(['s-ard-inventory']);
+
+/** Classify an investigation document by what it is, not by where it is filed. */
+export function classifySource(s: Pick<SourceDoc, 'id' | 'kind' | 'authenticity' | 'creator' | 'date' | 'provenance'>): SourceClass {
+  if (s.authenticity === 'composite') return /\(fictional\)/i.test(s.creator) || castMemberIn(s.creator) ? 'fiction' : 'composite';
+  if (s.authenticity === 'scholarship') return 'study';
+  if (STUDY_OVERRIDES.has(s.id)) return 'study';
+  const made = parseDateRange(s.date);
+  // Jia Yi's essay on Qin is argument, but a Han text: primary for the Han view.
+  if (s.kind === 'scholarship') return made && made.to < EARLY_TEXT_BEFORE ? 'source' : 'study';
+  if (s.kind === 'data' && (made ? made.from >= MODERN_DATA_FROM : /\bpublished\b/i.test(s.provenance))) return 'study';
+  return 'source';
+}
 
 export interface Section {
   label: string;
@@ -704,22 +765,83 @@ function inheritsCreator(creator: string, e: EvidenceCard): boolean {
   return names.some((n) => hay.includes(n));
 }
 
+/** "Composite teaching document modelled on X." → "X" */
+export function modelledOn(translation?: string): string | undefined {
+  const m = (translation || '').match(/modelled on\s+(.+?)\.?\s*$/i);
+  return m ? m[1] : undefined;
+}
+
+/** A short "what this is" note for documents that are not primary sources. */
+function classSection(cls: SourceClass, s: SourceDoc): Section | null {
+  const basis = modelledOn(s.translation);
+  if (cls === 'fiction') {
+    const who = castMemberIn(s.creator);
+    return {
+      label: 'What this is',
+      text: `In-game fiction. ${who ? `${who} is a character in CHRONICLE, not a real person` : 'Its author is a fictional body of the Archive'}, and this document was written for the game${basis ? `, modelled on ${basis}` : ''}. It is not a real work: test it, but do not cite it.`,
+      style: 'caveat',
+    };
+  }
+  if (cls === 'composite')
+    return {
+      label: 'What this is',
+      text: `A composite teaching document, written for the game${basis ? ` and modelled on ${basis}` : ''}. The people and wording are invented to stand for real records of this kind. It is not a real source; cite the records it was modelled on.`,
+      style: 'caveat',
+    };
+  if (cls === 'study') {
+    const who = castMemberIn(s.creator);
+    return {
+      label: 'What this is',
+      text: who
+        ? `Scholarship, compiled for the game by ${who}, a fictional member of the Archive, from the published works named. The figures come from those works; check them there before citing.`
+        : s.kind === 'data'
+          ? 'Scholarship: modern scientific results, summarised from the published study. A secondary work that analyses the evidence; it was not made at the time.'
+          : 'Scholarship: a modern study’s argument or findings, summarised. A secondary work, not a record made at the time.',
+      style: 'note',
+    };
+  }
+  if (s.kind === 'scholarship')
+    return {
+      label: 'What this is',
+      text: 'An early interpretation, written long ago: a primary source for the views of its own time, and an argument to weigh, not a neutral record.',
+      style: 'note',
+    };
+  return null;
+}
+
+function docTypeFor(cls: SourceClass, s: SourceDoc): string {
+  if (cls === 'study') return s.kind === 'data' || s.kind === 'map' ? docTypeOfSourceKind(s.kind) : 'Scholarly finding';
+  if (s.kind === 'scholarship') return cls === 'fiction' ? 'Chronicle or history' : 'Essay or article';
+  return docTypeOfSourceKind(s.kind);
+}
+
+function functionFor(cls: SourceClass, s: SourceDoc): string | undefined {
+  if (cls === 'study') return FUNCTIONS.scholarship;
+  if (cls === 'fiction') return undefined;
+  if (s.kind === 'scholarship') return FUNCTIONS.commentary;
+  return functionOfSourceDoc(s.kind, s.purpose, s.creator);
+}
+
 function investigationSource(q: Investigation, s: SourceDoc, isTransfer: boolean): CatRecord {
   const made = parseDateRange(s.date) || undefined;
   const repo = REPOSITORY_PATTERNS.find((p) => p.re.test(s.provenance));
+  const cls = classifySource(s);
   const label =
-    s.authenticity === 'authentic-verbatim'
-      ? 'Text (verbatim)'
-      : s.authenticity === 'authentic-paraphrase'
-        ? 'Close paraphrase'
-        : s.authenticity === 'composite'
-          ? 'Composite teaching document'
-          : s.authenticity === 'object'
-            ? 'Description of the object'
-            : 'Scholarship';
+    cls === 'fiction'
+      ? 'In-game fiction'
+      : s.authenticity === 'authentic-verbatim'
+        ? 'Text (verbatim)'
+        : s.authenticity === 'authentic-paraphrase'
+          ? 'Close paraphrase'
+          : s.authenticity === 'composite'
+            ? 'Composite teaching document'
+            : s.authenticity === 'object'
+              ? 'Description of the object'
+              : 'Scholarship';
+  const note = classSection(cls, s);
   return finish({
     id: `isrc:${s.id}`,
-    type: 'source',
+    type: cls,
     title: s.title,
     altTitles: [],
     creator: s.creator,
@@ -728,16 +850,26 @@ function investigationSource(q: Investigation, s: SourceDoc, isTransfer: boolean
     covers: made,
     ages: [q.age],
     investigation: q.id,
-    repository: repo?.name,
+    repository: invented(cls) ? undefined : repo?.name,
     collection: isTransfer ? `Held-out document: ${q.title}` : `Case file: ${q.title}`,
-    docType: docTypeOfSourceKind(s.kind),
-    fn: functionOfSourceDoc(s.kind, s.purpose, s.creator),
+    docType: docTypeFor(cls, s),
+    fn: functionFor(cls, s),
     regions: regionsIn(`${s.place} ${q.setting}`),
     place: s.place,
     translation: s.translation,
-    authenticity: s.authenticity === 'authentic-verbatim' ? 'verbatim' : s.authenticity === 'authentic-paraphrase' ? 'paraphrase' : s.authenticity === 'object' ? 'description' : s.authenticity,
+    authenticity:
+      cls === 'fiction'
+        ? 'fiction'
+        : s.authenticity === 'authentic-verbatim'
+          ? 'verbatim'
+          : s.authenticity === 'authentic-paraphrase'
+            ? 'paraphrase'
+            : s.authenticity === 'object'
+              ? 'description'
+              : s.authenticity,
     summary: [s.purpose, s.audience ? `For ${s.audience}` : ''].filter(Boolean).join('. ') || s.kind,
     sections: [
+      ...(note && cls !== 'source' ? [note] : []),
       {
         label,
         text: s.text,
@@ -746,6 +878,7 @@ function investigationSource(q: Investigation, s: SourceDoc, isTransfer: boolean
       { label: 'Provenance', text: s.provenance, style: 'prose' },
       ...(s.audience ? [{ label: 'Audience', text: s.audience, style: 'note' as const }] : []),
       ...(s.purpose ? [{ label: 'Purpose', text: s.purpose, style: 'note' as const }] : []),
+      ...(note && cls === 'source' ? [note] : []),
     ],
     appearances: [
       {
@@ -764,3 +897,5 @@ function investigationSource(q: Investigation, s: SourceDoc, isTransfer: boolean
     },
   });
 }
+
+const invented = (cls: SourceClass) => cls === 'composite' || cls === 'fiction';

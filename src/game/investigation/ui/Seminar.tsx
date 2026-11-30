@@ -1,17 +1,19 @@
 /**
  * inv-seminar: the Socratic seminar. The player opens with a position; each
  * round a scholar of the Archive objects, sometimes tabling new evidence; the
- * player answers with a labelled reasoning move. Good answers can revise the
- * position, and the position bar shows it. Dismissing or restating is never
- * rewarded.
+ * player answers in their own words (the replies carry no move labels, which
+ * would give the answer away). Once they have answered, the seminar names the
+ * reasoning move their reply made and explains it. Good answers can revise
+ * the position, and the position bar shows it. Dismissing or restating is
+ * never rewarded. Number keys choose a position or a reply.
  */
 import { useMemo, useState } from 'react';
 import type { ModuleOverlayProps } from '../../ui/registry';
 import type { SeminarRound } from '../types';
-import { shuffled } from '../../ui/hooks';
+import { shuffled, useKeys } from '../../ui/hooks';
 import { audio } from '../../engine/audio';
 import { gradeOf } from '../../state/save';
-import { AuthLabel, CaseFile, DocSlip, Inv, MissingCase, Stamp, go, useInv } from './common';
+import { AuthLabel, CaseFile, DocSlip, Inv, MissingCase, Stamp, go, openBefore, useInv } from './common';
 import { speakerOf } from './cast';
 import { PixelIcon } from './icons';
 import { MOVE_META, UNREWARDED } from './meta';
@@ -39,6 +41,8 @@ function Seminar({ inv }: { inv: Inv }) {
   const roundIdx = reply ? reply.round : sem.rounds.findIndex((_, i) => !answered.has(i));
   const round = roundIdx >= 0 ? sem.rounds[roundIdx] : undefined;
   const options = useMemo(() => (round ? shuffled(round.responses.map((r, i) => ({ r, i })), `${q.id}-sem-${roundIdx}`) : []), [round, q.id, roundIdx]);
+  // A deterministic order, so a placard's place says nothing about its merit.
+  const placards = useMemo(() => shuffled(sem.positions, `${q.id}-positions`), [sem.positions, q.id]);
   const posText = (id?: string) => sem.positions.find((p) => p.id === id)?.text || '';
   const trail = u.trail || [];
 
@@ -73,6 +77,13 @@ function Seminar({ inv }: { inv: Inv }) {
     audio.sfx('page');
   };
 
+  // Number keys: choose a position when opening, or a reply in a round.
+  const digit = (n: number) => () => {
+    if (phase === 'open' && placards[n]) open(placards[n].id);
+    else if (phase === 'round' && !reply && options[n]) answer(options[n].i);
+  };
+  useKeys(Object.fromEntries(Array.from({ length: 9 }, (_, n) => [String(n + 1), digit(n)])), [phase, reply, options, placards]);
+
   const positionBar = () =>
     sm ? (
       <div className="cx-posbar" aria-live="polite">
@@ -100,6 +111,7 @@ function Seminar({ inv }: { inv: Inv }) {
       </div>
     ) : null;
 
+  const early = sm ? 0 : openBefore(ctl, 'seminar');
   let body: JSX.Element;
   if (phase === 'brief') {
     body = (
@@ -125,6 +137,11 @@ function Seminar({ inv }: { inv: Inv }) {
             </li>
           ))}
         </ul>
+        {early > 0 && (
+          <p className="cx-inv-sem-early" role="note">
+            <PixelIcon name="journal" /> The scholars expect you to have gathered the evidence first: {early === 1 ? 'one line of inquiry is' : `${early} lines of inquiry are`} still open in your journal. You may take your seat now, or come back when {early === 1 ? 'it is' : 'they are'} done.
+          </p>
+        )}
         <button className="cx-ibtn primary" ref={(el) => el?.focus({ preventScroll: true })} onClick={() => setPhase('open')}>
           <PixelIcon name="seminar" /> Take your seat
         </button>
@@ -136,10 +153,10 @@ function Seminar({ inv }: { inv: Inv }) {
         <div className="cx-inv-kicker">Open the seminar</div>
         <h3 className="cx-sem-q">{sem.question}</h3>
         <p className="cx-imuted">Choose the position you will defend. You may revise it as the objections come.</p>
-        <div className="cx-placards">
-          {shuffled(sem.positions, `${q.id}-positions`).map((p) => (
-            <button key={p.id} className="cx-placard" onClick={() => open(p.id)}>
-              <PixelIcon name="seal" />
+        <div className="cx-placards" role="group" aria-label="Positions">
+          {placards.map((p, n) => (
+            <button key={p.id} className="cx-placard" onClick={() => open(p.id)} aria-keyshortcuts={String(n + 1)}>
+              <kbd aria-hidden>{n + 1}</kbd>
               <span>{p.text}</span>
             </button>
           ))}
@@ -184,12 +201,10 @@ function Seminar({ inv }: { inv: Inv }) {
 
         {!reply ? (
           <div className="cx-moves" role="group" aria-label="Your answer">
-            <div className="cx-inv-kicker">Your answer: choose a move</div>
-            {options.map(({ r, i }) => (
-              <button key={i} className={`cx-move mv-${r.move}`} onClick={() => answer(i)}>
-                <span className="cx-move-tag" title={MOVE_META[r.move].gloss}>
-                  {MOVE_META[r.move].label}
-                </span>
+            <div className="cx-inv-kicker">Your answer: choose a reply</div>
+            {options.map(({ r, i }, n) => (
+              <button key={i} className="cx-move cx-inv-reply-choice" onClick={() => answer(i)} aria-keyshortcuts={String(n + 1)}>
+                <kbd aria-hidden>{n + 1}</kbd>
                 <span className="cx-move-text">{r.text}</span>
               </button>
             ))}
@@ -197,8 +212,15 @@ function Seminar({ inv }: { inv: Inv }) {
         ) : (
           <div className="cx-reply" aria-live="polite">
             <div className="cx-reply-you">
-              <span className="cx-move-tag">{MOVE_META[reply.resp.move].label}</span>
+              <span className="cx-inv-kicker">You answered</span>
               <span>{reply.resp.text}</span>
+            </div>
+            <div className="cx-inv-move-reveal">
+              <span className="cx-inv-kicker">The move your reply made</span>
+              <p>
+                <b className="cx-move-tag">{MOVE_META[reply.resp.move].label}</b>
+                <span className="cx-sr">: </span> {MOVE_META[reply.resp.move].gloss}
+              </p>
             </div>
             <div className="cx-speech reply">
               <div className="cx-inv-kicker">{sp.name} replies</div>

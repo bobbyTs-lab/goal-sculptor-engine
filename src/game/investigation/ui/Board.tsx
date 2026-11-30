@@ -16,7 +16,7 @@ import { audio } from '../../engine/audio';
 import { CaseFile, Inv, MissingCase, go, useInv } from './common';
 import { PixelIcon } from './icons';
 import { speakerOf } from './cast';
-import { KIND_META, LINK_META, LINK_TYPES } from './meta';
+import { KIND_META, LINK_META, LINK_TYPES, wrongLinkHint } from './meta';
 import { CardUi, questUi } from './store';
 
 export const CARD_W = 11; // em
@@ -294,7 +294,11 @@ function Board({ inv }: { inv: Inv }) {
       audio.sfx('cancel');
       setGhost({ a, b, k: Date.now() });
       window.setTimeout(() => setGhost(null), 1100);
-      setMsg({ kind: 'no', text: `No clear connection: nothing in the documents shows that ${A} ${LINK_META[type].verb} ${B}. The thread comes away.` });
+      setMsg({
+        kind: 'no',
+        text: `No clear connection: nothing in the documents shows that ${A} ${LINK_META[type].verb} ${B}. The thread comes away.`,
+        why: wrongLinkHint(type, ctl.source(a), ctl.source(b)),
+      });
     }
     window.setTimeout(() => surface.current?.querySelector<HTMLElement>(`${cardSel(b)} .cx-inv-card-main`)?.focus({ preventScroll: true }), 0);
   };

@@ -10,7 +10,7 @@ import type { Feature, LayerId, Period, Polity, Pt, PathFeature } from './types'
 import { LAND, ISLANDS, DOTS, LAKES, MEGA_CHAD, SHELVES, ICE, DESERTS, FORESTS, STEPPES, RIVERS, MOUNTAINS } from './land';
 import { hex, mix, bayer, type RGB } from '../engine/color';
 import { noise2D, hash } from '../engine/rng';
-import { drawText, measure } from '../engine/font';
+import { drawText, LINE_H, measure } from '../engine/font';
 import { isAgri, isCity, isContested, isEnv, isPath, isPolity, estimateFor, displayName, isNewInPeriod } from './query';
 
 export interface View {
@@ -174,7 +174,11 @@ function biome(lon: number, lat: number, greenSahara: boolean): RGB {
 
 /* ------------------------------- base map ------------------------------- */
 
-export function renderBase(ctx: CanvasRenderingContext2D, v: View, p: Period): void {
+/** A screen rectangle [x0, y0, x1, y1] in internal pixels. */
+export type Box = [number, number, number, number];
+
+/** Draws the base map. Returns the boxes its sea names occupy, so feature labels can avoid them. */
+export function renderBase(ctx: CanvasRenderingContext2D, v: View, p: Period): Box[] {
   const m = masks();
   const { w, h } = v;
   const img = ctx.createImageData(w, h);
@@ -273,15 +277,22 @@ export function renderBase(ctx: CanvasRenderingContext2D, v: View, p: Period): v
   drawGraticule(ctx, v);
   drawRivers(ctx, v, cls);
   drawMountains(ctx, v, cls);
-  drawSeaNames(ctx, v);
+  return drawSeaNames(ctx, v, cls);
 }
 
+/**
+ * The three oceans, each named once, at the first of these places where the
+ * name fits on open water in the current view. Several places per ocean let
+ * the name follow the view as it pans: the Pacific in particular straddles
+ * the date line, so it has places on both sides of it.
+ */
+const OCEANS: { name: string; at: [number, number][] }[] = [
+  { name: 'ATLANTIC OCEAN', at: [[-40, 33], [-32, 22], [-22, -24], [-14, -34], [-38, 46], [-28, 4]] },
+  { name: 'PACIFIC OCEAN', at: [[-140, 14], [-128, -18], [164, 27], [170, -14], [-165, 33], [-110, -2], [-150, -36]] },
+  { name: 'INDIAN OCEAN', at: [[80, -20], [72, -30], [66, -8], [88, -34]] },
+];
+
 const SEAS_NAMED: [string, number, number, number][] = [
-  ['ATLANTIC OCEAN', -38, 28, 200],
-  ['ATLANTIC OCEAN', -18, -22, 200],
-  ['PACIFIC OCEAN', -140, 10, 200],
-  ['PACIFIC OCEAN', 170, 22, 200],
-  ['INDIAN OCEAN', 78, -22, 200],
   ['Mediterranean', 18, 34.2, 60],
   ['Arabian Sea', 64, 15, 90],
   ['Bay of Bengal', 88.5, 14, 90],
@@ -296,16 +307,65 @@ const SEAS_NAMED: [string, number, number, number][] = [
   ['North Sea', 3, 56.5, 50],
 ];
 
-function drawSeaNames(ctx: CanvasRenderingContext2D, v: View) {
+const SEA_COL = 'rgba(170,205,220,0.75)';
+
+/** The share of a box that is land (or exposed shelf) in the classified base map. */
+function landShare(cls: Uint8Array, v: View, [x0, y0, x1, y1]: Box): number {
+  let land = 0;
+  let n = 0;
+  for (let y = Math.max(0, y0); y < Math.min(v.h, y1); y++)
+    for (let x = Math.max(0, x0); x < Math.min(v.w, x1); x++) {
+      n++;
+      const c = cls[y * v.w + x];
+      if (c === 1 || c === 2) land++;
+    }
+  return n ? land / n : 1;
+}
+
+const overlaps = (a: Box, b: Box, pad = 0) => a[0] < b[2] + pad && a[2] + pad > b[0] && a[1] < b[3] + pad && a[3] + pad > b[1];
+
+function drawSeaNames(ctx: CanvasRenderingContext2D, v: View, cls: Uint8Array): Box[] {
   const span = v.w * v.dpp;
+  const placed: Box[] = [];
+  const inFrame = ([x0, y0, x1, y1]: Box) => x0 >= 8 && y0 >= 4 && x1 <= v.w - 8 && y1 <= v.h - 10;
+  if (span >= 60)
+    for (const o of OCEANS) {
+      const words = o.name.split(' ');
+      // Letter-spaced on one line, then plain, then one word per line.
+      const forms = [[o.name.split('').join(' ')], [o.name], words];
+      let done = false;
+      for (const [lon, lat] of o.at) {
+        if (done) break;
+        const [x, y] = project(v, lon, lat);
+        for (const lines of forms) {
+          const w = Math.max(...lines.map(measure));
+          const h = lines.length * (LINE_H - 1);
+          const box: Box = [Math.round(x - w / 2) - 2, Math.round(y - h / 2), Math.round(x + w / 2) + 2, Math.round(y + h / 2)];
+          if (!inFrame(box) || placed.some((b) => overlaps(b, box, 6)) || landShare(cls, v, box) > 0.03) continue;
+          lines.forEach((t, i) => drawText(ctx, t, Math.round(x), box[1] + i * (LINE_H - 1), SEA_COL, { align: 'center' }));
+          placed.push(box);
+          done = true;
+          break;
+        }
+      }
+    }
+  // Smaller seas: on one line, or two, and only where the name stays on the water.
   for (const [name, lon, lat, maxSpan] of SEAS_NAMED) {
-    if (span > maxSpan * 2 || (name === name.toUpperCase() && span < 60)) continue;
+    if (span > maxSpan * 2) continue;
     const [x, y] = project(v, lon, lat);
-    const spaced = name === name.toUpperCase() ? name.split('').join(' ') : name;
-    const hw = measure(spaced) / 2;
-    if (x - hw < 12 || y < 6 || x + hw > v.w - 12 || y > v.h - 14) continue;
-    drawText(ctx, spaced, Math.round(x), Math.round(y), 'rgba(170,205,220,0.75)', { align: 'center' });
+    const ws = name.split(' ');
+    const forms = ws.length > 1 ? [[name], [ws.slice(0, Math.ceil(ws.length / 2)).join(' '), ws.slice(Math.ceil(ws.length / 2)).join(' ')]] : [[name]];
+    for (const lines of forms) {
+      const w = Math.max(...lines.map(measure));
+      const h = lines.length * (LINE_H - 1);
+      const box: Box = [Math.round(x - w / 2) - 1, Math.round(y), Math.round(x + w / 2) + 1, Math.round(y) + h];
+      if (!inFrame(box) || placed.some((b) => overlaps(b, box, 3)) || landShare(cls, v, box) > 0.06) continue;
+      lines.forEach((t, i) => drawText(ctx, t, Math.round(x), box[1] + i * (LINE_H - 1), SEA_COL, { align: 'center' }));
+      placed.push(box);
+      break;
+    }
   }
+  return placed;
 }
 
 function drawGraticule(ctx: CanvasRenderingContext2D, v: View) {
@@ -468,7 +528,7 @@ export function renderFeatures(ctx: CanvasRenderingContext2D, v: View, feats: Fe
     const [x, y] = project(v, f.lon, f.lat);
     const rx = f.radiusKm / kmLon(f.lat) / v.dpp;
     hits.push({ id: f.id, kind: 'point', x, y, r: Math.max(6, rx * 0.5) });
-    labels.push({ id: f.id, text: f.name, x, y, prio: 3.5, col: '#1d3f55', light: true, dim: dim(f), contested: isContested(f) });
+    labels.push({ id: f.id, text: f.name, short: f.short, x, y, prio: 3.5, col: '#1d3f55', light: true, dim: dim(f), contested: isContested(f) });
   }
 
   /* polities: soft dithered fields, largest first */
@@ -546,7 +606,7 @@ export function renderFeatures(ctx: CanvasRenderingContext2D, v: View, feats: Fe
     }
     const [cx, cy] = project(v, f.lon, f.lat);
     hits.push({ id: f.id, kind: 'blob', inside: tfun, area: (bx1 - bx0) * (by1 - by0) });
-    labels.push({ id: f.id, text: f.name, x: cx, y: cy, prio: 2 + Math.min(4, f.radiusKm / 400), col: polityColour(f), dim: dm, contested, starred: f.naming !== 'period' });
+    labels.push({ id: f.id, text: f.name, short: f.short, x: cx, y: cy, prio: 2 + Math.min(4, f.radiusKm / 400), col: polityColour(f), dim: dm, contested, starred: f.naming !== 'period' });
   }
 
   /* agricultural origins: sheaf markers */
@@ -562,7 +622,7 @@ export function renderFeatures(ctx: CanvasRenderingContext2D, v: View, feats: Fe
     if (isNew && !dm) for (const [dx, dy] of [[-3, -2], [3, -2], [0, 4]]) put(x + dx, y + dy, [255, 236, 160], 0.9);
     if (f.independent === 'debated') put(x + 2, y + 2, [240, 240, 240], 1);
     hits.push({ id: f.id, kind: 'point', x, y: y - 1, r: 6 });
-    labels.push({ id: f.id, text: f.name, x: x + 4, y: y - 3, prio: 2.3, col: '#6a4a10', dim: dm, contested: isContested(f), anchor: 'left', starred: false });
+    labels.push({ id: f.id, text: f.name, short: f.short, x: x + 4, y: y - 3, prio: 2.3, col: '#6a4a10', dim: dm, contested: isContested(f), anchor: 'left', starred: false });
   }
 
   /* paths */
@@ -660,7 +720,7 @@ export function renderFeatures(ctx: CanvasRenderingContext2D, v: View, feats: Fe
         badges.push({ x: sx, y: sy, letter: WHAT_LETTER[f.what], col: st.col, dim: dm });
       }
       if (low && !dm) qmarks.push({ x: mid[0], y: mid[1] });
-      labels.push({ id: f.id, text: f.name, x: mid[0], y: mid[1] - 5, prio: 1.2, col: st.col === '#f6ecc8' ? '#1d3f55' : st.col, dim: dm, contested: isContested(f), small: true });
+      labels.push({ id: f.id, text: f.name, short: f.short, x: mid[0], y: mid[1] - 5, prio: 1.2, col: st.col === '#f6ecc8' ? '#1d3f55' : st.col, dim: dm, contested: isContested(f), small: true });
       if (!dm) flows.push({ id: f.id, pts: main, col: f.layer === 'routes' && f.kind === 'sea' ? '#fff8e0' : '#ffe8a0' });
     }
   }
@@ -718,6 +778,8 @@ function drawBadge(ctx: CanvasRenderingContext2D, b: { x: number; y: number; let
 export interface Label {
   id: string;
   text: string;
+  /** A shorter form for small scales, used when the full name would not fit. */
+  short?: string;
   x: number;
   y: number;
   prio: number;
@@ -736,41 +798,96 @@ export interface Flow {
   col: string;
 }
 
-/** Places labels greedily by priority, skipping collisions. */
-export function drawLabels(ctx: CanvasRenderingContext2D, v: View, labels: Label[], opts: { selected?: string | null; hover?: string | null; showPaths: boolean }) {
-  const placed: [number, number, number, number][] = [];
+/** Greedy word wrap to a pixel width; a single over-long word keeps its own line. */
+export function wrapLabel(text: string, maxW: number): string[] {
+  const lines: string[] = [];
+  let cur = '';
+  for (const w of text.split(/\s+/)) {
+    const next = cur ? `${cur} ${w}` : w;
+    if (cur && measure(next) > maxW) {
+      lines.push(cur);
+      cur = w;
+    } else cur = next;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+
+/**
+ * The lines a label is drawn on: the full name if it fits, else its short
+ * form, else the name wrapped onto at most three lines (the short form if the
+ * full name needs more), widening only as far as the longest word needs.
+ * Never truncated.
+ */
+export function labelLines(text: string, short: string | undefined, maxW: number, star = ''): string[] {
+  const fits = (lines: string[], w: number) => lines.every((l, i) => measure(i === lines.length - 1 ? l + star : l) <= w);
+  const starred = (ls: string[]) => ls.map((l, i) => (i === ls.length - 1 ? l + star : l));
+  if (fits([text], maxW)) return [text + star];
+  if (short && fits([short], maxW)) return [short + star];
+  for (let w = maxW; ; w += 6) {
+    for (const t of short ? [text, short] : [text]) {
+      const ls = wrapLabel(t, w);
+      if (ls.length <= 3 && fits(ls, w)) return starred(ls);
+    }
+  }
+}
+
+/** Places labels greedily by priority, skipping collisions (and the sea names in `avoid`). */
+export function drawLabels(ctx: CanvasRenderingContext2D, v: View, labels: Label[], opts: { selected?: string | null; hover?: string | null; showPaths: boolean; avoid?: Box[] }) {
+  const placed: Box[] = [];
+  const avoid = opts.avoid || [];
   const span = v.w * v.dpp;
   const minPrio = (span > 250 ? 3.2 : span > 110 ? 2.4 : 0) + (v.w < 360 ? 0.7 : 0);
+  // Labels wider than this wrap, so a long name stays over its own region.
+  const maxW = Math.max(44, Math.min(84, Math.round(v.w * 0.2)));
   const sorted = [...labels].sort((a, b) => {
     const pa = (a.id === opts.selected ? 100 : 0) + (a.id === opts.hover ? 50 : 0) + (a.dim ? -50 : 0) + a.prio;
     const pb = (b.id === opts.selected ? 100 : 0) + (b.id === opts.hover ? 50 : 0) + (b.dim ? -50 : 0) + b.prio;
     return pb - pa;
   });
+  const LH = LINE_H - 1;
   for (const l of sorted) {
-    if (l.dim && l.id !== opts.selected && l.id !== opts.hover) continue;
-    if (l.small && !opts.showPaths && l.id !== opts.selected && l.id !== opts.hover) continue;
-    if (l.prio < minPrio && l.id !== opts.selected && l.id !== opts.hover) continue;
-    const text = l.text.length > 34 ? l.text.slice(0, 32) + '…' : l.text;
-    const label = text + (l.starred ? '*' : '');
-    const w = measure(label) + 4;
-    const hgt = 11;
-    const x = Math.max(2, Math.min(v.w - w - 2, Math.round(l.anchor === 'left' ? l.x : l.x - w / 2)));
-    const y = Math.round(l.y - (l.anchor === 'left' ? 0 : 5));
-    if (l.x < 0 || l.x > v.w || y < 2 || y + hgt > v.h - 2) continue;
-    if (placed.some(([a, b, c, d]) => x < c && x + w > a && y < d && y + hgt > b)) continue;
-    placed.push([x, y, x + w, y + hgt]);
     const emph = l.id === opts.selected || l.id === opts.hover;
+    if (l.dim && !emph) continue;
+    if (l.small && !opts.showPaths && !emph) continue;
+    if (l.prio < minPrio && !emph) continue;
+    const lines = labelLines(l.text, l.short, emph ? Math.max(maxW, 120) : maxW, l.starred ? '*' : '');
+    const w = Math.max(...lines.map(measure)) + 4;
+    const hgt = lines.length * LH + 1;
+    if (l.x < 0 || l.x > v.w) continue;
+    const x = Math.max(2, Math.min(v.w - w - 2, Math.round(l.anchor === 'left' ? l.x : l.x - w / 2)));
+    const y0 = Math.round(l.y - (l.anchor === 'left' ? 0 : hgt / 2));
+    // On its anchor if there is room, else one line above or below it: still beside its region.
+    let y = NaN;
+    let box: Box = [0, 0, 0, 0];
+    for (const dy of [0, -LINE_H, LINE_H]) {
+      const yy = y0 + dy;
+      const bb: Box = [x, yy, x + w, yy + hgt];
+      if (yy < 2 || yy + hgt > v.h - 2) continue;
+      if (placed.some((b) => overlaps(b, bb))) continue;
+      if (!emph && avoid.some((b) => overlaps(b, bb, 1))) continue;
+      y = yy;
+      box = bb;
+      break;
+    }
+    if (Number.isNaN(y)) continue;
+    placed.push(box);
     if (emph) {
       ctx.fillStyle = 'rgba(255,248,224,0.92)';
       ctx.fillRect(x - 1, y + 1, w, hgt - 1);
     }
     const fg = emph ? '#2a1a0c' : l.light ? '#f4f0e0' : '#fff6dc';
     const sh = emph ? '#f4e8c8' : '#2a1a0c';
-    drawText(ctx, label, x + 2, y, fg, { shadow: sh });
-    if (l.contested) {
-      ctx.fillStyle = emph ? '#2a1a0c' : '#fff6dc';
-      for (let i = 0; i < w - 4; i += 3) ctx.fillRect(x + 2 + i, y + hgt - 1, 1, 1);
-    }
+    lines.forEach((t, i) => {
+      const lw = measure(t) + 4;
+      // multi-line labels are centred line by line; left-anchored ones stay flush left
+      const lx = l.anchor === 'left' || lines.length === 1 ? x : x + Math.round((w - lw) / 2);
+      drawText(ctx, t, lx + 2, y + i * LH, fg, { shadow: sh });
+      if (l.contested) {
+        ctx.fillStyle = emph ? '#2a1a0c' : '#fff6dc';
+        for (let k = 0; k < lw - 4; k += 3) ctx.fillRect(lx + 2 + k, y + i * LH + LINE_H - 1, 1, 1);
+      }
+    });
   }
 }
 

@@ -100,8 +100,10 @@ describe('catalogue', () => {
               .every((w) => hay.includes(w));
           expect(ok, `${e.id}: ${c}`).toBe(true);
         }
-    // The fixture's repository is detected from its provenance.
-    expect(cat.byId.get('isrc:s-test-letter')?.repository).toBe('Cambridge University Library');
+    // A real document's repository is detected from its provenance...
+    expect(cat.byId.get('isrc:s-test-real')?.repository).toBe('Cambridge University Library');
+    // ...but an invented document is held nowhere, whatever its provenance says.
+    expect(cat.byId.get('isrc:s-test-letter')?.repository).toBeUndefined();
   });
 
   it('dates parse into sensible ranges', () => {

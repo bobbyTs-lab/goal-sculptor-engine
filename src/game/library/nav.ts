@@ -42,6 +42,9 @@ export function closeOrBack(game: Game, done: (c: boolean) => void, props?: Reco
 
 const CALL: Record<string, string> = {
   source: 'SRC',
+  study: 'SCH',
+  composite: 'CMP',
+  fiction: 'FIC',
   evidence: 'EV',
   work: 'BIB',
   scholar: 'BIO',

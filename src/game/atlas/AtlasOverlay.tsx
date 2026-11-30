@@ -10,7 +10,7 @@ import {
 } from './query';
 import { fmtYear, periodForAge, roman } from './periods';
 import { citeText } from './bib';
-import { clampView, drawFlows, drawLabels, featureCentre, hitTest, renderBase, renderFeatures, unproject, type Flow, type Hit, type Label, type View } from './render';
+import { clampView, drawFlows, drawLabels, featureCentre, hitTest, renderBase, renderFeatures, unproject, type Box, type Flow, type Hit, type Label, type View } from './render';
 import { isNodeUnlocked, kgNode, nodeAgeHint, syncKnowledge } from '../knowledge/state';
 import './atlas.css';
 
@@ -52,8 +52,8 @@ function MapPane({ period, shared, caption, compact }: { period: Period; shared:
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [size, setSize] = useState({ w: 480, h: 240, s: 2 });
   const [hover, setHover] = useState<{ id: string; x: number; y: number } | null>(null);
-  const layerRef = useRef<{ img: HTMLCanvasElement; hits: Hit[]; labels: Label[]; flows: Flow[]; v: View } | null>(null);
-  const baseRef = useRef<{ key: string; cv: HTMLCanvasElement } | null>(null);
+  const layerRef = useRef<{ img: HTMLCanvasElement; hits: Hit[]; labels: Label[]; flows: Flow[]; v: View; sea: Box[] } | null>(null);
+  const baseRef = useRef<{ key: string; cv: HTMLCanvasElement; sea: Box[] } | null>(null);
   const drag = useRef<{ x: number; y: number; lon: number; lat: number; moved: boolean } | null>(null);
   const hoverRef = useRef<string | null>(null);
   hoverRef.current = hover?.id || null;
@@ -84,8 +84,8 @@ function MapPane({ period, shared, caption, compact }: { period: Period; shared:
       const cv = document.createElement('canvas');
       cv.width = view.w;
       cv.height = view.h;
-      renderBase(cv.getContext('2d')!, view, period);
-      baseRef.current = { key, cv };
+      const sea = renderBase(cv.getContext('2d')!, view, period);
+      baseRef.current = { key, cv, sea };
     }
     const img = document.createElement('canvas');
     img.width = view.w;
@@ -94,7 +94,7 @@ function MapPane({ period, shared, caption, compact }: { period: Period; shared:
     ctx.drawImage(baseRef.current.cv, 0, 0);
     const feats = FEATURES.filter((f) => shared.layers.has(f.layer) && visibleIn(f, period));
     const out = renderFeatures(ctx, view, feats, { period, layers: shared.layers, selected: shared.selected, highlight: shared.highlight, reduceMotion: shared.reduceMotion });
-    layerRef.current = { img, ...out, v: view };
+    layerRef.current = { img, ...out, v: view, sea: baseRef.current.sea };
   }, [period, view, shared.layers, shared.selected, shared.highlight, shared.reduceMotion]);
 
   // draw loop
@@ -112,7 +112,7 @@ function MapPane({ period, shared, caption, compact }: { period: Period; shared:
         ctx.imageSmoothingEnabled = false;
         ctx.drawImage(L.img, 0, 0);
         if (!shared.reduceMotion) drawFlows(ctx, L.flows, time / 1000);
-        drawLabels(ctx, L.v, L.labels, { selected: shared.selected, hover: hoverRef.current, showPaths: L.v.dpp * L.v.w < 200 });
+        drawLabels(ctx, L.v, L.labels, { selected: shared.selected, hover: hoverRef.current, showPaths: L.v.dpp * L.v.w < 200, avoid: L.sea });
       }
       if (!shared.reduceMotion) raf = requestAnimationFrame(draw);
     };

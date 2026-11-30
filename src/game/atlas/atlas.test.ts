@@ -185,3 +185,26 @@ describe('atlas logic', () => {
     expect(fl.every((f) => f.region === 'africa')).toBe(true);
   });
 });
+
+describe('atlas map labels', () => {
+  it('wraps long names instead of truncating them, and uses short forms only when needed', async () => {
+    const { labelLines, wrapLabel } = await import('./render');
+    const { measure } = await import('../engine/font');
+    expect(wrapLabel('Aboriginal and Torres Strait Islander nations', 70).length).toBeGreaterThan(1);
+    for (const f of FEATURES) {
+      if (f.short) {
+        expect(f.short.length, f.id).toBeLessThan(f.name.length);
+        expect(canvasSafe(f.short), f.id).toBe(true);
+      }
+      for (const maxW of [44, 70, 84]) {
+        const lines = labelLines(f.name, f.short, maxW, '*');
+        expect(lines.join(' '), f.id).not.toContain('…');
+        expect(lines.length, f.id).toBeLessThanOrEqual(3);
+        // Every word of the label is shown: the full name, or the short form whole.
+        expect([f.name, f.short], f.id).toContain(lines.join(' ').replace(/\*$/, ''));
+      }
+      if (measure(f.name) <= 84) expect(labelLines(f.name, f.short, 84)).toEqual([f.name]);
+    }
+    expect(labelLines('Harappan (Indus) civilisation', 'Harappan', 70)).toEqual(['Harappan']);
+  });
+});

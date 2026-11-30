@@ -611,7 +611,39 @@
   font-style: italic;
 }
 
+.cx-viva-reply .cx-kicker,
+.cx-viva-made .cx-kicker {
+  display: block;
+  font-style: normal;
+}
+
+.cx-viva-made {
+  margin: 10px 0;
+  padding: 8px 12px;
+  border: 2px dashed var(--vv-gold);
+  background: rgba(255, 224, 138, 0.06);
+}
+
 /* ------------------------------- self-marking ------------------------------ */
+
+.cx-viva-offline {
+  margin: 0 0 10px;
+  padding: 6px 10px;
+  border: 1px solid rgba(216, 208, 232, 0.3);
+  background: rgba(0, 0, 0, 0.2);
+  font-size: 15px;
+}
+
+.cx-viva-offline summary {
+  cursor: pointer;
+}
+
+.cx-viva-offline ul {
+  margin: 4px 0 2px;
+  padding-left: 20px;
+  font-size: 14px;
+}
+
 
 .cx-viva-sentences {
   margin: 6px 0 10px;

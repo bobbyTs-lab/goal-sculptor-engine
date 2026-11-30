@@ -22,6 +22,20 @@ const TABS = [
 ] as const;
 type Tab = (typeof TABS)[number]['id'];
 
+/** Where to go for a lead the journal cannot show on the map: the seminar and the transfer task. */
+const WHERE: Record<string, { text: string; button: string; overlay: string }> = {
+  seminar: {
+    text: 'Open the Seminar tab above (or visit the seminar alcove in the Archive).',
+    button: 'Go to the seminar',
+    overlay: 'inv-seminar',
+  },
+  transfer: {
+    text: 'Open the Transfer tab above: a document you have never seen is waiting.',
+    button: 'Go to the transfer task',
+    overlay: 'inv-transfer',
+  },
+};
+
 function Goals({ inv }: { inv: Inv }) {
   const goals = inv.ctl.goals();
   const next = goals.findIndex((g) => !g.done);
@@ -41,15 +55,28 @@ function Goals({ inv }: { inv: Inv }) {
       </div>
       <h3 className="cx-jhead">Lines of inquiry</h3>
       <ol className="cx-goals">
-        {goals.map((g, i) => (
-          <li key={i} className={`${g.done ? 'done' : ''} ${i === next ? 'next' : ''}`}>
-            <span className="cx-box" aria-hidden>
-              {g.done && <PixelIcon name="check" />}
-            </span>
-            <span className="cx-goal-text">{g.text}</span>
-            <span className="cx-goal-state">{g.done ? 'done' : i === next ? 'current lead' : ''}</span>
-          </li>
-        ))}
+        {goals.map((g, i) => {
+          const where = i === next ? WHERE[inv.q.goals[i]?.done] : undefined;
+          return (
+            <li key={i} className={`${g.done ? 'done' : ''} ${i === next ? 'next' : ''}`}>
+              <span className="cx-box" aria-hidden>
+                {g.done && <PixelIcon name="check" />}
+              </span>
+              <span className="cx-goal-text">
+                {g.text}
+                {where && (
+                  <span className="cx-inv-goal-where">
+                    <PixelIcon name="pin" /> {where.text}{' '}
+                    <button className="cx-linkbtn" onClick={() => go(inv, where.overlay)}>
+                      {where.button}
+                    </button>
+                  </span>
+                )}
+              </span>
+              <span className="cx-goal-state">{g.done ? 'done' : i === next ? 'current lead' : ''}</span>
+            </li>
+          );
+        })}
       </ol>
     </div>
   );
@@ -189,7 +216,7 @@ function Breakthroughs({ inv }: { inv: Inv }) {
             <p>{b.text}</p>
             {b.resolves?.length ? (
               <div className="cx-bt-res">
-                <PixelIcon name="star" /> Resolved in the reconstruction: {listJoin(b.resolves.map(regionName))}
+                <PixelIcon name="star" /> Resolved in the reconstruction: {listJoin([...new Set(b.resolves.map(regionName))])}
               </div>
             ) : null}
           </div>

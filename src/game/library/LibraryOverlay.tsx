@@ -447,8 +447,12 @@ export function LibraryOverlay({ game, done, props }: ModuleOverlayProps) {
                       <div>
                         <div className="owl">Minerva, keeper of the reading room</div>
                         <p style={{ maxWidth: 420 }}>
-                          “Everything you have found in the Archive is catalogued here: {counts.source} primary sources, {counts.evidence} evidence cards, {counts.work} works of scholarship and{' '}
-                          {counts.scholar} historians. Ask for a card, and I shall lay it on the desk.”
+                          “Everything you have found in the Archive is catalogued here: {counts.source || 0} primary sources, {counts.evidence || 0} evidence cards,{' '}
+                          {(counts.work || 0) + (counts.study || 0)} works and extracts of scholarship and {counts.scholar || 0} historians.
+                          {counts.composite || counts.fiction
+                            ? ` The ${(counts.composite || 0) + (counts.fiction || 0)} composite teaching documents and pieces of in-game fiction are labelled as such: they are not real sources.`
+                            : ''}{' '}
+                          Ask for a card, and I shall lay it on the desk.”
                         </p>
                         <p style={{ fontSize: 14, color: '#a9c4b0' }}>Tip: search by who made a record, not only by what it is about.</p>
                       </div>

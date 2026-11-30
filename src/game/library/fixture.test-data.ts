@@ -1,7 +1,9 @@
 /**
  * A small investigation used only by the Library's tests, so that the
  * catalogue's handling of investigations is exercised before the real
- * investigation content lands. Its sources are labelled composites.
+ * investigation content lands. It holds one document of each class: a
+ * labelled composite, a real (paraphrased) letter, a work of scholarship and
+ * a piece of in-game fiction.
  */
 import type { Investigation } from '../investigation/types';
 
@@ -73,6 +75,44 @@ export const FIXTURE_INVESTIGATION: Investigation = {
       text: 'The sea took it, my brother.',
       probes: [{ id: 'p1', question: 'Who wrote it?', answer: 'An agent.' }],
       claims: ['c-test-geniza'],
+    },
+    {
+      id: 's-test-real',
+      title: 'A real letter, paraphrased',
+      kind: 'letter',
+      authenticity: 'authentic-paraphrase',
+      creator: 'A merchant of Aden',
+      date: 'c. 1145',
+      place: 'Aden',
+      provenance: 'Kept in the genizah of the Ben Ezra Synagogue; now in Cambridge University Library (Taylor-Schechter collection).',
+      translation: 'Paraphrase of a published translation.',
+      text: 'The pepper is sold.',
+      probes: [{ id: 'p1', question: 'Who wrote it?', answer: 'A merchant.' }],
+    },
+    {
+      id: 's-test-study',
+      title: 'A test study of geniza trade',
+      kind: 'scholarship',
+      authenticity: 'authentic-paraphrase',
+      creator: 'Test Author',
+      date: '1999',
+      place: 'A university press',
+      provenance: 'Published book, paraphrased.',
+      text: 'Trust rested on courts as well as reputation.',
+      probes: [{ id: 'p1', question: 'What does it argue?', answer: 'Courts mattered.' }],
+    },
+    {
+      id: 's-test-draft',
+      title: 'A draft chapter',
+      kind: 'scholarship',
+      authenticity: 'composite',
+      creator: 'Teodor Vance, reader of the Archive',
+      date: 'This week',
+      place: 'The Archive',
+      provenance: 'Left on a desk.',
+      translation: 'Composite teaching document modelled on popular summaries of geniza trade.',
+      text: 'Merchants trusted only their kin.',
+      probes: [{ id: 'p1', question: 'Who wrote it?', answer: 'Vance.' }],
     },
   ],
   clues: [],

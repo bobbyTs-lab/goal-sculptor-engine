@@ -25,7 +25,8 @@ import type {
   Verdict,
   WeighBin,
 } from './types';
-import type { WrittenResult } from './rubric';
+import type { WrittenContext, WrittenResult } from './rubric';
+import { LADDER } from './calibration';
 
 export interface Part {
   id: string;
@@ -39,7 +40,7 @@ export interface Structured {
   /** Skill-level observations: never "item 3 was wrong". */
   strengths: string[];
   improve: string[];
-  extra?: { concession?: number; calibration?: number; bias?: number; dismissals?: number };
+  extra?: { concession?: number; calibration?: number; bias?: number; dismissals?: number; over?: number; under?: number; direction?: Direction };
 }
 
 const clamp = (x: number) => Math.max(0, Math.min(1, x));
@@ -64,55 +65,116 @@ export interface PlayerLink {
   type: LinkType;
 }
 
-export function scoreDiagram(f: SynthesisForm, links: PlayerLink[]): Structured & { detail: { core: number; unsupported: number; contested: number } } {
+/** What the committee makes of one drawn link. */
+export interface LinkJudgement {
+  /** Index of the committee's link it matches, or -1. */
+  index: number;
+  credit: number;
+  /** core / valid / contested: a link the committee can defend; unsupported: both cards belong to the story, but nothing joins them; nonsense: a card that belongs to no chain in this question. */
+  kind: 'core' | 'valid' | 'contested' | 'unsupported' | 'nonsense';
+}
+
+/** Cards no recognised link uses: placed on the board to tempt. */
+export const distractorsOf = (f: SynthesisForm) => f.cards.filter((c) => !f.links.some((k) => k.a === c.id || k.b === c.id)).map((c) => c.id);
+
+export function judgeLink(f: SynthesisForm, l: PlayerLink): LinkJudgement {
+  let best = -1;
+  let got = 0;
+  f.links.forEach((k, i) => {
+    const same = k.a === l.a && k.b === l.b;
+    const reversed = k.a === l.b && k.b === l.a;
+    if (!same && !reversed) return;
+    const par = l.type === 'parallels' || k.types.includes('parallels');
+    let c = 0;
+    if (k.types.includes(l.type) && (same || par)) c = 1;
+    else if (same) c = 0.5;
+    else c = 0.25;
+    if (k.status === 'contested') c *= 0.5;
+    if (c > got) {
+      got = c;
+      best = i;
+    }
+  });
+  if (best >= 0) return { index: best, credit: got, kind: f.links[best].status };
+  const dis = distractorsOf(f);
+  return { index: -1, credit: 0, kind: dis.includes(l.a) || dis.includes(l.b) ? 'nonsense' : 'unsupported' };
+}
+
+/** What a link the cards cannot carry costs: a joined distractor costs more than a missing mechanism. */
+export const LINK_COST = { unsupported: 0.2, nonsense: 0.35 };
+
+/**
+ * Only links the committee can defend from the cards earn credit. Every
+ * other link counts against the diagram: drawing everything is not a
+ * strategy.
+ */
+export function scoreDiagram(f: SynthesisForm, links: PlayerLink[]): Structured & { detail: { core: number; unsupported: number; nonsense: number; contested: number } } {
   const credit = new Map<number, number>();
   let unsupported = 0;
+  let nonsense = 0;
   let contested = 0;
   for (const l of links) {
-    let best = -1;
-    let got = 0;
-    f.links.forEach((k, i) => {
-      const same = k.a === l.a && k.b === l.b;
-      const reversed = k.a === l.b && k.b === l.a;
-      if (!same && !reversed) return;
-      const par = l.type === 'parallels' || k.types.includes('parallels');
-      let c = 0;
-      if (k.types.includes(l.type) && (same || par)) c = 1;
-      else if (same) c = 0.5;
-      else c = 0.25;
-      if (k.status === 'contested') c *= 0.5;
-      if (c > got) {
-        got = c;
-        best = i;
-      }
-    });
-    if (best < 0) unsupported++;
+    const j = judgeLink(f, l);
+    if (j.kind === 'unsupported') unsupported++;
+    else if (j.kind === 'nonsense') nonsense++;
     else {
-      if (f.links[best].status === 'contested') contested++;
-      credit.set(best, Math.max(credit.get(best) || 0, got));
+      if (j.kind === 'contested') contested++;
+      credit.set(j.index, Math.max(credit.get(j.index) || 0, j.credit));
     }
   }
   const earned = [...credit.values()].reduce((a, b) => a + b, 0);
   const core = f.links.filter((k, i) => k.status === 'core' && (credit.get(i) || 0) >= 0.5).length;
-  const score = clamp(Math.min(1, earned / f.need) - 0.15 * unsupported);
+  const score = clamp(Math.min(1, earned / f.need) - LINK_COST.unsupported * unsupported - LINK_COST.nonsense * nonsense);
   const coreTotal = f.links.filter((k) => k.status === 'core').length;
+  const bad = unsupported + nonsense;
   const strengths: string[] = [];
   const improve: string[] = [];
-  if (core / coreTotal >= 0.75 && unsupported <= 1) strengths.push('You connected developments across regions with links the evidence supports.');
+  if (nonsense) improve.push('You joined a card that belongs to no chain in this question. Before you draw an arrow, ask whether the dates and places allow any mechanism at all.');
+  if (unsupported) improve.push(`You drew ${unsupported === 1 ? 'a link' : 'links'} the cards could not carry. For every arrow, name the mechanism that carries the effect.`);
+  if (core / coreTotal >= 0.75 && !bad) strengths.push('You connected developments across regions with links the evidence supports, and drew none it cannot carry.');
   if (core / coreTotal < 0.5) improve.push('Your diagram missed connections the cards support. Trace each development to what it made possible, region by region.');
-  if (unsupported >= 2) improve.push('You drew links the cards could not carry. For every arrow, name the mechanism that carries the effect.');
-  if (contested && !improve.length) strengths.push('You were willing to draw a contested link, which is where an argument is most exposed.');
-  return { parts: [{ id: 'diagram', label: 'Diagram', score, weight: 1 - WRITTEN_WEIGHT.synthesis }], strengths, improve, detail: { core, unsupported, contested } };
+  if (contested && !bad && core / coreTotal >= 0.5) strengths.push('You were willing to draw a contested link, which is where an argument is most exposed.');
+  return { parts: [{ id: 'diagram', label: 'Diagram', score, weight: 1 - WRITTEN_WEIGHT.synthesis }], strengths, improve, detail: { core, unsupported, nonsense, contested } };
+}
+
+/** The diagram as context for the written justification (see rubric.ts, WrittenContext). */
+export function diagramContext(f: SynthesisForm, links: PlayerLink[]): WrittenContext {
+  const judged = links.map((l) => ({ a: l.a, b: l.b, ok: judgeLink(f, l).kind !== 'unsupported' && judgeLink(f, l).kind !== 'nonsense' }));
+  const contestedEnds = f.links.filter((k) => k.status === 'contested').flatMap((k) => [k.a, k.b]);
+  return {
+    cards: f.cards.map((c) => ({ id: c.id, label: c.label, terms: c.terms })),
+    links: judged,
+    uncertain: [...new Set([...links.flatMap((l) => [l.a, l.b]), ...contestedEnds])],
+  };
 }
 
 /* --------------------------------- stage II -------------------------------- */
 
 const ORDER: SourceBin[] = ['establishes', 'suggests', 'cannot'];
 
+export const SOURCE_BIN_LABELS: Record<SourceBin, string> = { establishes: 'Establishes', suggests: 'Suggests only', cannot: 'Cannot show' };
+
+/** Which way a candidate's misjudgements ran, counted item by item. */
+export type Direction = 'none' | 'over' | 'under' | 'mixed';
+
+export const directionOf = (over: number, under: number): Direction => (over && under ? 'mixed' : over ? 'over' : under ? 'under' : 'none');
+
+const statements = (n: number) => `${n} statement${n === 1 ? '' : 's'}`;
+
+/** The one bin or rung every answer used, if the candidate never moved. */
+function sameEverywhere<T extends string>(answers: Record<string, T | undefined>, n: number): T | null {
+  const vals = Object.values(answers).filter(Boolean) as T[];
+  return n >= 4 && vals.length === n && new Set(vals).size === 1 ? vals[0] : null;
+}
+
 export function scoreSourceBins(f: SourcesForm, answers: Record<string, SourceBin | undefined>): Structured {
   let sum = 0;
-  let over = 0;
-  let under = 0;
+  // Over-claims, by the bin chosen: "establishes" for what it only suggests or cannot show; "suggests" for what lies beyond it.
+  let overEstablish = 0;
+  let overSuggest = 0;
+  // Under-claims: "suggests" for what it establishes; "cannot" for what it does bear on.
+  let underSuggest = 0;
+  let underCannot = 0;
   for (const s of f.statements) {
     const a = answers[s.id];
     if (!a) continue;
@@ -124,17 +186,39 @@ export function scoreSourceBins(f: SourcesForm, answers: Record<string, SourceBi
     const near = Math.min(...s.accept.map((x) => Math.abs(ORDER.indexOf(x) - ai)));
     if (near === 1) sum += 0.5;
     const nearest = s.accept.map((x) => ORDER.indexOf(x)).sort((x, y) => Math.abs(x - ai) - Math.abs(y - ai))[0];
-    if (ai < nearest) over++;
-    else under++;
+    if (ai < nearest) {
+      if (a === 'establishes') overEstablish++;
+      else overSuggest++;
+    } else if (a === 'cannot') underCannot++;
+    else underSuggest++;
   }
+  const over = overEstablish + overSuggest;
+  const under = underSuggest + underCannot;
+  const direction = directionOf(over, under);
   const score = clamp(sum / f.statements.length);
   const strengths: string[] = [];
   const improve: string[] = [];
+  const same = sameEverywhere(answers, f.statements.length);
   if (score >= 0.8) strengths.push('You judged well what a document can establish, what it only suggests, and what lies beyond it.');
-  if (over >= 2) improve.push('You let documents establish more than they can. Ask whether the author was placed to know, and whether anything else corroborates it.');
-  if (under >= 2) improve.push('You were more cautious than the evidence requires: a source can establish directly what its makers did, said and wanted.');
-  return { parts: [{ id: 'bins', label: 'What it can show', score, weight: 1 - WRITTEN_WEIGHT.sources }], strengths, improve };
+  if (same && score < 0.8) improve.push(`You put every statement in the same column ("${SOURCE_BIN_LABELS[same]}"). A document establishes some things, hints at others and is silent on the rest; the skill is telling them apart.`);
+  const tooFar = [
+    overEstablish ? 'ask whether the author was placed to know, and whether anything corroborates it, before you let a document establish a point' : '',
+    overSuggest ? 'ask whether the document bears on the point at all: "suggests" is still a claim' : '',
+  ].filter(Boolean);
+  const tooLittle = [
+    underSuggest ? 'remember that a source can establish directly what its makers did, said and wanted' : '',
+    underCannot ? 'do not rule out what the document does bear on: silence on one point is not silence on all' : '',
+  ].filter(Boolean);
+  if (over + under >= 2 || (score < 0.8 && over + under)) {
+    if (direction === 'mixed')
+      improve.push(`Your misjudgements ran both ways: you claimed too much for ${statements(over)} and too little for ${statements(under)}. Where you went too far, ${tooFar.join('; and ')}. Where you held back, ${tooLittle.join('; and ')}.`);
+    else if (direction === 'over') improve.push(`Where you misjudged, you claimed too much (${statements(over)}). ${cap(tooFar.join('; and '))}.`);
+    else improve.push(`Where you misjudged, you were more cautious than the evidence requires (${statements(under)}). ${cap(tooLittle.join('; and '))}.`);
+  }
+  return { parts: [{ id: 'bins', label: 'What it can show', score, weight: 1 - WRITTEN_WEIGHT.sources }], strengths, improve, extra: { over, under, direction } };
 }
+
+const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 /* -------------------------------- stage III -------------------------------- */
 
@@ -264,6 +348,8 @@ export interface DefenceResponse {
   revise?: boolean;
   /** Optional words in the candidate's own voice. */
   words?: string;
+  /** The reply chosen (its id in the objection's replies). */
+  reply?: string;
 }
 
 /** Points for one response, given the current position: 0–2. Exported for the tests. */
@@ -343,10 +429,15 @@ export function scoreDefence(f: DefenceForm, start: string, responses: DefenceRe
 
 export const RUNGS: Certainty[] = ['established', 'strong', 'plausible', 'uncertain', 'unsupported'];
 
+/** The most a calibration paper can earn with every statement on the same rung. */
+export const SAME_RUNG_CAP = 0.4;
+
 export function scoreCalibration(f: CalibrationForm, answers: Record<string, Certainty | undefined>): Structured {
   let sum = 0;
   let bias = 0;
   let n = 0;
+  let over = 0;
+  let under = 0;
   for (const s of f.statements) {
     const a = answers[s.id];
     if (!a) continue;
@@ -360,16 +451,25 @@ export function scoreCalibration(f: CalibrationForm, answers: Record<string, Cer
     const nearest = acc.sort((x, y) => Math.abs(x - ai) - Math.abs(y - ai))[0];
     if (Math.abs(nearest - ai) === 1) sum += 0.5;
     bias += ai - nearest;
+    // RUNGS run from firmest to weakest: a lower index than the evidence allows is over-confidence
+    if (ai < nearest) over++;
+    else under++;
   }
-  const score = clamp(sum / f.statements.length);
+  const same = sameEverywhere(answers, f.statements.length);
+  // one rung for everything is not calibration, however many statements it happens to fit
+  const score = Math.min(clamp(sum / f.statements.length), same ? SAME_RUNG_CAP : 1);
   const b = n ? bias / n : 0;
+  const direction = directionOf(over, under);
   const strengths: string[] = [];
   const improve: string[] = [];
   if (score >= 0.8) strengths.push('Your certainty tracked the evidence: you knew what is settled, what is likely and what is open.');
-  if (b <= -0.35) improve.push('Your certainty ran ahead of the evidence. Before you call something established, ask who disputes it, and on what grounds.');
-  if (b >= 0.35) improve.push('You doubted what the evidence establishes. Calibration cuts both ways: some things are known.');
-  if (score < 0.8 && Math.abs(b) < 0.35) improve.push('Your judgements scattered in both directions. Anchor each one in what kind of evidence exists for it.');
-  return { parts: [{ id: 'ladder', label: 'Calibration', score, weight: 1 }], strengths, improve, extra: { calibration: score, bias: b } };
+  if (same && score < 0.8) improve.push(`You gave every statement the same rung ("${LADDER.find((l) => l.id === same)?.label || same}"). Calibration means moving: some claims are settled, some are open, and some have no support at all.`);
+  if (over + under >= 2 || (score < 0.8 && over + under)) {
+    if (direction === 'mixed') improve.push(`Your misjudgements ran both ways: too sure on ${statements(over)}, too doubtful on ${statements(under)}. Anchor each judgement in the kind of evidence that exists for it.`);
+    else if (direction === 'over') improve.push(`Your certainty ran ahead of the evidence on ${statements(over)}. Before you call something established, ask who disputes it, and on what grounds.`);
+    else improve.push(`You doubted what the evidence supports on ${statements(under)}. Calibration cuts both ways: some things are known.`);
+  }
+  return { parts: [{ id: 'ladder', label: 'Calibration', score, weight: 1 }], strengths, improve, extra: { calibration: score, bias: b, over, under, direction } };
 }
 
 /* ------------------------------ stage totals ------------------------------- */

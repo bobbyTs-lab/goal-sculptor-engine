@@ -429,9 +429,18 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
       )}
       {row(
         'Academic detail',
-        <select value={s.density ?? 'calm'} onChange={(e) => upd({ density: e.target.value as 'calm' | 'detailed' })} aria-label="Academic detail while exploring">
-          <option value="calm">Calm: details on request</option>
-          <option value="detailed">Detailed: show apparatus everywhere</option>
+        <select
+          value={s.density ?? 'calm'}
+          onChange={(e) => upd({ density: e.target.value as 'calm' | 'detailed' })}
+          aria-label="Academic detail while exploring"
+          style={{ font: 'inherit', fontSize: 15, color: '#f4f0ff', background: '#1c1940', border: '2px solid #a8a0d0', padding: '4px 8px', colorScheme: 'dark', flex: '0 1 auto', minWidth: 0, maxWidth: 360 }}
+        >
+          <option value="calm" title="Calm: sources, claims and notes open when you ask" style={{ color: '#f4f0ff', background: '#1c1940' }}>
+            On request
+          </option>
+          <option value="detailed" title="Detailed: the apparatus is shown everywhere" style={{ color: '#f4f0ff', background: '#1c1940' }}>
+            Everywhere
+          </option>
         </select>,
       )}
       <div className="cx-sep" />
@@ -553,9 +562,16 @@ export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open
   if (!isStandalone()) items.push(['Leave to TELOS', () => (location.href = '/')]);
   return (
     <Panel accent="#ffe08a" kicker={rankOf(game.save)} title="Paused" onClose={() => done(true)}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 8, maxWidth: 380 }}>
+      {/* Two columns, so every item fits without scrolling, even with a case open. */}
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, maxWidth: 640 }}>
         {items.map(([l, f], i) => (
-          <button key={l} className={`cx-btn ${i === 0 ? 'primary' : ''}`} onClick={() => (audio.sfx('select'), f())} autoFocus={i === 0}>
+          <button
+            key={l}
+            className={`cx-btn ${i === 0 ? 'primary' : ''}`}
+            onClick={() => (audio.sfx('select'), f())}
+            autoFocus={i === 0}
+            style={{ gridColumn: i === 0 ? '1 / -1' : undefined, whiteSpace: 'normal', overflowWrap: 'anywhere', lineHeight: 1.2, minHeight: 40 }}
+          >
             {l}
           </button>
         ))}
@@ -568,40 +584,49 @@ export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open
 
 export function AboutOverlay({ done }: { done: Done }) {
   return (
-    <Panel accent="#a8c8ff" kicker="About CHRONICLE" title="How this game teaches — and its limits" onClose={() => done(true)}>
+    <Panel accent="#a8c8ff" kicker="About CHRONICLE" title="What this game is, how it teaches, and its limits" onClose={() => done(true)}>
       <div className="cx-prose">
         <p>
-          CHRONICLE walks you through twelve “memories” of the world, from the first symbols to the present. Each Age teaches one expert habit of mind and asks you to practise
-          it on real evidence and real historiographical debates.
+          You are a new reader at the Archive, which rebuilds past places from evidence. You inherit the Unfinished Atlas of the late Dr Yusra Halvorsen, while the Archive’s
+          Council wants it finished as one settled Canon. Twelve investigations, one for each Age, from marks in an Ice Age cave to the files of a departing empire, ask
+          you to rebuild a place and argue about what happened there. The classic twelve Ages remain playable as the Classic Archive. At the end, a Viva asks you to defend your Atlas.
         </p>
-        <div className="cx-kicker">Design choices grounded in research</div>
+        <div className="cx-kicker">How it teaches</div>
         <ul>
           <li>
-            <b>Expert heuristics.</b> Sourcing, contextualisation and corroboration distinguish historians from novices (Wineburg, 1991, <i>J. Educ. Psych.</i>); document-based
-            curricula improve historical thinking and reading (Reisman, 2012, <i>Cognition and Instruction</i>). Sources therefore make you <i>source first</i>.
+            <b>Investigation.</b> You question people and sources, link evidence and fill in deductions. A reconstruction stays a sepia sketch until the evidence supports it.
+            Sources ask to be sourced before they are read, the habit that separates historians from novices (Wineburg, 1991; Reisman, 2012).
           </li>
           <li>
-            <b>Elaborated feedback.</b> Every option explains why it is right or wrong; explanatory feedback beats right/wrong feedback (Van der Kleij et al., 2015; Butler,
-            Godbole &amp; Marsh, 2013), and feedback removes the risk of learning a wrong option (Butler &amp; Roediger, 2008).
+            <b>Calibration.</b> You state how certain a conclusion is, from established to unsupported, and are scored on whether that certainty matches the evidence.
           </li>
           <li>
-            <b>Retrieval and spacing.</b> The Archive and Memory Gates use recall-first, interleaved, spaced review (Roediger &amp; Karpicke, 2006; Cepeda et al., 2006, 2008;
-            Brunmair &amp; Richter, 2019). The scheduler is FSRS-inspired; its parameters are hand-tuned rather than fitted to data.
+            <b>Seminars.</b> In each case you argue with real historians’ positions, then revise your view or defend it.
           </li>
           <li>
-            <b>Thin story, beautiful art, calm text.</b> Games help most with multiple sessions and scaffolding, while heavy narrative adds little (Clark, Tanner-Smith &amp;
-            Killingsworth, 2016). Animation pauses while you read, to avoid “seductive detail” costs (Sundararajan &amp; Adesope, 2020).
+            <b>Transfer.</b> Each case ends with a document you have not seen, to test whether the skill travels beyond the case that taught it.
           </li>
           <li>
-            <b>Honest imagination.</b> Every imagined voice is labelled. Quotations are verbatim from named translations or marked as paraphrase.
+            <b>Memory.</b> Recollection cards bring back what you learned, and feedback explains every answer (Roediger &amp; Karpicke, 2006; Butler &amp; Roediger, 2008).
           </li>
         </ul>
-        <div className="cx-kicker">What a game cannot do</div>
+        <div className="cx-kicker">What is fiction</div>
         <p>
-          A history doctorate takes most people seven or more years: comprehensive examinations on hundreds of books, research languages, archival work, and an original
-          contribution judged by peers. No game can confer that. What CHRONICLE can offer is a durable map of world history, the major historiographical debates, and practised
-          expert habits — roughly the foundation of a strong history graduate. The reading lists are the bridge to the rest.
+          The Archive, the Atlas and its whole cast (Minerva, Vance, the Council and the rest) are invented, and so are the composite characters you meet in the cases.
+          Composite teaching documents are written for the game, modelled on real records, and labelled as such; so is in-game fiction such as Vance’s Canon drafts. Real
+          sources are quoted from named translations or marked as paraphrase, and historical claims are traced to published scholarship in a claim register that marks
+          consensus, dispute, uncertainty and fiction.
         </p>
+        <div className="cx-kicker">Evidence base</div>
+        <p>
+          The design and the research behind it are set out in <i>docs/CHRONICLE.md</i>, and the state of every system in <i>docs/CHRONICLE-V4.md</i>.
+        </p>
+        <div className="cx-kicker">Honest limits</div>
+        <ul>
+          <li>No one outside development has playtested this version, and no historian has reviewed it. The content was checked against published scholarship by AI agents.</li>
+          <li>No learning study has been run, so no learning gain is claimed.</li>
+          <li>The diploma the Viva awards records habits practised in play. It is not an accredited qualification, no institution recognises it, and it confers no degree.</li>
+        </ul>
       </div>
     </Panel>
   );

@@ -56,6 +56,12 @@ interface Base {
   id: string;
   layer: LayerId;
   name: string;
+  /**
+   * A shorter map label for small scales, used only when the full name will
+   * not fit (for example "Harappan" for "Harappan (Indus) civilisation"). The
+   * full name is always shown in the side panel.
+   */
+  short?: string;
   naming: Naming;
   /** What the people of the time called it, or why the label is later. */
   nameNote?: string;

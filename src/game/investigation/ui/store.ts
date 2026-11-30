@@ -37,3 +37,14 @@ export function questUi(game: Game, questId: string): QuestUi {
   u.boardSeen = u.boardSeen || [];
   return u;
 }
+
+/**
+ * The name the reader signed in the prologue's register (the story keeps it
+ * at save.ext.story.name). Read only: the story owns it. 'Reader' is the
+ * story's own placeholder for an empty signature.
+ */
+export function readerName(game: Game): string | undefined {
+  const story = game.save.ext?.story as { name?: unknown } | undefined;
+  const n = typeof story?.name === 'string' ? story.name.trim() : '';
+  return n && n !== 'Reader' ? n : undefined;
+}

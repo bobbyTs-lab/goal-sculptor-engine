@@ -1,8 +1,8 @@
 import { badChars } from '../validate';
 import { FORMS, STAGE_ORDER, ALL_FORMS } from './bank';
 import { COMMITTEE } from './committee';
-import { CRITERIA, autoScore } from './rubric';
-import { RUNGS } from './scoring';
+import { CRITERIA, autoScore, anchorsIn } from './rubric';
+import { RUNGS, diagramContext, movePoints } from './scoring';
 import { contextWords, knownFor } from './scholars';
 import type { StageId, VivaForm, WrittenTask } from './types';
 
@@ -72,8 +72,16 @@ function checkWritten(w: WrittenTask, f: VivaForm, errs: string[]) {
     const r = autoScore(m, w, known, ctx);
     if (r.flags.length) errs.push(`${W}: model ${i + 1} trips offline flags ${r.flags.join(', ')}`);
     if (r.score < 0.75) errs.push(`${W}: model ${i + 1} scores only ${r.score.toFixed(2)} offline (${Object.entries(r.per).map(([k, v]) => `${k}=${v}`).join(' ')})`);
+    // Stage I: a model answer must also pass the stricter checks against a diagram of every link the committee recognises
+    if (f.stage === 'synthesis') {
+      const rc = autoScore(m, w, known, ctx, diagramContext(f, f.links.map((l) => ({ a: l.a, b: l.b, type: l.types[0] }))));
+      if (rc.flags.length || rc.score < 0.75) errs.push(`${W}: model ${i + 1} scores ${rc.score.toFixed(2)} against the full diagram (${Object.entries(rc.per).map(([k, v]) => `${k}=${v}`).join(' ')}) ${rc.flags.join(', ')}`);
+    }
   }
 }
+
+/** Words that would let a candidate choose a defence reply by its label rather than by reading it. */
+const MOVE_WORDS = /\b(concede\w*|qualif\w*|distinguish\w*|clarif\w*|dismiss\w*|counterexample\w*|restat\w*|hold firm)\b/i;
 
 const covers = <T extends string>(xs: { accept: T[] }[], want: T[]) => want.every((w) => xs.some((x) => x.accept.length === 1 && x.accept[0] === w));
 
@@ -85,6 +93,7 @@ function checkStage(f: VivaForm, errs: string[]) {
       const cards = new Set(f.cards.map((c) => c.id));
       if (cards.size !== f.cards.length) errs.push(`${W}: duplicate card ids`);
       for (const c of f.cards) if (c.x < 0 || c.x > 100 || c.y < 0 || c.y > 100) errs.push(`${W}: card ${c.id} off the board`);
+      for (const c of f.cards) if (!c.terms?.length || !anchorsIn(`${c.label}. ${c.detail}`, [{ id: c.id, terms: c.terms }]).length) errs.push(`${W}: card ${c.id} needs terms that match its own label or detail`);
       for (const l of f.links) if (!cards.has(l.a) || !cards.has(l.b)) errs.push(`${W}: link ${l.a}→${l.b} names a missing card`);
       const core = f.links.filter((l) => l.status === 'core').length;
       if (f.need > core) errs.push(`${W}: needs ${f.need} core links but has ${core}`);
@@ -169,6 +178,24 @@ function checkStage(f: VivaForm, errs: string[]) {
         if (someoneSafe && !o.answers.length && !o.distinguish && !o.clarify) errs.push(`${W}: objection by ${o.by} cannot be answered by anyone it misses`);
       }
       for (const p of f.positions) if (!f.objections.some((o) => o.hits.includes(p.id))) errs.push(`${W}: position ${p.id} faces no sound objection`);
+      for (const o of f.objections) {
+        const O = `${W}/${o.by}`;
+        if (o.replies.length < 4) errs.push(`${O}: needs at least 4 replies`);
+        if (new Set(o.replies.map((r) => r.id)).size !== o.replies.length) errs.push(`${O}: duplicate reply ids`);
+        for (const r of o.replies) {
+          const needsCard = r.move === 'evidence' || r.move === 'counterexample';
+          if (needsCard && !cards.has(r.card || '')) errs.push(`${O}/${r.id}: an evidence reply needs a card from the brief`);
+          if (!needsCard && r.card) errs.push(`${O}/${r.id}: only evidence replies carry a card`);
+          if (MOVE_WORDS.test(r.text)) errs.push(`${O}/${r.id}: reply text names a reasoning move`);
+        }
+        // every thesis the candidate might hold has a reply that meets the objection
+        for (const p of pos) {
+          const hit = o.hits.includes(p);
+          const best = Math.max(...o.replies.map((r) => movePoints(hit, o, { move: r.move, card: r.card, revise: !p.endsWith('r') })));
+          if (best < 2) errs.push(`${O}: no reply fully meets the objection for position ${p}`);
+        }
+        if (!o.replies.some((r) => r.move === 'concede' || r.move === 'qualify')) errs.push(`${O}: needs a reply that gives ground`);
+      }
       if (f.cards.length < 5) errs.push(`${W}: needs at least 5 cards`);
       break;
     }
