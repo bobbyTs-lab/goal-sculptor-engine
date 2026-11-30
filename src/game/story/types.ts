@@ -82,6 +82,12 @@ export interface Cond {
   relBelow?: [CastId, number];
   /** Counter at least. */
   count?: [Counter, number];
+  /** A scene has been finished / not yet finished. */
+  seen?: string;
+  notSeen?: string;
+  /** A margin note has been collected / not yet collected. */
+  hasNote?: string;
+  noNote?: string;
   /** Any of these holds. */
   any?: Cond[];
   /** All of these hold. */
@@ -134,7 +140,7 @@ export interface Line extends Effects {
   stage?: SpeakerId[];
 }
 
-export type ScenePhase = 'prologue' | 'before' | 'after' | 'viva' | 'finale';
+export type ScenePhase = 'prologue' | 'before' | 'after' | 'viva' | 'finale' | 'hub';
 
 export interface Scene {
   id: string;

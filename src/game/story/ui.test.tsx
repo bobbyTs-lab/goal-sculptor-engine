@@ -26,13 +26,13 @@ const Scene = () => getOverlay('story-scene')!;
 /** Drive a scene to its end: sign, choose the first option, skip otherwise. */
 function playThrough(done: ReturnType<typeof vi.fn>) {
   for (let i = 0; i < 200 && !done.mock.calls.length; i++) {
-    const input = document.querySelector<HTMLInputElement>('#cx-st-name');
+    const input = document.querySelector<HTMLInputElement>('#cx-story-name');
     if (input) {
       fireEvent.change(input, { target: { value: 'Ada' } });
       fireEvent.click(screen.getByRole('button', { name: 'Sign the register' }));
       continue;
     }
-    const choice = document.querySelector<HTMLButtonElement>('.cx-st-choices button');
+    const choice = document.querySelector<HTMLButtonElement>('.cx-story-choices button');
     if (choice) {
       fireEvent.click(choice);
       continue;
@@ -70,8 +70,8 @@ describe('story-scene overlay', () => {
     const done = vi.fn();
     const S = Scene();
     render(<S game={g} done={done} props={{ scene: 'after-age-1' }} />);
-    for (let i = 0; i < 20 && !document.querySelector('.cx-st-choices button'); i++) fireEvent.keyDown(window, { key: 'Enter' });
-    fireEvent.click(document.querySelector('.cx-st-choices button')!);
+    for (let i = 0; i < 20 && !document.querySelector('.cx-story-choices button'); i++) fireEvent.keyDown(window, { key: 'Enter' });
+    fireEvent.click(document.querySelector('.cx-story-choices button')!);
     fireEvent.click(screen.getByRole('button', { name: 'Leave this scene for now' }));
     expect(done).toHaveBeenCalledWith(false);
     expect(storyState(g).flags.ch1).toBeUndefined();
@@ -107,8 +107,8 @@ describe('story-scene overlay', () => {
     const g = fakeGame();
     const S = Scene();
     render(<S game={g} done={vi.fn()} props={{ scene: 'before-age-3' }} />);
-    for (let i = 0; i < 20 && !document.querySelector('.cx-st-choices button'); i++) fireEvent.keyDown(window, { key: 'Enter' });
-    expect(document.querySelectorAll('.cx-st-choices button')).toHaveLength(3);
+    for (let i = 0; i < 20 && !document.querySelector('.cx-story-choices button'); i++) fireEvent.keyDown(window, { key: 'Enter' });
+    expect(document.querySelectorAll('.cx-story-choices button')).toHaveLength(3);
     expect(screen.getByText('insight')).toBeInTheDocument();
     setTierSource(null);
   });

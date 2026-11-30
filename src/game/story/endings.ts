@@ -5,7 +5,7 @@
  * gains something and costs something.
  */
 import { NOTES } from './notes';
-import { relationship, storyState } from './state';
+import { LEARNING, relationship, storyState } from './state';
 import type { StoryHost } from './types';
 
 export type EndingId = 'open' | 'annotated' | 'two-books' | 'minority' | 'sealed';
@@ -23,7 +23,7 @@ export const ENDINGS: Record<EndingId, { title: string; gist: string; cost: stri
   },
   'two-books': {
     title: 'Two Books, One Shelf',
-    gist: 'Vance\'s Canon and your Atlas are published together, cross-referenced, each pointing to the other where they disagree.',
+    gist: 'Vance\'s Atlas and yours are published together, cross-referenced, each pointing to the other where they disagree.',
     cost: 'There is no single authority, and the public has to do the reading. The headlines are unkind.',
   },
   minority: {
@@ -33,7 +33,7 @@ export const ENDINGS: Record<EndingId, { title: string; gist: string; cost: stri
   },
   sealed: {
     title: 'The Canon Sealed, the Atlas Kept',
-    gist: 'Vance\'s Canon is adopted and the contested reconstructions are sealed. Your Atlas stays in the reading room, open to any reader who signs the register.',
+    gist: 'Vance\'s Atlas becomes the Canon and the contested reconstructions are sealed. Your Atlas stays in the reading room, open to any reader who signs the register.',
     cost: 'The argument is lost for now, and handed on to whoever comes next.',
   },
 };
@@ -59,6 +59,18 @@ export function addStorySignals(fn: SignalFn): () => void {
 }
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
+
+/**
+ * The learning engine's calibration, when it has enough evidence: a Brier
+ * score of 0 is perfect, 0.25 is a coin toss, so 1 - 2 × Brier maps it to 0–1.
+ */
+const learningSignal: SignalFn = (game) => {
+  const cal = LEARNING.calibration;
+  if (typeof cal !== 'function') return undefined;
+  const c = cal(game) as { enough?: boolean; confidence?: { brier?: number } } | undefined;
+  const b = c?.confidence?.brier;
+  return c?.enough && typeof b === 'number' && Number.isFinite(b) ? { calibration: clamp01(1 - 2 * b) } : undefined;
+};
 const mean = (xs: number[]) => (xs.length ? xs.reduce((a, b) => a + b, 0) / xs.length : undefined);
 
 export type Band = 'high' | 'mid' | 'low';
@@ -91,14 +103,16 @@ function savedArgument(game: StoryHost): number | undefined {
 export function storyMetrics(game: StoryHost): Metrics {
   const st = storyState(game);
   const c = (k: keyof typeof st.counters) => st.counters[k] || 0;
-  const calStory = clamp01((c('calibration') - 2 * c('overclaim')) / 12);
-  const nerveQ = clamp01(c('nerve') / 8);
-  const candourQ = clamp01(c('candour') / 5);
-  const careQ = clamp01(c('care') / 6);
+  // Denominators sit near what a thoughtful full playthrough can earn, so the
+  // middle of the range is where most readers land, not the ceiling.
+  const calStory = clamp01((c('calibration') - 2 * c('overclaim')) / 16);
+  const nerveQ = clamp01(c('nerve') / 10);
+  const candourQ = clamp01(c('candour') / 6);
+  const careQ = clamp01(c('care') / 8);
   let argument = 0.4 * calStory + 0.25 * nerveQ + 0.2 * candourQ + 0.15 * careQ;
   let calibration = calStory;
 
-  const ext: StorySignals[] = signalSources.map((f) => {
+  const ext: StorySignals[] = [learningSignal, ...signalSources].map((f) => {
     try {
       return f(game) || {};
     } catch {

@@ -49,7 +49,7 @@ export function ChaptersOverlay({ game, done }: ModuleOverlayProps) {
           <h3 className="cx-kicker" style={{ margin: '14px 0 4px' }}>
             Colleagues
           </h3>
-          <div className="cx-st-cast">
+          <div className="cx-story-cast">
             {met.map((id) => (
               <div key={id}>
                 <img src={portraitURL(id, 'neutral')} alt="" />
@@ -68,17 +68,17 @@ export function ChaptersOverlay({ game, done }: ModuleOverlayProps) {
         Chapters
       </h3>
       {GROUPS.map((g) => (
-        <div key={g.key} className="cx-st-ch">
-          <div className="num">{g.key === 'p' ? '·' : g.key === 'v' ? '◆' : g.key.slice(1)}</div>
-          <div className="rows">
+        <div key={g.key} className="cx-story-ch">
+          <div className="cx-story-num">{g.key === 'p' ? '·' : g.key === 'v' ? '◆' : g.key.slice(1)}</div>
+          <div className="cx-story-rows">
             <div>{g.label}</div>
             {g.ids.map((id) => {
               const s = SCENE_BY_ID[id];
               const was = !!st.seen[id];
               return (
                 <div key={id}>
-                  <div className="row">
-                    <span className="ttl">
+                  <div className="cx-story-row">
+                    <span className="cx-story-ttl">
                       <span className="cx-muted">{s.kicker.split('·').pop()?.trim()}:</span> {was ? s.title : '—'}
                     </span>
                     {was ? (
@@ -89,7 +89,7 @@ export function ChaptersOverlay({ game, done }: ModuleOverlayProps) {
                       <span className="cx-muted">not yet</span>
                     )}
                   </div>
-                  {was && <div className="recap">{s.recap}</div>}
+                  {was && <div className="cx-story-recap">{s.recap}</div>}
                 </div>
               );
             })}

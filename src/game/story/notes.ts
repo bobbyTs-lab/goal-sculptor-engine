@@ -38,14 +38,14 @@ export const NOTES: MarginNote[] = [
   },
 
   /* ------------------------------ I: deep past ------------------------------ */
-  { id: 'n1-a', chapter: 1, page: 'Plate I, the sea cave', found: 'scene', text: 'Deep time resists a single story. It barely tolerates a paragraph.' },
+  { id: 'n1-a', chapter: 1, page: 'Plate I, the cave', found: 'scene', text: 'Deep time resists a single story. It barely tolerates a paragraph.' },
   { id: 'n1-b', chapter: 1, page: 'Plate I, dating table', found: 'scene', text: 'A date is a range wearing a suit. Read the plus-or-minus before you read the number, and never let the number go out without it.' },
   {
     id: 'n1-c',
     chapter: 1,
-    page: 'Plate I, beside the cave mouth',
+    page: 'Plate I, beside the red curtains',
     found: 'choice',
-    text: 'Somebody, a very long time ago, ground red ochre and mixed it in a shell. Then somebody scratched lines on a lump of it, crossing and crossing again. I do not know what the lines meant. I am content not to know. I am not content to pretend.',
+    text: 'Red on the folds of the rock, where the stone hangs like cloth. Whoever did it chose the folds. I do not know who they were. I am content not to know. I am not content to pretend.',
   },
   {
     id: 'n1-d',
@@ -133,22 +133,22 @@ export const NOTES: MarginNote[] = [
   {
     id: 'n5-a',
     chapter: 5,
-    page: 'Plate V, the port',
+    page: 'Plate V, the Roman page',
     found: 'scene',
     text: 'Lead in the Greenland ice rises and falls with Rome. Lovely curve. A curve of what, though? Smelting silver. Not bread. Not people. Proxies are witnesses who only ever saw one thing.',
   },
-  { id: 'n5-b', chapter: 5, page: 'Plate V, the forum', found: 'scene', text: 'Rome did not fall. Rome also did not not fall. Choose your verbs as if a jury were reading.' },
+  { id: 'n5-b', chapter: 5, page: 'Plate V, the Roman page, foot', found: 'scene', text: 'Rome did not fall. Rome also did not not fall. Choose your verbs as if a jury were reading.' },
   {
     id: 'n5-c',
     chapter: 5,
-    page: 'Plate V, the warehouses',
+    page: 'Plate V, the Roman page, margin',
     found: 'scene',
     text: 'Gibbon blamed barbarism and religion and wrote the most beautiful sentences in English doing it. Be as good a writer. Be a better judge.',
   },
   {
     id: 'n5-d',
     chapter: 5,
-    page: 'Plate V, behind the harbour (shorthand)',
+    page: 'Plate V, behind the salt office (shorthand)',
     found: 'decipher',
     thread: true,
     shorthand: 1,
@@ -230,21 +230,21 @@ export const NOTES: MarginNote[] = [
   {
     id: 'n8-a',
     chapter: 8,
-    page: 'Plate VIII, the causeway',
+    page: 'Plate VIII, Tenochtitlan',
     found: 'scene',
     text: 'Cortés wrote to the king who would judge him. The elders of Tenochtitlan told their story decades later, to friars and their students. The Tlaxcalans remembered it as their war as well. Three tellings, and not one of them neutral. Good. Now we can work.',
   },
   {
     id: 'n8-b',
     chapter: 8,
-    page: 'Plate VIII, the lake',
+    page: 'Plate VIII, the Andes',
     found: 'scene',
     text: 'Holding several perspectives is not averaging them. Do not make soup. Make a room where they can be heard arguing.',
   },
   {
     id: 'n8-c',
     chapter: 8,
-    page: 'Plate VIII, the interpreter\'s house',
+    page: 'Plate VIII, Tenochtitlan, margin',
     found: 'choice',
     text: 'Malintzin: interpreter, captive, adviser, mother, traitor, founder, depending on the century. The woman herself barely speaks in the record. Be careful what you make her say.',
   },
@@ -322,17 +322,17 @@ export const NOTES: MarginNote[] = [
   {
     id: 'n11-a',
     chapter: 11,
-    page: 'Plate XI, the record office',
+    page: 'Plate XI, the inquiry rooms',
     found: 'scene',
-    text: 'When an archive was hidden, the hiding is part of the history. Write down who kept it, who opened it, and who had to go to court first.',
+    text: 'Before you call a question "controversial", ask who keeps the controversy alive, and what it does for them. Some quarrels are evidence. Some are camouflage.',
   },
   { id: 'n11-b', chapter: 11, page: 'Plate XI, margin', found: 'scene', text: 'Uncertainty about how many is not uncertainty about whether. Say both, in that order.' },
   {
     id: 'n11-c',
     chapter: 11,
-    page: 'Plate XI, a blank space, deliberately left',
+    page: 'Plate XI, the walled ground',
     found: 'scene',
-    text: 'I knew people who survived. Their names are not here; they asked me not to write them. Some silences are given, not imposed. Learn the difference, and honour the first kind.',
+    text: 'I drew the ground empty, the morning before. Some reconstructions should stop at the gate. Write what happened; do not stage it.',
   },
   {
     id: 'n11-d',
@@ -348,9 +348,9 @@ export const NOTES: MarginNote[] = [
   {
     id: 'n12-a',
     chapter: 12,
-    page: 'Plate XII, the reading room',
+    page: 'Plate XII, the record office',
     found: 'scene',
-    text: 'The present is the period with the most sources and the least distance. Every historian is a contemporary historian of something.',
+    text: 'When an archive was hidden, the hiding is part of the history. Write down who kept it, who opened it, and who had to go to court first.',
   },
   {
     id: 'n12-b',
@@ -362,9 +362,9 @@ export const NOTES: MarginNote[] = [
   {
     id: 'n12-c',
     chapter: 12,
-    page: 'Plate XII, margin',
+    page: 'Plate XII, a space left blank on purpose',
     found: 'scene',
-    text: 'Ranke wanted to show the past as it essentially was. Carr told us to study the historian before the facts. Both right. Neither finished.',
+    text: 'I knew people who survived. Their names are not here; they asked me not to write them. Some silences are given, not imposed. Learn the difference, and honour the first kind.',
   },
   {
     id: 'n12-d',
@@ -377,6 +377,13 @@ export const NOTES: MarginNote[] = [
   },
 
   /* ------------------------------ finale ------------------------------ */
+  {
+    id: 'n13-a',
+    chapter: 13,
+    page: 'Inside the back cover, "for the night before"',
+    found: 'scene',
+    text: 'Ranke wanted to show the past as it essentially was. Carr told us to study the historian before the facts. Both right. Neither finished. Neither are you. Sleep.',
+  },
   {
     id: 'n13-c',
     chapter: 13,

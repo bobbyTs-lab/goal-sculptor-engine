@@ -6,5 +6,7 @@ import './ui/Narration';
 import './learning';
 import './investigation/ui';
 import './library';
+import './story';
+import './atlas';
 
 export {};

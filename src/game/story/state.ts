@@ -69,9 +69,18 @@ const learningModules = import.meta.glob(['../learning/index.ts', '../learning/t
   string,
   Record<string, unknown>
 >;
-const learningTier = Object.values(learningModules)
-  .map((m) => m.tierOf)
-  .find((f) => typeof f === 'function') as TierFn | undefined;
+/** Whatever the learning engine exports (empty until it exists). */
+export const LEARNING: Record<string, unknown> = Object.assign({}, ...Object.values(learningModules));
+const learningTier = (typeof LEARNING.tierOf === 'function' ? LEARNING.tierOf : undefined) as TierFn | undefined;
+
+/** The learning engine's tier ids, mapped onto the story's four tiers. */
+const ENGINE_TIERS: Record<string, number> = {
+  foundational: 1,
+  undergraduate: 1,
+  'advanced-undergraduate': 2,
+  'graduate-preparation': 3,
+  'research-preparation': 3,
+};
 
 /** Normalise whatever a tier source returns to 0–3. */
 export function normaliseTier(v: unknown): number | null {
@@ -82,6 +91,7 @@ export function normaliseTier(v: unknown): number | null {
   if (typeof v === 'number' && Number.isFinite(v)) return Math.max(0, Math.min(3, Math.round(v)));
   if (typeof v === 'string') {
     const s = v.toLowerCase();
+    if (ENGINE_TIERS[s] !== undefined) return ENGINE_TIERS[s];
     const known: Record<string, number> = {
       novice: 0, beginner: 0, newcomer: 0, reader: 0,
       apprentice: 1, student: 1, developing: 1, bachelor: 1,
@@ -147,6 +157,10 @@ export function holds(c: Cond | undefined, x: EvalCtx): boolean {
   if (c.rel && (x.state.rel[c.rel[0]] || 0) < c.rel[1]) return false;
   if (c.relBelow && (x.state.rel[c.relBelow[0]] || 0) >= c.relBelow[1]) return false;
   if (c.count && (x.state.counters[c.count[0]] || 0) < c.count[1]) return false;
+  if (c.seen !== undefined && !x.state.seen[c.seen]) return false;
+  if (c.notSeen !== undefined && x.state.seen[c.notSeen]) return false;
+  if (c.hasNote !== undefined && !x.state.notes[c.hasNote]) return false;
+  if (c.noNote !== undefined && x.state.notes[c.noNote]) return false;
   if (c.any && !c.any.some((k) => holds(k, x))) return false;
   if (c.all && !c.all.every((k) => holds(k, x))) return false;
   return true;

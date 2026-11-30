@@ -15,6 +15,7 @@ import { INVESTIGATIONS, investigationById } from './investigation';
 import { getExt } from './state/save';
 import { getOverlay } from './ui/registry';
 import { audio } from './engine/audio';
+import { unlockForAge } from './knowledge';
 import { music } from './engine/music';
 import { soundscape, type SoundscapeKind } from './engine/soundscape';
 
@@ -86,6 +87,7 @@ export class Director {
       if (e.type !== 'finished') return;
       const q = investigationById(e.quest);
       if (!q) return;
+      unlockForAge(this.game, q.age);
       this.refresh();
       window.setTimeout(() => {
         this.playStory(`after-age-${q.age}`, () => offerPostChapterCheck(this.game, q.age));

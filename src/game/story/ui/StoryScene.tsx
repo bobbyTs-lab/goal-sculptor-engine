@@ -63,7 +63,7 @@ function Rain({ setting, weather }: { setting: Scene['setting']; weather: Scene[
         return (
           <div
             key={i}
-            className={`cx-st-rain ${weather === 'rain' ? '' : 'light'}`}
+            className={`cx-story-rain ${weather === 'rain' ? '' : 'cx-story-light'}`}
             aria-hidden
             style={{
               left: `${(r.x / BW) * 100}%`,
@@ -126,7 +126,8 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   const name = state.name || 'Reader';
   const line = runner?.line || null;
   const text = line ? fmt(line.text, name, state.flags) : '';
-  const typed = useTyped(text, cps, calm || card);
+  // nothing types under the title card; the first line starts as the card lifts
+  const typed = useTyped(card ? '' : text, cps, calm);
   const choices = runner?.choices() || [];
 
   // record each new line in the backlog, and surface new notes (guarded by lastLine, so it runs once per line)
@@ -299,17 +300,17 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
   const waiting = typed.complete && choices.length > 0;
 
   return (
-    <div className="cx-st" ref={rootRef} role="dialog" aria-modal="true" aria-label={`${scene.kicker}: ${scene.title}`}>
-      <img className="cx-st-bg" src={backdropURL(runner.setting, runner.weather)} alt="" aria-hidden />
+    <div className="cx-story" ref={rootRef} role="dialog" aria-modal="true" aria-label={`${scene.kicker}: ${scene.title}`}>
+      <img className="cx-story-bg" src={backdropURL(runner.setting, runner.weather)} alt="" aria-hidden />
       <Rain setting={runner.setting} weather={runner.weather} />
-      <div className="cx-st-vignette" aria-hidden />
+      <div className="cx-story-vignette" aria-hidden />
 
-      <div className="cx-st-where" aria-hidden>
+      <div className="cx-story-where" aria-hidden>
         {scene.kicker}
         <span>{scene.title}</span>
       </div>
 
-      <div className="cx-st-controls">
+      <div className="cx-story-controls">
         <button className="cx-btn small" onClick={() => setShowLog(true)} aria-label="Show the conversation so far (L)">
           Log <span className="cx-muted">L</span>
         </button>
@@ -321,13 +322,13 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
         </button>
       </div>
 
-      <div className="cx-st-stage" aria-hidden>
+      <div className="cx-story-stage" aria-hidden>
         {stage.map((sid) => {
           const on = sid === who;
           return (
-            <div key={sid} className={`cx-st-actor ${on ? 'on' : ''}`} style={{ ['--accent' as string]: CAST[sid].accent }}>
+            <div key={sid} className={`cx-story-actor ${on ? 'cx-story-on' : ''}`} style={{ ['--accent' as string]: CAST[sid].accent }}>
               <img src={portraitURL(sid, on ? emotion : 'neutral', on && talkFrame)} alt="" />
-              <div className="cx-st-plinth" />
+              <div className="cx-story-plinth" />
             </div>
           );
         })}
@@ -335,23 +336,23 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
 
       <div
         ref={boxRef}
-        className={`cx-st-box ${kind} ${waiting ? 'choosing' : ''} ${line?.input ? 'input' : ''}`}
+        className={`cx-story-box cx-story-is-${kind} ${waiting ? 'cx-story-is-choosing' : ''} ${line?.input ? 'cx-story-is-input' : ''}`}
         style={{ ['--accent' as string]: accentOf(who) }}
         onClick={() => !waiting && !line?.input && advance()}
       >
         {plateName && (
-          <div className="cx-st-plate">
+          <div className="cx-story-plate">
             {plateName}
             {kind === 'cast' && <em>{emotion === 'neutral' ? '' : emotion}</em>}
             {kind === 'note' && page && <em>{page}</em>}
           </div>
         )}
-        <div className="cx-st-inner">
+        <div className="cx-story-inner">
           <div className="cx-sr" aria-live="polite">
             {plateName ? `${plateName}${kind === 'cast' && emotion !== 'neutral' ? `, ${emotion}` : ''}: ` : ''}
             {text}
           </div>
-          <div className="cx-st-text" aria-hidden>
+          <div className="cx-story-text" aria-hidden>
             {kind === 'note' && <img src={portraitURL('halvorsen', 'neutral')} alt="" />}
             <span>
               {kind === 'note' ? '“' : ''}
@@ -361,14 +362,14 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
           </div>
 
           {waiting && (
-            <div className="cx-st-choices" role="group" aria-label="Your response">
+            <div className="cx-story-choices" role="group" aria-label="Your response">
               {choices.map((c, k) => (
                 <button key={c.text} className="cx-btn cx-option" onClick={() => choose(k)} autoFocus={k === 0}>
                   <span className="cx-key">{k + 1}</span>
                   <span>
                   {fmt(c.text, name, state.flags)}
                   {c.if?.tier !== undefined && (
-                    <span className="cx-st-insight" title="Opened by what you have learned">
+                    <span className="cx-story-insight" title="Opened by what you have learned">
                       insight
                     </span>
                   )}
@@ -380,17 +381,17 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
 
           {typed.complete && line?.input === 'name' && (
             <form
-              className="cx-st-input"
+              className="cx-story-input"
               onSubmit={(e) => {
                 e.preventDefault();
                 submitName();
               }}
             >
-              <label className="cx-sr" htmlFor="cx-st-name">
+              <label className="cx-sr" htmlFor="cx-story-name">
                 Your name for the register
               </label>
               <input
-                id="cx-st-name"
+                id="cx-story-name"
                 autoFocus
                 value={nameDraft}
                 maxLength={24}
@@ -405,7 +406,7 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
           )}
 
           {!waiting && !line?.input && (
-            <div className="cx-st-more">
+            <div className="cx-story-more">
               <button
                 className="cx-btn small"
                 onClick={(e) => {
@@ -417,7 +418,7 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
                 {typed.complete ? 'Continue' : 'Show all'} <span className="cx-muted">↵</span>
               </button>
               {typed.complete && (
-                <span className="cx-st-caret" aria-hidden>
+                <span className="cx-story-caret" aria-hidden>
                   ▼
                 </span>
               )}
@@ -427,21 +428,21 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
       </div>
 
       {toast && (
-        <div className="cx-st-toast" role="status">
+        <div className="cx-story-toast" role="status">
           ✎ {toast}
         </div>
       )}
 
       {card && (
-        <div className="cx-st-card" onClick={() => setCard(false)} aria-hidden>
-          <div className="k">{scene.kicker}</div>
-          <div className="r" />
-          <div className="t">{scene.title}</div>
+        <div className="cx-story-card" onClick={() => setCard(false)} aria-hidden>
+          <div className="cx-story-card-k">{scene.kicker}</div>
+          <div className="cx-story-card-r" />
+          <div className="cx-story-card-t">{scene.title}</div>
         </div>
       )}
 
       {showLog && (
-        <div className="cx-st-log" onClick={() => setShowLog(false)}>
+        <div className="cx-story-log" onClick={() => setShowLog(false)}>
           <div className="cx-panel" role="dialog" aria-modal="true" aria-label="Conversation log" onClick={(e) => e.stopPropagation()}>
             <div className="cx-head">
               <div>
@@ -454,7 +455,7 @@ export function StorySceneOverlay({ game, done, props }: ModuleOverlayProps) {
             </div>
             <div className="cx-body">
               {log.map((e, i) => (
-                <div key={i} className={`cx-st-log-entry ${e.who}`}>
+                <div key={i} className={`cx-story-log-entry cx-story-is-${e.who === 'choice' || e.who === 'note' || e.who === 'narrator' ? e.who : 'cast'}`}>
                   {e.who === 'choice' ? (
                     <>
                       <b>{e.name}:</b> {e.text}

@@ -15,15 +15,16 @@ import { CHAPTERS_1_4 } from './scenes/chapters1to4';
 import { CHAPTERS_5_8 } from './scenes/chapters5to8';
 import { CHAPTERS_9_12 } from './scenes/chapters9to12';
 import { FINALE, VIVA_BEFORE } from './scenes/finale';
+import { HUB_ORDER, HUB_SCENES } from './scenes/hub';
 import { PROLOGUE } from './scenes/prologue';
-import { applyEffects, storyState, storyTier } from './state';
+import { applyEffects, holds, storyState, storyTier } from './state';
 import type { Scene, StoryHost } from './types';
 
-export const SCENES: Scene[] = [PROLOGUE, ...CHAPTERS_1_4, ...CHAPTERS_5_8, ...CHAPTERS_9_12, VIVA_BEFORE, FINALE];
+export const SCENES: Scene[] = [PROLOGUE, ...CHAPTERS_1_4, ...CHAPTERS_5_8, ...CHAPTERS_9_12, VIVA_BEFORE, FINALE, ...HUB_SCENES];
 
 export const SCENE_BY_ID: Record<string, Scene> = Object.fromEntries(SCENES.map((s) => [s.id, s]));
 
-export type StoryTrigger = 'prologue' | 'viva-before' | 'finale' | `before-age-${number}` | `after-age-${number}`;
+export type StoryTrigger = 'prologue' | 'viva-before' | 'finale' | 'minerva' | 'rival' | `before-age-${number}` | `after-age-${number}`;
 
 export const TRIGGERS: StoryTrigger[] = [
   'prologue',
@@ -42,17 +43,31 @@ export const STORY_ORDER: string[] = [
 ];
 
 /**
- * The scene for a moment in the game, or undefined if there is none.
- * For 'finale' this also decides the ending and records it in the flags.
- * For an 'after' scene it deciphers any shorthand notes the reader can now read.
+ * The scene for a moment in the game, or undefined if there is none. It has
+ * no side effects, so callers may use it just to ask. 'minerva' and 'rival'
+ * (the hub) give the next conversation the player's progress has opened.
  */
 export function sceneFor(trigger: string, game: StoryHost): Scene | undefined {
-  return prepareScene(trigger, game).scene;
+  if (trigger === 'minerva' || trigger === 'rival') return hubScene(trigger, game);
+  return SCENE_BY_ID[trigger];
 }
 
-/** sceneFor, also reporting the shorthand notes that became legible (the overlay announces them). */
+function hubScene(who: 'minerva' | 'rival', game: StoryHost): Scene | undefined {
+  const st = storyState(game);
+  const x = { state: st, tier: storyTier(game) };
+  const next = HUB_ORDER[who].find((h) => st.seen[h.after] && !st.seen[h.id] && holds(h.if, x));
+  if (next) return SCENE_BY_ID[next.id];
+  return who === 'rival' && st.seen.prologue ? SCENE_BY_ID['rival-idle'] : undefined;
+}
+
+/**
+ * What the scene player calls as a scene starts: sceneFor, plus the work a
+ * scene needs first. An 'after' scene or the finale deciphers any shorthand
+ * the reader can now read (returned, so the overlay can announce it); the
+ * finale decides the ending and records it in the flags.
+ */
 export function prepareScene(trigger: string, game: StoryHost): { scene?: Scene; deciphered: string[] } {
-  const scene = SCENE_BY_ID[trigger];
+  const scene = sceneFor(trigger, game);
   if (!scene) return { deciphered: [] };
   const deciphered = scene.phase === 'after' || scene.phase === 'finale' ? decipherNotes(game) : [];
   if (scene.id === 'after-age-12') storyState(game).flags.threadReady = threadCount(game) >= THREAD_NEEDED;

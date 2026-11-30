@@ -20,19 +20,19 @@ function NoteCard({ n, have, fresh, tier }: { n: MarginNote; have: boolean; fres
           ? 'Something here rewards a closer look.'
           : 'A page you have not reached.';
     return (
-      <div className="cx-st-paper missing">
-        <div className="pg">{n.page}</div>
+      <div className="cx-story-paper cx-story-missing">
+        <div className="cx-story-pg">{n.page}</div>
         <p>{why}</p>
       </div>
     );
   }
   return (
-    <div className={`cx-st-paper ${fresh ? 'fresh' : ''}`}>
-      <div className="pg">{n.page}</div>
-      {n.shorthand ? <span className="tag">shorthand</span> : null}
-      <p className={n.revised ? 'struck' : ''}>{n.text}</p>
+    <div className={`cx-story-paper ${fresh ? 'cx-story-fresh' : ''}`}>
+      <div className="cx-story-pg">{n.page}</div>
+      {n.shorthand ? <span className="cx-story-tag">shorthand</span> : null}
+      <p className={n.revised ? 'cx-story-struck' : ''}>{n.text}</p>
       {n.revised && (
-        <p className="revised">
+        <p className="cx-story-revised">
           <span className="cx-sr">Later correction, in a different ink: </span>
           {n.revised}
         </p>
@@ -68,8 +68,8 @@ export function AtlasNotesOverlay({ game, done, props }: ModuleOverlayProps) {
         {total} of {NOTES.length} notes found.
         {fresh.size > 0 && <strong className="cx-gold"> Your eye has sharpened: {fresh.size} shorthand note{fresh.size > 1 ? 's' : ''} now legible.</strong>}
       </p>
-      <div className="cx-st-notes">
-        <div className="cx-st-chlist" role="group" aria-label="Chapters">
+      <div className="cx-story-notes">
+        <div className="cx-story-chlist" role="group" aria-label="Chapters">
           {CHAPTERS.map((c) => {
             const all = NOTES.filter((n) => n.chapter === c);
             const got = all.filter((n) => have(n.id)).length;

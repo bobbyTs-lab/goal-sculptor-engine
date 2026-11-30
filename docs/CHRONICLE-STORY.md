@@ -79,26 +79,48 @@ is also written on the name plate, so colour is never the only signal.
 
 ## The arc
 
-| | Before | After | Cast in focus | Key choice (flag) |
-| --- | --- | --- | --- | --- |
-| Prologue | Rain; the register; the Atlas; the Provost announces the Canon; Vance arrives late; the note in the spine | — | Minerva, Abara, Vance | how you open the Atlas (`open`), Vance's race (`race`), who sees the note (`noteTo`) |
-| I | First race: reconstruct the cave's sequence | Vance wins a small point fairly; "Deep time resists a single story" | Vance, Sato | how you take it (`ch1`) |
-| II | Population curve against skeletons | Is farming a "revolution"? Each was right about something | Sato, Vance | the title (`ch2Title`) |
-| III | Tavernier hands you Vance's Canon chapter | The king's wall: a sourcing flaw, taken with grace | Tavernier, Vance | how you raise it (`ch3Raised`) |
-| IV | The seal: contested reconstructions closed once the Canon is out | On the roof: procedure and fear; is the Axial Age real? | Abara, Tavernier | your view of the seal (`ch4Seal`) |
-| V | Working together: lead in the ice against grain | Friendship: Vance's grandfather and the burned register | Vance, Okafor | `ch5Reason`, `ch5Rome` |
-| VI | Fustat: the geniza, the pepper "the sea took" | Halvorsen's hidden notebook, kept where documents survive | Okafor, Tavernier | who sees the notebook (`notebook`) |
-| VII | Vance's plague model: one number for half a continent | You show where it stops; Wren stands up | Wren, Vance | how you show the limits (`ch7`) |
-| VIII | The Council wants one narrative of conquest | Vance withdraws his favourite sentence | Abara, Wren | your plan (`ch8Plan`), your response (`ch8Revise`) |
-| IX | The Provost's sincere motive, and her offer | Why do societies become powerful? Your answer to the offer | Abara, Okafor | **co-authorship** (`coauthor`) |
-| X | Halvorsen's early hand: TAKE-OFF, crossed out | The pencil rule was Tavernier's | Halvorsen (notes), Tavernier | the rule (`ch10Rule`) |
-| XI | Page thirty-one: an omitted atrocity | You argue, with care, for its inclusion; the Provost listens | Wren, Abara | how you argue (`ch11Argue`) |
-| XII | Vance publishes his Canon; the final score | The Atlas is complete; the Council convenes the Viva | everyone | the blank last page (`blankPage`) |
-| Viva | The night before: everyone happens to be passing | — | everyone | how you open (`vivaOpen`) |
-| Finale | The committee's observations, the decision, the letter to C., the epilogue, codas | — | committee | give or keep the letter (`letter`) |
+Every chapter's investigation (`src/game/investigation/content/`) has its
+own premise, played at the reconstruction, and its own epilogue. The story
+scenes frame them from the Archive. A "before" scene sets the people and
+the stakes without restating the case. An "after" scene reflects on what
+the epilogue settled. The two layers are written to agree. The investigations
+carry their own Halvorsen margin lines, and the story's notes are
+additional.
+
+| | Investigation | Before (Archive frame) | After (reflection) | Cast in focus | Key choice (flag) |
+| --- | --- | --- | --- | --- | --- |
+| Prologue | — | Rain; the register; the Atlas; the Provost announces the Canon; Vance arrives late; the note in the spine | — | Minerva, Abara, Vance | how you open the Atlas (`open`), Vance's race (`race`), who sees the note (`noteTo`) |
+| I | Ardales, the red curtains | The first race: first chapter Sato cannot knock down wins | Vance filed first and wins the point fairly; your "probably" is in it | Vance, Sato | how you take it (`ch1`) |
+| II | Göbekli Tepe | Population curve against skeletons; each right; a bet on the hill | A very small shared dinner; is farming a "revolution"? | Sato, Vance | the title (`ch2Title`) |
+| III | Deir el-Medina, the tomb-builders' strike | Tavernier hands you Vance's Canon chapter | Vance took the flaw with grace; who hears first next time? | Tavernier, Vance | `ch3Raised` |
+| IV | Xianyang, the burning of the books | The Provost defers her "word" until you have seen Xianyang | The seal is announced (epilogue); on the roof with Tavernier, your view of it, and whether the Axial Age is real | Abara, Tavernier | the seal (`ch4Seal`) |
+| V | A Han county town: salt, iron and blame | Rome and Han side by side: lead in the ice against grain | Friendship: Vance's grandfather and the burned register | Vance, Okafor | `ch5Reason` |
+| VI | Fustat, the pepper of Mangalore | The geniza: archive or midden; "something she had put down" | Halvorsen's notebook, kept where documents survive | Okafor, Tavernier | who sees the notebook (`notebook`) |
+| VII | Cairo 1324: the gold that fell | Vance's model: calibrate on the gold shock, then measure the plague | The model pulled; you tell the Council where numbers stop; Wren stands up | Wren, Vance | `ch7` |
+| VIII | Huánuco 1562: the knotted accounts | One narrative of conquest for the Americas; Mwangi counts the tellings | Vance confesses a second error, about Mexico, after the khipu | Abara, Wren | `ch8Plan`, `ch8Revise` |
+| IX | Manila: the silver ship | Okafor and Raman on why societies become powerful | The Provost's sincere motive, then your answer to her offer (made in the epilogue) | Abara, Okafor | **co-authorship** (`coauthor`) |
+| X | The compensation ledger, 1834–40s | Halvorsen's early hand: TAKE-OFF, crossed out; "the ledger is another" | The pencil rule was Tavernier's | Halvorsen (notes), Tavernier | the rule (`ch10Rule`) |
+| XI | Amritsar, 1919: the contradictory witnesses | Page thirty-one: Amritsar omitted for "controversy" | Amritsar goes back in (epilogue); how you would argue it to the Council; the Provost listens | Wren, Abara | `ch11Argue` |
+| XII | The migrated archive, 2011 | Vance will publish his own Atlas; the score | Two complete Atlases; the blank page; the Viva is convened | everyone | `blankPage` |
+| Viva | — | The night before: everyone happens to be passing; Wren as your second | — | everyone | `vivaOpen` |
+| Finale | — | The committee's observations, the decision, the letter to C., the epilogue, codas | — | committee | `letter` |
 
 The prologue runs to about 1,350 words, roughly five minutes. The script
-runs to about 10,700 words.
+runs to about 12,000 words, including the hub conversations.
+
+**Hub conversations.** Between chapters, Minerva at the issue desk and
+Vance at his desk each have a run of short conversations. Each one opens
+after a given chapter (`HUB_ORDER` in `scenes/hub.ts`) and plays once.
+
+| Conversation | Opens after |
+| --- | --- |
+| Minerva 1–7: "Ask One", "A Rumour in a Tie", "Grey Boxes", "Good Morning, Minerva", "Forty-One Years", "C.", "What Is It For?" | prologue, II, IV, VI, VIII, X, XII |
+| Vance 1–6: "Catalogued Biscuits", "Invoices", "The Fence", "Slower", "Tuesdays", "Properly" | prologue, III, V, VII, IX, XI |
+
+Minerva's "C." conversation waits until the reader can read the chapter IV
+shorthand. Vance also has an idle line that changes with progress. When
+Minerva has nothing new, `sceneFor('minerva')` returns undefined, and the
+director falls back to the Ask overlay.
 
 **Tier branching.** Conversations grow more sophisticated as the player
 learns. `storyTier(game)` uses the learning engine's `tierOf(game)` when
@@ -118,8 +140,8 @@ Branching includes:
 - arguing with Halvorsen's own correction;
 - "a dispute about magnitude is not evidence of absence".
 
-**Callbacks.** Prologue choices echo in chapters VI, IX, X and XII. Other
-callbacks:
+**Callbacks.** Prologue choices echo in chapters V, VI, IX, X and XII.
+Other callbacks:
 
 | Choice | Echoed in |
 | --- | --- |
@@ -133,8 +155,8 @@ callbacks:
 
 ## Halvorsen's marginalia
 
-There are 52 notes in `notes.ts`: three for the prologue, four for each
-chapter (five for VI) and one for the finale. Each chapter has four kinds:
+There are 53 notes in `notes.ts`: three for the prologue, four for each
+chapter (five for VI), and two for the Viva and finale. Each chapter has four kinds:
 
 - one note found in the before scene;
 - one found in the after scene;
@@ -170,9 +192,9 @@ the player give it to the Provost, who is C., or leave it in the Atlas.
 **Accuracy.** Notes that touch the record say only what the Classic
 Archive's verified content says, or hedge. That covers:
 
-- the Blombos ochre;
+- uranium-series minimum ages at Ardales;
 - skeletal health under farming;
-- Kadesh;
+- ostraca at Deir el-Medina;
 - Jaspers in 1949;
 - the Greenland lead record and Ward-Perkins's material decline;
 - the geniza;
@@ -180,9 +202,12 @@ Archive's verified content says, or hedge. That covers:
 - the conquest as largely an Indigenous war, and the smallpox of 1520;
 - Potosí silver and the Ming silver tax;
 - the revised, slower growth figures of Crafts and Harley;
+- Amritsar, where the event is secure and the toll a range;
 - the Kenya migrated archives, which tended to confirm survivors' accounts
   of systematic abuse, while the numbers are still disputed;
 - Ranke and Carr.
+
+None of these restates a finding that an investigation leaves open.
 
 ## The finale
 
@@ -231,27 +256,27 @@ notes, read, seen, name }`.
 | --- | --- | --- | --- |
 | `open` | contents, falls, margins | prologue | before-age-6, before-age-10, before-age-12 |
 | `race` | accepted, together, declined | prologue | after-age-5 |
-| `noteTo` | abara, vance, kept | prologue | after-age-6, before-age-9, before-age-12 |
+| `noteTo` | abara, vance, kept | prologue | after-age-6, after-age-9, before-age-12 |
 | `ch1` | conceded, contested, reframed | after-age-1 | viva-before |
 | `ch1Approach` | dates, layers, falsify | before-age-1 | — |
 | `ch2Lean` | vance, sato, both | before-age-2 | — |
 | `ch2Title` | revolution, transition, who | after-age-2 | before-age-10 |
 | `ch3Asked` | fair, what, archive | before-age-3 | — |
-| `ch3Raised` | question, blunt, council | after-age-3 | after-age-3, before-age-5 |
-| `ch4Seal` | oppose, amend, accept | before-age-4 | after-age-4, after-age-11 |
+| `ch3Raised` | you-first, council, depends | after-age-3 | after-age-3, before-age-5 |
+| `ch4Word` | now, wait, guessed | before-age-4 | — |
+| `ch4Seal` | oppose, amend, accept | after-age-4 | after-age-4, after-age-11 |
 | `ch4Axial` | part, lens, real | after-age-4 | — |
 | `ch5Work` | split, together, grain | before-age-5 | — |
 | `ch5Reason` | moved, distinguish, thanks | after-age-5 | before-age-12 |
 | `ch5Rome` | fell, transformed, both | after-age-5 | — |
 | `ch6Hint` | asked, pepper, falls | before-age-6 | after-age-6 |
-| `notebook` | minerva, kept, abara | after-age-6 | before-age-9, before-age-10 |
+| `notebook` | minerva, kept, abara | after-age-6 | after-age-9, before-age-10 |
 | `ch7First` | open, worried | before-age-7 | — |
 | `ch7` | limits, ranges, bin | after-age-7 | after-age-7 |
 | `ch8Plan` | marked, several, people | before-age-8 | — |
 | `ch8Revise` | praise, balance, whose | after-age-8 | — |
-| `ch9Offer` | considering, why, contradictions | before-age-9 | — |
-| `ch9Power` | resources, institutions, plural | after-age-9 | — |
-| `coauthor` | true, false, deferred | after-age-9, after-age-12 | before-age-11, after-age-12, finale (via the ending) |
+| `ch9Power` | resources, institutions, plural | before-age-9 | — |
+| `coauthor` | true, false, deferred | after-age-9, after-age-12 | before-age-11, after-age-12, finale (and the ending) |
 | `coauthorTerms` | disputes, plain, late | after-age-9, after-age-12 | — |
 | `ch10Why`, `ch10Legible`, `ch10Deeper` | true | before-age-10 | — |
 | `ch10Rule` | amend, errata, hers | after-age-10 | finale |
@@ -273,6 +298,12 @@ counter.
 
 ## API and integration
 
+The director already calls `sceneFor(trigger, game)` and opens
+`story-scene` with the scene's id. Its triggers are `prologue`,
+`before-age-N`, `after-age-N`, `minerva` and `rival`. `sceneFor` has no
+side effects. The overlay calls `prepareScene`, which deciphers newly legible
+shorthand and, for the finale, decides the ending.
+
 ```ts
 import { openStory, sceneFor, relationship, storyFlags, collectNote, addStorySignals } from './story';
 
@@ -290,8 +321,13 @@ openStory(game, 'finale', then);           // after the Viva
   - `atlas-notes` (optional `props.chapter`);
   - `chapters`.
 - `collectNote(game, id)` lets an investigation hand over a "curious" note.
-- `addStorySignals(fn)` lets the v4 Viva or the learning engine feed the
-  finale with `{ calibration, argument }`, each from 0 to 1.
+- `addStorySignals(fn)` lets the v4 Viva feed the finale with
+  `{ calibration, argument }`, each from 0 to 1.
+- The learning engine is read directly when present:
+  - `tierOf` maps foundational and undergraduate to tier 1,
+    advanced-undergraduate to 2, and graduate-preparation and
+    research-preparation to 3;
+  - `calibration` gives 1 − 2 × Brier once it has enough evidence.
 
 **The scene player.** It shows:
 
@@ -331,5 +367,7 @@ works down to phone sizes.
 - Human playtesting.
 - Historian review of the dialogue.
 - Hooking the triggers into `Game`, which belongs to the integration owner.
-- Feeding real calibration from the investigations: the finale uses the
-  story's own profile plus the v3 save until `addStorySignals` is wired.
+- Feeding the v4 Viva's result into the finale through `addStorySignals`.
+  Until that is wired, the finale uses the story's profile, the learning
+  engine's calibration and the v3 save.
+- Playing `viva-before` and `finale`: the director does not yet call them.

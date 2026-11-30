@@ -4,7 +4,7 @@ import { CAST, CAST_IDS, isSpeaker } from './cast';
 import { chooseEnding, ENDINGS, FINALE_FLAGS, prepareFinale, storyMetrics, type EndingId, type Metrics } from './endings';
 import { NOTES, NOTE_BY_ID, THREAD_NOTES } from './notes';
 import { SceneRunner, fmt } from './runner';
-import { SCENES, SCENE_BY_ID, TRIGGERS, collectNote, decipherNotes, markSeen, sceneFor } from './script';
+import { SCENES, SCENE_BY_ID, TRIGGERS, collectNote, decipherNotes, markSeen, prepareScene, sceneFor } from './script';
 import { freshStory, holds, normaliseTier, relationship, setTierSource, storyState, storyTier, type EvalCtx } from './state';
 import type { Choice, Cond, FlagValue, Line, Scene, StoryHost } from './types';
 
@@ -149,6 +149,37 @@ describe('script structure', () => {
   });
 });
 
+describe('hub conversations', () => {
+  it('offers the next conversation progress has opened, once each', () => {
+    const g = host();
+    expect(sceneFor('minerva', g)).toBeUndefined();
+    expect(sceneFor('rival', g)).toBeUndefined();
+    markSeen(g, 'prologue');
+    expect(sceneFor('minerva', g)?.id).toBe('minerva-1');
+    expect(sceneFor('rival', g)?.id).toBe('rival-1');
+    markSeen(g, 'minerva-1');
+    markSeen(g, 'rival-1');
+    expect(sceneFor('minerva', g)).toBeUndefined();
+    expect(sceneFor('rival', g)?.id).toBe('rival-idle');
+    for (let n = 1; n <= 10; n++) markSeen(g, `after-age-${n}`);
+    expect(sceneFor('minerva', g)?.id).toBe('minerva-2');
+    for (const id of ['minerva-2', 'minerva-3', 'minerva-4', 'minerva-5']) markSeen(g, id);
+    // the conversation about C. waits until the reader can read her shorthand
+    expect(sceneFor('minerva', g)).toBeUndefined();
+    storyState(g).notes['n4-d'] = 1;
+    expect(sceneFor('minerva', g)?.id).toBe('minerva-6');
+  });
+
+  it('the idle line always says something', () => {
+    for (const seen of [[], ['after-age-6'], ['after-age-6', 'after-age-11']]) {
+      const st = freshStory();
+      for (const id of seen) st.seen[id] = 1;
+      const r = new SceneRunner(SCENE_BY_ID['rival-idle'], { state: st, tier: 0 });
+      expect(r.line?.who).toBe('vance');
+    }
+  });
+});
+
 describe('marginal notes', () => {
   it('has three to five notes per chapter and a hidden thread of twelve', () => {
     for (let n = 1; n <= 12; n++) {
@@ -212,6 +243,9 @@ describe('state', () => {
     expect(normaliseTier('Journeyman')).toBe(2);
     expect(normaliseTier({ tier: 1 })).toBe(1);
     expect(normaliseTier({ name: 'expert' })).toBe(3);
+    expect(normaliseTier('advanced-undergraduate')).toBe(2);
+    expect(normaliseTier('foundational')).toBe(1);
+    expect(normaliseTier('research-preparation')).toBe(3);
     expect(normaliseTier('???')).toBeNull();
     const g = host();
     expect(storyTier(g)).toBe(0);
@@ -329,7 +363,7 @@ describe('endings', () => {
         st.rel.vance = 4;
       }
       if (ending === 'minority') Object.assign(st.counters, { calibration: 6, nerve: 3, candour: 2, care: 2 });
-      const scene = sceneFor('finale', g)!;
+      const scene = prepareScene('finale', g).scene!;
       expect(st.flags.ending, ending).toBe(ending);
       const r = new SceneRunner(scene, { state: st, tier: 2 });
       const seen: string[] = [];
@@ -351,6 +385,14 @@ describe('endings', () => {
     for (const n of THREAD_NOTES) st.notes[n.id] = 1;
     prepareFinale(g);
     expect(st.flags.finThread).toBe(true);
+  });
+
+  it('sceneFor has no side effects; prepareScene does the finale\'s work', () => {
+    const g = host();
+    sceneFor('finale', g);
+    expect(storyState(g).flags.ending).toBeUndefined();
+    prepareScene('finale', g);
+    expect(storyState(g).flags.ending).toBe('sealed');
   });
 });
 

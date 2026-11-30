@@ -1,7 +1,14 @@
 import type { Scene } from '../types';
 import { AB, MIN, N, NOTE, SATO, TAV, V } from './dsl';
 
-/* ================================ I. The Deep Past ================================ */
+/*
+ * Each chapter's investigation (src/game/investigation/content) opens with its
+ * own premise at the reconstruction and closes with its own epilogue. These
+ * scenes frame them from the Archive: "before" sets the people and the stakes
+ * without restating the case; "after" reflects on what the epilogue settled.
+ */
+
+/* ================================ I. The Deep Past (Ardales) ================================ */
 
 export const BEFORE_1: Scene = {
   id: 'before-age-1',
@@ -13,19 +20,19 @@ export const BEFORE_1: Scene = {
   weather: 'drizzle',
   stage: ['sato', 'vance'],
   theme: 'patterns',
-  recap: 'Sato agreed, under protest, to judge your first race with Vance: who can reconstruct the sea cave\'s sequence best.',
+  recap: 'Sato agreed, under protest, to judge your first race with Vance: the first chapter on the red cave that she cannot knock down wins the point.',
   lines: [
     N('Morning, of a sort. The rain has thinned to the drizzle the porters call "the founders thinking".'),
     SATO('So you\'re Halvorsen\'s new one. Sato. Archaeology. I keep the things that can\'t talk.', 'amused'),
-    SATO('First reconstruction is the sea cave. Deep past. Your sketch will stay sepia for a while. That\'s fine. Sepia is honest. Colour is a promise.'),
-    V('Morning! I\'ve already dated three layers.', 'delighted'),
+    SATO('First reconstruction is a cave in southern Spain: red on the rock, and a date everyone is fighting about. Your sketch will stay sepia for a while. That\'s fine. Sepia is honest. Colour is a promise.'),
+    V('Morning! I\'ve drafted the chapter already.', 'delighted'),
     SATO('Decimal has been here since six.', 'wry'),
     V('Six-fifteen. Precision matters.'),
-    V('Rules of the race: we both reconstruct the cave\'s sequence. Whoever\'s sequence holds up better under Sato wins the point.'),
+    V('Rules of the race: we both file a chapter. The first one Sato can\'t knock down wins the point.'),
     SATO('I am not judging your race.', 'stern'),
     V('You\'re the only one who can.'),
     SATO('…Fine. I am judging your race.', 'tired'),
-    SATO('And you\'ll notice the Atlas gives no date for when people became "modern". That isn\'t a gap. That\'s the argument.', 'thinking', { if: { tier: 2 } }),
+    SATO('And notice that the famous date on that rock is not a date for the paint. Ask what it is a date of.', 'thinking', { if: { tier: 2 } }),
     {
       who: 'sato',
       text: 'Where do you start, Sketch?',
@@ -38,13 +45,13 @@ export const BEFORE_1: Scene = {
           then: [SATO('Then read the plus-or-minus before the number. The plus-or-minus is the part that\'s true.', 'neutral')],
         },
         {
-          text: 'With the layers. What lies on top of what.',
+          text: 'With the layers. What grew over what.',
           set: { ch1Approach: 'layers' },
           rel: { sato: 1 },
           then: [SATO('Now you\'re speaking my language. Order first, dates second. A date without a layer is gossip.', 'warm')],
         },
         {
-          text: 'With what would prove my sequence wrong. Then I look for exactly that.',
+          text: 'With what would prove my chapter wrong. Then I look for exactly that.',
           if: { tier: 1 },
           set: { ch1Approach: 'falsify' },
           add: { calibration: 1 },
@@ -52,10 +59,9 @@ export const BEFORE_1: Scene = {
         },
       ],
     },
-    V('May the best sequence win.', 'warm'),
+    V('May the best chapter win.', 'warm'),
     N('He taps his card. It now reads VANCE 0 · {name} 0. He has crossed out ATLAS.'),
-    N('In the Atlas, beside the sketch of the cave, a note:', { setting: 'atlas-desk' }),
-    NOTE('n1-a'),
+    N('Halvorsen\'s plate for the cave is nearly empty: one line in the margin, in a hurried hand. You will read it properly on site.', { setting: 'atlas-desk', note: 'n1-a' }),
   ],
 };
 
@@ -69,13 +75,12 @@ export const AFTER_1: Scene = {
   weather: 'drizzle',
   stage: ['sato', 'vance'],
   theme: 'patterns',
-  recap: 'Vance won the first point fairly: your two hearths could not be ordered within their error ranges, and he had refused to order them.',
+  recap: 'Vance won the first point fairly: he filed first, and nothing Sato threw at his chapter stuck. Your word, "probably", is in it.',
   lines: [
-    N('The cave hangs half-coloured in the projection well: the hearths resolved, the upper layers still in sepia.'),
-    SATO('Right. Verdict. Sketch, your sequence is good. But you\'ve put one of the upper hearths before the other.'),
-    SATO('Your own dates overlap. At the error ranges you quoted, you can\'t order them. Decimal didn\'t. He drew them side by side and wrote "unresolved".'),
-    V('Which is the least exciting word I\'ve ever written. And it\'s right.', 'wry'),
-    SATO('Point to Decimal.'),
+    N('The cave hangs in the projection well: the curtains of rock in colour, the painters\' alcove still a sketch.'),
+    SATO('Verdict. Decimal filed first, and nothing I threw at it stuck. Point to Decimal.'),
+    V('With one word of yours in it. "Probably marked." It cost me my opening line.', 'wry'),
+    SATO('Fair\'s fair. His point. Your word.'),
     {
       who: 'narrator',
       text: 'He has won it fairly. How do you take it?',
@@ -92,39 +97,38 @@ export const AFTER_1: Scene = {
           ],
         },
         {
-          text: '"The layer above seals them both. Doesn\'t that order them?"',
+          text: '"I\'d have filed first if I\'d skipped the checking."',
           set: { ch1: 'contested' },
           inc: { 'score-vance': 1 },
           add: { nerve: 1 },
           then: [
-            SATO('It caps them. It doesn\'t order them. Two people can both get home before midnight. That doesn\'t tell you who got in first.', 'neutral'),
-            V('Good try, though. I tried it at seven. It didn\'t hold.', 'warm'),
-            SATO('Point stands.'),
+            SATO('And it would have said "painted", and I\'d have knocked it down by lunch. Point stands.', 'neutral'),
+            V('For the record, I nearly skipped the checking too. You\'re a bad influence on my integrity.', 'warm'),
           ],
         },
         {
-          text: '"Then the honest picture isn\'t a sequence at all, here."',
+          text: '"Then the chapter has two authors and one honest verb."',
           set: { ch1: 'reframed' },
           inc: { 'score-vance': 1 },
           add: { calibration: 1, plural: 1 },
           rel: { sato: 1 },
           then: [
             SATO('Now that is the right sulk.', 'amused'),
-            V('Annoyingly, that\'s my point, said better. I\'ll still take the point.', 'wry'),
+            V('Annoyingly generous. I\'ll take the point and give you the footnote.', 'wry'),
           ],
         },
       ],
     },
-    SATO('Halvorsen would have liked that, by the way. Two things side by side, labelled "unresolved". She\'d have framed it.', 'warm'),
-    SATO('Next time somebody tells you "the first such-and-such was found at so-and-so", ask: the first, or the first found?', 'thinking', { if: { tier: 1 } }),
-    N('Under the dating table, in the margin:', { setting: 'atlas-desk' }),
+    SATO('Halvorsen would have liked "probably". She collected good probablys the way other people collect stamps.', 'warm'),
+    SATO('A crust grown over paint tells you "no later than". Never "when". Write it on your hand.', 'thinking', { if: { tier: 1 } }),
+    N('Under the dating table on the plate, in the margin:', { setting: 'atlas-desk' }),
     NOTE('n1-b'),
     {
       who: 'narrator',
       text: 'Vance is already packing up.',
       choices: [
         {
-          text: 'Look closer at her sketch of the cave mouth.',
+          text: 'Look closer at her sketch of the red curtains.',
           add: { calibration: 1 },
           then: [N('In tiny writing, tucked into the shading of the rock:'), NOTE('n1-c')],
         },
@@ -138,7 +142,7 @@ export const AFTER_1: Scene = {
   ],
 };
 
-/* ================================ II. Seeds and Settlements ================================ */
+/* ================================ II. Seeds and Settlements (Göbekli Tepe) ================================ */
 
 export const BEFORE_2: Scene = {
   id: 'before-age-2',
@@ -150,7 +154,7 @@ export const BEFORE_2: Scene = {
   weather: 'rain',
   stage: ['sato', 'vance'],
   theme: 'technology',
-  recap: 'In the cloister garden, Vance\'s population curve met Sato\'s skeletons. Each was right about something.',
+  recap: 'In the cloister garden, Vance\'s population curve met Sato\'s skeletons. Each was right about something, and they made a bet about the hill.',
   lines: [
     N('The cloister garden, where the Archive grows a bed of ancient wheat under a sign that says DO NOT EAT (SATO).'),
     V('Farming, in one graph. Before: a few million people, give or take a great deal. A few thousand years later: many times that. Farming wins. Next chapter.', 'delighted'),
@@ -185,6 +189,8 @@ export const BEFORE_2: Scene = {
         },
       ],
     },
+    V('Next stop is a hill where people raised great stone pillars before anyone round there farmed. Sato and I disagree about who lived on it. Loser buys dinner.', 'amused'),
+    SATO('Bring your wallet, Decimal.', 'wry'),
     N('Pressed beside the granaries in the Atlas:', { setting: 'atlas-desk' }),
     NOTE('n2-a'),
   ],
@@ -200,10 +206,10 @@ export const AFTER_2: Scene = {
   weather: 'rain',
   stage: ['sato', 'vance'],
   theme: 'technology',
-  recap: 'You argued about whether farming was a "revolution", and whether any technology is simply progress.',
+  recap: 'Over a very small shared dinner you argued about whether farming was a "revolution", and whether any technology is simply progress.',
   lines: [
-    SATO('Your reconstruction\'s in colour where the grain stores are. The houses are still sketches. Good. You didn\'t guess.', 'warm'),
-    V('My Canon draft is titled "The Agricultural Revolution: Humanity\'s Great Leap".', 'delighted'),
+    SATO('Well. The hill\'s in colour and the plain below is still a sketch. Good: you didn\'t guess. I owe him half a dinner. Don\'t tell anyone it was half.', 'tired'),
+    V('My Canon chapter is titled "The Neolithic Revolution: Humanity\'s Great Leap".', 'delighted'),
     SATO('Leap. It took thousands of years. Grandmothers were born and buried in the middle of your leap without noticing it.', 'stern'),
     V('"Humanity\'s Great Very Slow Walk" doesn\'t sell.', 'wry'),
     V('Honest question, though. Is any technology progress? Or is it just more?', 'thinking'),
@@ -259,7 +265,7 @@ export const AFTER_2: Scene = {
   ],
 };
 
-/* ================================ III. Rivers and Kings ================================ */
+/* ================================ III. Rivers and Kings (Deir el-Medina) ================================ */
 
 export const BEFORE_3: Scene = {
   id: 'before-age-3',
@@ -271,13 +277,12 @@ export const BEFORE_3: Scene = {
   weather: 'rain',
   stage: ['tavernier'],
   theme: 'who-writes',
-  recap: 'Tavernier gave you Vance\'s Canon chapter on the river kingdoms to check, by the Archive\'s custom that a chapter is read by its author\'s most dangerous colleague.',
+  recap: 'Tavernier gave you Vance\'s Canon chapter on the tomb-builders\' protest to check, by the Archive\'s custom that a chapter is read by its author\'s most dangerous colleague.',
   lines: [
     N('Tavernier\'s study is a corner of the Great Hall behind a screen: a samovar, three thousand index cards, and a portrait of nobody in particular.'),
     TAV('Ah. Halvorsen\'s heir. Do sit. No, not that chair. That chair has opinions.', 'warm'),
-    TAV('The Council has asked me to ask you to read this.', 'neutral'),
     N('A folder: CANON DRAFT · CHAPTER III · T. VANCE.'),
-    TAV('Mr Vance wrote it in four days. It is lucid, elegant and annoyingly well punctuated. You will check it.', 'wry'),
+    TAV('Mr Vance wrote it in four days. It is lucid, elegant and annoyingly well punctuated.', 'wry'),
     TAV('Why you? Because it is the Archive\'s custom that a chapter is checked by its author\'s most dangerous colleague. I drafted that custom. I remain, on the whole, proud of it.', 'amused'),
     {
       who: 'tavernier',
@@ -296,7 +301,7 @@ export const BEFORE_3: Scene = {
           then: [TAV('If I told you, you would find it. Ask of every claim where it comes from: who made the source, for whom, and why.', 'neutral')],
         },
         {
-          text: '"Who decided which sources he could even use?"',
+          text: '"Who decided which sources survived for him to use?"',
           if: { tier: 1 },
           set: { ch3Asked: 'archive' },
           add: { calibration: 1 },
@@ -316,50 +321,47 @@ export const AFTER_3: Scene = {
   phase: 'after',
   age: 3,
   kicker: 'Chapter III · After',
-  title: 'The King\'s Wall',
+  title: 'Interested Is Not Wrong',
   setting: 'cloister',
   weather: 'rain',
   stage: ['vance', 'tavernier'],
   theme: 'who-writes',
-  recap: 'You found the flaw in Vance\'s chapter: a battle told from the victor\'s own temple walls. He took it with grace and rewrote it from both sides\' records.',
+  recap: 'You found the sourcing flaw in Vance\'s chapter. He withdrew it with grace, rewrote it, and asked who would hear first next time.',
   lines: [
-    N('You found it on page nine. His account of a great battle rests on the king\'s own temple walls, which celebrate a triumph.'),
-    V('Go on. I can see it on your face. Where did I fall over?', 'warm'),
+    N('The cloister, after. Vance is on a bench with his rewritten chapter on his knee, rereading one sentence: "we can name its links but not the one that broke".'),
+    V('You were right. I took one line in the journal as the explanation, because it explained everything. That should have been the warning.', 'resolute'),
+    V('Though the scribe who kept that journal was one of the village\'s own. A partisan source can still be the best one we have.', 'thinking', { if: { tier: 2 } }),
+    TAV('Precisely. Interested is not the same as wrong. Most of history was written by someone with a stake in it.', 'warm', { if: { tier: 2 } }),
+    V('Point to you.', 'warm', { inc: { 'score-you': 1 } }),
+    N('He writes it on the card without a flourish. It is, somehow, the most generous thing you have seen anyone do with a pencil.'),
     {
-      who: 'narrator',
-      text: 'How do you put it?',
+      who: 'vance',
+      text: 'One thing, though. Next time you find something in my work, who hears first? Me, or the Council?',
+      emotion: 'neutral',
       choices: [
         {
-          text: '"Your battle comes from the king\'s walls. He paid for that story. What does the other side\'s record say?"',
-          set: { ch3Raised: 'question' },
-          add: { calibration: 1 },
+          text: '"You first. Always."',
+          set: { ch3Raised: 'you-first' },
+          add: { care: 1 },
           rel: { vance: 1 },
-          then: [
-            V('…Less. The enemy\'s own account is far more measured. And some fifteen years later the two kingdoms made a treaty. Not what you\'d expect after a crushing victory.', 'thinking'),
-          ],
+          then: [V('Thank you. I\'ll do the same. And I will find something. Brace.', 'warm')],
         },
         {
-          text: '"You\'ve taken royal propaganda as fact. That\'s a basic error."',
-          set: { ch3Raised: 'blunt' },
-          add: { nerve: 1 },
-          rel: { vance: -1 },
-          then: [V('Basic.', 'stern'), V('Fair. Ouch. But fair.', 'wry')],
-        },
-        {
-          text: 'Take it straight to the Council: the chapter shouldn\'t pass as it stands.',
+          text: '"The Council. That is what the custom is for."',
           set: { ch3Raised: 'council' },
           add: { nerve: 1 },
-          rel: { tavernier: 1, abara: 1, vance: -1 },
-          then: [TAV('Procedurally impeccable.', 'neutral'), V('…It would have been nice to hear it from you first.', 'sad')],
+          rel: { tavernier: 1, vance: -1 },
+          then: [TAV('Procedurally impeccable.', 'neutral'), V('…Fair. It still stings. Give me four days.', 'sad')],
+        },
+        {
+          text: '"Whoever can fix it fastest."',
+          set: { ch3Raised: 'depends' },
+          add: { calibration: 1 },
+          then: [V('A pragmatist. I can live with that. Mostly because it\'s usually me.', 'amused')],
         },
       ],
     },
-    V('Right. You\'re right. The walls are superb evidence of what the king wanted believed, and weak evidence of what happened on the day. I\'ll rewrite it from both sides\' records and say where they disagree.', 'resolute'),
-    V('Though — and I\'m not wriggling — the walls still tell us something real. A king needed that victory badly enough to carve it everywhere. That\'s a fact about power.', 'thinking', { if: { tier: 2 } }),
-    TAV('He is right about that. Propaganda is an excellent primary source, for the propagandist.', 'amused', { if: { tier: 2 } }),
-    V('Point to you.', 'warm', { inc: { 'score-you': 1 } }),
-    N('He writes it on the card without a flourish. It is, somehow, the most generous thing you have seen anyone do with a pencil.'),
-    TAV('That was well done. Both of you.', 'warm', { if: { any: [{ eq: ['ch3Raised', 'question'] }, { eq: ['ch3Raised', 'blunt'] }] } }),
+    TAV('That was well done. Both of you.', 'warm', { if: { ne: ['ch3Raised', 'council'] } }),
     TAV('Correctly done. Not yet well done. The difference is about four days, and you will learn it.', 'neutral', { if: { eq: ['ch3Raised', 'council'] } }),
     N('In the record office on the plate, a note:', { setting: 'atlas-desk', stage: ['tavernier'] }),
     NOTE('n3-b'),
@@ -377,64 +379,59 @@ export const AFTER_3: Scene = {
           ],
         },
         {
-          text: 'Thank him, and go and find Vance.',
+          text: 'Thank him, and stay with Vance.',
           rel: { vance: 1 },
-          then: [N('Vance is in the cloister, rewriting page nine on his knee. He does not look up, but he moves his umbrella so that it covers you both.')],
+          then: [N('Vance goes back to his page. He does not look up, but he moves his umbrella so that it covers you both.')],
         },
       ],
     },
   ],
 };
 
-/* ================================ IV. The Axial Age ================================ */
+/* ================================ IV. The Axial Age (Xianyang) ================================ */
 
 export const BEFORE_4: Scene = {
   id: 'before-age-4',
   phase: 'before',
   age: 4,
   kicker: 'Chapter IV · Before',
-  title: 'The Seal',
+  title: 'A Word, Deferred',
   setting: 'great-hall',
   weather: 'rain',
   stage: ['abara', 'tavernier'],
   theme: 'patterns',
-  recap: 'The Provost told you the stakes: once the Canon is published, the Council will seal the contested reconstructions it supersedes.',
+  recap: 'The Provost had a decision to tell you about contested reconstructions, and chose to wait until you had seen Xianyang.',
   lines: [
-    AB('{name}. Walk with me. I\'ve read your drafts. You write as though every sentence will be cross-examined.', 'warm'),
-    AB('Good. Here is something you should hear from me, not in a corridor.'),
-    AB('When the Canon is published, the Council will seal the reconstructions it supersedes. The contested ones. Closed to the public; open only to Fellows, on application.', 'resolute'),
-    TAV('"Sealed" is the Council\'s word. I proposed "rested". I was outvoted.', 'concerned'),
-    AB('Let me be plain. Every year someone takes a disputed reconstruction and waves it on the news as proof of whatever they already believed. I am not trying to bury anything. I am trying to stop the Archive being used as a quarry for other people\'s arguments.', 'concerned'),
+    AB('{name}. I promised you a word. Walk with me.', 'warm'),
+    AB('I\'ve read your drafts. You write as though every sentence will be cross-examined. Good.'),
+    AB('The Council has made a decision about contested reconstructions. I want to tell you properly, and I want you to have seen Xianyang first. You will understand why.', 'resolute'),
+    TAV('An entire era named by one philosopher in 1949, and now in every textbook. Periods are like Councils, my dear: far easier to create than to dissolve.', 'amused'),
     {
-      who: 'narrator',
-      text: 'She waits for your answer. So, less obviously, does Tavernier.',
+      who: 'abara',
+      text: 'Is that acceptable?',
+      emotion: 'neutral',
       choices: [
         {
-          text: '"So the Canon decides what the public is allowed to doubt?"',
-          set: { ch4Seal: 'oppose' },
-          add: { nerve: 1, plural: 1 },
-          then: [
-            AB('The Canon decides what the Archive stands behind. The public may doubt anything it likes. It simply won\'t have our signature on the doubt.', 'stern'),
-            TAV('Elegant. Wrong, but elegant.', 'wry'),
-          ],
+          text: '"Tell me now."',
+          set: { ch4Word: 'now' },
+          add: { nerve: 1 },
+          then: [AB('No. Not because I am hiding it. Because I want you to judge it with the evidence in front of you. You of all people should approve.', 'stern')],
         },
         {
-          text: '"I see the problem. Is sealing the only answer?"',
-          set: { ch4Seal: 'amend' },
-          add: { calibration: 1 },
-          rel: { abara: 1, tavernier: 1 },
-          then: [AB('Find me a better one before the centenary and I will put it to the Council myself. I mean that.', 'warm')],
-        },
-        {
-          text: '"If it protects public trust, I can see the case for it."',
-          set: { ch4Seal: 'accept' },
-          add: { canon: 1 },
+          text: '"After Xianyang, then."',
+          set: { ch4Word: 'wait' },
           rel: { abara: 1 },
-          then: [TAV('You will notice nobody has asked the reconstructions.', 'wry'), AB('Lucien.', 'stern'), TAV('Provost.', 'neutral')],
+          then: [AB('Thank you. I will be plain with you when the time comes. I always am.', 'warm')],
+        },
+        {
+          text: '"Is it about closing disputed reconstructions?"',
+          if: { tier: 1 },
+          set: { ch4Word: 'guessed' },
+          add: { calibration: 1 },
+          then: [AB('…You listen to the words people use. Yes. After Xianyang.', 'surprised'), TAV('This one will make an excellent Fellow. Or a dreadful enemy.', 'wry')],
         },
       ],
     },
-    TAV('Your chapter is a good one to think with. An entire era, named by one philosopher in 1949, and now in every textbook. Periods are like Councils, my dear: far easier to create than to dissolve.', 'amused'),
     N('On the title page of the Axial plate:', { setting: 'atlas-desk' }),
     NOTE('n4-a'),
   ],
@@ -450,12 +447,42 @@ export const AFTER_4: Scene = {
   weather: 'drizzle',
   stage: ['tavernier'],
   theme: 'patterns',
-  recap: 'On the roof, Tavernier admitted that the seal frightens him for the same reason he believes in procedure.',
+  recap: 'The seal was announced. On the roof, Tavernier admitted that it frightens him for the same reason he believes in procedure, and asked whether the Axial Age was ever real.',
   lines: [
     N('Tavernier takes the air on the roof above the reading room, under an umbrella older than you are.'),
-    TAV('You have come to ask whether I will vote for the seal. Everyone has. You are the first who brought tea.', 'warm'),
+    TAV('You heard her. "Sealed." Everyone has come up here to ask whether I will vote for it. You are the first who brought tea.', 'warm'),
     TAV('I wrote most of this Archive\'s procedures. Most of them protect people from clever colleagues. The seal will protect the public from clever arguments. It is the same instinct. That is what frightens me.', 'sad'),
-    TAV('Now, your Axial Age. Did it happen? Did teachers across Eurasia turn inward at once, or did a philosopher in a ruined Europe need them to?', 'thinking'),
+    {
+      who: 'tavernier',
+      text: 'And you? What do you make of it?',
+      emotion: 'neutral',
+      choices: [
+        {
+          text: '"So the Canon decides what the public is allowed to doubt."',
+          set: { ch4Seal: 'oppose' },
+          add: { nerve: 1, plural: 1 },
+          then: [
+            TAV('She would say the public may doubt anything it likes; it simply will not have the Archive\'s signature on the doubt.', 'neutral'),
+            TAV('Elegant. Wrong, I think. But elegant.', 'wry'),
+          ],
+        },
+        {
+          text: '"I see the problem she\'s solving. Is sealing the only answer?"',
+          set: { ch4Seal: 'amend' },
+          add: { calibration: 1 },
+          rel: { tavernier: 1, abara: 1 },
+          then: [TAV('Find a better one before the centenary and I will second it. I am an old man. I cannot resist a better procedure.', 'warm')],
+        },
+        {
+          text: '"If it protects public trust, I can see the case for it."',
+          set: { ch4Seal: 'accept' },
+          add: { canon: 1 },
+          rel: { abara: 1 },
+          then: [TAV('So can I. You will notice, though, that nobody has asked the reconstructions.', 'wry')],
+        },
+      ],
+    },
+    TAV('Now, your Axial Age. Did teachers across Eurasia really turn inward at once, or did a philosopher in a ruined Europe need them to?', 'thinking'),
     {
       who: 'tavernier',
       text: 'Well?',
@@ -483,7 +510,7 @@ export const AFTER_4: Scene = {
       ],
     },
     TAV('And the seal? I expect I shall vote for it. And I shall hope to be persuaded otherwise before the vote. That is, I am told, what the young call "complicated".', 'tired'),
-    TAV('A word of advice. If you want to change my mind, do not argue against sealing. Argue for a better procedure. I am an old man. I cannot resist a better procedure.', 'wry', { if: { any: [{ tier: 2 }, { eq: ['ch4Seal', 'amend'] }] } }),
+    TAV('If you want to change my mind, do not argue against sealing. Argue for a better procedure.', 'wry', { if: { any: [{ tier: 2 }, { eq: ['ch4Seal', 'amend'] }] } }),
     N('On the map in the Atlas, in the corner:', { setting: 'atlas-desk' }),
     NOTE('n4-b'),
     {

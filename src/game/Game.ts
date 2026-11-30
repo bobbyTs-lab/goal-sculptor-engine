@@ -9,6 +9,8 @@ import { fromV3Answer, fromV3Review, offerRecollection, offerPostChapterCheck } 
 import { investigationById } from './investigation';
 import { music } from './engine/music';
 import { soundscape } from './engine/soundscape';
+import { unlockForAge } from './knowledge';
+import { openStory } from './story';
 import { Director } from './director';
 import { lightSprite, sceneLight, type SceneLight } from './engine/lighting';
 import { paintApprentice, paintNpc, paintPortrait, paintOwl, paintOwlPortrait, paintGate, paintRelic, paintPlinth } from './engine/sprites';
@@ -399,6 +401,7 @@ export class Game {
     const rankBefore = rankOf(this.save);
     const first = !this.save.ageDone[age.id];
     this.save.ageDone[age.id] = true;
+    unlockForAge(this, age.num);
     for (const c of age.codex) this.save.codex[c.id] = true;
     // seed the review deck with this Age's cards, due tomorrow-ish
     const now = Date.now();
@@ -733,7 +736,14 @@ export class Game {
       }
       if (AGES.length && this.save.ageDone[AGES[AGES.length - 1].id]) {
         audio.sfx('portal');
-        this.openOverlay({ kind: 'viva' });
+        // The night before: a story scene, then the committee; a pass leads to the finale.
+        const sit = () => {
+          this.afterOverlay = () => {
+            if (this.save.viva?.passed) window.setTimeout(() => openStory(this, 'finale'), 300);
+          };
+          this.openOverlay({ kind: 'viva' });
+        };
+        openStory(this, 'viva-before', () => sit()); // calls back whether or not a scene played
       } else {
         audio.sfx('cancel');
         this.toast('The Viva opens after the twelfth Age', '#c8c0e0');
