@@ -10,6 +10,7 @@ import { Panel } from './Shell';
 import { isStandalone } from './env';
 import { AskPanel } from './Ask';
 import { missedQuestions } from './questions';
+import { getOverlay } from './registry';
 import { useKeys } from './hooks';
 
 type Done = (completed: boolean) => void;
@@ -519,7 +520,25 @@ export function MenuOverlay({ game, done, open }: { game: Game; done: Done; open
     ['Settings', () => open('settings')],
     ['About & evidence base', () => open('about')],
   ];
+  // v4 modules, when present
+  const mod = (id: string, label: string, props?: Record<string, unknown>) => {
+    if (getOverlay(id)) items.splice(items.length - 2, 0, [label, () => game.openOverlay({ kind: 'module', id, props })]);
+  };
+  const quest = game.director.place?.kind === 'investigation' ? game.director.place.quest : game.director.currentQuest();
+  if (game.mode === 'town' && game.director.place?.kind === 'investigation') {
+    mod('inv-journal', 'Case journal', { quest });
+    mod('inv-board', 'Evidence board', { quest });
+    mod('inv-deduce', 'Deductions', { quest });
+  }
+  mod('atlas', 'The Atlas');
+  mod('knowledge', 'Connections');
+  mod('library', 'The Library');
+  mod('notebook', 'Notebook');
+  mod('progress', "The Reader's Ledger");
+  mod('chapters', 'Chapters');
   if (inWorld) items.push(['Return to the globe', () => (done(true), game.leaveToMap())]);
+  if (game.mode !== 'town' && game.director.available) items.push(['Return to the Archive hall', () => (done(true), game.director.enterArchive())]);
+  if (game.mode === 'town' && game.director.place?.kind === 'investigation') items.push(['Return to the Archive hall', () => (done(true), game.director.enterArchive('portal'))]);
   if (!isStandalone()) items.push(['Leave to TELOS', () => (location.href = '/')]);
   return (
     <Panel accent="#ffe08a" kicker={rankOf(game.save)} title="Paused" onClose={() => done(true)}>
