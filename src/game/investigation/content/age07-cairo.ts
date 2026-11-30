@@ -66,11 +66,11 @@ const gold: Investigation = {
 
   claims: [
     { id: 'c-gold-visit', text: 'Mansa Musa of Mali passed through Cairo in 1324 on pilgrimage to Mecca, and he and his followers spent and gave away large amounts of gold there.', status: 'consensus', sources: [LH, LEV73, SCH06] },
-    { id: 'c-gold-umari', text: 'Ibn Faḍl Allāh al-ʿUmarī, a Mamluk chancery official, described the visit in his encyclopedic Masālik al-abṣār; internal evidence suggests the Mali section was written around 1337–38. He died in Damascus in 1349.', status: 'strong', sources: [LH], note: 'Gaudefroy-Demombynes, who translated the work into French in 1927, dated it later, to 1342–49.' },
-    { id: 'c-gold-quote', text: 'Al-ʿUmarī wrote that the mithqal of gold had not gone below 25 dirhams before the visit but had since stayed at 22 or less, for about twelve years “until this day”, because of the gold the Malians brought and spent.', status: 'consensus', sources: [LH], note: 'That he wrote this is consensus; whether it is accurate is disputed.' },
+    { id: 'c-gold-umari', text: 'Ibn Faḍl Allāh al-ʿUmarī, a Mamluk chancery official, described the visit in his encyclopedic Masālik al-abṣār; his remark that about twelve years had passed since the visit places the Mali section around 1336–38. He died in Damascus in 1349.', status: 'strong', sources: [LH], note: 'The date of composition rests on that internal reference; scholars date the work as a whole variously.' },
+    { id: 'c-gold-quote', text: 'Al-ʿUmarī wrote that the mithqal of gold had not gone below 25 dirhams before the visit but had since stayed at 22 or less, for about twelve years up to the time of writing, because of the gold the Malians brought and spent.', status: 'consensus', sources: [LH], note: 'That he wrote this is consensus; whether it is accurate is disputed. Paraphrased here: the passage’s exact wording in Hopkins’s translation was not re-checked in this build.' },
     { id: 'c-gold-informants', text: 'Musa stayed in the Qarafa district and befriended its governor, Ibn Amīr Ḥājib, who later told al-ʿUmarī about him; al-ʿUmarī also drew on merchants and others who had dealt with the Malians.', status: 'strong', sources: [LH, LEV73] },
-    { id: 'c-gold-merchants', text: 'Cairo merchants told al-ʿUmarī of large profits from the Malians, such as garments sold for five dinars that were not worth one.', status: 'strong', sources: [LH], note: 'Known here from published extracts and summaries of the translation.' },
-    { id: 'c-gold-borrow', text: 'Accounts based on al-ʿUmarī report that the Malians ran short of gold on their return and borrowed from Cairo merchants.', status: 'strong', sources: [LH, SCH06], note: 'Reported in summaries; not checked here against the full translation.' },
+    { id: 'c-gold-merchants', text: 'Cairo merchants told al-ʿUmarī of large profits from the Malians, such as garments sold for five dinars that were not worth one.', status: 'strong', sources: [LH], note: 'The five-dinar example is widely reproduced from translations of the passage; known here from published extracts.' },
+    { id: 'c-gold-borrow', text: 'It is often reported that the Malians ran short of gold on their return journey and borrowed from Cairo merchants.', status: 'uncertain', sources: [LH], note: 'Not independently verified in this build: the report could not be checked against the translation, so whether al-ʿUmarī or another Mamluk writer is its source is not confirmed here.' },
     { id: 'c-gold-audience', text: 'Musa was reluctant to perform the prostration expected before the Mamluk sultan al-Nāṣir Muḥammad; in Hopkins’s translation he says he came “for the Pilgrimage and nothing else”.', status: 'strong', sources: [LH] },
     { id: 'c-gold-single', text: 'Al-ʿUmarī is the only Mamluk source to report a long-term fall in the value of gold after the visit; later chroniclers retell the visit without it.', status: 'strong', sources: [SCH06] },
     { id: 'c-gold-schultz', text: 'Warren Schultz argued from recorded exchange rates that a long-term disruption of Cairo’s gold market is not supportable, and that textbooks have repeated the anecdote uncritically.', status: 'disputed', sources: [SCH06] },
@@ -131,20 +131,20 @@ const gold: Investigation = {
       id: 's-gold-umari-price',
       title: 'Al-ʿUmarī: the price of the mithqal',
       kind: 'record',
-      authenticity: 'authentic-verbatim',
+      authenticity: 'authentic-paraphrase',
       creator: 'Ibn Faḍl Allāh al-ʿUmarī',
-      date: 'c. 1337–38, about the years since 1324',
+      date: 'c. 1336–38, about the years since 1324',
       place: 'Cairo',
       audience: 'Readers of Masālik al-abṣār',
       purpose: 'To show the scale of Mali’s wealth.',
       provenance: 'Masālik al-abṣār fī mamālik al-amṣār; the most quoted passage about the visit.',
-      translation: 'J. F. P. Hopkins, in N. Levtzion and J. F. P. Hopkins (eds.), Corpus of Early Arabic Sources for West African History (1981), pp. 269–273.',
-      text: '“The mithqal did not go below 25 dirhams and was generally above, but from that time its value fell and it cheapened in price and has remained cheap till now. The mithqal does not exceed 22 dirhams or less. This has been the state of affairs for about twelve years until this day by reason of the large amount of gold which they brought into Egypt and spent there.”',
+      translation: 'Flagged paraphrase following the sense of J. F. P. Hopkins’s translation in N. Levtzion and J. F. P. Hopkins (eds.), Corpus of Early Arabic Sources for West African History (1981), pp. 269–273; the exact wording was not re-checked in this build, so it is not quoted.',
+      text: 'Before the Malians came, al-ʿUmarī writes, the gold mithqal never went below 25 dirhams and was generally above it. From that time its value fell and it has stayed cheap: the mithqal now fetches 22 dirhams or less. So it has been, he says, for about twelve years up to the time of writing, because of the great amount of gold the Malians brought into Egypt and spent there.',
       gives: ['k-gold-25-22', 'k-gold-twelve', 'k-gold-mithqal', 'k-gold-dirham'],
       claims: ['c-gold-quote', 'c-gold-single'],
       probes: [
         { id: 'measure', question: 'What exactly does the passage measure?', answer: 'The price of a gold mithqal in silver dirhams: an exchange rate. It says nothing directly about bread, rents or wages.' },
-        { id: 'numbers', question: 'How precise are 25, 22 and twelve?', answer: 'Round figures, hedged by the author himself: “generally above”, “22 or less”, “about twelve years”. They are a memory of a trend, not a series of recorded rates.' },
+        { id: 'numbers', question: 'How precise are 25, 22 and twelve?', answer: 'Round figures, hedged by the author himself: generally above 25, 22 or less, about twelve years. They are a memory of a trend, not a series of recorded rates.' },
         { id: 'cause', question: 'Who decides that Malian gold was the cause?', answer: 'Al-ʿUmarī does, a decade and more on. He reports the cause his informants gave him; he does not show that nothing else moved the rate.' },
       ],
     },
@@ -157,13 +157,13 @@ const gold: Investigation = {
       date: 'c. 1337–38',
       place: 'Cairo',
       provenance: 'Masālik al-abṣār; known here through published extracts and summaries of Hopkins’s translation.',
-      translation: 'Flagged paraphrase of passages in Hopkins’s translation (Levtzion and Hopkins 1981) as reported in published extracts and summaries; not a quotation.',
-      text: 'Merchants of Cairo told al-ʿUmarī how much they made from the Malians: one might buy a shirt, a cloak or a robe for five dinars when it was not worth one. On the way home, accounts based on his report say, the Malians had run short and borrowed from Cairo merchants.',
+      translation: 'Flagged paraphrase of passages in Hopkins’s translation (Levtzion and Hopkins 1981) as reported in published extracts and summaries; not a quotation. The borrowing detail is widely repeated but was not verified against the translation in this build.',
+      text: 'Merchants of Cairo told al-ʿUmarī how much they made from the Malians: one might buy a shirt, a cloak or a robe for five dinars when it was not worth one. It is often reported, too, that on the way home the Malians ran short and borrowed from Cairo merchants; that detail could not be checked against the translation.',
       gives: ['k-gold-informants', 'k-gold-borrowing'],
       claims: ['c-gold-merchants', 'c-gold-borrow', 'c-gold-informants'],
       probes: [
         { id: 'boast', question: 'What did these informants have reason to remember?', answer: 'Their own cleverness. Merchants boasting of fleecing foreigners tell a good story; the story enlarges the visitors’ gold and their naivety.' },
-        { id: 'borrow', question: 'What does the borrowing do to the story of endless gold?', answer: 'It shows the gold was finite, and spent quickly. A flood that runs dry within months is harder to stretch over twelve years.' },
+        { id: 'borrow', question: 'What would the borrowing do to the story of endless gold?', answer: 'If the report holds, it shows the gold was finite, and spent quickly. A flood that runs dry within months is harder to stretch over twelve years. Check where the report comes from before you lean on it.' },
       ],
     },
     {
@@ -322,7 +322,7 @@ const gold: Investigation = {
       date: '2018',
       place: 'Chicago',
       provenance: '“Between Venice and Alexandria: Trade and the Movement of Precious Metals in the Early Mamluk Period”, Mamlūk Studies Review 21 (2018).',
-      text: 'Jacoby traced how Venetian merchants carried silver and gold to Alexandria between about 1250 and 1350, buying spices and other goods. Egypt’s supply of each metal depended partly on these flows, and on what the mint did with them.',
+      text: 'Jacoby traced how Venetian merchants carried silver and gold to Alexandria in the early Mamluk period, buying spices and other goods. Egypt’s supply of each metal depended partly on these flows, and on what the mint did with them.',
       gives: ['k-gold-silver'],
       claims: ['c-gold-silver', 'c-gold-ratio'],
       probes: [
@@ -568,7 +568,7 @@ const gold: Investigation = {
       ],
       present: [
         { source: 's-gold-umari-price', lines: [
-          { who: 'p-gold-khalil', text: '“About twelve years until this day.” Yes, that is the very page. Until this day: that means now, while I am copying it.' },
+          { who: 'p-gold-khalil', text: 'About twelve years, up to now. Yes, that is the very page. Up to now: that means now, while I am copying it.' },
         ] },
         { source: 's-gold-umari-merchants', lines: [
           { who: 'p-gold-khalil', text: 'The merchants told him that. They tell me too, if I buy anything. They are very proud of it.' },
@@ -743,7 +743,7 @@ const gold: Investigation = {
         by: 'vance',
         objection: 'Al-Umari was a senior official in Cairo with the best informants in the city. He gives figures and a duration. Why not take his numbers?',
         responses: [
-          { move: 'distinguish', text: 'He is a good witness to what Cairo remembered, not to twelve years of rates. His own figures are hedged: “generally above”, “or less”, “about”.', quality: 2, reply: 'Fair. I was reading his hedges as decimals. That is my habit, not his.' },
+          { move: 'distinguish', text: 'He is a good witness to what Cairo remembered, not to twelve years of rates. His own figures are hedged: generally above, or less, about.', quality: 2, reply: 'Fair. I was reading his hedges as decimals. That is my habit, not his.' },
           { move: 'concede', text: 'You are right that he was very well placed in Cairo, so we should probably accept all of his figures unless something clearly contradicts them.', quality: 1, reply: 'Something does contradict them. You have stopped one step short of looking.' },
           { move: 'dismiss', text: 'Medieval writers routinely exaggerated numbers for effect; his figures for the mithqal and the twelve years can simply be thrown out.', quality: 0, reply: 'Then you have no evidence left at all. Weigh the witness; do not shoot him.' },
         ],
@@ -754,7 +754,7 @@ const gold: Investigation = {
         objection: 'His informants were merchants boasting of fleecing the Malians and an emir who hosted the king. What did each have reason to remember?',
         responses: [
           { move: 'qualify', text: 'Merchants remembered their profits and the emir his royal guest; both enlarge the gold. I trust the fall during the visit, and doubt the twelve years.', quality: 2, reply: 'Good. You have narrowed your claim to what the chain can carry, and moved your position to do it.', revise: 'pos-short' },
-          { move: 'evidence', text: 'The borrowing on the way home shows the gold ran out within months, which makes a twelve-year flood harder to believe.', quality: 2, reply: 'Yes: evidence from inside the same source that strains its own conclusion. Well found.' },
+          { move: 'evidence', text: 'If the reported borrowing on the way home is right, the gold ran out within months, which makes a twelve-year flood harder to believe.', quality: 2, reply: 'Yes, and you kept the condition: the borrowing is a report still to be traced. Evidence that strains the story, held at its proper weight.' },
           { move: 'restate', text: 'Al-Umari says the effect lasted twelve years, and he was a senior official in Cairo who knew the city and its markets very well.', quality: 0, reply: 'He wrote years later from what others told him. Restating his claim does not answer mine.' },
         ],
       },
@@ -786,7 +786,7 @@ const gold: Investigation = {
     scholars: [
       { name: 'N. Levtzion and J. F. P. Hopkins', work: 'Corpus of Early Arabic Sources for West African History', year: 1981, position: 'Edited and translated the Arabic sources for West Africa, including al-Umari’s account of the visit, making them available in English.' },
       { name: 'Warren C. Schultz', work: 'Mansa Musa’s Gold in Mamluk Cairo: A Reappraisal of a World Civilizations Anecdote', year: 2006, position: 'Only al-Umari reports a long-term fall, and recorded exchange rates do not support a lasting disruption; textbooks repeat the anecdote uncritically.' },
-      { name: 'David Jacoby', work: 'Between Venice and Alexandria: Trade and the Movement of Precious Metals in the Early Mamluk Period', year: 2018, position: 'Traced the movement of silver and gold between Venice and Alexandria, c. 1250–1350, a flow that shaped Egypt’s supply of precious metals.' },
+      { name: 'David Jacoby', work: 'Between Venice and Alexandria: Trade and the Movement of Precious Metals in the Early Mamluk Period', year: 2018, position: 'Traced the movement of silver and gold between Venice and Alexandria in the early Mamluk period, a flow that shaped Egypt’s supply of precious metals.' },
       { name: 'Michael A. Gomez', work: 'African Dominion: A New History of Empire in Early and Medieval West Africa', year: 2018, position: 'Situates Mali and Musa’s pilgrimage within a long history of West African empire, reading Arabic sources alongside oral and archaeological evidence.' },
     ],
   },
@@ -836,7 +836,7 @@ const gold: Investigation = {
   apparatus: {
     established: [
       'Mansa Musa’s passage through Cairo in 1324 and the gold spent and given there.',
-      'Al-Umari’s account, written about a dozen years later from informants, and its words as translated by Hopkins.',
+      'Al-Umari’s account, written about a dozen years later from informants, as translated by Hopkins (quoted once, otherwise paraphrased).',
       'Mali’s gold from Bambuk and Bure and an ancient trans-Saharan trade, shown also by the Tadmekka moulds and the Catalan Atlas.',
       'Mamluk Egypt’s gold, silver and copper coinage, with floating rates between them.',
     ],

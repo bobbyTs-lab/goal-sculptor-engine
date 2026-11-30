@@ -198,8 +198,10 @@ export interface Terrace {
   face?: 'stone' | 'brick' | 'plaster' | 'wood' | 'rock' | 'mud';
   /** Ground kind on top (default: whatever the ground grid says). */
   top?: GroundKind;
-  /** Low parapet along the south edge, except these tile offsets. */
+  /** Low parapet along the south edge. */
   parapet?: boolean;
+  /** Doors painted on the south face, as tile offsets (other plaster tiles get small windows). */
+  door?: number[];
 }
 
 export interface Stair {
@@ -225,7 +227,7 @@ export interface Anchor {
 
 /** Decorative, non-interactive people and animals that bring a place to life. */
 export interface Extra {
-  kind?: 'person' | 'cat' | 'dog' | 'pigeon' | 'donkey' | 'goat';
+  kind?: 'person' | 'cat' | 'dog' | 'pigeon' | 'donkey' | 'goat' | 'camel';
   look?: Look;
   x: number;
   y: number;

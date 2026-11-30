@@ -229,19 +229,27 @@ export function reachableFrom(g: Grid, sx: number, sy: number): Uint8Array {
   if (tileSolid(g, sx, sy)) return seen;
   const q: number[] = [sy * g.w + sx];
   seen[q[0]] = 1;
-  const elev = (tx: number, ty: number) => elevationAt(g, tx * T + T / 2, ty * T + T / 2);
+  // walk the straight line between tile centres, as movement would, step by step
+  const passable = (x0: number, y0: number, x1: number, y1: number) => {
+    let prev = elevationAt(g, x0 * T + T / 2, y0 * T + T / 2);
+    for (let i = 1; i <= 8; i++) {
+      const e = elevationAt(g, (x0 + ((x1 - x0) * i) / 8) * T + T / 2, (y0 + ((y1 - y0) * i) / 8) * T + T / 2);
+      if (Math.abs(e - prev) > STEP) return false;
+      prev = e;
+    }
+    return true;
+  };
   while (q.length) {
     const k = q.pop()!;
     const x = k % g.w;
     const y = (k / g.w) | 0;
-    const e = elev(x, y);
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const nx = x + dx;
       const ny = y + dy;
       if (tileSolid(g, nx, ny)) continue;
       const nk = ny * g.w + nx;
       if (seen[nk]) continue;
-      if (Math.abs(elev(nx, ny) - e) > 8.5) continue;
+      if (!passable(x, y, nx, ny)) continue;
       seen[nk] = 1;
       q.push(nk);
     }

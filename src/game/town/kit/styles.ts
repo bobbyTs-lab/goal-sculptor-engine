@@ -2,6 +2,8 @@
  * The twelve architectural style kits, one per Age. Each spec drives the
  * generic facade painter (buildings.ts) and names the archetypes that need
  * their own painters. `attested` and `inferred` feed MAPS.md: keep them honest.
+ * Only the fustat notes were checked by web search during the engine build;
+ * the others are orientation summaries that map builders must verify for their site.
  */
 import type { GroundKind, StyleId } from '../format';
 
@@ -135,7 +137,7 @@ export const STYLES: Record<StyleId, StyleSpec> = {
     archetypes: ['house', 'hall', 'tower', 'gate'],
     props: ['pine', 'paper-lantern', 'stone-lion', 'well', 'cart', 'jars', 'stall'],
     attested: 'Han pottery tomb models (mingqi) show timber-framed houses, multi-storey watchtowers, bracket sets and tiled roofs; rammed-earth platforms.',
-    inferred: 'Eave curvature is kept slight: strongly upturned eaves are mostly later. Colours are illustrative.',
+    inferred: 'Eave curvature is kept slight (strongly upturned eaves are usually described as later; verify). Colours are illustrative.',
   },
   fustat: {
     id: 'fustat',

@@ -106,18 +106,18 @@ function kindMats(style: string): Record<string, KindMat> {
       },
     },
     wood: {
-      m: mat('#6a4430'),
+      m: mat('#553626'),
       f: (x, y) => {
-        // herringbone parquet
-        const blk = Math.floor(x / 16) + Math.floor(y / 16);
-        const lx = x % 16;
-        const ly = y % 16;
+        // fine herringbone parquet, low contrast so furniture reads first
+        const blk = Math.floor(x / 12) + Math.floor(y / 12);
+        const lx = x % 12;
+        const ly = y % 12;
         const vert = blk % 2 === 0;
         const a = vert ? lx : ly;
         const b = vert ? ly : lx;
-        if (a % 4 === 3) return 1;
-        const plank = Math.floor(a / 4);
-        return 2.2 + (h2(plank + blk * 7, Math.floor(b / 16), 22) - 0.5) * 0.7 + (vn(vert ? x * 4 : x * 0.3, vert ? y * 0.3 : y * 4, 4, 23) - 0.5) * 0.5 + (b === 0 ? -0.5 : 0);
+        if (a % 3 === 2) return 1.3;
+        const plank = Math.floor(a / 3);
+        return 2 + (h2(plank + blk * 7, Math.floor(b / 12), 22) - 0.5) * 0.45 + (vn(vert ? x * 4 : x * 0.3, vert ? y * 0.3 : y * 4, 4, 23) - 0.5) * 0.3 + (b === 0 ? -0.3 : 0);
       },
     },
     carpet: {
@@ -324,6 +324,37 @@ export function paintGround(m: TownMap, g: Grid, pal: GroundPal, style: string):
         }
       }
     }
+
+  // doors and small windows on terrace faces that front a building
+  for (const t of m.terraces ?? []) {
+    if (!t.door && t.face !== 'plaster') continue;
+    const bottom = (t.y + t.d) * T;
+    const top = bottom - t.h;
+    const dark = mat('#2a2234');
+    const frame = mat(FACE_COL[t.face ?? 'stone'] ?? FACE_COL.stone);
+    for (let k = 0; k < t.w; k++) {
+      const tx = t.x + k;
+      if (stairTile(tx, t.y + t.d - 1)) continue;
+      const cx = tx * T + T / 2;
+      if (t.door?.includes(k)) {
+        const dh = Math.min(t.h - 4, 18);
+        for (let y = bottom - dh; y < bottom; y++)
+          for (let x = cx - 4; x < cx + 4; x++) {
+            const dy = y - (bottom - dh);
+            if (dy < 4 && Math.abs(x + 0.5 - cx) > 1 + dy) continue;
+            buf.px(x, y, tone(mat('#5a3a24'), 1.6 + ((x - cx + 4) % 3 === 0 ? -0.5 : 0) + (dy < 2 ? -0.6 : 0), x, y));
+          }
+        for (let y = bottom - dh - 1; y < bottom; y++) {
+          buf.px(cx - 5, y, tone(frame, 3.4, 0, 0));
+          buf.px(cx + 4, y, tone(frame, 1.8, 0, 0));
+        }
+      } else if (t.h >= 20 && k % 2 === 1) {
+        const wy = top + 6;
+        for (let y = wy; y < wy + 6; y++) for (let x = cx - 3; x < cx + 3; x++) buf.px(x, y, (x + y) % 2 ? tone(mat('#5a3a26'), 1.4, x, y) : tone(dark, 1, x, y));
+        for (let x = cx - 4; x < cx + 4; x++) buf.px(x, wy + 6, tone(frame, 3.4, 0, 0));
+      }
+    }
+  }
 
   // stairs: treads and risers, drawn from the top step down
   for (const s of g.stairs) {

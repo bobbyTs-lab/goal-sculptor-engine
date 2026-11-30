@@ -218,7 +218,7 @@ export function compileMap(m: TownMap): Compiled {
       ax: s.ax,
       ay: s.ay,
     });
-    if (region) objs[objs.length - 1].sketch = canvasOf(toSketch(s.col, { seed: i + 3 }));
+    if (region) objs[objs.length - 1].sketch = canvasOf(toSketch(s.col, { seed: i + 3, edge: 0.22 }));
     for (const l of s.lights) addLight({ x: b.x * T + l.x, y: baseY + l.y, z: l.z + elev, r: l.r, color: l.color, i: l.i, flicker: l.flicker, region });
     for (const sm of s.smoke) smoke.push({ x: b.x * T + sm.x, y: baseY - sm.z - elev });
     // contact shadow and cast shadow on the ground
@@ -239,7 +239,8 @@ export function compileMap(m: TownMap): Compiled {
     const ax = (fp.x + fp.w / 2) * T;
     const ay = (fp.y + fp.h) * T;
     const region = regionAt(m, Math.round(p.x), Math.round(p.y));
-    const elev = elevAtTile(Math.round(p.x), Math.round(p.y));
+    const lift = (p.opts?.z as number) ?? 0;
+    const elev = elevAtTile(Math.round(p.x), Math.round(p.y)) + lift;
     if (meta.layer === 'overhead') {
       const o = paintOverhead(p, m.time);
       overhead.push({ wx: o.wx, wy: o.wy, col: canvasOf(o.s.col), emi: o.s.emi ? canvasOf(o.s.emi) : null, region });
@@ -261,7 +262,7 @@ export function compileMap(m: TownMap): Compiled {
       wx: ax - f0.ax,
       wy: ay - f0.ay,
       elev,
-      sort: propSort(p),
+      sort: propSort(p) + (lift ? 0.25 : 0),
       layer: 1,
       frames,
       emis,

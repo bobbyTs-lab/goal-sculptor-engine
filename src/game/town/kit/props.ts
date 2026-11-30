@@ -727,10 +727,20 @@ function simple(c: PC, kind: string): PropArt {
     case 'herm':
     case 'bust': {
       const marble = mat('#e4dccb');
-      s.fill(6, 16, 8, 14, mat(kind === 'bust' ? '#5a3a2a' : '#c8bca8'), (x) => 2.4 + (x === 6 ? 0.8 : 0) - (x === 13 ? 0.8 : 0));
-      s.ellipse(10, 10, 4, 5, (x, y) => tone(marble, 2.8 + (x < 10 ? 0.6 : -0.4), x, y));
-      s.fill(6, 14, 8, 3, marble, (x) => 2.6 + (x < 9 ? 0.5 : 0));
-      break;
+      const ped = mat(kind === 'bust' ? '#6a5a4a' : '#c8bca8');
+      const out = spr(18, 40);
+      // pedestal: a fluted column with cap and base
+      out.fill(5, 18, 8, 20, ped, (x, y) => [3.2, 2.8, 2.4, 2.2, 2, 1.8, 1.5, 1.2][x - 5] + ((x - 5) % 2 ? -0.2 : 0));
+      out.fill(3, 16, 12, 3, ped, (x, y) => (y === 16 ? 3.4 : 2.4) + (x === 3 ? 0.5 : 0));
+      out.fill(3, 37, 12, 3, ped, (x) => 2.2 + (x === 3 ? 0.5 : 0));
+      // shoulders and head
+      out.ellipse(9, 14, 6, 3, (x, y) => tone(marble, 2.8 + (x < 9 ? 0.6 : -0.5) - (y - 11) * 0.1, x, y));
+      out.fill(8, 9, 3, 3, marble, (x) => 2.6 + (x === 8 ? 0.5 : 0));
+      out.ellipse(9.5, 6, 3.5, 4.2, (x, y) => tone(marble, 2.9 + (x < 9 ? 0.6 : -0.6) + (y < 4 ? 0.3 : 0), x, y));
+      out.p(8, 6, tone(marble, 1.6, 0, 0));
+      out.p(11, 6, tone(marble, 1.4, 0, 0));
+      out.outline(hex('#1c1424'), 0.5);
+      return { fps: 0, frames: [out] };
     }
     case 'stone-lion': {
       const st = mat('#8a8478');
@@ -984,8 +994,8 @@ function atlasTable(c: PC): PropArt {
           const lat = Math.asin(dy);
           const land = vn(Math.cos(lon) * 8 + 20, lat * 7 + Math.sin(lon) * 8 + 20, 3.2, 41) > 0.56;
           const rim = Math.pow(1 - z, 2);
-          const v = (land ? 2.6 : 1.8) + z * 1.1 - dx * 0.4 + rim * 1.6;
-          const m = land ? mat('#e8d088') : mat('#3aa8d8');
+          const v = Math.min(3.5, (land ? 2.1 : 1.5) + z * 0.8 - dx * 0.35 + rim * 1.4);
+          const m = land ? mat('#d8b860') : mat('#2a8ac8');
           s.e(x, y, tone(m, v, x, y), tone(m, v - 1.2, x, y));
         }
       // sparkle motes orbiting
@@ -1094,41 +1104,52 @@ function perch(c: PC): PropArt {
   const owl = c.p.opts?.owl !== false;
   const brass = mat('#b88a4a');
   const feather = mat('#8a7458');
-  const pale = mat('#d8ccb0');
+  const pale = mat('#ddd0b4');
+  const dark = mat('#5a4a3a');
   return {
     fps: 1.5,
     frames: frames(8, (f) => {
-      const s = spr(22, 46);
-      s.fill(10, 18, 2, 26, brass, (x) => (x === 10 ? 3 : 2));
-      s.ellipse(11, 44, 6, 2, (x, y) => tone(brass, 2.4 + (x < 10 ? 0.6 : 0), x, y));
-      s.hl(4, 18, 18, tone(brass, 3, 0, 0));
-      s.hl(4, 18, 19, tone(brass, 1.8, 0, 0));
+      const s = spr(28, 54);
+      // brass stand with a curved crossbar
+      s.fill(13, 24, 2, 28, brass, (x) => (x === 13 ? 3.2 : 2));
+      s.ellipse(14, 52, 7, 2, (x, y) => tone(brass, 2.4 + (x < 13 ? 0.6 : 0), x, y));
+      for (let x = 4; x <= 24; x++) {
+        const y = 24 - Math.round(Math.sin(((x - 4) / 20) * Math.PI) * 1.5);
+        s.p(x, y, tone(brass, 3, 0, 0));
+        s.p(x, y + 1, tone(brass, 1.8, 0, 0));
+      }
       if (owl) {
         const look = f === 3 ? -1 : f === 6 ? 1 : 0;
         const blink = f === 1 || f === 5;
-        // body
-        s.ellipse(11, 12, 6, 7, (x, y) => tone(feather, 2.2 + (x < 10 ? 0.7 : -0.3) - (y - 6) * 0.05 + ((x + y) % 3 === 0 ? -0.3 : 0), x, y));
-        s.ellipse(11, 14, 3.5, 4.5, (x, y) => tone(pale, 2.4 + ((y % 2) ? -0.4 : 0.2), x, y));
-        // head with ear tufts
-        s.ellipse(11 + look, 5, 5.5, 4.5, (x, y) => tone(feather, 2.4 + (x < 10 ? 0.6 : -0.2), x, y));
-        s.p(7 + look, 1, tone(feather, 2.2, 0, 0));
-        s.p(15 + look, 1, tone(feather, 2, 0, 0));
-        // facial disc and eyes
-        s.ellipse(9 + look, 5, 2.2, 2.2, (x, y) => tone(pale, 2.8, x, y));
-        s.ellipse(13 + look, 5, 2.2, 2.2, (x, y) => tone(pale, 2.8, x, y));
+        // body with barred breast and folded wings
+        s.ellipse(14, 15, 8, 9.5, (x, y) => tone(feather, 2.2 + (x < 13 ? 0.7 : -0.3) - (y - 6) * 0.04 + (((x + y * 2) % 5) === 0 ? -0.5 : 0), x, y));
+        s.ellipse(14, 17, 5, 6.5, (x, y) => tone(pale, 2.4 + ((y % 3) === 0 ? -0.6 : 0.2) + (x < 13 ? 0.3 : 0), x, y));
+        s.ellipse(8, 16, 2.5, 6.5, (x, y) => tone(dark, 2.2 + (y % 3 === 0 ? 0.6 : 0), x, y));
+        s.ellipse(20, 16, 2.5, 6.5, (x, y) => tone(dark, 1.8 + (y % 3 === 0 ? 0.6 : 0), x, y));
+        // head, ear tufts, facial discs
+        s.ellipse(14 + look, 5.5, 7, 5.5, (x, y) => tone(feather, 2.4 + (x < 13 ? 0.6 : -0.2), x, y));
+        s.p(8 + look, 0, tone(feather, 2.4, 0, 0));
+        s.p(9 + look, 1, tone(feather, 2.2, 0, 0));
+        s.p(20 + look, 0, tone(feather, 2.2, 0, 0));
+        s.p(19 + look, 1, tone(feather, 2, 0, 0));
+        s.ellipse(11 + look, 6, 3, 3, (x, y) => tone(pale, 3, x, y));
+        s.ellipse(17 + look, 6, 3, 3, (x, y) => tone(pale, 2.8, x, y));
         if (blink) {
-          s.hl(8 + look, 10 + look, 5, tone(feather, 1.2, 0, 0));
-          s.hl(12 + look, 14 + look, 5, tone(feather, 1.2, 0, 0));
+          s.hl(10 + look, 12 + look, 6, tone(feather, 1.2, 0, 0));
+          s.hl(16 + look, 18 + look, 6, tone(feather, 1.2, 0, 0));
         } else {
-          s.e(9 + look, 5, hex('#ffc840'), hex('#c89020'));
-          s.e(13 + look, 5, hex('#ffc840'), hex('#c89020'));
-          s.p(9 + look, 4, hex('#1a1420'));
-          s.p(13 + look, 4, hex('#1a1420'));
+          for (const ex of [11, 17]) {
+            s.e(ex + look, 6, hex('#ffc840'), hex('#c89020'));
+            s.e(ex - 1 + look, 6, hex('#ffd860'), hex('#d8a030'));
+            s.p(ex + look, 5, hex('#1a1420'));
+          }
         }
-        s.p(11 + look, 6, hex('#d8a040'));
-        // talons
-        s.p(9, 18, hex('#d8a040'));
-        s.p(13, 18, hex('#d8a040'));
+        s.p(14 + look, 8, hex('#d8a040'));
+        s.p(14 + look, 9, hex('#a87828'));
+        for (const tx of [11, 16]) {
+          s.p(tx, 24, hex('#d8a040'));
+          s.p(tx + 1, 24, hex('#d8a040'));
+        }
       }
       s.outline(hex('#140e10'), 0.5);
       return s;

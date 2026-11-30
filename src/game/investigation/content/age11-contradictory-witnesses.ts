@@ -10,13 +10,13 @@
  */
 import type { Investigation } from '../types';
 
-const HUNTER = { author: 'Disorders Inquiry Committee (chairman Lord Hunter)', work: 'Report of the Committee Appointed by the Government of India to Investigate the Disturbances in the Punjab, etc.', year: 1920, locator: 'Cmd. 681; with volumes of evidence' };
+const HUNTER = { author: 'Disorders Inquiry Committee (chairman Lord Hunter)', work: 'Report of the Committee Appointed by the Government of India to Investigate the Disturbances in the Punjab, etc.', year: 1920, locator: 'Cmd. 681; with volumes of evidence (Dyer’s examination of 19 November 1919 is in vol. 3)' };
 const CONGRESS = { author: 'Indian National Congress, Punjab Sub-Committee', work: 'Report of the Commissioners Appointed by the Punjab Sub-Committee of the Indian National Congress', year: 1920 };
 const WAGNER = { author: 'Kim A. Wagner', work: 'Amritsar 1919: An Empire of Fear and the Making of a Massacre', year: 2019 };
 const COLLETT = { author: 'Nigel Collett', work: 'The Butcher of Amritsar: General Reginald Dyer', year: 2005 };
 const SAYER = { author: 'Derek Sayer', work: 'British Reaction to the Amritsar Massacre 1919–1920', year: 1991, locator: 'Past and Present 131' };
 const DATTA = { author: 'V. N. Datta', work: 'Jallianwala Bagh', year: 1969 };
-const TAGORE = { author: 'Rabindranath Tagore', work: 'Letter to the Viceroy, Lord Chelmsford, renouncing his knighthood', year: 1919, locator: '30 May 1919' };
+const TAGORE = { author: 'Rabindranath Tagore', work: 'Letter to the Viceroy, Lord Chelmsford, renouncing his knighthood', year: 1919, locator: 'dated 30 May 1919 in most copies (31 May in some); printed in The Statesman, 3 June 1919' };
 
 const witnesses: Investigation = {
   id: 'contradictory-witnesses',
@@ -71,15 +71,15 @@ const witnesses: Investigation = {
     { id: 'c-witness-rounds', text: 'About fifty riflemen fired some 1,650 rounds over roughly ten minutes.', status: 'consensus', sources: [HUNTER, WAGNER, COLLETT] },
     { id: 'c-witness-unarmed', text: 'The official inquiry found the crowd unarmed, and found that the firing continued after the crowd had begun to disperse.', status: 'consensus', sources: [HUNTER] },
     { id: 'c-witness-moral', text: 'In his report of August 1919 Dyer wrote that his aim was no longer merely to disperse the crowd but to produce a “moral effect” throughout the Punjab.', status: 'consensus', sources: [HUNTER, COLLETT] },
-    { id: 'c-witness-hunter', text: 'The Disorders Inquiry Committee, chaired by Lord Hunter, had five British and three Indian members and divided into majority and minority reports.', status: 'consensus', sources: [HUNTER, SAYER] },
+    { id: 'c-witness-hunter', text: 'The Disorders Inquiry Committee, chaired by Lord Hunter, had five British and three Indian members and divided into majority and minority reports, printed in the same volume. Both criticised Dyer’s handling of the Bagh; they differed more over the wider disturbances and martial law, which the Indian members judged more severely.', status: 'consensus', sources: [HUNTER, SAYER] },
     { id: 'c-witness-379', text: 'The official figure of the dead was 379, with many more wounded.', status: 'consensus', sources: [HUNTER], note: 'That this was the official figure is certain. That it was the true toll is widely doubted.' },
-    { id: 'c-witness-congress', text: 'The Indian National Congress held its own inquiry, published hundreds of witness statements, and judged that a figure of 1,000 dead was “by no means an exaggerated calculation”.', status: 'consensus', sources: [CONGRESS] },
+    { id: 'c-witness-congress', text: 'The Indian National Congress held its own inquiry, published hundreds of witness statements, and estimated the dead at about 1,000, far above the official figure.', status: 'consensus', sources: [CONGRESS], note: 'The estimate of about 1,000 is widely reported; the report’s own wording was not checked in this build, so it is not quoted.' },
     { id: 'c-witness-toll', text: 'No one counted the dead that night; the true toll is unknown and is best given as a range from the official 379 to over 1,000.', status: 'strong', sources: [WAGNER, DATTA, HUNTER, CONGRESS], note: 'Historians differ on where in the range the truth most likely lies.' },
     { id: 'c-witness-undercount', text: 'Many historians think the official count too low, because it rested on lists compiled afterwards under martial law, when some families were reluctant to come forward and visitors from outside the city were hard to trace.', status: 'strong', sources: [WAGNER, DATTA] },
     { id: 'c-witness-ground', text: 'The Bagh was an enclosed ground with few, narrow ways out; survivors described people running for the exits, trying to climb the walls and jumping into a well.', status: 'consensus', sources: [CONGRESS, HUNTER, WAGNER] },
     { id: 'c-witness-baisakhi', text: 'The day was Baisakhi, a spring festival, and many people in the crowd had come into the city for it; how many knew of the ban is uncertain.', status: 'strong', sources: [WAGNER, DATTA], note: 'The proportion who knew of the ban cannot be recovered.' },
     { id: 'c-witness-ratan', text: 'Ratan Devi, whose husband was killed in the Bagh, told the Congress inquiry that she found his body among the dead and stayed beside it through the night.', status: 'consensus', sources: [CONGRESS] },
-    { id: 'c-witness-tagore', text: 'Rabindranath Tagore renounced his knighthood in a letter to the Viceroy of 30 May 1919 in protest at the government’s actions in the Punjab.', status: 'consensus', sources: [TAGORE, WAGNER] },
+    { id: 'c-witness-tagore', text: 'Rabindranath Tagore renounced his knighthood in a letter to the Viceroy at the end of May 1919 in protest at the government’s actions in the Punjab.', status: 'consensus', sources: [TAGORE, WAGNER], note: 'Most copies date the letter 30 May 1919; some give 31 May.' },
     { id: 'c-witness-support', text: 'Much British opinion supported Dyer; a newspaper fund raised large sums for him, and the House of Lords passed a motion in his favour.', status: 'strong', sources: [SAYER, COLLETT] },
     { id: 'c-witness-wagner', text: 'Wagner explains the massacre through a colonial culture of fear, in which officials, haunted by memories of 1857, read Indian protest as rebellion.', status: 'disputed', sources: [WAGNER], note: 'A strong interpretation; debate concerns how far fear explains a deliberate decision.' },
     { id: 'c-witness-collett', text: 'Collett’s biography places the massacre within Dyer’s career and the army’s culture, and examines how his accounts changed after the event.', status: 'strong', sources: [COLLETT] },
@@ -119,7 +119,7 @@ const witnesses: Investigation = {
       audience: 'The committee, and through its published evidence the public',
       purpose: 'To answer for his actions under questioning',
       provenance: 'Taken down by stenographers and printed in the committee’s volumes of evidence (1920).',
-      translation: 'Paraphrase of Dyer’s answers as printed in the evidence volumes of the Hunter Committee (1920) and discussed by Collett (2005) and Wagner (2019). Not verbatim.',
+      translation: 'Paraphrase of Dyer’s answers as printed in the evidence volumes of the Hunter Committee (1920; vol. 3) and discussed by Collett (2005) and Wagner (2019). Not verbatim. The question about the armoured cars was put by one of the Indian members, Sir Chimanlal Setalvad.',
       text: 'Paraphrase. Dyer said he entered the Bagh with some fifty riflemen and opened fire at once, without warning. About 1,650 rounds were fired, and he said he stopped when his ammunition was running low. Asked about the armoured cars that could not pass the lane, he said that if he could have got them in he would probably have used their machine guns. He said he did not regard the care of the wounded as his business.',
       probes: [
         { id: 'against', question: 'Why should a perpetrator’s account carry weight?', answer: 'Because on these points he speaks against his own interest. A commander has every reason to claim he warned a crowd. When he admits he did not, the admission is strong evidence.', gives: ['k-witness-no-warning'] },
@@ -178,9 +178,9 @@ const witnesses: Investigation = {
       place: 'India; published in London',
       audience: 'The Government of India, Parliament and the public',
       purpose: 'To record their disagreement with the majority’s judgements',
-      provenance: 'Published with the committee’s report.',
-      translation: 'Paraphrase of the minority report’s stance. Not verbatim; consult the report before quoting.',
-      text: 'Paraphrase. The Indian members accepted much of the account of events but judged the firing and the wider conduct of martial law more severely than their British colleagues.',
+      provenance: 'Printed in the same volume as the majority report.',
+      translation: 'Paraphrase of the minority report’s stance, following later summaries. Not verbatim; consult the report before quoting.',
+      text: 'Paraphrase. The Indian members accepted much of the account of events, but dissented on the wider issues: they did not accept that the disturbances amounted to rebellion, and they judged the firing and the conduct of martial law more severely than their British colleagues.',
       probes: [
         { id: 'same', question: 'If they agreed on events, what did they disagree about?', answer: 'Judgement: how to characterise and condemn what all members accepted had happened. A split over judgement can coexist with agreement on facts.' },
       ],
@@ -197,11 +197,11 @@ const witnesses: Investigation = {
       audience: 'The Indian public, the government and the world',
       purpose: 'To establish what happened in the Punjab and to hold the government to account',
       provenance: 'Published with hundreds of signed statements from witnesses.',
-      translation: 'Paraphrase of the report’s findings on the dead, with its own phrase quoted, as summarised in the v3 Archive.',
-      text: 'Paraphrase. Drawing on hundreds of statements, the commissioners judged that a figure of 1,000 dead was “by no means an exaggerated calculation”. They printed survivors’ accounts of the firing, the closed exits and the night that followed.',
+      translation: 'Paraphrase of the report’s findings on the dead. Not verbatim: its own wording was not checked in this build.',
+      text: 'Paraphrase. Drawing on hundreds of statements, the commissioners put the dead at about 1,000, far more than the official figure. They printed survivors’ accounts of the firing, the closed exits and the night that followed.',
       probes: [
         { id: 'interest', question: 'Does the Congress inquiry have an interest?', answer: 'Yes: it set out to hold the government to account. So did the official inquiry have interests. Weigh each where it is strong: Congress on what the crowd experienced, Hunter on what Dyer admitted.', gives: ['k-witness-1000'] },
-        { id: 'estimate', question: 'Is 1,000 a count?', answer: 'No. It is a judgement that a higher figure is credible. Read its wording: “by no means an exaggerated calculation” is a claim about plausibility, carefully made.' },
+        { id: 'estimate', question: 'Is 1,000 a count?', answer: 'No. It is an estimate built from statements: a judgement that a higher figure is credible, not a list of a thousand names. Read the report’s own wording before you quote it.' },
       ],
       gives: ['k-witness-1000'],
       claims: ['c-witness-congress', 'c-witness-toll'],
@@ -308,7 +308,7 @@ const witnesses: Investigation = {
       place: 'The Archive',
       purpose: 'To show what each figure is, and how it was made',
       provenance: 'Wren’s working table. Each figure carries its source.',
-      text: 'Official figure (Hunter Committee, 1920): 379 dead, many more wounded; built from lists compiled after the event and checked by officials. Congress inquiry (1920): judged 1,000 dead “by no means an exaggerated calculation”; built from statements. Count made on the night: none. Historians today give a range and explain it.',
+      text: 'Official figure (Hunter Committee, 1920): 379 dead, many more wounded; built from lists compiled after the event and checked by officials. Congress inquiry (1920): about 1,000 dead; an estimate built from statements. Count made on the night: none. Historians today give a range and explain it.',
       probes: [
         { id: 'kinds', question: 'Are these the same kind of number?', answer: 'No. One is a verified minimum from lists; the other a reasoned judgement of plausibility. Neither is a count. The range between them is the honest answer.', gives: ['k-witness-range'] },
       ],
@@ -354,15 +354,15 @@ const witnesses: Investigation = {
     },
     {
       id: 's-witness-tagore',
-      title: 'Tagore’s letter renouncing his knighthood (30 May 1919)',
+      title: 'Tagore’s letter renouncing his knighthood (May 1919)',
       kind: 'letter',
       authenticity: 'authentic-paraphrase',
       creator: 'Rabindranath Tagore',
-      date: '30 May 1919',
+      date: '30 May 1919 (31 May in some copies)',
       place: 'Calcutta',
       audience: 'The Viceroy, Lord Chelmsford, and the public',
       purpose: 'To protest against the government’s actions in the Punjab',
-      provenance: 'Sent to the Viceroy and published in the press.',
+      provenance: 'Sent to the Viceroy and published in the press, in The Statesman of 3 June 1919.',
       translation: 'Paraphrase of the letter’s argument. Not verbatim.',
       text: 'Paraphrase. Tagore writes that news of the sufferings and humiliations inflicted in the Punjab has reached him despite the silence imposed on the press. Badges of honour, he says, now make the shame glaring, and he asks to be relieved of his knighthood so that he may stand beside his countrymen.',
       probes: [
@@ -531,7 +531,7 @@ const witnesses: Investigation = {
           { who: 'p-witness-aziz', text: 'Their 379 is built partly from our lists. Then they print it as though it were complete. A list is never complete. That is the first thing a list teaches you.' },
         ] },
         { source: 's-witness-congress', lines: [
-          { who: 'p-witness-aziz', text: '“By no means an exaggerated calculation.” Careful words. They did not say “we counted a thousand”. Good. I would have walked out if they had.' },
+          { who: 'p-witness-aziz', text: 'About a thousand, they say: an estimate, from statements. They did not say “we counted a thousand”. Good. I would have walked out if they had.' },
         ] },
       ],
       shrug: 'I keep lists of the dead. That is not on any of them.',
@@ -727,7 +727,7 @@ const witnesses: Investigation = {
     { a: 's-witness-rifleman', b: 's-witness-dyer-evidence', type: 'corroborates', why: 'A soldier with no stake in Dyer’s defence confirms the position and the firing until ammunition ran low.' },
     { a: 's-witness-crier', b: 's-witness-survivors', type: 'explains', why: 'The ban was proclaimed at some places that morning, while many in the crowd had come in for Baisakhi. Not everyone in the Bagh can have known of it.' },
     { a: 's-witness-list', b: 's-witness-counts', type: 'explains', why: 'The official figure was built from lists like this one, which miss visitors and families afraid of martial law. It is a floor.' },
-    { a: 's-witness-congress', b: 's-witness-hunter-majority', type: 'contradicts', why: 'The official inquiry gives 379 dead; the Congress inquiry judged 1,000 no exaggeration. Different methods, different interests, a real disagreement.' },
+    { a: 's-witness-congress', b: 's-witness-hunter-majority', type: 'contradicts', why: 'The official inquiry gives 379 dead; the Congress inquiry estimated about 1,000. Different methods, different interests, a real disagreement.' },
     { a: 's-witness-hunter-majority', b: 'h-witness-379', type: 'supports', why: 'It is the official figure, from the government’s own inquiry.' },
     { a: 's-witness-list', b: 'h-witness-379', type: 'undermines', why: 'The lists behind the official figure were incomplete for reasons that can be named. 379 is a minimum, not a count.' },
     { a: 's-witness-counts', b: 'h-witness-379', type: 'undermines', why: 'Set side by side, the figures show what each is: a verified floor and a reasoned estimate. Neither settles the toll.' },
@@ -768,7 +768,7 @@ const witnesses: Investigation = {
     {
       id: 'd-witness-toll',
       title: 'Counting the dead',
-      template: 'The official {0} rests on lists made amid {1}; the Congress inquiry judged {2} no exaggeration. Honest history gives {3}.',
+      template: 'The official {0} rests on lists made amid {1}; the Congress inquiry estimated {2}. Honest history gives {3}.',
       blanks: [
         { accept: ['k-witness-379'], category: 'quantity' },
         { accept: ['k-witness-martial-law'], category: 'cause' },
@@ -810,7 +810,7 @@ const witnesses: Investigation = {
     title: 'Contested Numbers, Settled Facts',
     question: 'What happened at the Jallianwala Bagh, and does a disputed death toll make the event too contested for a shared history?',
     briefing: [
-      'On 13 April 1919 troops under Dyer fired without warning on an unarmed crowd in the enclosed Jallianwala Bagh. The official inquiry gave 379 dead; the Congress inquiry judged 1,000 no exaggeration.',
+      'On 13 April 1919 troops under Dyer fired without warning on an unarmed crowd in the enclosed Jallianwala Bagh. The official inquiry gave 379 dead; the Congress inquiry estimated about 1,000.',
       'The official committee split into majority and minority reports. Much British opinion defended Dyer (Sayer 1991). Datta (1969) wrote an early scholarly study; Collett (2005) a biography of Dyer; Wagner (2019) a centenary history explaining the massacre through colonial fear.',
       'The Canon’s draft omits the event. The Provost asks whether a history meant to be shared can include what remains disputed.',
     ],
@@ -899,13 +899,13 @@ const witnesses: Investigation = {
       kind: 'testimony',
       authenticity: 'authentic-paraphrase',
       creator: 'Winston Churchill, Secretary of State for War',
-      date: 'July 1920',
+      date: '8 July 1920',
       place: 'House of Commons, London',
       audience: 'Members of Parliament, and through the press the public',
       purpose: 'To defend the government’s decision to remove Dyer from his command',
-      provenance: 'Recorded in Hansard, the official report of parliamentary debates.',
+      provenance: 'Recorded in Hansard: HC Deb 8 July 1920, vol. 131, cols 1705–1819, the debate on the Army Council and General Dyer.',
       translation: 'Paraphrase of the speech, with two of its phrases quoted. Not verbatim; consult Hansard before quoting further.',
-      text: 'Paraphrase. Churchill calls the firing in the Jallianwala Bagh “a monstrous event”, one that stands “in singular and sinister isolation” in the history of British rule. He argues that the crowd was unarmed, that firing continued as people fled, and that such methods are not the British way of doing business.',
+      text: 'Paraphrase. Churchill calls the firing in the Jallianwala Bagh an episode without precedent or parallel in the modern history of the British Empire: “a monstrous event”, one that “stands in singular and sinister isolation”. He argues that the crowd was unarmed, that firing continued as people fled, and that such methods are not the British way of doing business.',
       probes: [
         { id: 'role', question: 'Why is Churchill speaking?', answer: 'As the minister responsible for the army, defending the government’s action against Dyer’s supporters. His condemnation is sincere and also serves a political purpose.' },
       ],
@@ -939,7 +939,7 @@ const witnesses: Investigation = {
       'On 13 April 1919 troops under Dyer fired without warning on an unarmed crowd in the Jallianwala Bagh.',
       'About fifty riflemen fired some 1,650 rounds over roughly ten minutes.',
       'Dyer wrote that his aim was a “moral effect” across the Punjab.',
-      'The official figure was 379 dead; the Congress inquiry judged 1,000 no exaggeration.',
+      'The official figure was 379 dead; the Congress inquiry estimated about 1,000.',
       'The official committee had five British and three Indian members and produced majority and minority reports.',
       'Ratan Devi told the Congress inquiry that she stayed by her husband’s body all night.',
     ],

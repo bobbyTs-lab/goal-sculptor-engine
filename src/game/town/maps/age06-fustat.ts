@@ -68,14 +68,14 @@ const buildings: BuildingDef[] = [
 
   // the tall row facing the square
   { id: 'synagogue', type: 'synagogue', x: 0, y: 32, w: 12, d: 4, h: 62, seed: 31, opts: { door: 5, genizaX: 10 } },
-  { type: 'house', x: 12, y: 33, w: 7, d: 3, h: 84, seed: 32, opts: { door: 4, balcony: [2], lamps: true, lit: 0.7 } },
-  { type: 'house', x: 19, y: 33, w: 6, d: 3, h: 92, seed: 33, opts: { door: 2, balcony: [3], awning: AW_RED, band: true } },
-  { type: 'house', x: 25, y: 33, w: 6, d: 3, h: 78, seed: 34, opts: { door: 3, balcony: [1, 4], lamps: true } },
-  { type: 'house', x: 31, y: 33, w: 5, d: 3, h: 88, seed: 35, opts: { door: 1, awning: AW_BLUE } },
+  { type: 'house', x: 12, y: 33, w: 7, d: 3, h: 100, seed: 32, opts: { door: 4, balcony: [2], lamps: true, lit: 0.7 } },
+  { type: 'house', x: 19, y: 33, w: 6, d: 3, h: 108, seed: 33, opts: { door: 2, balcony: [3], awning: AW_RED, band: true } },
+  { type: 'house', x: 25, y: 33, w: 6, d: 3, h: 94, seed: 34, opts: { door: 3, balcony: [1, 4], lamps: true } },
+  { type: 'house', x: 31, y: 33, w: 5, d: 3, h: 104, seed: 35, opts: { door: 1, awning: AW_BLUE } },
   { id: 'mosque', type: 'mosque-gate', x: 38, y: 33, w: 12, d: 3, h: 56, seed: 36, opts: { minaret: 0.82, minaretH: 52 } },
   { id: 'court', type: 'court', x: 52, y: 33, w: 10, d: 3, h: 62, seed: 37, opts: { lamps: true } },
-  { type: 'house', x: 62, y: 33, w: 5, d: 3, h: 80, seed: 38, opts: { door: 2, balcony: [2], lamps: true } },
-  { type: 'house', x: 67, y: 33, w: 5, d: 3, h: 72, seed: 39, opts: { door: 2, awning: AW_OCHRE } },
+  { type: 'house', x: 62, y: 33, w: 5, d: 3, h: 100, seed: 38, opts: { door: 2, balcony: [2], lamps: true } },
+  { type: 'house', x: 67, y: 33, w: 5, d: 3, h: 88, seed: 39, opts: { door: 2, awning: AW_OCHRE } },
 
   // synagogue courtyard walls
   { type: 'wall', x: 12, y: 36, w: 1, d: 3, h: 24, seed: 41 },
@@ -247,7 +247,9 @@ const extras: Extra[] = [
   { kind: 'pigeon', x: 29, y: 43, wander: 1 },
   { kind: 'pigeon', x: 30, y: 44, wander: 1 },
   { kind: 'pigeon', x: 33, y: 41, wander: 1 },
-  { kind: 'donkey', x: 55, y: 16, dir: 'left', wander: 1 },
+  { kind: 'camel', x: 55, y: 16, dir: 'left' },
+  { kind: 'goat', x: 22, y: 42, wander: 3 },
+  { kind: 'goat', x: 24, y: 43, wander: 3 },
   { kind: 'dog', x: 33, y: 13, wander: 2 },
   { kind: 'donkey', x: 6, y: 13, dir: 'right' },
 ];
@@ -261,7 +263,7 @@ export default defineMap({
   time: 'night',
   seed: 1140,
   ground,
-  terraces: [{ x: 30, y: 20, w: 6, d: 2, h: 24, face: 'plaster', top: 'plaster', parapet: true }],
+  terraces: [{ x: 30, y: 20, w: 6, d: 2, h: 24, face: 'plaster', top: 'plaster', parapet: true, door: [3] }],
   stairs: [{ x: 30, y: 20, w: 1, d: 2, from: 0, to: 24, dir: 'n', material: 'brick' }],
   buildings,
   props,

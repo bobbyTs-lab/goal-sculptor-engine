@@ -516,11 +516,27 @@ export function paintAnimal(kind: string, dir: Dir, frame: number): { col: PixBu
       r.set(r.part(hex('#d87a4a'), true), side ? 6 : 10, 23 - (walking && wf % 2 ? 1 : 0));
       break;
     }
+    case 'camel': {
+      // a camel kneeling at rest, seen from the side (it does not walk)
+      const c = r.part(hex('#b08a5a'));
+      const dk = r.part(hex('#8a6a44'));
+      r.ell(c, 10, 23, 7.5, 3.6);
+      r.ell(c, 9, 19.5, 3.5, 2.6);
+      r.line(c, 3, 22, 2, 15);
+      r.line(c, 4, 22, 3, 15);
+      r.ell(c, 2, 13.5, 2.4, 1.6);
+      r.set(dk, 0, 14);
+      r.rect(dk, 5, 26, 10, 2);
+      r.set(r.part(hex('#2a1e18'), true), 1, 13);
+      const saddle = r.part(hex('#a8382c'));
+      r.rect(saddle, 7, 18, 5, 2);
+      break;
+    }
     case 'donkey':
     case 'goat':
     case 'dog': {
       const big = kind === 'donkey';
-      const c = r.part(hex(kind === 'donkey' ? '#8a7a6c' : kind === 'goat' ? '#d8ccb8' : '#8a6a48'));
+      const c = r.part(hex(kind === 'donkey' ? '#8a7a6c' : kind === 'goat' ? '#4a3a30' : '#8a6a48'));
       if (side) {
         const y = big ? 19 : 22;
         r.ell(c, 10, y, big ? 7 : 5, big ? 4 : 3);
@@ -530,6 +546,10 @@ export function paintAnimal(kind: string, dir: Dir, frame: number): { col: PixBu
           r.set(c, 3, y - 8);
         }
         const legs = big ? [5, 8, 12, 15] : [6, 8, 12, 14];
+        if (kind === 'goat') {
+          r.line(r.part(hex('#8a7a68')), 3, y - 6, 2, y - 8);
+          r.line(r.part(hex('#8a7a68')), 5, y - 6, 6, y - 8);
+        }
         legs.forEach((lx, i) => r.rect(c, lx + (walking ? ((i + wf) % 2 ? 1 : -1) : 0), y + (big ? 3 : 2), 1, FOOT - y - (big ? 2 : 1)));
         if (big) {
           const pack = r.part(hex('#c8b088'));

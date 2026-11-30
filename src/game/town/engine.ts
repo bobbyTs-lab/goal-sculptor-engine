@@ -16,7 +16,7 @@ import type { Look } from '../content/types';
 import { hex } from '../engine/color';
 import { drawText, measure } from '../engine/font';
 import { T, anchorPx, type Rect, type TownMap } from './format';
-import { moveBody, canStand, elevationAt, depthSort, tileSolid, type Blocker } from './logic';
+import { moveBody, canStand, elevationAt, depthSort, tileSolid, kindAt, regionAt, type Blocker } from './logic';
 import { compileMap, type Compiled, type Obj } from './compile';
 import { paintChar, paintAnimal, PLAYER_LOOK, CW, CH, FOOT, DIRS, type Dir } from './chars';
 import { getMap, MAPS } from './maps';
@@ -185,6 +185,33 @@ export function compiled(id: string): Compiled | null {
 
 const PROMPT_KEY = 'Z';
 
+/** Ground kinds → footstep surfaces reported through onStep. */
+const SURFACE: Record<string, string> = {
+  earth: 'sand',
+  sand: 'sand',
+  dust: 'sand',
+  gravel: 'gravel',
+  shore: 'mud',
+  mud: 'mud',
+  grass: 'grass',
+  dry: 'grass',
+  field: 'grass',
+  snow: 'snow',
+  rock: 'stone',
+  cobble: 'stone',
+  flag: 'stone',
+  brick: 'stone',
+  plaster: 'stone',
+  stone: 'stone',
+  asphalt: 'stone',
+  tile: 'tile',
+  wood: 'wood',
+  carpet: 'carpet',
+  water: 'water',
+  deep: 'water',
+  reeds: 'water',
+};
+
 /** Dev/QA hooks (not part of the TownEngine contract). */
 export interface TownDebug {
   teleport(anchor: string): void;
@@ -309,8 +336,11 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
   const cam = { x: 0, y: 0 };
   let near: { target: TownTarget; label: string; x: number; y: number } | null = null;
   let lastLabel: string | null = null;
+  let lastRegion: string | null | undefined = undefined;
+  let lastStep = -1;
   let particles: Particle[] = [];
   let destroyed = false;
+  let unlitActive = false;
   const SWEEP = 1.9;
 
   function buildStatic() {
@@ -328,10 +358,10 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     const interior = !!cur?.map.interior;
     const g2 = dmctx.createLinearGradient(0, 0, 0, TH);
     g2.addColorStop(0, 'rgba(0,0,0,1)');
-    g2.addColorStop(interior ? 0.16 : 0.22, 'rgba(0,0,0,0.35)');
-    g2.addColorStop(interior ? 0.3 : 0.36, 'rgba(0,0,0,0)');
-    g2.addColorStop(interior ? 0.78 : 0.74, 'rgba(0,0,0,0)');
-    g2.addColorStop(interior ? 0.9 : 0.87, 'rgba(0,0,0,0.45)');
+    g2.addColorStop(interior ? 0.1 : 0.13, 'rgba(0,0,0,0.45)');
+    g2.addColorStop(interior ? 0.2 : 0.26, 'rgba(0,0,0,0)');
+    g2.addColorStop(interior ? 0.82 : 0.8, 'rgba(0,0,0,0)');
+    g2.addColorStop(interior ? 0.92 : 0.9, 'rgba(0,0,0,0.5)');
     g2.addColorStop(1, 'rgba(0,0,0,1)');
     dmctx.fillStyle = g2;
     dmctx.fillRect(0, 0, TW, TH);
@@ -424,9 +454,9 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
         wander: (e.wander ?? 0) * T,
         wait: 1 + i * 0.37,
         bubble: false,
-        speed: kind === 'pigeon' ? 14 : kind === 'cat' ? 26 : 18,
+        speed: kind === 'pigeon' ? 14 : kind === 'cat' ? 26 : kind === 'goat' ? 30 : 18,
         lookKey: kind,
-        small: kind !== 'person' && kind !== 'donkey',
+        small: kind !== 'person' && kind !== 'donkey' && kind !== 'camel',
       };
     });
   }
@@ -488,6 +518,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       initExtras();
       particles = [];
       near = null;
+      lastRegion = undefined;
       snapCamera();
     } else {
       for (const r of s.resolved)
@@ -503,6 +534,16 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
   }
 
   /* --------------------------------- update -------------------------------- */
+
+  /** Footstep surface under the player, for audio. */
+  function surfaceAt(x: number, y: number): string {
+    const g = cur!.grid;
+    const tx = Math.floor(x / T);
+    const ty = Math.floor(y / T);
+    const st = g.stairs.find((s) => tx >= s.x && tx < s.x + s.w && ty >= s.y && ty < s.y + s.d);
+    if (st) return st.material === 'wood' ? 'wood' : 'stone';
+    return SURFACE[kindAt(g, tx, ty)] ?? 'stone';
+  }
 
   function blockersFor(b: Body): Blocker[] {
     const out: Blocker[] = [];
@@ -625,7 +666,21 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
         if (!player.moving) player.moving = true; // walk in place against walls reads as effort
       } else player.moving = false;
     } else player.moving = false;
+    const prevAnim = player.anim;
     player.anim += dt * (player.moving ? 9 : 1.6);
+    if (player.moving) {
+      // a footstep lands on walk frames 0 and 2 of the cycle
+      const step = Math.floor(player.anim / 2);
+      if (step !== Math.floor(prevAnim / 2) && step !== lastStep) {
+        lastStep = step;
+        cb.onStep?.(surfaceAt(player.x, player.y - 2));
+      }
+    }
+    const region = regionAt(cur.map, Math.floor(player.x / T), Math.floor((player.y - 2) / T));
+    if (region !== lastRegion) {
+      lastRegion = region;
+      cb.onRegion?.(region);
+    }
     for (const n of npcs.values()) {
       if (!paused) think(n, dt);
       else n.moving = false;
@@ -973,9 +1028,11 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     ectx.globalCompositeOperation = 'destination-out';
     ectx.drawImage(img, x, y);
     ectx.globalCompositeOperation = 'source-over';
-    uctx.globalCompositeOperation = 'destination-out';
-    uctx.drawImage(img, x, y);
-    uctx.globalCompositeOperation = 'source-over';
+    if (unlitActive) {
+      uctx.globalCompositeOperation = 'destination-out';
+      uctx.drawImage(img, x, y);
+      uctx.globalCompositeOperation = 'source-over';
+    }
     const em = b.sheet.emi[b.dir][fi];
     if (em) ectx.drawImage(em, x, y);
   }
@@ -1000,9 +1057,11 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     ectx.globalCompositeOperation = 'destination-out';
     ectx.drawImage(img, sx, sy);
     ectx.globalCompositeOperation = 'source-over';
-    uctx.globalCompositeOperation = 'destination-out';
-    uctx.drawImage(img, sx, sy);
-    uctx.globalCompositeOperation = 'source-over';
+    if (unlitActive) {
+      uctx.globalCompositeOperation = 'destination-out';
+      uctx.drawImage(img, sx, sy);
+      uctx.globalCompositeOperation = 'source-over';
+    }
     const em = o.emis[fi];
     if (em) ectx.drawImage(em, sx, sy);
     if (st === 'sweep' && o.sketch) {
@@ -1031,7 +1090,13 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     ctx.globalAlpha = 1;
     ectx.clearRect(0, 0, TW, TH);
     uctx.globalCompositeOperation = 'source-over';
-    uctx.clearRect(0, 0, TW, TH);
+    unlitActive = false;
+    for (const id of Object.keys(cur.map.sketch ?? {})) {
+      if (regionState(id) === 'none') continue;
+      const r = cur.regions[id];
+      if (r && r.x - cx < TW && r.y - cy < TH && r.x + r.w - cx > 0 && r.y + r.h - cy > 0) unlitActive = true;
+    }
+    if (unlitActive) uctx.clearRect(0, 0, TW, TH);
 
     drawBackdrop(cx, cy);
     ctx.drawImage(cur.ground, -cx, -cy);
@@ -1065,9 +1130,11 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       if (sx > TW || sy > TH || sx + o.col.width < 0 || sy + o.col.height < 0) continue;
       if (regionState(o.region) === 'sketch') continue;
       ctx.drawImage(o.col, sx, sy);
-      uctx.globalCompositeOperation = 'destination-out';
-      uctx.drawImage(o.col, sx, sy);
-      uctx.globalCompositeOperation = 'source-over';
+      if (unlitActive) {
+        uctx.globalCompositeOperation = 'destination-out';
+        uctx.drawImage(o.col, sx, sy);
+        uctx.globalCompositeOperation = 'source-over';
+      }
       if (o.emi) ectx.drawImage(o.emi, sx, sy);
     }
 
@@ -1131,9 +1198,14 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     ctx.globalCompositeOperation = 'source-over';
 
     /* ------------------------------ sketches ------------------------------ */
-    ctx.globalAlpha = 0.94;
-    ctx.drawImage(unlitC, 0, 0);
-    ctx.globalAlpha = 1;
+    if (unlitActive) {
+      // paper under night air: a faint cool cast so the drawing sits in the scene
+      uctx.globalCompositeOperation = 'source-atop';
+      uctx.fillStyle = cur.map.time === 'night' ? 'rgba(30,36,90,0.2)' : 'rgba(90,60,30,0.08)';
+      uctx.fillRect(0, 0, TW, TH);
+      uctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(unlitC, 0, 0);
+    }
 
     /* ------------------------- emissive and bloom ------------------------- */
     drawSkyLights(cx, cy);
@@ -1216,7 +1288,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     bctx.globalCompositeOperation = 'source-over';
     bctx.clearRect(0, 0, TW, TH);
     if (filterOK) {
-      bctx.filter = 'blur(1.6px)';
+      bctx.filter = 'blur(1.3px)';
       bctx.drawImage(canvas, 0, 0);
       bctx.filter = 'none';
     } else {

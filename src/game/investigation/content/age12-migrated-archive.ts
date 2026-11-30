@@ -20,6 +20,7 @@ const COBAIN = { author: 'Ian Cobain', work: 'The History Thieves: Secrets, Lies
 const TROUILLOT = { author: 'Michel-Rolph Trouillot', work: 'Silencing the Past: Power and the Production of History', year: 1995 };
 const MUTUA11 = { author: 'High Court of Justice, Queen’s Bench Division', work: 'Mutua and Others v Foreign and Commonwealth Office', year: 2011, locator: '[2011] EWHC 1913 (QB)' };
 const MUTUA12 = { author: 'High Court of Justice, Queen’s Bench Division', work: 'Mutua and Others v Foreign and Commonwealth Office', year: 2012, locator: '[2012] EWHC 2678 (QB)' };
+const HAGUE13 = { author: 'William Hague, Foreign Secretary', work: 'Statement to Parliament on settlement of Mau Mau claims', year: 2013, locator: 'HC Deb 6 June 2013; published on gov.uk' };
 const TNA141 = { author: 'The National Archives, Kew', work: 'FCO 141: Records of Former Colonial Administrations: Migrated Archives', year: 2012, locator: 'series FCO 141, released in tranches from 2012' };
 
 const migrated: Investigation = {
@@ -70,19 +71,19 @@ const migrated: Investigation = {
   claims: [
     { id: 'c-archive-emergency', text: 'Britain fought the Mau Mau rising in Kenya under a state of emergency from 1952 to 1960, and detained tens of thousands of Kenyans without trial.', status: 'consensus', sources: [ANDERSON, ELKINS, BRANCH] },
     { id: 'c-archive-lawsuit', text: 'In 2009 elderly Kenyans who had been detained sued the Foreign and Commonwealth Office in the High Court in London for torture and ill-treatment during the Emergency (Mutua and Others v FCO).', status: 'consensus', sources: [MUTUA11, ANDERSON11] },
-    { id: 'c-archive-disclosure', text: 'In the course of the case, in 2011, the government disclosed that it held a large cache of colonial files from Kenya, around 1,500, at Hanslope Park, files that had not been available to historians.', status: 'strong', sources: [ANDERSON11, BANTON], note: 'The exact number of Kenya files is given variously; the existence and secrecy of the cache are not in doubt.' },
-    { id: 'c-archive-migrated', text: 'The Hanslope files were part of a larger “migrated archive” of thousands of files removed from dozens of colonies at independence; they were transferred to The National Archives as series FCO 141 in tranches from 2012.', status: 'consensus', sources: [TNA141, BANTON, COBAIN] },
+    { id: 'c-archive-disclosure', text: 'In the course of the case, early in 2011, the government acknowledged that it held a cache of colonial files from Kenya, about 1,500 files in some 300 boxes, at Hanslope Park, files that had not been available to historians.', status: 'consensus', sources: [ANDERSON11, BANTON], note: 'Before the disclosure, officials had said that relevant records could not be found.' },
+    { id: 'c-archive-migrated', text: 'The Hanslope files were part of a larger “migrated archive” removed from dozens of colonies at independence, put at about 8,800 files from 37 territories by the Foreign Office’s own review of 2011; they were transferred to The National Archives as series FCO 141 in tranches from 2012.', status: 'consensus', sources: [TNA141, BANTON, COBAIN], note: 'Counts differ with how files are reckoned; Banton puts the migrated archives at under 20,000 files. Hanslope also held far larger collections of other departmental records, revealed in 2013.' },
     { id: 'c-archive-destruction', text: 'At independence, colonial officials destroyed many records judged sensitive, and sent others to Britain; Kenya was among the colonies where this happened.', status: 'consensus', sources: [BANTON, ANDERSON11, COBAIN] },
     { id: 'c-archive-criteria', text: 'Instructions for disposal targeted records that might embarrass the British government, compromise sources, or be used unethically by the successor government, and restricted who could handle them.', status: 'strong', sources: [BANTON, COBAIN], note: 'The composite instruction in this investigation is modelled on these criteria, not quoted from a specific document.' },
-    { id: 'c-archive-2011ruling', text: 'In July 2011 the High Court held that the claims were arguable and rejected the government’s argument that liability had passed to Kenya at independence.', status: 'consensus', sources: [MUTUA11] },
-    { id: 'c-archive-2012ruling', text: 'In October 2012 the High Court allowed the lead claims to proceed despite the passage of time, finding that a fair trial was still possible, not least because of the extensive documentary record.', status: 'strong', sources: [MUTUA12] },
-    { id: 'c-archive-settlement', text: 'In June 2013 the British government settled the case, paying some £20 million to more than 5,000 Kenyan claimants, expressing sincere regret for the abuses, and supporting a memorial in Nairobi, while not accepting legal liability.', status: 'strong', sources: [ANDERSON11, COBAIN], note: 'Figures are rounded here; consult the Foreign Secretary’s statement of 6 June 2013 for the exact terms.' },
-    { id: 'c-archive-sin', text: 'In 1957 Kenya’s Attorney General, Eric Griffith-Jones, wrote of the violent treatment of detainees that “if we are going to sin, we must sin quietly”.', status: 'strong', sources: [ELKINS, ANDERSON11], note: 'Widely quoted from the colonial record; consult the original memorandum before relying on the surrounding wording.' },
+    { id: 'c-archive-2011ruling', text: 'On 21 July 2011 the High Court held that the claims were arguable and rejected the government’s argument that liability had passed to Kenya at independence.', status: 'consensus', sources: [MUTUA11] },
+    { id: 'c-archive-2012ruling', text: 'On 5 October 2012 the High Court allowed the lead claims to proceed despite the passage of time, finding that a fair trial was still possible, not least because of the extensive documentary record.', status: 'strong', sources: [MUTUA12] },
+    { id: 'c-archive-settlement', text: 'On 6 June 2013 the British government settled the case: £19.9 million, including legal costs, for 5,228 Kenyan claimants, a statement of sincere regret for the abuses, and support for a memorial in Nairobi, while not accepting legal liability.', status: 'consensus', sources: [HAGUE13, COBAIN] },
+    { id: 'c-archive-sin', text: 'In June 1957 Kenya’s Attorney General, Eric Griffith-Jones, wrote to the Governor, Sir Evelyn Baring, about the violent treatment of detainees, that “if we are going to sin, we must sin quietly”; Baring passed the memorandum to the Colonial Secretary, Alan Lennox-Boyd.', status: 'strong', sources: [ELKINS, ANDERSON11], note: 'The phrase is widely quoted from the colonial record; the surrounding wording of the memorandum was not checked in this build.' },
     { id: 'c-archive-hola', text: 'In March 1959 eleven detainees were beaten to death at Hola camp. The first official account attributed the deaths to drinking contaminated water; the inquest found they died of violence. The scandal reached Parliament.', status: 'consensus', sources: [ANDERSON, ELKINS] },
     { id: 'c-archive-confirm', text: 'The released files tended to confirm, rather than weaken, survivors’ and historians’ accounts of systematic abuse in detention.', status: 'strong', sources: [ANDERSON11, ELKINS15, BENNETT] },
     { id: 'c-archive-elkins', text: 'Elkins argued that Britain ran a vast system of detention camps in Kenya, a “gulag”, and that far more Kenyans were detained and died than official figures admitted.', status: 'disputed', sources: [ELKINS], note: 'Her account of systematic abuse is now widely accepted; her highest estimates of detention and death remain disputed.' },
     { id: 'c-archive-anderson', text: 'Anderson’s study of the Emergency trials showed that more than a thousand Kenyans were hanged under emergency regulations, and described a “dirty war” on both sides.', status: 'strong', sources: [ANDERSON] },
-    { id: 'c-archive-blacker', text: 'The demographer John Blacker estimated excess deaths in the Kikuyu population during the Emergency at around 50,000, far below the highest figures proposed, and argued that estimates of hundreds of thousands were too high.', status: 'disputed', sources: [BLACKER] },
+    { id: 'c-archive-blacker', text: 'The demographer John Blacker estimated excess deaths in the Kikuyu population during the Emergency at around 50,000, more than half of them children under ten, far below the highest figures proposed, and argued that estimates of hundreds of thousands were too high.', status: 'disputed', sources: [BLACKER], note: 'Blacker himself stressed wide margins of error; his figure is an order of magnitude, and others have challenged his method.' },
     { id: 'c-archive-witnesses', text: 'Historians including Elkins, Anderson and Bennett gave expert evidence in the Mutua case.', status: 'strong', sources: [ANDERSON11, BENNETT] },
     { id: 'c-archive-anderson11', text: 'Anderson asked whether the files’ long concealment was a colonial conspiracy or a bureaucratic bungle, and showed deliberate removal and destruction at independence followed by decades of institutional silence.', status: 'strong', sources: [ANDERSON11] },
     { id: 'c-archive-trouillot', text: 'Trouillot argued that silences enter history at every stage: in the making of sources, of archives, of narratives and of history in the final instance.', status: 'consensus', sources: [TROUILLOT] },
@@ -104,7 +105,7 @@ const migrated: Investigation = {
       purpose: 'To meet the government’s duty of disclosure in litigation',
       provenance: 'Reported in the court’s proceedings and in Anderson’s account of the case (2011).',
       translation: 'Paraphrase of the disclosure as described by Anderson (2011) and Banton (2012). Not verbatim.',
-      text: 'Paraphrase. The government informs the court that a large collection of files from the colonial administration of Kenya, around 1,500, is held at Hanslope Park, a government site in Buckinghamshire. They were brought to Britain at independence and have not been open to the public.',
+      text: 'Paraphrase. The government informs the court that a large collection of files from the colonial administration of Kenya, about 1,500 files in some 300 boxes, is held at Hanslope Park, a government site in Buckinghamshire. They were brought to Britain at independence and have not been open to the public.',
       probes: [
         { id: 'why-now', question: 'Why did this come out in 2011 and not before?', answer: 'Because a lawsuit compelled disclosure, and historians acting as expert witnesses pointed to references in the open record to files that should exist and could not be found. Pressure, not curiosity, opened the boxes.', gives: ['k-archive-claimants'] },
         { id: 'denials', question: 'What had officials said before?', answer: 'That the relevant records could not be found or had not survived. A denial is a document too: ask who made it, what they could have checked, and why they did not.' },
@@ -118,7 +119,7 @@ const migrated: Investigation = {
       kind: 'legal',
       authenticity: 'authentic-paraphrase',
       creator: 'The High Court of Justice, Queen’s Bench Division',
-      date: 'July 2011',
+      date: '21 July 2011',
       place: 'London',
       audience: 'The parties, and the public',
       purpose: 'To decide whether the claims could proceed',
@@ -136,7 +137,7 @@ const migrated: Investigation = {
       kind: 'legal',
       authenticity: 'authentic-paraphrase',
       creator: 'The High Court of Justice, Queen’s Bench Division',
-      date: 'October 2012',
+      date: '5 October 2012',
       place: 'London',
       audience: 'The parties, and the public',
       purpose: 'To decide whether claims about events over fifty years old could fairly be tried',
@@ -206,11 +207,11 @@ const migrated: Investigation = {
     },
     {
       id: 's-archive-sin',
-      title: 'The Attorney General’s memorandum (1957)',
+      title: 'The Attorney General’s memorandum (June 1957)',
       kind: 'letter',
       authenticity: 'authentic-paraphrase',
       creator: 'Eric Griffith-Jones, Attorney General of Kenya',
-      date: '1957',
+      date: 'June 1957',
       place: 'Nairobi',
       audience: 'The Governor, Sir Evelyn Baring',
       purpose: 'To advise on the legality of force used against detainees to compel compliance',
@@ -918,7 +919,7 @@ const migrated: Investigation = {
       purpose: 'To announce the settlement of the claims',
       provenance: 'Recorded in Hansard and published by the Foreign and Commonwealth Office.',
       translation: 'Paraphrase of the statement. Not verbatim; read Hansard for its exact terms.',
-      text: 'Paraphrase. The government recognises that Kenyans were subjected to torture and other ill-treatment at the hands of the colonial administration, and sincerely regrets that these abuses took place. It will pay a settlement to more than 5,000 claimants, about £20 million in all, and support the construction of a memorial in Nairobi. It does not accept legal liability on behalf of the government or taxpayers today for the actions of the colonial administration.',
+      text: 'Paraphrase. The government recognises that Kenyans were subjected to torture and other ill-treatment at the hands of the colonial administration, and sincerely regrets that these abuses took place. It will pay a settlement to 5,228 claimants, £19.9 million in all including costs, and support the construction of a memorial in Nairobi. It does not accept legal liability on behalf of the government or taxpayers today for the actions of the colonial administration.',
       probes: [
         { id: 'balance', question: 'What is the statement balancing?', answer: 'Acknowledgement and regret on one side, refusal of legal liability on the other. Read what it admits as carefully as what it declines.' },
       ],

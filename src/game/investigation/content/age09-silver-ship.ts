@@ -2,8 +2,8 @@
  * Age IX investigation: "The Silver Ship". Manila and Moon Harbour, a trading
  * season of the 1630s. The galleon, its register, the merchant's reckoning,
  * the customs receipts and every named character are composites and say so.
- * Real documents are quoted from Blair and Robertson's translation or
- * paraphrased and flagged; scholarship is cited in the claims register.
+ * Real documents are paraphrased from Blair and Robertson's translation and
+ * other editions, and flagged; scholarship is cited in the claims register.
  */
 import type { Investigation } from '../types';
 
@@ -13,7 +13,7 @@ const OW02 = { author: 'Kevin H. O’Rourke and Jeffrey G. Williamson', work: 'W
 const ATWELL = { author: 'William S. Atwell', work: 'International Bullion Flows and the Chinese Economy circa 1530–1650', year: 1982, locator: 'Past and Present 95, 68–90' };
 const VG96 = { author: 'Richard von Glahn', work: 'Myth and Reality of China’s Seventeenth-Century Monetary Crisis', year: 1996, locator: 'Journal of Economic History 56.2, 429–454' };
 const VG96B = { author: 'Richard von Glahn', work: 'Fountain of Fortune: Money and Monetary Policy in China, 1000–1700', year: 1996 };
-const BR = (vol: number) => ({ author: 'Emma Helen Blair and James Alexander Robertson (eds and trans.)', work: 'The Philippine Islands, 1493–1898', year: 1903, locator: `vol. ${vol}` });
+const BR = (vol: number) => ({ author: 'Emma Helen Blair and James Alexander Robertson (eds and trans.)', work: 'The Philippine Islands, 1493–1898', year: 1903, locator: `vol. ${vol} (the 55 volumes appeared 1903–1909)` });
 const WADE = { author: 'Geoff Wade (trans.)', work: 'Southeast Asia in the Ming Shi-lu: An Open Access Resource', year: 2005, locator: 'Wan-li, year 17, month 4, day 20 (2 June 1589); Shen-zong juan 210.6a' };
 const SCHURZ = { author: 'William Lytle Schurz', work: 'The Manila Galleon', year: 1939 };
 const SPACIFIC = { author: 'Christina H. Lee and Ricardo Padrón (eds)', work: 'The Spanish Pacific, 1521–1815: A Reader of Primary Sources', year: 2020, locator: 'Royal decree of Philip III regulating trade between the Philippines and New Spain, 1604' };
@@ -72,10 +72,10 @@ const silverShip: Investigation = {
     { id: 'c-silver-yuegang', text: 'Haicheng county, which held the Fujian port of Yuegang (Moon Harbour), was created in 1567, when the Ming court allowed Chinese merchants to sail abroad from there; its trade with Manila grew after the Spanish settled in the Philippines.', status: 'consensus', sources: [VG96B] },
     { id: 'c-silver-caps', text: 'A royal decree of 1593 limited the Manila trade to two ships a year, with cargoes from Manila capped at 250,000 pesos and silver returns at 500,000 pesos; a decree of Philip III in 1604 restated these limits.', status: 'strong', sources: [SCHURZ, SPACIFIC], note: 'The value caps are well attested. Some modern accounts add a limit of 300 tons per ship; the tonnage detail is less securely sourced.' },
     { id: 'c-silver-1589', text: 'In 1589 the Fujian Grand Coordinator Zhou Cai proposed limiting the ships licensed for Luzon to sixteen; ships for the Eastern Ocean paid 4 liang 2 qian of silver for each chi of beam and those for the Western Ocean 6 liang.', status: 'consensus', sources: [WADE] },
-    { id: 'c-silver-mandarins', text: 'In May 1603 three Ming officials came to Manila to investigate a report of a hill of gold at Cavite; the Spanish suspected them of spying.', status: 'consensus', sources: [BR(12)] },
+    { id: 'c-silver-mandarins', text: 'In May 1603 three Ming officials came to Manila to investigate a report, made to the Wanli court by a Chinese informant, of a hill of gold at Cavite; the Spanish suspected them of spying.', status: 'consensus', sources: [BR(12)] },
     { id: 'c-silver-1603', text: 'In October 1603 the Chinese of Manila rose in fear of a massacre and were massacred by Spanish forces and their Japanese and Filipino allies. Estimates of the dead vary, many above 20,000.', status: 'strong', sources: [BR(12)], note: 'Death tolls come from Spanish and Chinese reports with their own purposes; the scale is not in doubt, the exact figure is.' },
     { id: 'c-silver-1639', text: 'In 1639 a rising of Chinese labourers forced into rice cultivation at Calamba was crushed, and estimates of the Chinese killed run from about 17,000 to over 20,000.', status: 'strong', sources: [BR(29)], note: 'Contemporary figures vary and some are probably exaggerated.' },
-    { id: 'c-silver-annual', text: 'Chinese merchant ships usually reached Manila in February or March each year, in a normal year some thirty of them.', status: 'strong', sources: [BR(12)], note: 'From the fiscal’s report of 1603, which notes that in that year only fourteen came.' },
+    { id: 'c-silver-annual', text: 'Chinese merchant ships usually reached Manila in February or March each year, in a normal year some thirty of them.', status: 'strong', sources: [BR(12)], note: 'From the fiscal’s report of 27 May 1603, which notes that in that year the ships were delayed until mid-May and only fourteen came. The usual number, thirty, was not re-checked against the volume in this build.' },
     { id: 'c-silver-whip', text: 'From the sixteenth century the Ming state increasingly commuted taxes and labour services into payments in silver (the “Single Whip” reforms), raising demand for silver.', status: 'consensus', sources: [VG96B, FG95] },
     { id: 'c-silver-ratio', text: 'Around 1600 silver was worth roughly twice as much, measured against gold, in China as in Spain, where gold exchanged for 12.5 to 14 times its weight in silver.', status: 'strong', sources: [FG95], note: 'Ratios varied by place and year; the gap, not a single figure, is what the evidence secures.' },
     { id: 'c-silver-1571', text: 'Flynn and Giráldez argued that world trade was born in 1571, when Manila linked the Americas to Asia, with Chinese demand for silver as the motor.', status: 'disputed', sources: [FG95] },
@@ -84,8 +84,8 @@ const silverShip: Investigation = {
     { id: 'c-silver-atwell', text: 'Atwell argued that interruptions in silver imports in the mid-seventeenth century disrupted the Chinese economy and weakened the Ming against rebellion and invasion.', status: 'disputed', sources: [ATWELL] },
     { id: 'c-silver-vonglahn', text: 'Von Glahn argued that China’s demand for silver varied with its own economy, rejected the assumption of constant demand, and denied a significant fall in silver imports around 1640.', status: 'disputed', sources: [VG96, VG96B] },
     { id: 'c-silver-contraband', text: 'Smuggling and under-registration were widespread in the galleon trade, so official registers understate the silver actually carried.', status: 'consensus', sources: [SCHURZ, BR(27), TEPASKE] },
-    { id: 'c-silver-quiroga', text: 'In 1636 the visitador Pedro de Quiroga y Moya introduced measures against contraband in the Pacific trade and documented goods shipped without registration or payment of duties, including silver sent on behalf of powerful people who did not live in Manila.', status: 'strong', sources: [BR(27)] },
-    { id: 'c-silver-morga', text: 'Antonio de Morga’s Sucesos de las Islas Filipinas (1609) lists the Chinese goods sold at Manila, with silk of all kinds at their head.', status: 'consensus', sources: [BR(15), BR(16)] },
+    { id: 'c-silver-quiroga', text: 'In the mid-1630s the visitador Pedro de Quiroga y Moya inspected the galleon trade at Acapulco and in 1636 introduced measures against contraband; documents of 1636–37 printed by Blair and Robertson (vol. 27) debate the restrictions on the trade.', status: 'strong', sources: [BR(27), SCHURZ], note: 'The complaint paraphrased in this investigation, that silver travelled on behalf of powerful people who did not live in Manila, was not checked against the volume in this build, and its author is not confirmed; the volume’s main commercial document is the informatory memorial of Juan Grau y Monfalcón, procurator of the Philippines at court (Madrid, 1637).' },
+    { id: 'c-silver-morga', text: 'Antonio de Morga’s Sucesos de las Islas Filipinas (1609) lists the Chinese goods sold at Manila, with silk of all kinds at their head.', status: 'consensus', sources: [BR(15), BR(16)], note: 'Morga’s text is in Blair and Robertson vols 15–16; the paraphrase of his list was not re-checked line by line against the volume in this build.' },
     { id: 'c-silver-peso', text: 'The piece of eight was a silver coin worth eight reals; Ming officials and merchants reckoned silver by weight in liang (taels).', status: 'consensus', sources: [BR(12), WADE] },
     { id: 'c-silver-zhangxie', text: 'Zhang Xie (1574–1640) described the countries and ports of the Ming maritime trade, Luzon among them, in his Dongxi yang kao of 1617–18.', status: 'consensus', sources: [ZHANG], note: 'Usually dated 1617 or 1618.' },
     { id: 'c-silver-fiction', text: 'The galleon, its register, the Fujian merchant’s reckoning, the Moon Harbour customs receipts, the factor’s letter, the boatwoman’s statement and all named characters are composites.', status: 'fiction', sources: [], note: 'Each is modelled on kinds of record and people attested in the sources above; none is a real document or person.' },
@@ -137,18 +137,18 @@ const silverShip: Investigation = {
       id: 's-silver-fiscal',
       title: 'The fiscal’s report on three Chinese mandarins at Manila (May 1603)',
       kind: 'legal',
-      authenticity: 'authentic-verbatim',
+      authenticity: 'authentic-paraphrase',
       creator: 'Gerónimo de Salazar y Salcedo, fiscal (crown attorney) of the Audiencia of Manila',
-      date: 'May 1603',
+      date: '27 May 1603',
       place: 'Manila',
       audience: 'The king and the Audiencia',
       purpose: 'To warn the crown that the visitors might be spies, and to have their conduct investigated',
       provenance: 'Spanish original in the Archivo General de Indias, Seville; English translation printed by Blair and Robertson.',
-      translation: 'Blair and Robertson (eds and trans.), The Philippine Islands, 1493–1898, vol. 12 (1903), “Three Chinese Mandarins at Manila”',
-      text: '“In the month of February or March of each year there usually come from the kingdom of China to this city of Manila thirty ships, and sometimes more, with merchandise from that kingdom. This year they were detained until the middle of May, and only fourteen ships came.” The mandarins “say that they came by his order to see if there is a hill of gold in the port of Cavite; for he has been informed that his Chinese vassals who trade and traffic in these said islands bring a quantity of gold on which they do not pay him duty; and, that they may pay it, he wishes to know the truth.”',
+      translation: 'Paraphrase of “Three Chinese Mandarins at Manila”, in Blair and Robertson (eds and trans.), The Philippine Islands, 1493–1898, vol. 12. Not verbatim: the translation’s wording could not be re-checked in this build.',
+      text: 'Paraphrase. Chinese merchant ships usually reach Manila in February or March, some thirty a year; this year they were held back until the middle of May, and only fourteen came. Three mandarins have now arrived, with their insignia of office and an escort. They say their king sent them to see whether there is a hill of gold at Cavite, as a Chinese informant had told him. The fiscal objects to their state and suspects them of spying.',
       probes: [
         { id: 'fear', question: 'What is the fiscal afraid of?', answer: 'Spies. He describes the visitors’ guards and ceremony in suspicious detail. Months later the Chinese of Manila rose in fear of a massacre and were massacred. Read his report knowing what came next.', gives: ['k-silver-fear', 'k-silver-1603'] },
-        { id: 'duty', question: 'What does the Ming king’s alleged motive tell you?', answer: 'Even the Wanli court suspected its merchants of carrying precious metal home without paying duty. Chinese officials, like Spanish ones, knew their own records missed part of the trade.', gives: ['k-silver-ming-duty'] },
+        { id: 'duty', question: 'What does the mandarins’ errand tell you?', answer: 'That a story of a hill of gold at Cavite reached the Wanli court, and the court thought it worth sending officials to check. Beijing was curious about the wealth of Luzon; the Spanish read that curiosity as a threat.' },
       ],
       gives: ['k-silver-1603'],
       claims: ['c-silver-mandarins', 'c-silver-annual', 'c-silver-1603'],
@@ -175,19 +175,19 @@ const silverShip: Investigation = {
     },
     {
       id: 's-silver-quiroga',
-      title: 'A memorial on the visitador Quiroga’s findings (1630s)',
+      title: 'A complaint about unregistered cargo, after the visitador Quiroga (1630s)',
       kind: 'letter',
       authenticity: 'authentic-paraphrase',
-      creator: 'A memorialist on Philippine affairs, reporting the inquiry of Pedro de Quiroga y Moya, visitador',
-      date: 'Mid-1630s',
+      creator: 'A writer on Philippine affairs, in a document of 1636–37 printed by Blair and Robertson (author not confirmed in this build)',
+      date: '1636–37',
       place: 'Acapulco, Mexico City and Madrid',
       audience: 'The king and the Council of the Indies',
       purpose: 'To argue over the trade’s regulation after the visitador’s inquiry',
       provenance: 'Printed in translation in Blair and Robertson’s collection, vol. 27, which covers 1636–37.',
-      translation: 'Paraphrase of a document in Blair and Robertson (eds and trans.), The Philippine Islands, 1493–1898, vol. 27. The authorship of this passage should be checked against the volume.',
-      text: 'Paraphrase. Ships have left with goods that were never registered and on which the king was paid no duties, as the visitador Pedro de Quiroga y Moya has shown. Much of the silver was sent on behalf of powerful persons who do not live in Manila.',
+      translation: 'Paraphrase of complaints in documents printed in Blair and Robertson (eds and trans.), The Philippine Islands, 1493–1898, vol. 27 (1636–37), whose main commercial document is Juan Grau y Monfalcón’s informatory memorial to the king (Madrid, 1637). This summary was not checked against the volume in this build, and its author is not confirmed: treat it as a summary, not a quotation.',
+      text: 'Paraphrase. Ships have left with goods that were never registered and on which the king was paid no duties, as the visitador Pedro de Quiroga y Moya’s inquiry at Acapulco has shown. Much of the silver, it is said, was sent on behalf of powerful persons who do not live in Manila.',
       probes: [
-        { id: 'interest', question: 'Who benefits from this account?', answer: 'An inquiry wants to find fraud, and the memorialists who quote it are arguing a case. But both sides of this quarrel agreed that unregistered cargo existed; they disagreed about what to do.', gives: ['k-silver-king-duty'] },
+        { id: 'interest', question: 'Who benefits from this account?', answer: 'An inquiry wants to find fraud, and the writers who cite it are arguing a case. But both sides of this quarrel accepted that unregistered cargo existed; they disagreed about what to do. And this is a summary whose author is not yet confirmed: check it against the volume before relying on its details.', gives: ['k-silver-king-duty'] },
         { id: 'who', question: 'Who were the “powerful persons” not living in Manila?', answer: 'Above all merchants in Mexico, who were not allowed to lade on the galleon in their own names. Their silver travelled under Manila names.' },
       ],
       gives: ['k-silver-king-duty'],
@@ -243,7 +243,7 @@ const silverShip: Investigation = {
       audience: 'The factor alone',
       purpose: 'Private business instructions',
       provenance: 'Found on the factor’s desk. Merchants’ correspondence of this kind survives in notarial and court records when a dispute brought it to light.',
-      translation: 'Composite teaching document modelled on merchant correspondence and on the complaints, reported in Blair and Robertson vol. 27, that silver was sent on behalf of powerful people not living in Manila.',
+      translation: 'Composite teaching document modelled on merchant correspondence and on complaints about silver sent on behalf of people not living in Manila, such as those discussed by Schurz (1939).',
       text: '“Herewith the silver for the silks, in the names of the three citizens you know, so that it may go within the permission. What the permission will not hold goes as before, with the friends of the Parián, before the officials board. Register nothing more than the register will bear.”',
       probes: [
         { id: 'names', question: 'Why “in the names of three citizens”?', answer: 'Only Manila citizens could lade silver on the galleon. Mexican money borrowed their names, so the register records the names, not the owners.', gives: ['k-silver-mexico'] },
@@ -299,7 +299,7 @@ const silverShip: Investigation = {
       date: 'Early seventeenth century',
       place: 'Spanish America; found in the Parián',
       purpose: 'Money: a standard of weight and fineness under the king’s stamp',
-      provenance: 'An object of the kind that crossed the Pacific in millions. Blair and Robertson’s note: “The ‘piece of eight’ was a coin having the weight and value of eight reals of silver; the ‘piece of four,’ one of half that value.”',
+      provenance: 'An object of the kind that crossed the Pacific in millions. Blair and Robertson’s notes explain that the piece of eight had the weight and value of eight silver reals, and the piece of four half that.',
       text: 'A thick, irregular silver coin, hand-struck, its stamp off-centre and partly worn. A small cut has been made in the edge, as if someone tested the metal beneath the surface.',
       probes: [
         { id: 'stamp', question: 'What does the stamp guarantee in Fujian?', answer: 'Nothing a Fujian merchant had to accept. There, silver was weighed and tested as metal. A peso was a lump of silver of roughly known weight, valued by the balance and the touchstone, not by the king’s face.', gives: ['k-silver-coin'] },
@@ -589,7 +589,7 @@ const silverShip: Investigation = {
           { who: 'p-silver-sangley', text: 'Your scholar has written down what every porter in the Parián knows. Silver goes where it is loved.' },
         ] },
         { source: 's-silver-fiscal', lines: [
-          { who: 'p-silver-sangley', text: 'I have not seen this paper. I was a boy. He writes of chairs and guards and porcelain cases. He does not write that we were afraid too.' },
+          { who: 'p-silver-sangley', text: 'I have not seen this paper. I was a boy. He writes of their insignia and their guards. He does not write that we were afraid too.' },
         ] },
       ],
       shrug: 'Forgive me. I sell silk; that is a matter for wiser heads.',
@@ -659,8 +659,8 @@ const silverShip: Investigation = {
       ],
       present: [
         { source: 's-silver-fiscal', lines: [
-          { who: 'p-silver-clerk', text: 'The hill of gold at Cavite! My teacher laughed about that for years. The court was told merchants were bringing gold home without paying, and sent men to look for a mountain. They found a massacre.' },
-        ], gives: ['k-silver-ming-duty'] },
+          { who: 'p-silver-clerk', text: 'The hill of gold at Cavite! My teacher laughed about that for years. Somebody told the court of a mountain of gold, and the court sent men to look for it. They found a massacre.' },
+        ] },
         { source: 's-silver-shilu', lines: [
           { who: 'p-silver-clerk', text: 'Grand Coordinator Zhou’s proposal. Sixteen ships for Luzon, the beam rates. You see? Beams, goods, licences. Nowhere does it say “count the silver”.' },
         ] },
@@ -729,15 +729,14 @@ const silverShip: Investigation = {
     { a: 's-silver-lighter', b: 'h-silver-register', type: 'undermines', why: 'Unmarked chests left the ship before the officials boarded to count. The register cannot include them.' },
     { a: 's-silver-lighter', b: 's-silver-factor', type: 'corroborates', why: 'A boatwoman who saw the transfers and a merchant who ordered them, neither aware of the other’s account, describe the same practice.' },
     { a: 's-silver-factor', b: 'h-silver-smuggling', type: 'supports', why: 'Private instructions to ship silver above the permiso off the register, under borrowed names.' },
-    { a: 's-silver-quiroga', b: 'h-silver-smuggling', type: 'supports', why: 'A royal inquiry documented goods shipped unregistered and without duties, including silver of people not living in Manila.' },
-    { a: 's-silver-quiroga', b: 's-silver-factor', type: 'corroborates', why: 'The inquiry’s finding about powerful outsiders and the letter from Mexico City describe the same mechanism from opposite sides.' },
+    { a: 's-silver-quiroga', b: 'h-silver-smuggling', type: 'supports', why: 'A royal inquiry found goods shipped unregistered and without duties; the complaint adds silver sent for people not living in Manila (a summary still to be checked against the volume).' },
+    { a: 's-silver-quiroga', b: 's-silver-factor', type: 'corroborates', why: 'The complaint about powerful outsiders and the letter from Mexico City describe the same mechanism from opposite sides.' },
     { a: 's-silver-tally', b: 'h-silver-smuggling', type: 'supports', why: 'The partners’ reckoning, made for people who would punish a false tael, records far more silver than either state recorded.' },
     { a: 's-silver-shilu', b: 's-silver-customs', type: 'explains', why: 'The Ming taxed licences, beams and declared goods. Receipts built on those categories record duties, not silver landed.' },
     { a: 's-silver-customs', b: 's-silver-tally', type: 'contradicts', why: 'The customs receipts show almost no silver; the reckoning shows a great deal. Both states’ records are small for the same reason.' },
     { a: 's-silver-customs', b: 'h-silver-artefact', type: 'supports', why: 'A record of duties is not a record of silver. Part of the gap is the difference between what was taxed and what was carried.' },
     { a: 's-silver-coin', b: 's-silver-tally', type: 'explains', why: 'Pesos were counted in Manila but weighed as metal in Fujian. Comparing the two needs a conversion, itself an estimate.' },
     { a: 's-silver-coin', b: 'h-silver-artefact', type: 'supports', why: 'Coins and weights are different units. Some of the apparent gap may come from converting worn and varied coins into taels.' },
-    { a: 's-silver-fiscal', b: 'h-silver-artefact', type: 'supports', why: 'Even the Wanli court believed its merchants brought precious metal home without paying duty, so Chinese official records undercount too.' },
     { a: 's-silver-arbitrage', b: 'h-silver-demand', type: 'supports', why: 'Silver worth about twice as much in China, and Ming taxes payable in silver: the incentive to move it was enormous.' },
     { a: 's-silver-fg', b: 'h-silver-demand', type: 'supports', why: 'Flynn and Giráldez make Chinese demand the motor of the trade, with Europeans as intermediaries.' },
     { a: 's-silver-morga', b: 'h-silver-demand', type: 'supports', why: 'Morga’s long list of Chinese goods sold at Manila, paid for in silver, shows a trade with silver on one side and almost everything else on the other.' },
@@ -899,17 +898,17 @@ const silverShip: Investigation = {
       id: 's-silver-memo',
       title: 'Various memoranda on the Philippine trade',
       kind: 'record',
-      authenticity: 'authentic-verbatim',
+      authenticity: 'authentic-paraphrase',
       creator: 'Officials of the Spanish crown',
       date: 'c. 1604',
       place: 'Spain',
       audience: 'The king and his councillors',
       purpose: 'To list the questions still to be decided about the trade between the Philippines and New Spain',
       provenance: 'A Spanish original in the Archivo General de Indias; translated by Blair and Robertson.',
-      translation: 'Blair and Robertson (eds and trans.), The Philippine Islands, 1493–1898, vol. 12 (1903), “Various memoranda”',
-      text: '“The question of limiting and restricting the trade between the Philipinas and Mexico has been discussed recently, and two points touching this have been determined: one, that it is not advisable for this trade to take place by way of Yndia; the other that it is not expedient to prohibit all trade between Pyru and Nueva España. There still remain five other points to be decided concerning this matter: (1) How many vessels shall take part in this trade. (2) How many toneladas shall be allowed. (3) What persons shall be permitted to take part in this trade. (4) Whether those who go from Mexico to the Philippinas shall be permitted to … (5) Whether the sending of Sangleys to Manila be limited.”',
+      translation: 'Paraphrase of “Various memoranda”, in Blair and Robertson (eds and trans.), The Philippine Islands, 1493–1898, vol. 12. Not verbatim: the wording, including the break in point (4), follows the text as transcribed for this build and was not re-checked against the volume.',
+      text: 'Paraphrase. The limiting of the trade between the Philippines and Mexico has lately been discussed, and two points are settled: the trade should not go by way of India, and trade between Peru and New Spain should not be wholly prohibited. Five points remain to be decided: (1) how many ships shall sail in this trade; (2) how many tons shall be allowed; (3) who may take part in it; (4) whether those who go from Mexico to the Philippines shall be permitted to … [the point breaks off]; (5) whether the sending of Chinese (Sangleys) to Manila should be limited.',
       probes: [
-        { id: 'gap', question: 'Why does point (4) break off?', answer: 'The translators printed it as it stands; the sentence is incomplete in their text. A gap in a document is a fact about the document, not a licence to guess.' },
+        { id: 'gap', question: 'Why does point (4) break off?', answer: 'In the text used here the sentence is incomplete. Whether the gap is in the original or in a copy, it is a fact about the document, not a licence to guess: check the printed volume and any other copy.' },
       ],
     },
     judgements: [

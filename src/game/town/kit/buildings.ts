@@ -371,7 +371,7 @@ function court(c: Ctx) {
         const y = c.base - ah + dy;
         if (inside(dx, dy)) {
           // interior: deep shade, warm lamplight toward the back
-          if (c.night) s.e(x, y, tone(WARM, 1.6 + (dy / ah) * 1.2 + h2(x, y, c.seed) * 0.3, x, y), tone(WARM, 0.6 + (dy / ah) * 0.6, x, y));
+          if (c.night) s.e(x, y, tone(WARM, 1 + (dy / ah) * 0.9 + h2(x, y, c.seed) * 0.25, x, y), tone(WARM, 0.5 + (dy / ah) * 0.5, x, y));
           else s.p(x, y, tone(mat('#4a3a34'), 1 + dy / ah, x, y));
         } else if (dx < 2 || dx >= aw - 2) s.p(x, y, tone(c.trimM, dx === 0 || dx === aw - 2 ? 3.4 : 2.2, x, y));
       }
@@ -387,7 +387,7 @@ function court(c: Ctx) {
       }
     }
   }
-  if (c.night) s.light({ x: c.FW / 2, y: 2, z: 10, r: 70, color: '#ffa850', i: 0.7, flicker: 0.08 });
+  if (c.night) s.light({ x: c.FW / 2, y: 2, z: 10, r: 70, color: '#ffa850', i: 0.55, flicker: 0.08 });
   windowGrid(c, { kind: 'lattice', ground: false });
   kufiBand(c, c.fTop + 5);
   facadeShade(c, c.pad, c.fTop, c.FW, b.h);
@@ -548,7 +548,9 @@ function archiveWall(c: Ctx) {
     s.e(sx, sy + 1, hex('#ffc060'));
     s.light({ x: sx - c.pad, y: 2, z: c.base - sy, r: 56, color: '#ffc070', i: 0.75, flicker: 0.1 });
   }
-  s.fill(c.pad, c.rTop, c.FW, c.fTop - c.rTop, mat('#1e1614'), (x, y) => 0.8 + (y >= c.fTop - 2 ? 1.6 : 0));
+  // wall top seen from above: dark for thick outer walls, a moulded wooden cap for partitions
+  const capM = mat(c.b.d <= 1 ? '#4a2e20' : '#1e1614');
+  s.fill(c.pad, c.rTop, c.FW, c.fTop - c.rTop, capM, (x, y) => (c.b.d <= 1 ? (y === c.rTop ? 3.4 : y === c.rTop + 1 ? 2.6 : y >= c.fTop - 2 ? 2.8 : 1.5) : 0.8 + (y >= c.fTop - 2 ? 1.6 : 0)) + (h2(x, y, 4) - 0.5) * 0.2);
   facadeShade(c, c.pad, c.fTop, c.FW, b.h);
 }
 
@@ -904,27 +906,37 @@ function hanHall(c: Ctx, tower = false) {
   pitchedRoof(c, 'han', tower ? 10 : 14);
 }
 
-/** Sahelian mosque: buttresses with pinnacles, toron, conical towers. */
+/** Sahelian mosque: buttresses with pinnacles, toron, a central tower. */
 function sahelMosque(c: Ctx) {
   const { s, b } = c;
   wall(c, c.pad, c.fTop, c.FW, b.h);
-  const m = c.wallM;
-  // buttresses
-  for (let x = c.pad + 2; x < c.pad + c.FW - 6; x += 12) {
-    s.fill(x, c.fTop - 6, 6, b.h + 6, m, (xx, y) => 2.4 + (xx === x ? 1 : 0) - (xx === x + 5 ? 0.8 : 0) + (vn(xx * 3, y * 0.25, 9, c.seed) - 0.5) * 0.6);
-    s.poly([[x, c.fTop - 6], [x + 6, c.fTop - 6], [x + 4, c.fTop - 14], [x + 2, c.fTop - 14]], (xx, y) => tone(m, 2.6 + (xx < x + 3 ? 0.6 : 0), xx, y));
-    s.p(x + 3, c.fTop - 15, tone(mat('#e8dcc0'), 3, 0, 0));
-  }
-  // central tower
-  const cx = c.pad + c.FW / 2;
-  s.fill(cx - 10, c.fTop - 26, 20, b.h + 26, m, (x, y) => 2.5 + (x === cx - 10 ? 1 : 0) - (x >= cx + 8 ? 0.8 : 0) + (vn(x * 3, y * 0.25, 9, c.seed) - 0.5) * 0.6);
-  s.poly([[cx - 10, c.fTop - 26], [cx + 10, c.fTop - 26], [cx + 4, c.fTop - 36], [cx - 4, c.fTop - 36]], (x, y) => tone(m, 2.6 + (x < cx ? 0.6 : 0), x, y));
-  s.p(cx, c.fTop - 37, tone(mat('#e8dcc0'), 3.2, 0, 0));
-  // toron rows
-  for (let y = c.fTop; y < c.base - 10; y += 10) beamEnds(c, y, 5, true);
-  door(c, cx, { kind: 'plank', w: 10, h: 18 });
   facadeShade(c, c.pad, c.fTop, c.FW, b.h);
   flatRoof(c, 'toron');
+  const m = c.wallM;
+  const cap = mat('#e8dcc0');
+  const banco = (x0: number, w: number) => (xx: number, y: number) => 2.4 + (xx === x0 ? 1 : 0) - (xx >= x0 + w - 1 ? 0.9 : 0) + (vn(xx * 3, y * 0.25, 9, c.seed) - 0.5) * 0.6;
+  // buttresses rising above the parapet into pinnacles capped with ostrich-egg-like finials
+  for (let x = c.pad + 2; x < c.pad + c.FW - 6; x += 12) {
+    s.fill(x, c.fTop - 8, 6, b.h + 8, m, banco(x, 6));
+    s.poly([[x, c.fTop - 8], [x + 6, c.fTop - 8], [x + 4, c.fTop - 18], [x + 2, c.fTop - 18]], (xx, y) => tone(m, 2.6 + (xx < x + 3 ? 0.7 : -0.2), xx, y));
+    s.p(x + 2, c.fTop - 19, tone(cap, 3.2, 0, 0));
+    s.p(x + 3, c.fTop - 19, tone(cap, 2.6, 0, 0));
+    s.dshade(x + 6, c.fTop, 2, b.h, tone(m, 0.6, 0, 0), 0.45);
+  }
+  // central tower with toron and a crowning pinnacle
+  const cx = Math.round(c.pad + c.FW / 2);
+  const tw = 22;
+  s.fill(cx - tw / 2, c.fTop - 30, tw, b.h + 30, m, banco(cx - tw / 2, tw));
+  s.poly([[cx - tw / 2, c.fTop - 30], [cx + tw / 2, c.fTop - 30], [cx + 5, c.fTop - 42], [cx - 5, c.fTop - 42]], (x, y) => tone(m, 2.7 + (x < cx ? 0.7 : -0.2), x, y));
+  s.fill(cx - 1, c.fTop - 46, 3, 4, cap, () => 3);
+  for (let y = c.fTop - 26; y < c.base - 12; y += 9)
+    for (let x = cx - tw / 2 + 3; x < cx + tw / 2 - 2; x += 5) {
+      s.rect(x, y, 2, 2, tone(mat(c.st.beams ?? '#6a4a30'), 2.4, 0, 0));
+      s.p(x, y, tone(mat(c.st.beams ?? '#6a4a30'), 3.4, 0, 0));
+    }
+  // toron rows across the facade
+  for (let y = c.fTop + 6; y < c.base - 10; y += 10) beamEnds(c, y, 5, true);
+  door(c, cx, { kind: 'plank', w: 10, h: 18 });
 }
 
 /** Round granary with a thatched cap (Sahel) or a mud bin (Neolithic). */

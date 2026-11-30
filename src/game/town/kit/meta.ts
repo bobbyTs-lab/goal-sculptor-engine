@@ -96,7 +96,7 @@ export const PROP_META: Record<string, PropMeta> = {
   desk: { fw: 2, fd: 1, solid: true, layer: 'object', note: 'writing desk: opts {mess: tidy|messy|study}', kits: 'archive,civic20' },
   chair: { fw: 1, fd: 1, solid: false, layer: 'object', note: 'chair: opts {dir}', kits: 'archive,civic20,port' },
   armchair: { fw: 1, fd: 1, solid: true, layer: 'object', note: 'leather armchair', kits: 'archive' },
-  'atlas-table': { fw: 5, fd: 3, solid: true, layer: 'object', light: { z: 36, r: 120, color: '#7ad8ff', i: 1.1, flicker: 0.06 }, anim: 'globe', note: 'the great Atlas table with the glowing globe', kits: 'archive' },
+  'atlas-table': { fw: 5, fd: 3, solid: true, layer: 'object', light: { z: 36, r: 120, color: '#6ac8ff', i: 0.85, flicker: 0.06 }, anim: 'globe', note: 'the great Atlas table with the glowing globe', kits: 'archive' },
   lectern: { fw: 1, fd: 1, solid: true, layer: 'object', note: 'lectern with an open book', kits: 'archive' },
   chalkboard: { fw: 2, fd: 1, solid: true, layer: 'object', note: 'chalkboard on an easel', kits: 'archive' },
   portal: { fw: 3, fd: 1, solid: true, layer: 'object', light: { z: 26, r: 110, color: '#b48cff', i: 1.2, flicker: 0.1 }, anim: 'portal', note: 'arch of swirling light', kits: 'archive' },
