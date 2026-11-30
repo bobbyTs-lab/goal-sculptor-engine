@@ -12,7 +12,9 @@ import { CompsOverlay } from './Comps';
 import { MistakesOverlay } from './Mistakes';
 import { AgeSummary } from './Summary';
 import { getOverlay } from './registry';
-import { connectLearning } from '../learning';
+import { connectLearning, record } from '../learning';
+import { SKILL_DISCIPLINE } from '../learning/catalogue';
+import { onLabEvent } from '../labs';
 import '../modules';
 import { connectCloudSave } from '../state/cloud';
 import { isStandalone } from './env';
@@ -47,10 +49,21 @@ export default function ChronicleApp() {
     g.onSpeak = (t) => setSpoken(t);
     g.start();
     connectLearning(g);
+    // Lab judgements count as application-level evidence in the learning engine.
+    const offLabs = onLabEvent((e) => {
+      if (e.type !== 'judgement') return;
+      const discipline = e.lab === 'dig' ? 'archaeological-reasoning' : e.lab === 'data' ? 'quantitative-reasoning' : SKILL_DISCIPLINE[e.skill];
+      try {
+        record(g, { discipline, level: 'application', ok: e.ok, context: `lab:${e.lab}:${e.id}`, task: 'construct', item: `${e.id}:${e.step}`, source: 'labs', label: `Lab · ${e.id}` });
+      } catch {
+        /* unknown discipline: ignore */
+      }
+    });
     void connectCloudSave(g);
     const prevTitle = document.title;
     if (!isStandalone()) document.title = 'CHRONICLE — A History of the World';
     return () => {
+      offLabs();
       g.destroy();
       document.title = prevTitle;
     };

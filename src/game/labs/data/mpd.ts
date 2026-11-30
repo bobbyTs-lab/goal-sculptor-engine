@@ -12,7 +12,7 @@
  */
 export type Pt = [number, number];
 export const MPD_DIVERGENCE: Record<string, Pt[]> = {
-  "United Kingdom": [
+  'United Kingdom': [
     [1000, 1151],
     [1260, 1292],
     [1270, 1192],
@@ -359,7 +359,7 @@ export const MPD_DIVERGENCE: Record<string, Pt[]> = {
 };
 
 export const MPD_MEDIEVAL: Record<string, Pt[]> = {
-  "United Kingdom": [
+  'United Kingdom': [
     [1290, 1004],
     [1291, 1006],
     [1292, 1060],
@@ -1339,7 +1339,7 @@ export const MPD_MEDIEVAL: Record<string, Pt[]> = {
 };
 
 export const MPD_POPULATION: Record<string, Pt[]> = {
-  "United Kingdom": [
+  'United Kingdom': [
     [1500, 3942000],
     [1600, 6170000],
     [1700, 8565000],

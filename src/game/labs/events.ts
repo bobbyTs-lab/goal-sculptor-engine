@@ -2,14 +2,14 @@
  * Learning events from the labs. The integrator wires these to the learning model
  * (spaced review, skill statistics, the Atlas) with onLabEvent(fn).
  */
-import type { SkillId } from "../content/types";
-import type { LabKind } from "./types";
+import type { SkillId } from '../content/types';
+import type { LabKind } from './types';
 
 export type LabEvent =
-  | { type: "open"; lab: LabKind | "hub"; id?: string }
+  | { type: 'open'; lab: LabKind | 'hub'; id?: string }
   /** A constructed judgement: right or wrong, with the skill it exercises. */
   | {
-      type: "judgement";
+      type: 'judgement';
       lab: LabKind;
       id: string;
       step: string;
@@ -19,7 +19,7 @@ export type LabEvent =
     }
   /** Calibrated certainty against an evidence-weighted band (0–100). */
   | {
-      type: "calibration";
+      type: 'calibration';
       lab: LabKind;
       id: string;
       claim: string;
@@ -29,7 +29,7 @@ export type LabEvent =
     }
   /** A prediction made before running a model or reading a chart. */
   | {
-      type: "prediction";
+      type: 'prediction';
       lab: LabKind;
       id: string;
       prediction: string;
@@ -37,17 +37,17 @@ export type LabEvent =
       matched: boolean;
     }
   /** A free-text reflection or write-up (stored locally; the integrator may send it to an examiner). */
-  | { type: "writing"; lab: LabKind; id: string; step: string; text: string }
+  | { type: 'writing'; lab: LabKind; id: string; step: string; text: string }
   /** Context lost through the player's own excavation, or through looting. */
   | {
-      type: "context-loss";
-      lab: "dig";
+      type: 'context-loss';
+      lab: 'dig';
       id: string;
       context: string;
-      cause: "mis-dig" | "looted";
+      cause: 'mis-dig' | 'looted';
     }
-  | { type: "stage"; lab: LabKind; id: string; stage: string }
-  | { type: "complete"; lab: LabKind; id: string; score: number };
+  | { type: 'stage'; lab: LabKind; id: string; stage: string }
+  | { type: 'complete'; lab: LabKind; id: string; score: number };
 
 type Listener = (e: LabEvent) => void;
 const listeners = new Set<Listener>();

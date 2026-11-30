@@ -11,41 +11,41 @@
  * labsForAge(n) to list a chapter's labs with ready-made overlay requests, and
  * onLabEvent(fn) to receive learning events. Progress is saved under save.ext.labs.
  */
-import { createElement } from "react";
-import { registerOverlay, type ModuleOverlayProps } from "../ui/registry";
-import { LabsHub, LabView } from "./ui/LabsHub";
-import "./ui/labs.css";
+import { createElement } from 'react';
+import { registerOverlay, type ModuleOverlayProps } from '../ui/registry';
+import { LabsHub, LabView } from './ui/LabsHub';
+import './ui/labs.css';
 
-export { labsForAge, allLabs, SITES, MODELS, DATASETS } from "./catalogue";
-export { onLabEvent, type LabEvent } from "./events";
-export { labsSave, labsSummary } from "./progress";
-export type { LabEntry } from "./types";
+export { labsForAge, allLabs, SITES, MODELS, DATASETS } from './catalogue';
+export { onLabEvent, type LabEvent } from './events';
+export { labsSave, labsSummary } from './progress';
+export type { LabEntry } from './types';
 
-registerOverlay("labs", ({ game, done, props }: ModuleOverlayProps) =>
+registerOverlay('labs', ({ game, done, props }: ModuleOverlayProps) =>
   createElement(LabsHub, {
     game,
     done,
-    age: typeof props?.age === "number" ? props.age : undefined,
+    age: typeof props?.age === 'number' ? props.age : undefined,
   }),
 );
-registerOverlay("lab-dig", ({ game, done, props }: ModuleOverlayProps) =>
+registerOverlay('lab-dig', ({ game, done, props }: ModuleOverlayProps) =>
   createElement(LabView, {
     game,
-    entry: { kind: "dig", id: String(props?.site ?? "shelter") },
+    entry: { kind: 'dig', id: String(props?.site ?? 'shelter') },
     onClose: () => done(false),
   }),
 );
-registerOverlay("lab-sim", ({ game, done, props }: ModuleOverlayProps) =>
+registerOverlay('lab-sim', ({ game, done, props }: ModuleOverlayProps) =>
   createElement(LabView, {
     game,
-    entry: { kind: "sim", id: String(props?.model ?? "grain") },
+    entry: { kind: 'sim', id: String(props?.model ?? 'grain') },
     onClose: () => done(false),
   }),
 );
-registerOverlay("lab-data", ({ game, done, props }: ModuleOverlayProps) =>
+registerOverlay('lab-data', ({ game, done, props }: ModuleOverlayProps) =>
   createElement(LabView, {
     game,
-    entry: { kind: "data", id: String(props?.dataset ?? "divergence") },
+    entry: { kind: 'data', id: String(props?.dataset ?? 'divergence') },
     onClose: () => done(false),
   }),
 );

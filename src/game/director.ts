@@ -261,7 +261,7 @@ export class Director {
           open('library');
           return;
         case 'labs':
-          open('labs');
+          open('labs', { age: quest ? investigationById(quest)?.age : undefined });
           return;
         case 'study':
           if (!open('progress')) open('notebook');

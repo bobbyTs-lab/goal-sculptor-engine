@@ -8,5 +8,6 @@ import './investigation/ui';
 import './library';
 import './story';
 import './atlas';
+import './labs';
 
 export {};

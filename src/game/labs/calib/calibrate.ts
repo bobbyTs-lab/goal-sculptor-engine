@@ -10,9 +10,9 @@
  * Simplifications, stated in the game: no reservoir offsets, no Bayesian modelling of
  * several dates together (as OxCal does), a subsampled curve, a uniform prior.
  */
-import { INTCAL20, SHCAL20 } from "./curves";
+import { INTCAL20, SHCAL20 } from './curves';
 
-export type CurveId = "intcal20" | "shcal20";
+export type CurveId = 'intcal20' | 'shcal20';
 
 export interface CurvePt {
   cal: number;
@@ -25,26 +25,20 @@ const cache = new Map<CurveId, CurvePt[]>();
 export function curve(id: CurveId): CurvePt[] {
   const hit = cache.get(id);
   if (hit) return hit;
-  const raw = id === "intcal20" ? INTCAL20 : SHCAL20;
+  const raw = id === 'intcal20' ? INTCAL20 : SHCAL20;
   const out: CurvePt[] = [];
-  for (let i = 0; i + 2 < raw.length; i += 3)
-    out.push({ cal: raw[i], c14: raw[i + 1], sd: raw[i + 2] });
+  for (let i = 0; i + 2 < raw.length; i += 3) out.push({ cal: raw[i], c14: raw[i + 1], sd: raw[i + 2] });
   out.sort((a, b) => a.cal - b.cal);
   cache.set(id, out);
   return out;
 }
 
 export function curveName(id: CurveId): string {
-  return id === "intcal20"
-    ? "IntCal20 (northern hemisphere)"
-    : "SHCal20 (southern hemisphere)";
+  return id === 'intcal20' ? 'IntCal20 (northern hemisphere)' : 'SHCal20 (southern hemisphere)';
 }
 
 /** Curve value at a calendar age (cal BP), linearly interpolated; null outside the curve. */
-export function curveAt(
-  id: CurveId,
-  cal: number,
-): { c14: number; sd: number } | null {
+export function curveAt(id: CurveId, cal: number): { c14: number; sd: number } | null {
   const c = curve(id);
   if (cal < c[0].cal || cal > c[c.length - 1].cal) return null;
   let lo = 0;
@@ -92,15 +86,10 @@ export function calibrate(c14: number, sd: number, id: CurveId): Calibrated {
     if (!v) continue;
     const variance = sd * sd + v.sd * v.sd;
     grid.push(t);
-    p.push(
-      Math.exp(-((c14 - v.c14) ** 2) / (2 * variance)) / Math.sqrt(variance),
-    );
+    p.push(Math.exp(-((c14 - v.c14) ** 2) / (2 * variance)) / Math.sqrt(variance));
   }
   // Each grid point stands for a span of calendar years; weight by its width.
-  const w = grid.map(
-    (t, i) =>
-      ((grid[i + 1] ?? t + stepFor(t)) - (grid[i - 1] ?? t - stepFor(t))) / 2,
-  );
+  const w = grid.map((t, i) => ((grid[i + 1] ?? t + stepFor(t)) - (grid[i - 1] ?? t - stepFor(t))) / 2);
   const mass = p.map((v, i) => v * w[i]);
   const z = mass.reduce((a, b) => a + b, 0) || 1;
   const prob = mass.map((v) => v / z);
@@ -127,15 +116,8 @@ export function calibrate(c14: number, sd: number, id: CurveId): Calibrated {
 }
 
 /** Highest posterior density ranges at a given level, oldest first. */
-export function hpd(
-  grid: number[],
-  prob: number[],
-  w: number[],
-  level: number,
-): Range[] {
-  const idx = prob
-    .map((_, i) => i)
-    .sort((a, b) => prob[b] / w[b] - prob[a] / w[a]);
+export function hpd(grid: number[], prob: number[], w: number[], level: number): Range[] {
+  const idx = prob.map((_, i) => i).sort((a, b) => prob[b] / w[b] - prob[a] / w[a]);
   const keep = new Set<number>();
   let acc = 0;
   for (const i of idx) {
@@ -171,19 +153,16 @@ export function calLabel(bp: number): string {
 
 /** cal BP to "39,500 cal BP" style. */
 export function bpLabel(bp: number): string {
-  return `${Math.round(bp).toLocaleString("en-GB")} cal BP`;
+  return `${Math.round(bp).toLocaleString('en-GB')} cal BP`;
 }
 
-export function fmtRange(r: Range, style: "bp" | "bcad"): string {
-  if (style === "bp")
-    return `${Math.round(r[0]).toLocaleString("en-GB")}–${Math.round(r[1]).toLocaleString("en-GB")} cal BP`;
+export function fmtRange(r: Range, style: 'bp' | 'bcad'): string {
+  if (style === 'bp') return `${Math.round(r[0]).toLocaleString('en-GB')}–${Math.round(r[1]).toLocaleString('en-GB')} cal BP`;
   const a = calLabel(r[0]);
   const b = calLabel(r[1]);
   // "2871–2801 BC", "AD 1290–1325", "1 BC – AD 20"
-  if (a.endsWith("BC") && b.endsWith("BC"))
-    return `${a.replace(" BC", "")}–${b}`;
-  if (a.startsWith("AD") && b.startsWith("AD"))
-    return `AD ${a.slice(3)}–${b.slice(3)}`;
+  if (a.endsWith('BC') && b.endsWith('BC')) return `${a.replace(' BC', '')}–${b}`;
+  if (a.startsWith('AD') && b.startsWith('AD')) return `AD ${a.slice(3)}–${b.slice(3)}`;
   return `${a} – ${b}`;
 }
 
@@ -191,7 +170,5 @@ export function fmtRange(r: Range, style: "bp" | "bcad"): string {
 export function rangeMatches(player: Range, cal: Calibrated): boolean {
   const env = envelope(cal.hpd95);
   const tol = Math.max(30, (env[0] - env[1]) * 0.2);
-  return (
-    Math.abs(player[0] - env[0]) <= tol && Math.abs(player[1] - env[1]) <= tol
-  );
+  return Math.abs(player[0] - env[0]) <= tol && Math.abs(player[1] - env[1]) <= tol;
 }

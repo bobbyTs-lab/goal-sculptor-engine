@@ -424,13 +424,7 @@
 .cx-lab-form {
   padding: 10px 12px;
   color: #3a2418;
-  background:
-    repeating-linear-gradient(
-      180deg,
-      transparent 0 27px,
-      rgba(138, 90, 40, 0.18) 27px 28px
-    ),
-    linear-gradient(180deg, #f2e2b8, #e6d098);
+  background: repeating-linear-gradient(180deg, transparent 0 27px, rgba(138, 90, 40, 0.18) 27px 28px), linear-gradient(180deg, #f2e2b8, #e6d098);
   border: 3px solid #8a6a3a;
   outline: 3px solid #2a1810;
 }
@@ -711,20 +705,12 @@
 }
 
 .cx-lab-bar-fill.p1 {
-  background-image: repeating-linear-gradient(
-    90deg,
-    transparent 0 3px,
-    rgba(10, 8, 20, 0.55) 3px 4px
-  ) !important;
+  background-image: repeating-linear-gradient(90deg, transparent 0 3px, rgba(10, 8, 20, 0.55) 3px 4px) !important;
   background-color: #7cc6fe;
 }
 
 .cx-lab-bar-fill.p2 {
-  background-image: repeating-linear-gradient(
-    45deg,
-    transparent 0 2px,
-    rgba(10, 8, 20, 0.55) 2px 4px
-  ) !important;
+  background-image: repeating-linear-gradient(45deg, transparent 0 2px, rgba(10, 8, 20, 0.55) 2px 4px) !important;
   background-color: #f08a8a;
 }
 

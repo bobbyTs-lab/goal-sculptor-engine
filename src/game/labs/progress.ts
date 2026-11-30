@@ -1,7 +1,7 @@
 /**
  * Lab progress lives in the save under ext.labs (getExt), one slice per site, model and dataset.
  */
-import { getExt, type SaveData } from "../state/save";
+import { getExt, type SaveData } from '../state/save';
 
 export interface SheetRecord {
   colour?: string;
@@ -42,10 +42,7 @@ export interface DigState {
   >;
   findsDone?: boolean;
   tpq: Record<string, string>;
-  dates: Record<
-    string,
-    { kind?: string; range?: [number, number]; ok?: boolean }
-  >;
+  dates: Record<string, { kind?: string; range?: [number, number]; ok?: boolean }>;
   datingDone?: boolean;
   env: Record<string, Record<number, string>>;
   recon: { picked: string[]; rim?: number; done?: boolean };
@@ -99,21 +96,21 @@ export function freshDig(): DigState {
     env: {},
     recon: { picked: [] },
     spatial: {},
-    looted: { tried: [], note: "" },
-    interp: { certainty: {}, text: "" },
+    looted: { tried: [], note: '' },
+    interp: { certainty: {}, text: '' },
   };
 }
 
 export function freshSim(): SimState {
-  return { step: 0, limits: [], note: "", runs: 0 };
+  return { step: 0, limits: [], note: '', runs: 0 };
 }
 
 export function freshData(): DataState {
-  return { step: 0, answers: {}, note: "" };
+  return { step: 0, answers: {}, note: '' };
 }
 
 export function labsSave(save: SaveData): LabsSave {
-  const s = getExt<LabsSave>(save, "labs", () => ({
+  const s = getExt<LabsSave>(save, 'labs', () => ({
     v: 1,
     dig: {},
     sim: {},
@@ -146,10 +143,6 @@ export function dataState(save: SaveData, id: string): DataState {
 /** Share of labs completed, for badges. */
 export function labsSummary(save: SaveData): { done: number; total: number } {
   const s = labsSave(save);
-  const vals = [
-    ...Object.values(s.dig),
-    ...Object.values(s.sim),
-    ...Object.values(s.data),
-  ];
+  const vals = [...Object.values(s.dig), ...Object.values(s.sim), ...Object.values(s.data)];
   return { done: vals.filter((v) => v.done).length, total: vals.length };
 }
