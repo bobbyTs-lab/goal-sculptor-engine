@@ -219,13 +219,35 @@ function TownHost({ game, hud }: { game: Game; hud: boolean }) {
     return () => window.clearInterval(id);
   }, [game]);
   const town = game.director.town;
+  // The town renders at TW×TH. A display canvas shows it "sharp bilinear":
+  // upscaled by a whole number with hard pixels, then smoothly fitted to the
+  // screen, so every pixel looks the same size at any window size.
+  const display = useRef<HTMLCanvasElement | null>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el || !town) return;
-    town.canvas.className = 'cx-canvas';
-    town.canvas.setAttribute('aria-label', 'CHRONICLE reconstruction');
-    el.replaceChildren(town.canvas);
-  }, [town]);
+    const d = document.createElement('canvas');
+    d.className = 'cx-canvas cx-town-display';
+    d.setAttribute('role', 'img');
+    d.setAttribute('aria-label', 'CHRONICLE reconstruction');
+    display.current = d;
+    el.replaceChildren(d);
+    const dctx = d.getContext('2d');
+    game.director.present = (src) => {
+      if (!dctx) return;
+      const k = Math.max(1, Math.ceil(scaleRef.current - 0.001));
+      if (d.width !== TW * k || d.height !== TH * k) {
+        d.width = TW * k;
+        d.height = TH * k;
+      }
+      dctx.imageSmoothingEnabled = false;
+      dctx.drawImage(src, 0, 0, d.width, d.height);
+    };
+    return () => {
+      if (game.director.present) game.director.present = null;
+    };
+  }, [town, game]);
+  const scaleRef = useRef(1);
   useEffect(() => {
     const fit = () => {
       const s = Math.min(window.innerWidth / TW, window.innerHeight / TH);
@@ -240,9 +262,13 @@ function TownHost({ game, hud }: { game: Game; hud: boolean }) {
     return () => window.removeEventListener('resize', fit);
   }, []);
   useEffect(() => {
-    if (town) {
-      town.canvas.style.width = `${TW * scale}px`;
-      town.canvas.style.height = `${TH * scale}px`;
+    scaleRef.current = scale;
+    const d = display.current;
+    if (d) {
+      d.style.width = `${TW * scale}px`;
+      d.style.height = `${TH * scale}px`;
+      // whole-number scales stay crisp; fractional ones are fitted smoothly from the upscale
+      d.style.imageRendering = Number.isInteger(scale) ? 'pixelated' : 'auto';
     }
   }, [town, scale]);
   return (

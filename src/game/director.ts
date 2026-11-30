@@ -403,8 +403,13 @@ export class Director {
     this.town.update(dt, this.game.input);
   }
 
+  /** Called after each town frame (the display layer upscales it); set by the UI. */
+  present: ((src: HTMLCanvasElement) => void) | null = null;
+
   render() {
-    this.town?.render();
+    if (!this.town) return;
+    this.town.render();
+    this.present?.(this.town.canvas);
   }
 
   destroy() {
