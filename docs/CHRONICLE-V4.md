@@ -117,22 +117,28 @@ contradict them.
 - **Transfer.** A held-out letter about a different lost cargo, judged with
   calibrated certainty.
 
-## Systems
+## Systems (status as of the latest commit)
 
 | System | Where | Status |
 |---|---|---|
-| Investigation schema and controller | `src/game/investigation/` | in progress |
-| Town engine: top-down HD-2D-style Canvas renderer | `src/game/town/` | in progress |
-| Fustat and Archive maps | `src/game/town/maps/` | in progress |
-| Dialogue with "present evidence" | `src/game/investigation/ui/` | planned |
-| Evidence board (links, contradictions, hypotheses) | `src/game/investigation/ui/` | planned |
-| Deductions (fill blanks with discovered clues) | `src/game/investigation/ui/` | planned |
-| Certainty calibration | `src/game/investigation/ui/` | planned |
-| Socratic seminar with revision | `src/game/investigation/ui/` | planned |
-| Transfer task on held-out sources | `src/game/investigation/ui/` | planned |
-| Claim register (every claim → sources, status) | `src/game/investigation/content/` and `docs/` | planned |
-| Viva: diagnostic feedback and alternate forms instead of a cooldown | `src/game/ui/Viva.tsx` | planned |
-| Prologue and Archive hub | town maps plus scenes | planned |
+| Investigation schema, controller, validator with solvability simulation | `src/game/investigation/` | **built**, tested |
+| Twelve authored investigations (one per Age), each with a claim register | `src/game/investigation/content/` | **built**; fact-checked once with WebSearch and Scite; historian review pending |
+| Investigation UI: talk/present, sources and probes, journal, evidence board, deductions, certainty ladder, Socratic seminar with revision, transfer task, case report | `src/game/investigation/ui/` | **built**, tested with mouse and keyboard |
+| Town engine: HD-2D-style Canvas renderer, twelve Age style kits, sketch-to-colour regions | `src/game/town/` | **built**; 60 fps measured headless |
+| Maps: Archive hub and Fustat | `src/game/town/maps/` | **built** |
+| Maps for the other eleven Ages, and entry cinematics | `src/game/town/maps/`, `cinematics.ts` | in progress (wave 2) |
+| Director: hub, portals, story triggers, routing, music and ambience | `src/game/director.ts` | **built** |
+| Story: cast, prologue, interludes for 12 chapters, marginalia, the Viva eve, five endings | `src/game/story/` | **built** |
+| Learning engine: mastery, calibration, tiers, recollections, evaluation framework | `src/game/learning/` | **built** |
+| Viva: eight stages, alternate forms, held-out sources, rubrics, diagnostics, no cooldown | `src/game/ui/Viva.tsx`, `src/game/content/viva-v4/` | **built**; some held-out claims tagged unverified |
+| Atlas: time-dependent world map with uncertainty | `src/game/atlas/` | **built**; some city figures await checking against print sources |
+| Knowledge graph: typed connections unlocked by play | `src/game/knowledge/` | **built** |
+| Library, notebook, research campaign, inaccuracy reports | `src/game/library/` | **built** |
+| Adaptive music and soundscapes | `src/game/engine/music/`, `soundscape.ts` | **built**; measured, not yet heard on speakers |
+| Labs: archaeology, simulations, quantitative history | `src/game/labs/` | in progress |
+| Claim register (generated) | `docs/CHRONICLE-CLAIMS.md` | **built** |
+| Guessing guard (277 items, 20 bots plus a held-out classifier) | `src/game/content/guessing.ts` | **built** |
+| Save export, import and daily backup; text size; density setting | `src/game/state/save.ts`, Settings | **built** |
 
 ## Not yet built (honest list)
 
