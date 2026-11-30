@@ -208,12 +208,13 @@ function TownHost({ game, hud }: { game: Game; hud: boolean }) {
   const [scale, setScale] = useState(1);
   // The HUD hides during establishing sequences (their skip hint sits top-right)
   // and follows the place (the Journal button only inside an investigation).
-  const [view, setView] = useState({ cine: false, inQuest: false });
+  const [view, setView] = useState({ cine: false, inQuest: false, goal: '' as string });
   useEffect(() => {
     const id = window.setInterval(() => {
       const cine = !!game.director.town?.cinematicPlaying;
       const inQuest = game.director.place?.kind === 'investigation';
-      setView((v) => (v.cine === cine && v.inQuest === inQuest ? v : { cine, inQuest }));
+      const goal = game.director.objective() || '';
+      setView((v) => (v.cine === cine && v.inQuest === inQuest && v.goal === goal ? v : { cine, inQuest, goal }));
     }, 250);
     return () => window.clearInterval(id);
   }, [game]);
@@ -247,6 +248,11 @@ function TownHost({ game, hud }: { game: Game; hud: boolean }) {
   return (
     <>
       <div ref={ref} className="cx-town-host" />
+      {hud && !view.cine && view.goal && (
+        <div className="cx-town-goal" role="status">
+          {view.goal}
+        </div>
+      )}
       {hud && !view.cine && (
         <div className="cx-town-hud">
           {view.inQuest && (

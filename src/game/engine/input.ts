@@ -16,7 +16,6 @@ const KEYMAP: Record<string, Action> = {
   KeyX: 'cancel',
   Backspace: 'cancel',
   Escape: 'menu',
-  Tab: 'menu',
   KeyC: 'codex',
   KeyR: 'review',
   KeyM: 'mute',

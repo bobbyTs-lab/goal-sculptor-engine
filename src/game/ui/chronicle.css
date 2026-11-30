@@ -1583,3 +1583,36 @@ button.cx-ev:focus-visible {
   margin-left: 4px;
   font-size: 0.85em;
 }
+
+/* Wayfinding: what to do next, top-left in the Archive and the reconstructions. */
+.cx-town-goal {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(10px, env(safe-area-inset-left));
+  max-width: min(46vw, 520px);
+  padding: 5px 10px;
+  border: 1px solid rgba(232, 200, 120, 0.45);
+  background: rgba(10, 8, 20, 0.72);
+  color: #fff4d8;
+  font-size: 13px;
+  line-height: 1.35;
+  pointer-events: none;
+  z-index: 3;
+}
+@media (max-width: 640px) {
+  .cx-town-goal {
+    max-width: calc(100vw - 150px);
+    font-size: 12px;
+  }
+}
+/* Portrait phones: the town HUD owns the top edge, so the rotate hint sits
+   just above the touch controls instead of underneath the Menu button. */
+@media (orientation: portrait) and (max-width: 640px) {
+  .cx-rotate {
+    top: auto;
+    bottom: calc(max(12px, env(safe-area-inset-bottom)) + 96px);
+    white-space: normal;
+    text-align: center;
+    max-width: calc(100vw - 32px);
+  }
+}

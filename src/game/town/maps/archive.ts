@@ -33,7 +33,8 @@ const buildings: BuildingDef[] = [
   { id: 'windows', type: 'windows', x: 34, y: 8, w: 8, d: 2, h: 104, seed: 5, opts: { windowsAt: [0.6, 4.6], sconces: [3], wall: '#26243a' } },
   // the seminar alcove's arch and the laboratories' partition
   { id: 'seminar-arch', type: 'arch', x: 2, y: 24, w: 8, d: 1, h: 58, seed: 6, opts: { passage: [3, 4], frames: [0.3, 5.7], wall: '#2e2a3a' } },
-  { id: 'labs-wall', type: 'wall', x: 34, y: 24, w: 8, d: 1, h: 50, seed: 7, opts: { sconces: [1, 6], frames: [3], wall: '#24343a' } },
+  // a low partition, so it never hides the reader at Vance's desk
+  { id: 'labs-wall', type: 'wall', x: 34, y: 24, w: 8, d: 1, h: 30, seed: 7, opts: { sconces: [1, 6], frames: [3], wall: '#24343a' } },
 ];
 
 const props: PropDef[] = [
@@ -63,13 +64,13 @@ const props: PropDef[] = [
   { kind: 'book-stack', x: 8, y: 11 },
   { kind: 'floor-lamp', x: 9, y: 12 },
   // Teodor Vance's cluttered desk
-  { kind: 'desk', x: 36, y: 19, opts: { mess: 'messy' } },
-  { kind: 'chair', x: 36, y: 20 },
-  { kind: 'book-stack', x: 38, y: 19 },
-  { kind: 'book-stack', x: 39, y: 20 },
-  { kind: 'chalkboard', x: 40, y: 18 },
-  { kind: 'crate', x: 34, y: 19 },
-  { kind: 'floor-lamp', x: 34, y: 21 },
+  { kind: 'desk', x: 36, y: 18, opts: { mess: 'messy' } },
+  { kind: 'chair', x: 36, y: 19 },
+  { kind: 'book-stack', x: 38, y: 18 },
+  { kind: 'book-stack', x: 39, y: 19 },
+  { kind: 'chalkboard', x: 40, y: 17 },
+  { kind: 'crate', x: 34, y: 18 },
+  { kind: 'floor-lamp', x: 34, y: 20 },
   // columns and statuary along the hall
   { kind: 'column', x: 14, y: 21, opts: { h: 70 } },
   { kind: 'column', x: 29, y: 21, opts: { h: 70 } },
@@ -119,7 +120,7 @@ const anchors = {
   seminar: { x: 5, y: 31 },
   portal: { x: 37, y: 12 },
   minerva: { x: 13, y: 15 },
-  rival: { x: 37, y: 21 },
+  rival: { x: 37, y: 20 },
   classic: { x: 12, y: 10 },
   council: { x: 32, y: 10 },
   labs: { x: 37, y: 28 },
@@ -154,7 +155,8 @@ export default defineMap({
     { x: 39.2, y: 8.6, w: 14, len: 170, slant: -0.5, color: '#9ab4ff', i: 0.9 },
   ],
   anchors,
-  collision: {},
+  // no walking in the narrow gap between the windows wall and the portal, where the reader would vanish
+  collision: { block: [{ x: 34, y: 10, w: 8, h: 1 }] },
   atmosphere: { particles: ['motes'], density: 1.4 },
   extras: [{ kind: 'cat', x: 25, y: 24, wander: 3 }],
 });

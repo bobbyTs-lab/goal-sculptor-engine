@@ -158,6 +158,15 @@ function detectFilter(): boolean {
 
 /* -------------------------------- particles ------------------------------- */
 
+/** Something drawn in front of the player this frame (for the occlusion ghost). */
+interface Occluder {
+  img: CanvasImageSource;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
 interface Particle {
   k: string;
   x: number;
@@ -265,6 +274,7 @@ export function createTown(cb: TownCallbacks): TownEngine & TownCinematics & { _
   const [eighthC, e8ctx] = mk(TW / 8, TH / 8);
   const [bandC, bctx] = mk(TW, TH);
   const [smallC, sctx] = mk(TW / 3, TH / 3);
+  const [ghostC, gctx] = mk(16, 32);
   const [waterC, wctx] = mk(TW, TH);
   const [dofMask, dmctx] = mk(TW, TH);
   const [vigC, vctx] = mk(TW, TH);
@@ -1359,15 +1369,27 @@ export function createTown(cb: TownCallbacks): TownEngine & TownCinematics & { _
     items.push({ sort: player.y, layer: 2, b: player });
     for (const n of npcs.values()) items.push({ sort: n.y, layer: 2, b: n });
     for (const e of extras) items.push({ sort: e.y, layer: 2, b: e });
+    // what is drawn in front of the player, for the occlusion ghost
+    const occ: Occluder[] = [];
+    let afterPlayer = false;
     for (const it of depthSort(items)) {
-      if (it.o) drawObj(it.o, cx, cy);
-      else if (it.b) drawBody(it.b, cx, cy);
+      if (it.o) {
+        drawObj(it.o, cx, cy);
+        if (afterPlayer) {
+          const img = it.o.frames[frameOf(it.o)];
+          occ.push({ img, x: Math.round(it.o.wx - cx), y: Math.round(it.o.wy - it.o.elev - cy), w: it.o.w, h: it.o.h });
+        }
+      } else if (it.b) {
+        drawBody(it.b, cx, cy);
+        if (it.b === player) afterPlayer = true;
+      }
     }
     for (const o of cur.overhead) {
       const sx = o.wx - cx;
       const sy = o.wy - cy;
       if (sx > TW || sy > TH || sx + o.col.width < 0 || sy + o.col.height < 0) continue;
       if (regionState(o.region) === 'sketch') continue;
+      occ.push({ img: o.col, x: sx, y: sy, w: o.col.width, h: o.col.height });
       ctx.drawImage(o.col, sx, sy);
       if (unlitActive) {
         uctx.globalCompositeOperation = 'destination-out';
@@ -1550,9 +1572,45 @@ export function createTown(cb: TownCallbacks): TownEngine & TownCinematics & { _
     ctx.drawImage(bandC, 0, 0);
     ctx.drawImage(vigC, 0, 0);
 
+    /* ------------------------ the player behind scenery ----------------------- */
+    if (!cine) drawPlayerGhost(cx, cy, occ);
+
     /* --------------------------- bubbles and prompt -------------------------- */
     if (cine) drawCinematic();
     else drawUI(cx, cy);
+  }
+
+  /**
+   * Where scenery in front hides the player, show the hidden pixels faintly
+   * (an x-ray), so the player is never lost behind a wall or a portal.
+   */
+  function drawPlayerGhost(cx: number, cy: number, occ: Occluder[]) {
+    if (!occ.length || !cur) return;
+    const e = elevationAt(cur.grid, player.x, player.y - 2);
+    const fi = player.moving ? 2 + (Math.floor(player.anim) % 4) : Math.floor(player.anim) % 2;
+    const img = player.sheet.col[player.dir][fi];
+    const w = img.width;
+    const h = img.height;
+    const x = Math.round(player.x - cx) - CW / 2;
+    const y = Math.round(player.y - cy - e) - FOOT - 1;
+    const hit = occ.filter((o) => o.x < x + w && o.x + o.w > x && o.y < y + h && o.y + o.h > y);
+    if (!hit.length) return;
+    if (ghostC.width !== w || ghostC.height !== h) {
+      ghostC.width = w;
+      ghostC.height = h;
+    }
+    gctx.globalCompositeOperation = 'source-over';
+    gctx.clearRect(0, 0, w, h);
+    for (const o of hit) gctx.drawImage(o.img, o.x - x, o.y - y);
+    gctx.globalCompositeOperation = 'destination-in';
+    gctx.drawImage(img, 0, 0);
+    // x-ray: the sprite's own pixels, faint, only where they are hidden
+    gctx.globalCompositeOperation = 'source-in';
+    gctx.drawImage(img, 0, 0);
+    gctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 0.55;
+    ctx.drawImage(ghostC, x, y);
+    ctx.globalAlpha = 1;
   }
 
   function drawParticles(cx: number, cy: number) {
@@ -1678,7 +1736,13 @@ export function createTown(cb: TownCallbacks): TownEngine & TownCinematics & { _
     if (near && !paused) {
       const e = elevationAt(g, near.x, near.y - 2);
       const isNpc = near.target.kind === 'npc';
-      const label = near.label;
+      // never wider than the screen: long labels are shortened with an ellipsis
+      let label = near.label;
+      const room = TW - 6 - (measure(PROMPT_KEY) + 5) - 12;
+      if (measure(label) > room) {
+        while (label.length > 4 && measure(label + '...') > room) label = label.slice(0, -1);
+        label = label.trimEnd() + '...';
+      }
       const tw = measure(label);
       const kw = measure(PROMPT_KEY) + 5;
       const w = tw + kw + 12;

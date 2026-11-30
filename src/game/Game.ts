@@ -6,7 +6,7 @@ import { buildScene, BuiltScene } from './world/build';
 import { SceneRuntime, motion } from './world/runtime';
 import { drawGlobe } from './world/globe';
 import { fromV3Answer, fromV3Review, offerRecollection, offerPostChapterCheck } from './learning';
-import { investigationById } from './investigation';
+import { INVESTIGATIONS, investigationById } from './investigation';
 import { music } from './engine/music';
 import { soundscape } from './engine/soundscape';
 import { unlockForAge } from './knowledge';
@@ -189,7 +189,10 @@ export class Game {
       const town = q.get('town');
       if (quest || town) {
         this.started = true;
-        window.setTimeout(() => (quest ? this.director.enterInvestigation(quest) : this.director.enterArchive()), 0);
+        // ?town=<map id> opens the investigation set on that map (or the Archive)
+        const byMap = town && town !== 'archive' ? INVESTIGATIONS.find((x) => x.map === town)?.id : undefined;
+        const target = quest || byMap;
+        window.setTimeout(() => (target ? this.director.enterInvestigation(target) : this.director.enterArchive()), 0);
       }
       const n = Number(q.get('age'));
       const age = AGES.find((a) => a.num === n);
@@ -977,7 +980,7 @@ export class Game {
     // a dark band so the controls stay legible over the globe
     ctx.fillStyle = 'rgba(8,6,20,0.78)';
     ctx.fillRect(0, 163, 320, 13);
-    drawText(ctx, 'Arrows move · Z / Enter act · Esc menu · M sound', 160, 168, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
+    drawText(ctx, 'Arrows move · Z / Enter act · Esc menu · M sound', 160, 165, '#c8c0e8', { shadow: '#0a0814', align: 'center' });
   }
 
   private drawMap() {

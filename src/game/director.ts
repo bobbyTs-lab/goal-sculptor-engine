@@ -67,6 +67,8 @@ export type Place = { kind: 'archive' } | { kind: 'investigation'; quest: string
 interface DirectorState {
   prologueSeen: boolean;
   scenesSeen: string[];
+  /** Cases whose opening scene and premise have played. */
+  casesOpened?: string[];
   /** Desk notes by the door that gave nothing to learn but have been read (`quest:label`). */
   deskRead?: string[];
   /** Maps whose establishing sequence has played. */
@@ -111,6 +113,25 @@ export class Director {
   currentQuest(): string | undefined {
     const inv = getExt<Record<string, { finished?: boolean }>>(this.game.save, 'investigations', () => ({}));
     return INVESTIGATIONS.find((q) => !inv[q.id]?.finished)?.id ?? INVESTIGATIONS[INVESTIGATIONS.length - 1]?.id;
+  }
+
+  /**
+   * One short line saying what to do next, for the town HUD (wayfinding):
+   * in the Archive, where the portal is; in a reconstruction, the current lead.
+   */
+  objective(): string | null {
+    const p = this.place;
+    if (!p) return null;
+    if (p.kind === 'archive') {
+      const inv = getExt<Record<string, { finished?: boolean }>>(this.game.save, 'investigations', () => ({}));
+      const q = INVESTIGATIONS.find((x) => !inv[x.id]?.finished);
+      if (!q) return 'Next: the Council chamber (north wall) and your Viva';
+      return `Next: Chapter ${roman(q.age)}, ${q.title}. The portal glows by the tall windows, north-east`;
+    }
+    const c = this.controller(p.quest);
+    if (!c) return null;
+    const lead = c.goals().find((g) => !g.done);
+    return lead ? `Lead: ${lead.text}` : 'Case complete: file your report from the journal (J), or take the Archive door home';
   }
 
   /** The investigation the player is in (or, in the Archive, the current one). */
@@ -174,10 +195,15 @@ export class Director {
     this.refresh();
     this.game.enterTownMode();
     const c = this.controller(questId);
-    const first = c && c.s.known.length === 0 && c.s.topicsSeen.length === 0;
+    // The chapter's opening (scene, premise) plays once per case, even if the
+    // player left before learning anything.
+    const opened = (this.st.casesOpened = this.st.casesOpened || []);
+    const first = !!c && c.s.known.length === 0 && c.s.topicsSeen.length === 0 && !opened.includes(questId);
     this.placeSound();
-    if (first) music.sting('age');
     if (first) {
+      opened.push(questId);
+      this.game.persist();
+      music.sting('age');
       this.establish(q.map, () =>
         this.playStory(`before-age-${q.age}`, () => this.narrate(q.premise, q.title, () => offerRecollection(this.game, 'chapter-start', [`age:${q.age}`, q.title]))),
       );
@@ -252,7 +278,7 @@ export class Director {
   archiveSpots() {
     const has = (id: string) => !!getOverlay(id);
     const spots = [
-      { anchor: 'portal', label: this.currentQuest() ? `Enter the reconstruction · ${investigationById(this.currentQuest()!)?.setting ?? ''}` : 'The portal is dark' },
+      { anchor: 'portal', label: this.currentQuest() ? `Enter Chapter ${roman(investigationById(this.currentQuest()!)?.age ?? 0)} · ${investigationById(this.currentQuest()!)?.title ?? ''}` : 'The portal is dark' },
       { anchor: 'board', label: 'The evidence board' },
       { anchor: 'classic', label: 'The old galleries · the classic twelve Ages' },
       { anchor: 'council', label: 'The Council chamber · the Viva' },
@@ -409,4 +435,15 @@ export function doorHotspot(
 export function doorSpot(q: Investigation, c: Pick<InvestigationController, 'knows' | 'knowsAll'> | null, read?: (h: Hotspot) => boolean) {
   const h = c ? doorHotspot(q, c, read) : undefined;
   return h ? { anchor: 'archive-door', label: h.label, fresh: true } : { anchor: 'archive-door', label: 'Return to the Archive' };
+}
+
+function roman(n: number): string {
+  const r: [number, string][] = [[10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']];
+  let out = '';
+  for (const [v, sym] of r)
+    while (n >= v) {
+      out += sym;
+      n -= v;
+    }
+  return out || String(n);
 }
