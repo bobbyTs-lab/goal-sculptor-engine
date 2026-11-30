@@ -2,7 +2,7 @@
  * Stratigraphic logic for the dig: exposure, excavation order, Harris matrices,
  * terminus post quem and scoring. Pure functions, unit-tested.
  */
-import type { Context, DigSite, Find, Rel, TypeDef } from '../types';
+import type { Context, DigSite, Find, Rel, TypeDef } from "../types";
 
 export type Edge = [string, string]; // [later, earlier]
 
@@ -73,7 +73,7 @@ export function findCycle(edges: Edge[]): string[] | null {
 
 /** Remove relations implied by others: what a Harris matrix draws. */
 export function reduce(edges: Edge[]): Edge[] {
-  const uniq = [...new Map(edges.map((e) => [e.join('>'), e])).values()];
+  const uniq = [...new Map(edges.map((e) => [e.join(">"), e])).values()];
   const cl = closure(uniq);
   return uniq.filter(([a, b]) => {
     for (const [x, y] of uniq) {
@@ -106,34 +106,59 @@ export function levels(nodes: string[], edges: Edge[]): Map<string, number> {
  * A layer above covers it; a fill covers its cut. A cut does NOT hide the layers it cuts:
  * they show around the pit, which is exactly why order matters.
  */
-export function visible(c: Context, unitCtxs: Context[], gone: Set<string>): boolean {
+export function visible(
+  c: Context,
+  unitCtxs: Context[],
+  gone: Set<string>,
+): boolean {
   if (gone.has(c.id)) return false;
-  return unitCtxs.every((o) => o.id === c.id || gone.has(o.id) || !o.rel.some((r) => r.of === c.id && (r.t === 'above' || r.t === 'fills')));
+  return unitCtxs.every(
+    (o) =>
+      o.id === c.id ||
+      gone.has(o.id) ||
+      !o.rel.some((r) => r.of === c.id && (r.t === "above" || r.t === "fills")),
+  );
 }
 
 /** Contexts in the unit that are later than c and still in the ground. Digging c now would mix them. */
-export function laterStillPresent(c: Context, unitCtxs: Context[], gone: Set<string>): Context[] {
+export function laterStillPresent(
+  c: Context,
+  unitCtxs: Context[],
+  gone: Set<string>,
+): Context[] {
   const cl = closure(truthEdges(unitCtxs));
-  return unitCtxs.filter((o) => !gone.has(o.id) && o.id !== c.id && (cl.get(o.id)?.has(c.id) ?? false));
+  return unitCtxs.filter(
+    (o) =>
+      !gone.has(o.id) && o.id !== c.id && (cl.get(o.id)?.has(c.id) ?? false),
+  );
 }
 
 /**
  * Which later context a careless dig merges into c: the latest visible one that is later than c.
  * (A trowel through a pit edge drags the fill into the layer.)
  */
-export function mergeVictim(c: Context, unitCtxs: Context[], gone: Set<string>): Context | null {
-  const later = laterStillPresent(c, unitCtxs, gone).filter((o) => o.kind !== 'cut');
+export function mergeVictim(
+  c: Context,
+  unitCtxs: Context[],
+  gone: Set<string>,
+): Context | null {
+  const later = laterStillPresent(c, unitCtxs, gone).filter(
+    (o) => o.kind !== "cut",
+  );
   const vis = later.filter((o) => visible(o, unitCtxs, gone));
   return vis[0] || later[0] || null;
 }
 
 /** Player relations ("above:104") to edges. "same:" links are equivalences, handled separately. */
-export function playerEdges(records: Record<string, { rels: string[] }>): Edge[] {
+export function playerEdges(
+  records: Record<string, { rels: string[] }>,
+): Edge[] {
   const out: Edge[] = [];
   for (const [id, r] of Object.entries(records)) {
     for (const rel of r.rels) {
-      const [t, of] = rel.split(':');
-      if (t === 'above' || t === 'cuts' || t === 'fills' || t === 'abuts') out.push([id, of]);
+      const [t, of] = rel.split(":");
+      if (t === "above" || t === "cuts" || t === "fills" || t === "abuts")
+        out.push([id, of]);
     }
   }
   return out;
@@ -143,7 +168,11 @@ export function playerEdges(records: Record<string, { rels: string[] }>): Edge[]
  * Compare a player's matrix with the truth over a set of nodes, by the order relations they
  * imply (closure), so that redundant or differently routed links are not penalised.
  */
-export function compareMatrix(player: Edge[], truth: Edge[], nodes: string[]): { right: number; wrong: number; missing: number; score: number } {
+export function compareMatrix(
+  player: Edge[],
+  truth: Edge[],
+  nodes: string[],
+): { right: number; wrong: number; missing: number; score: number } {
   const set = new Set(nodes);
   const pc = closure(player.filter(([a, b]) => set.has(a) && set.has(b)));
   const tc = closure(truth.filter(([a, b]) => set.has(a) && set.has(b)));
@@ -160,22 +189,34 @@ export function compareMatrix(player: Edge[], truth: Edge[], nodes: string[]): {
       else if (!p && t) missing++;
     }
   const total = right + missing;
-  return { right, wrong, missing, score: total ? Math.max(0, (right - wrong) / total) : 1 };
+  return {
+    right,
+    wrong,
+    missing,
+    score: total ? Math.max(0, (right - wrong) / total) : 1,
+  };
 }
 
 /** A relation type the player recorded, checked against the truth. */
-export function relTruth(c: Context, rel: string): 'right' | 'implied' | 'wrong' {
-  const [t, of] = rel.split(':');
-  if (t === 'same') return c.sameAs === of ? 'right' : 'wrong';
-  if (c.rel.some((r: Rel) => r.t === t && r.of === of)) return 'right';
-  return 'wrong';
+export function relTruth(
+  c: Context,
+  rel: string,
+): "right" | "implied" | "wrong" {
+  const [t, of] = rel.split(":");
+  if (t === "same") return c.sameAs === of ? "right" : "wrong";
+  if (c.rel.some((r: Rel) => r.t === t && r.of === of)) return "right";
+  return "wrong";
 }
 
 /**
  * Terminus post quem: a deposit can be no older than the youngest-starting object in it.
  * Intrusive finds must be set aside first, or they give a false, too-young date.
  */
-export function tpq(finds: Find[], types: TypeDef[], exclude: Set<string> = new Set()): TypeDef | null {
+export function tpq(
+  finds: Find[],
+  types: TypeDef[],
+  exclude: Set<string> = new Set(),
+): TypeDef | null {
   const byId = new Map(types.map((t) => [t.id, t]));
   let best: TypeDef | null = null;
   for (const f of finds) {
@@ -196,11 +237,25 @@ export function trueTpq(c: Context, types: TypeDef[]): TypeDef | null {
 }
 
 /** Calibrated certainty: inside the band scores 1, falling off linearly 25 points outside. */
-export function calibrationScore(given: number, band: [number, number]): number {
+export function calibrationScore(
+  given: number,
+  band: [number, number],
+): number {
   if (given >= band[0] && given <= band[1]) return 1;
   const d = given < band[0] ? band[0] - given : given - band[1];
   return Math.max(0, 1 - d / 25);
 }
 
-export const STAGES = ['brief', 'survey', 'excavate', 'matrix', 'finds', 'dating', 'analysis', 'looted', 'interpret', 'report'] as const;
+export const STAGES = [
+  "brief",
+  "survey",
+  "excavate",
+  "matrix",
+  "finds",
+  "dating",
+  "analysis",
+  "looted",
+  "interpret",
+  "report",
+] as const;
 export type Stage = (typeof STAGES)[number];

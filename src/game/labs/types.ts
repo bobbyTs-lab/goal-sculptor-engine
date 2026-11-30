@@ -11,11 +11,11 @@
  * and citations to real works. The validator (validate.ts) enforces both.
  */
 
-import type { Citation, ClaimStatus } from '../investigation/types';
-import type { SkillId } from '../content/types';
-import type { CurveId } from './calib/calibrate';
+import type { Citation, ClaimStatus } from "../investigation/types";
+import type { SkillId } from "../content/types";
+import type { CurveId } from "./calib/calibrate";
 
-export type LabKind = 'dig' | 'sim' | 'data';
+export type LabKind = "dig" | "sim" | "data";
 
 export interface LabCitation extends Citation {
   /** Local key used by claims, e.g. 'chirikure2013'. */
@@ -38,52 +38,91 @@ export interface LabClaim {
 
 /** What the player is looking at. Shown on screen, never hidden. */
 export interface LabLabel {
-  kind: 'teaching-reconstruction' | 'simplified-model' | 'real-data' | 'simulated-data';
+  kind:
+    | "teaching-reconstruction"
+    | "simplified-model"
+    | "real-data"
+    | "simulated-data";
   text: string;
 }
 
 /* ================================ the dig ================================ */
 
 /** Calendar handling. Internally every date is cal BP (years before AD 1950; larger is older). */
-export type DateStyle = 'bp' | 'bcad';
+export type DateStyle = "bp" | "bcad";
 
-export type Texture = 'sand' | 'silty sand' | 'silt' | 'clayey silt' | 'clay' | 'loam' | 'ash' | 'rubble' | 'calcite';
-export type Compaction = 'loose' | 'friable' | 'firm' | 'compact' | 'hard';
+export type Texture =
+  | "sand"
+  | "silty sand"
+  | "silt"
+  | "clayey silt"
+  | "clay"
+  | "loam"
+  | "ash"
+  | "rubble"
+  | "calcite";
+export type Compaction = "loose" | "friable" | "firm" | "compact" | "hard";
 export type Inclusion =
-  | 'charcoal'
-  | 'burnt bone'
-  | 'animal bone'
-  | 'shell'
-  | 'limestone'
-  | 'flint'
-  | 'ochre'
-  | 'mudbrick'
-  | 'ash lenses'
-  | 'pottery'
-  | 'plant temper'
-  | 'granite'
-  | 'daga'
-  | 'roots'
-  | 'modern debris';
+  | "charcoal"
+  | "burnt bone"
+  | "animal bone"
+  | "shell"
+  | "limestone"
+  | "flint"
+  | "ochre"
+  | "mudbrick"
+  | "ash lenses"
+  | "pottery"
+  | "plant temper"
+  | "granite"
+  | "daga"
+  | "roots"
+  | "modern debris";
 
-export type CtxKind = 'topsoil' | 'layer' | 'occupation' | 'fill' | 'cut' | 'structure' | 'floor' | 'hearth' | 'flowstone' | 'collapse' | 'natural' | 'disturbance';
+export type CtxKind =
+  | "topsoil"
+  | "layer"
+  | "occupation"
+  | "fill"
+  | "cut"
+  | "structure"
+  | "floor"
+  | "hearth"
+  | "flowstone"
+  | "collapse"
+  | "natural"
+  | "disturbance";
 
 /**
  * Stratigraphic relation, read "this context <t> <of>". Every type means "this is later".
  * 'abuts': built or laid up against (a floor against a wall, a midden against a wall).
  */
 export interface Rel {
-  t: 'above' | 'cuts' | 'fills' | 'abuts';
+  t: "above" | "cuts" | "fills" | "abuts";
   of: string;
 }
 
 export type Shape =
   /** A layer; top and base are fractions of the section depth at its left and right edges. */
-  | { s: 'band'; top: [number, number]; base: [number, number] }
+  | { s: "band"; top: [number, number]; base: [number, number] }
   /** A cut feature and its fill; x as fractions of section width. */
-  | { s: 'pit'; x0: number; x1: number; top: number; base: number; lean?: number }
+  | {
+      s: "pit";
+      x0: number;
+      x1: number;
+      top: number;
+      base: number;
+      lean?: number;
+    }
   /** A wall, block or crust. */
-  | { s: 'block'; x0: number; x1: number; top: number; base: number; pattern?: 'brick' | 'herringbone' | 'stone' | 'flow' };
+  | {
+      s: "block";
+      x0: number;
+      x1: number;
+      top: number;
+      base: number;
+      pattern?: "brick" | "herringbone" | "stone" | "flow";
+    };
 
 export interface Colour {
   name: string;
@@ -91,7 +130,17 @@ export interface Colour {
   munsell?: string;
 }
 
-export type Material = 'stone' | 'bone' | 'antler' | 'shell' | 'pottery' | 'clay' | 'metal' | 'glass' | 'ivory' | 'soapstone';
+export type Material =
+  | "stone"
+  | "bone"
+  | "antler"
+  | "shell"
+  | "pottery"
+  | "clay"
+  | "metal"
+  | "glass"
+  | "ivory"
+  | "soapstone";
 
 export interface TypeDef {
   id: string;
@@ -174,7 +223,7 @@ export interface SurveyCandidate {
 
 export interface SurveyMap {
   /** Terrain generator. */
-  terrain: 'shelter' | 'tell' | 'hill';
+  terrain: "shelter" | "tell" | "hill";
   /** Surface-find scatter centres (x, y, strength), 0..1 coordinates. */
   scatter: [number, number, number][];
   /** Geophysical anomalies (x, y, radius, strength); negative strength = low reading. */
@@ -185,7 +234,7 @@ export interface Sample {
   id: string;
   context: string;
   material: string;
-  method: 'radiocarbon' | 'osl' | 'tl' | 'useries';
+  method: "radiocarbon" | "osl" | "tl" | "useries";
   lab: string;
   /** Radiocarbon: conventional age BP and 1-sigma. */
   c14?: [number, number];
@@ -195,19 +244,19 @@ export interface Sample {
   /** The context whose age this sample constrains. */
   constrains: string;
   /** Truth: what the result tells us about that context. */
-  kind: 'event' | 'min' | 'max';
+  kind: "event" | "min" | "max";
   why: string;
 }
 
 export interface EnvStatement {
   text: string;
-  truth: 'supports' | 'contradicts' | 'silent';
+  truth: "supports" | "contradicts" | "silent";
   why: string;
 }
 
 export interface EnvPanel {
   id: string;
-  kind: 'pollen' | 'phytolith' | 'bone' | 'charcoal';
+  kind: "pollen" | "phytolith" | "bone" | "charcoal";
   title: string;
   /** Always shown: these numbers are composite teaching data. */
   label: string;
@@ -223,7 +272,7 @@ export interface Fragment {
   look: string;
   fabric: string;
   decoration: string;
-  part: 'rim' | 'body' | 'base';
+  part: "rim" | "body" | "base";
   belongs: boolean;
   why: string;
 }
@@ -253,12 +302,18 @@ export interface SpatialTask {
   /** Cross-unit equivalences to identify. */
   sameAs: { ctx: string; answer: string; why: string }[];
   /** needs: units that must be open for the statement to be judged at all. */
-  statements: { text: string; truth: 'supported' | 'not-supported' | 'cannot-tell'; why: string; needs?: string[] }[];
+  statements: {
+    text: string;
+    truth: "supported" | "not-supported" | "cannot-tell";
+    why: string;
+    needs?: string[];
+  }[];
 }
 
 export interface DilemmaOption {
   id: string;
   label: string;
+  /** Extra days the decision costs, beyond digging any context it allows. */
   days: number;
   gains: string;
   loses: string;
@@ -276,7 +331,7 @@ export interface Dilemma {
   title: string;
   context: string;
   /** When the dilemma is raised. Default: as soon as `context` is visible. */
-  trigger?: { ctx: string; when: 'visible' | 'dug' };
+  trigger?: { ctx: string; when: "visible" | "dug" };
   situation: string;
   options: DilemmaOption[];
   principle: string;
@@ -288,7 +343,7 @@ export interface LootedFind {
   object: string;
   arrival: string;
   /** 'composite' objects are teaching inventions; 'historical' are real cases. */
-  authenticity: 'composite' | 'historical';
+  authenticity: "composite" | "historical";
   tests: { tool: string; inSitu: string; looted: string }[];
   reflection: string;
   cites: string[];
@@ -337,7 +392,11 @@ export interface DigSite {
   spatial: SpatialTask;
   dilemmas: Dilemma[];
   looted: LootedFind;
-  interpretation: { question: string; options: Interpretation[]; prompt: string };
+  interpretation: {
+    question: string;
+    options: Interpretation[];
+    prompt: string;
+  };
 }
 
 /* ============================== simulations ============================== */
@@ -397,7 +456,7 @@ export interface StylisedFact {
 }
 
 export interface SimStep {
-  kind: 'question' | 'predict' | 'run' | 'compare' | 'reflect';
+  kind: "question" | "predict" | "run" | "compare" | "reflect";
   title: string;
   text: string;
   /** Speaker for the step's framing (fictional cast). */
@@ -407,9 +466,12 @@ export interface SimStep {
   choices?: { id: string; text: string; apply?: Record<string, number> }[];
   /** predict: the stat to compare, and whether the biggest or smallest value wins. */
   metric?: string;
-  goal?: 'max' | 'min';
+  goal?: "max" | "min";
   /** predict: alternatively, a function naming the right choice from runs. */
-  judge?: (run: (v: Record<string, number>) => SimRun, preset: SimPreset) => string;
+  judge?: (
+    run: (v: Record<string, number>) => SimRun,
+    preset: SimPreset,
+  ) => string;
   /** compare: presets to try. */
   presets?: string[];
   /** reflect: limits the player can name; each has a response. */
@@ -419,6 +481,8 @@ export interface SimStep {
 export interface SimChart {
   title: string;
   series: string[];
+  /** Which series to compare across regions when a preset defines them (default: the first). */
+  regionSeries?: string;
   yLabel: string;
   yMin?: number;
   yMax?: number;
@@ -462,7 +526,7 @@ export interface DataControl {
   id: string;
   label: string;
   help: string;
-  kind: 'toggle' | 'slider' | 'select';
+  kind: "toggle" | "slider" | "select";
   min?: number;
   max?: number;
   step?: number;
@@ -471,7 +535,13 @@ export interface DataControl {
 }
 
 export interface DataPlot {
-  series: { id: string; label: string; points: [number, number | null][]; band?: [number, number, number][]; dashed?: boolean }[];
+  series: {
+    id: string;
+    label: string;
+    points: [number, number | null][];
+    band?: [number, number, number][];
+    dashed?: boolean;
+  }[];
   xLabel: string;
   yLabel: string;
   log?: boolean;
@@ -482,14 +552,18 @@ export interface DataPlot {
 }
 
 export interface DataStep {
-  kind: 'question' | 'predict' | 'explore' | 'judge' | 'reflect';
+  kind: "question" | "predict" | "explore" | "judge" | "reflect";
   title: string;
   text: string;
   who?: string;
   /** Controls the step asks the player to use. */
   uses?: string[];
   /** judge: statements to classify. */
-  items?: { text: string; truth: 'true' | 'false' | 'cannot tell'; why: string }[];
+  items?: {
+    text: string;
+    truth: "true" | "false" | "cannot tell";
+    why: string;
+  }[];
   /** predict: choices (the outcome is revealed later, not marked). */
   choices?: string[];
   reveal?: string;
@@ -522,5 +596,9 @@ export interface LabEntry {
   id: string;
   title: string;
   blurb: string;
-  overlay: { kind: 'module'; id: 'lab-dig' | 'lab-sim' | 'lab-data'; props: Record<string, unknown> };
+  overlay: {
+    kind: "module";
+    id: "lab-dig" | "lab-sim" | "lab-data";
+    props: Record<string, unknown>;
+  };
 }
