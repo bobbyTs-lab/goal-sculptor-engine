@@ -14,6 +14,7 @@ import type { DialogueLine, Hotspot, Investigation } from './investigation/types
 import { INVESTIGATIONS, investigationById } from './investigation';
 import { getExt } from './state/save';
 import { getOverlay } from './ui/registry';
+import { getMap } from './town/maps';
 import { audio } from './engine/audio';
 import { unlockForAge } from './knowledge';
 import { music } from './engine/music';
@@ -254,6 +255,9 @@ export class Director {
     const t = this.town;
     const p = this.place;
     if (!t || !p) return;
+    const mapId = p.kind === 'archive' ? 'archive' : investigationById(p.quest)?.map;
+    const m = mapId ? (getMap(mapId) as { time?: string; interior?: boolean } | undefined) : undefined;
+    this.grade = m && (m.time === 'night' || m.interior) ? 'contrast(1.06) saturate(1.1) brightness(1.03)' : 'contrast(1.14) saturate(1.12)';
     if (p.kind === 'archive') {
       t.setup({ map: 'archive', actors: [], spots: this.archiveSpots(), resolved: [], reduceMotion: !!this.game.save.settings.reduceMotion });
       return;
@@ -402,6 +406,9 @@ export class Director {
     this.town.setPaused(this.game.overlayOpen);
     this.town.update(dt, this.game.input);
   }
+
+  /** The final colour grade for the current map (day maps take more contrast than night). */
+  grade = 'contrast(1.14) saturate(1.12)';
 
   /** Called after each town frame (the display layer upscales it); set by the UI. */
   present: ((src: HTMLCanvasElement) => void) | null = null;

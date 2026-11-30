@@ -202,6 +202,9 @@ function OverlayView({ game, req, close, switchTo }: { game: Game; req: OverlayR
   }
 }
 
+/** Dev-only override of the town's final colour grade (`?grade=`); otherwise the director picks one per map. */
+const GRADE = (import.meta.env.DEV && typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('grade')) || '';
+
 /** Mounts the reconstruction canvas (TW×TH), scaled to fit like the classic canvas. */
 function TownHost({ game, hud }: { game: Game; hud: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -241,7 +244,10 @@ function TownHost({ game, hud }: { game: Game; hud: boolean }) {
         d.height = TH * k;
       }
       dctx.imageSmoothingEnabled = false;
+      // a final grade: deeper shadows and a little more colour than the lifted, hazy render
+      dctx.filter = GRADE || game.director.grade;
       dctx.drawImage(src, 0, 0, d.width, d.height);
+      dctx.filter = 'none';
     };
     return () => {
       if (game.director.present) game.director.present = null;
