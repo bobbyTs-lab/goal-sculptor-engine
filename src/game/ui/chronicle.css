@@ -1550,3 +1550,14 @@ button.cx-ev:focus-visible {
   align-items: center;
   justify-content: center;
 }
+
+.cx-touch-vert {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cx-touch-vert button {
+  height: 27px;
+  border-radius: 10px;
+}

@@ -101,6 +101,12 @@ export default function ChronicleApp() {
         <div className="cx-touch">
           <div>
             <button {...hold('left')} aria-label="Walk left">◀</button>
+            {game?.mode === 'town' && (
+              <span className="cx-touch-vert">
+                <button {...hold('up')} aria-label="Walk up">▲</button>
+                <button {...hold('down')} aria-label="Walk down">▼</button>
+              </span>
+            )}
             <button {...hold('right')} aria-label="Walk right">▶</button>
           </div>
           <div>
