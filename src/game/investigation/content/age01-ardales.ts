@@ -122,8 +122,11 @@ const q: Investigation = {
       id: 'c-ard-slimak',
       text: 'Slimak, Fietzke and Geneste argued that a critical evaluation of the published geochronological data better supports an age of about 47,000 years than more than 64,800.',
       status: 'disputed',
-      sources: [{ author: 'L. Slimak, J. Fietzke and J.-M. Geneste', work: 'Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, locator: 'Science 361: eaau1371' }],
-      note: 'Hoffmann and colleagues replied (Science 362, 2018) that the comment’s pseudo-isochron approach assumes samples are contemporary.',
+      sources: [
+        { author: 'L. Slimak, J. Fietzke and J.-M. Geneste', work: 'Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, locator: 'Science 361: eaau1371' },
+        { author: 'D. L. Hoffmann, C. D. Standish, M. García-Diez and others', work: 'Response to Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, locator: 'Science 362: eaau1736' },
+      ],
+      note: 'Hoffmann and colleagues replied (Science 362, 2018) that the comment’s pseudo-isochron approach assumes the sub-samples are contemporary, which had not been shown.',
     },
     {
       id: 'c-ard-white',
@@ -135,19 +138,23 @@ const q: Investigation = {
       id: 'c-ard-pons',
       text: 'At Nerja, U/Th results from calcite over rock art showed an inverse relation between uranium content and apparent age, suggesting uranium mobility; the authors reported the same pattern in the published Ardales, Maltravieso and La Pasiega data and proposed cross-checking with radiocarbon and mineralogy.',
       status: 'disputed',
-      sources: [{ author: 'E. Pons-Branchu and others', work: 'U-series dating at Nerja cave reveal open system. Questioning the Neanderthal origin of Spanish rock art', year: 2020, locator: 'Journal of Archaeological Science 117: 105120' }],
+      sources: [
+        { author: 'E. Pons-Branchu and others', work: 'U-series dating at Nerja cave reveal open system. Questioning the Neanderthal origin of Spanish rock art', year: 2020, locator: 'Journal of Archaeological Science 117: 105120' },
+        { author: 'E. Pons-Branchu, J. Barbarand, I. Caffy and others', work: 'U-series and radiocarbon cross dating of speleothems from Nerja Cave (Spain): Evidence of open system behavior. Implication for the Spanish rock art chronology', year: 2022, locator: 'Quaternary Science Reviews (2022): 107634' },
+      ],
     },
     {
       id: 'c-ard-pitarch',
-      text: 'Analysis of the Ardales red residues found them to be human-made pigment that does not match the cave’s own colourant outcrops, applied on at least two occasions; the authors describe the marks as marking selected places, not necessarily art in the strict sense.',
+      text: 'Analysis of the Ardales red residues found them to be human-made pigment that does not match the cave’s own colourant outcrops, from a minimum of two painting events; the authors argue that the dome itself was the symbol and the paintings were there to mark it.',
       status: 'strong',
       sources: [{ author: 'A. Pitarch Martí and others', work: 'The symbolic role of the underground world among Middle Paleolithic Neanderthals', year: 2021, locator: 'PNAS 118 (33): e2021495118' }],
+      note: 'The paper itself still speaks of paintings and artistic activity. The phrase “not art in the strict sense, but markings of selected areas of the cave” comes from the press coverage that accompanied it.',
     },
     {
       id: 'c-ard-inventory',
       text: 'Ardales holds more than a thousand graphic representations, mostly attributed to the Upper Palaeolithic.',
       status: 'strong',
-      sources: [{ author: 'A. Pitarch Martí and others', work: 'The symbolic role of the underground world among Middle Paleolithic Neanderthals', year: 2021, locator: 'introduction' }],
+      sources: [{ author: 'A. Pitarch Martí and others', work: 'The symbolic role of the underground world among Middle Paleolithic Neanderthals', year: 2021, locator: 'PNAS 118 (33), “Background to the Site” (citing earlier inventories)' }],
     },
     {
       id: 'c-ard-bajondillo',
@@ -179,7 +186,7 @@ const q: Investigation = {
       id: 'c-ard-standish',
       text: 'A later study dated 22 carbonate samples over hand stencils at Maltravieso, with minimum ages from the Holocene to the Middle Palaeolithic, and concluded that both Neanderthals and modern humans could create such motifs.',
       status: 'strong',
-      sources: [{ author: 'C. D. Standish, P. Pettitt, H. Collado, J. C. Aguilar, J. A. Milton, M. García-Diez, D. L. Hoffmann, J. Zilhão and A. W. G. Pike', work: 'The age of hand stencils in Maltravieso cave (Extremadura, Spain) established by U-Th dating, and its implications for the early development of art', year: 2024, locator: 'Journal of Archaeological Science: Reports 61: 104891' }],
+      sources: [{ author: 'C. D. Standish, P. Pettitt, H. Collado, J. C. Aguilar, J. A. Milton, M. García-Diez, D. L. Hoffmann, J. Zilhão and A. W. G. Pike', work: 'The age of hand stencils in Maltravieso cave (Extremadura, Spain) established by U-Th dating, and its implications for the early development of art', year: 2024, locator: 'Journal of Archaeological Science: Reports 61: 104891 (online 30 November 2024; issue dated February 2025)' }],
     },
     {
       id: 'c-ard-tedongnge',
@@ -191,7 +198,7 @@ const q: Investigation = {
       id: 'c-ard-karampuang',
       text: 'A painted scene of human-like figures and a pig at Leang Karampuang, Sulawesi, has a minimum age of 51,200 years from laser-ablation U-series dating of overlying calcite.',
       status: 'strong',
-      sources: [{ author: 'A. A. Oktaviana, M. Aubert, A. Brumm and others', work: 'Narrative cave art in Indonesia by 51,200 years ago', year: 2024, locator: 'Nature 631' }],
+      sources: [{ author: 'A. A. Oktaviana, R. Joannes-Boyau, B. Hakim and others (including A. Brumm and M. Aubert)', work: 'Narrative cave art in Indonesia by 51,200 years ago', year: 2024, locator: 'Nature 631: 814–818' }],
     },
     {
       id: 'c-ard-fiction',
@@ -255,7 +262,7 @@ const q: Investigation = {
       purpose: 'To report new minimum ages and argue for Neanderthal authorship.',
       provenance: 'Peer-reviewed journal article.',
       translation: 'Original English text of the abstract (no translation).',
-      text: '“… U-Th dates on carbonate crusts overlying paintings provide minimum ages for a red linear motif in La Pasiega (Cantabria), a hand stencil in Maltravieso (Extremadura), and red-painted speleothems in Ardales (Andalucía). Collectively, these results show that cave art in Iberia is older than 64.8 thousand years (ka). This cave art is the earliest dated so far and predates, by at least 20 ka, the arrival of modern humans in Europe, which implies Neandertal authorship.”',
+      text: '“… Uranium-thorium (U-Th) dates on carbonate crusts overlying paintings provide minimum ages for a red linear motif in La Pasiega (Cantabria), a hand stencil in Maltravieso (Extremadura), and red-painted speleothems in Ardales (Andalucía). Collectively, these results show that cave art in Iberia is older than 64.8 thousand years (ka). This cave art is the earliest dated so far and predates, by at least 20 ka, the arrival of modern humans in Europe, which implies Neandertal authorship.”',
       probes: [
         { id: 'implies', question: 'Is “Neandertal authorship” measured or inferred?', answer: 'Inferred. The laboratory measured isotope ratios in calcite. Authorship follows only if the dates are right and if no modern humans were in Iberia at the time.' },
         { id: 'minimum', question: 'What kind of age does the abstract claim?', answer: 'Minimum ages: “older than 64.8 thousand years”. The art could be older still, but not, if the dating holds, younger.', gives: ['k-ard-minimum'] },
@@ -362,7 +369,7 @@ const q: Investigation = {
       date: 'December 2018',
       place: 'Journal of Human Evolution 125',
       purpose: 'A short critique by specialists who use the same dating method.',
-      provenance: 'Published news-and-views article, paraphrased.',
+      provenance: 'Short published commentary, paraphrased.',
       text: 'The authors, who date rock art in Sulawesi with the same family of methods, warn that the Iberian results could be affected by open-system behaviour, and that a study must also show that the marks are human-made and that the dated calcite truly lies over the pigment.',
       probes: [
         { id: 'insiders', question: 'Why does it matter who wrote this?', answer: 'These are not opponents of the method; they use it. Criticism from fellow practitioners is harder to dismiss as unfamiliarity.' },
@@ -379,9 +386,9 @@ const q: Investigation = {
       place: 'Journal of Human Evolution 144',
       purpose: 'A collective rebuttal by Palaeolithic art specialists.',
       provenance: 'Published reply, paraphrased.',
-      text: 'The authors argue that possible overestimation of the U/Th dates is not discussed, and that the result contradicts more than a century of observations of the Neanderthal and modern human archaeological record.',
+      text: 'The authors argue that possible overestimation of the U/Th dates is not discussed, and that the result contradicts more than a hundred years of observations of the Neanderthal and modern human archaeological record.',
       probes: [
-        { id: 'century', question: 'Is “a century of observations” evidence or expectation?', answer: 'Both. Long experience is real evidence about what is common; it cannot by itself rule out the unusual. Expectation is where arguments start, not where they end.' },
+        { id: 'century', question: 'Is more than a century of observation evidence or expectation?', answer: 'Both. Long experience is real evidence about what is common; it cannot by itself rule out the unusual. Expectation is where arguments start, not where they end.' },
         { id: 'disorder', question: 'What would a crust that had lost uranium look like?', answer: 'Its apparent ages could come out too old, and sub-samples might fail to grow older towards the paint.', gives: ['k-ard-younger-inward'] },
       ],
       claims: ['c-ard-white', 'c-ard-response'],
@@ -399,7 +406,7 @@ const q: Investigation = {
       text: 'At Nerja, crusts over rock art gave ages that rose as their uranium content fell: an inverse pattern the authors read as uranium mobility, making apparent ages too old. They report the same pattern in the published Ardales, Maltravieso and La Pasiega data and propose combining U-series with radiocarbon and mineral study before dating.',
       probes: [
         { id: 'nearby', question: 'Is Nerja the same cave?', answer: 'No, but it lies in the same province, Málaga, and its calcite formed in a similar setting. The authors argue the problem is general.' },
-        { id: 'later', question: 'Is the Nerja work itself settled?', answer: 'No. A 2022 study of Nerja stalagmites by some of the same researchers found discordant results in one and discussed the 2020 conclusions in that light. Open questions all round.' },
+        { id: 'later', question: 'Is the Nerja work itself settled?', answer: 'No. In 2022 some of the same researchers cross-dated Nerja speleothems by U-series and radiocarbon and reported further evidence of open-system behaviour, which they argue bears on Spanish rock-art chronology. That strengthens their case for Nerja; whether it transfers to the Ardales crusts is still argued.' },
       ],
       gives: ['k-ard-uranium', 'k-ard-too-old'],
       claims: ['c-ard-pons', 'c-ard-open-system'],
@@ -414,11 +421,11 @@ const q: Investigation = {
       place: 'PNAS 118 (33)',
       purpose: 'To test whether the red is paint, and where it came from.',
       provenance: 'Published article, paraphrased.',
-      translation: 'Paraphrase of the published abstract and press summaries.',
-      text: 'The red residues on the dome are human-made pigment. Their texture and composition do not match the cave’s own colourant outcrops, so the pigment was probably brought in from outside. Paint was applied on at least two occasions. The authors call the marks a marking of selected places, not necessarily art in the strict sense.',
+      translation: 'Paraphrase of the published article and of the press coverage that accompanied it.',
+      text: 'The red residues on the dome are human-made pigment. Their texture and composition do not match the cave’s own colourant outcrops, so the pigment was probably brought in from outside. Dating and composition together show at least two painting events, perhaps three or four. The authors argue that the dome itself was the symbol, and the paintings were there to mark it.',
       probes: [
         { id: 'who', question: 'Does the study show who applied the paint?', answer: 'No. It shows people did, more than once. Who they were still depends on the dates and on who lived in the region.' },
-        { id: 'art', question: 'Do the authors call it art?', answer: 'Cautiously, no: “markings of selected areas of the cave” whose meaning is unknown. A Canon line about “the first artists” goes further than its own sources.' },
+        { id: 'art', question: 'Do the authors call it art?', answer: 'Carefully. The paper still speaks of paintings and artistic activity, but it argues that “the dome is the symbol, and the paintings are there to mark it as such”. The press coverage went further: not art in the strict sense, but markings of selected areas of the cave whose meaning is unknown. A Canon line about “the first artists” goes further than its own sources.' },
       ],
       gives: ['k-ard-imported'],
       claims: ['c-ard-pitarch'],
@@ -429,12 +436,12 @@ const q: Investigation = {
       kind: 'record',
       authenticity: 'authentic-paraphrase',
       creator: 'Researchers at Ardales, as summarised in Pitarch Martí and colleagues (2021)',
-      date: 'Inventories from about 1990; summarised 2021',
+      date: 'Inventories compiled since the art was found in 1918; summarised 2021',
       place: 'Cueva de Ardales',
       purpose: 'To list every known mark in the cave.',
       provenance: 'Published summary, paraphrased.',
       translation: 'Paraphrase of the published summary.',
-      text: 'More than a thousand graphic representations, figurative and non-figurative, engraved and painted, are recorded in the cave. Most are attributed to the Upper Palaeolithic, the era of modern humans in Europe.',
+      text: 'More than a thousand graphic representations, figurative and non-figurative, engraved and painted, grouped into 252 panels, are recorded in the cave. Most are attributed to the Upper Palaeolithic, the era of modern humans in Europe.',
       probes: [
         { id: 'most', question: 'What does “most” leave room for?', answer: 'A few marks of other ages. A cave used for tens of thousands of years can hold the work of very different people.' },
       ],
@@ -451,7 +458,7 @@ const q: Investigation = {
       purpose: 'To date the replacement of Neanderthal-associated tools by Aurignacian ones.',
       provenance: 'Nature Ecology & Evolution 3: 207–212, paraphrased.',
       translation: 'Paraphrase of the published abstract.',
-      text: 'A Bayesian model of 26 radiocarbon dates places the replacement of Mousterian industries by Aurignacian ones at Bajondillo around 45,000–43,000 calibrated years ago, roughly as early as elsewhere in Europe.',
+      text: 'A Bayesian model of radiocarbon dates places the replacement of Mousterian industries by Aurignacian ones at Bajondillo around 45,000–43,000 calibrated years ago, roughly as early as elsewhere in Europe.',
       probes: [
         { id: 'tools', question: 'Are there modern human bones at Bajondillo?', answer: 'The argument rests on tool industries: the Aurignacian is linked to modern humans at other sites. Tools stand in for people here.' },
         { id: 'near', question: 'How far is Bajondillo from Ardales?', answer: 'Both are in Málaga province, a short distance apart. That makes it the most relevant arrival date for the curtains.' },
@@ -636,7 +643,7 @@ const q: Investigation = {
         {
           source: 's-ard-white',
           lines: [
-            { who: 'p-ard-geochem', text: 'Ah. The letter with the long author list. “A century of observations” is not a measurement. But they are right that we should argue about open systems in the open.' },
+            { who: 'p-ard-geochem', text: 'Ah. The letter with the long author list. A century of observation is not a measurement. But they are right that we should argue about open systems in the open.' },
             { who: 'p-ard-geochem', text: 'If you want the strongest case against me, read the Nerja paper. Same province, same kind of calcite, and an unpleasant pattern in the uranium.' },
           ],
           gives: ['s-ard-pons'],
@@ -720,7 +727,7 @@ const q: Investigation = {
       composite: true,
       look: { skin: '#b07850', robe: '#6a2a2a', trim: '#e8c8a0', hair: '#1a1210', hat: 'scarf', prop: 'brush' },
       anchor: 'pigment-station',
-      brief: 'Quiet and exact; studies residues under the microscope. Knows the red on the curtains is not natural staining and does not match the cave’s own outcrops; knows there were at least two applications. Wants her result used precisely. Withholds the caution that her co-authors avoid the word “art”, until the player presents the Canon draft.',
+      brief: 'Quiet and exact; studies residues under the microscope. Knows the red on the curtains is not natural staining and does not match the cave’s own outcrops; knows there were at least two applications. Wants her result used precisely. Withholds the caution that her team would not call the marks art in the strict sense, until the player presents the Canon draft.',
       greeting: [
         { who: 'p-ard-pigment', text: 'Look, but breathe the other way. That flake is smaller than an eyelash and it took me a month.' },
       ],
@@ -749,7 +756,7 @@ const q: Investigation = {
         {
           source: 's-ard-canon-draft',
           lines: [
-            { who: 'p-ard-pigment', text: '“Artists.” We wrote “marking of selected areas”. We chose that phrase in a long, tired meeting, and we chose it on purpose.' },
+            { who: 'p-ard-pigment', text: '“Artists.” We wrote that the dome is the symbol and the paintings are there to mark it. We argued over that sentence in a long, tired meeting, and we chose it on purpose.' },
           ],
         },
         {
@@ -1067,7 +1074,7 @@ const q: Investigation = {
     { id: 'j-ard-65', statement: 'Some red marks at Ardales are more than 65,000 years old.', accept: ['plausible'], why: 'One curtain carries this age, and the uranium-loss critique bears hardest on the oldest results. Plausible, awaiting cross-dating.' },
     { id: 'j-ard-human', statement: 'The red marks on the dome were made by people, not by natural staining.', accept: ['strong'], why: 'The pigment differs from the cave’s own colourants and was applied on at least two occasions.' },
     { id: 'j-ard-neanderthal', statement: 'Neanderthals made the oldest marks at Ardales.', accept: ['plausible'], why: 'It follows if the oldest dates hold and no modern humans were present. Both conditions are argued; Mandrin shows the map of presence can change.' },
-    { id: 'j-ard-art', statement: 'The marks were made as art, in our sense of the word.', accept: ['uncertain'], why: 'The evidence shows deliberate marking of a chosen formation. What it meant to the makers, the evidence cannot say; even its analysts avoid the word “art”.' },
+    { id: 'j-ard-art', statement: 'The marks were made as art, in our sense of the word.', accept: ['uncertain'], why: 'The evidence shows deliberate marking of a chosen formation. What it meant to the makers, the evidence cannot say; even its analysts treat the dome, not the marks, as the symbol.' },
     { id: 'j-ard-incapable', statement: 'Neanderthals were incapable of symbolic behaviour.', accept: ['unsupported'], why: 'Painted, perforated shells at Cueva de los Aviones, about 115,000 years old, tell against it, whatever the curtains turn out to be.' },
   ],
 
@@ -1118,7 +1125,7 @@ const q: Investigation = {
       },
       {
         by: 'sato',
-        objection: 'One more. You keep saying “art”. The pigment team call these markings of selected places. What exactly are you claiming?',
+        objection: 'One more. You keep saying “art”. The pigment team say the dome was the symbol and the paint only marks it. What exactly are you claiming?',
         responses: [
           { move: 'clarify', text: 'Deliberate marking of a chosen formation, repeated over time. Whether it was art, and what it meant, the evidence cannot say.', quality: 2, reply: 'Good. Claim the act, not the meaning. The meaning is not in the calcite.' },
           { move: 'restate', text: 'Painting on cave walls is what we mean by cave art, so calling it art is plain description, not interpretation.', quality: 0, reply: 'Then your definition is doing the archaeology for you.' },
@@ -1137,7 +1144,7 @@ const q: Investigation = {
       { name: 'L. Slimak, J. Fietzke and J.-M. Geneste', work: 'Comment on “U-Th dating of carbonate crusts reveals Neandertal origin of Iberian cave art”', year: 2018, position: 'Re-evaluated, the data better support about 47,000 years.' },
       { name: 'R. White and many co-authors', work: 'Still no archaeological evidence that Neanderthals created Iberian cave art', year: 2020, position: 'Overestimated ages were not addressed, and the claim contradicts a century of archaeological observation.' },
       { name: 'E. Pons-Branchu and colleagues', work: 'U-series dating at Nerja cave reveal open system. Questioning the Neanderthal origin of Spanish rock art', year: 2020, position: 'An inverse uranium–age pattern signals uranium mobility; dates should be cross-checked with radiocarbon and mineralogy.' },
-      { name: 'A. Pitarch Martí, J. Zilhão, F. d’Errico and colleagues', work: 'The symbolic role of the underground world among Middle Paleolithic Neanderthals', year: 2021, position: 'The Ardales red is human-made pigment brought in and applied in at least two episodes; the marks single out places rather than being art in the strict sense.' },
+      { name: 'A. Pitarch Martí, J. Zilhão, F. d’Errico and colleagues', work: 'The symbolic role of the underground world among Middle Paleolithic Neanderthals', year: 2021, position: 'The Ardales red is human-made pigment brought in and applied in at least two painting events; the dome itself was the symbol, and the paintings mark it.' },
     ],
   },
 
@@ -1154,9 +1161,9 @@ const q: Investigation = {
       date: 'Painted at least 45,500 years ago; reported January 2021',
       place: 'Leang Tedongnge, Maros-Pangkep karst, South Sulawesi, Indonesia',
       purpose: 'Unknown.',
-      provenance: 'Found in 2017 in a limestone cave; dated and published in Science Advances 7 (3).',
+      provenance: 'Found during surveys in 2017–18 in a limestone cave; dated and published in Science Advances 7 (3).',
       translation: 'Paraphrase of the published report.',
-      text: 'A life-sized Sulawesi warty pig painted in red pigment, with hand stencils nearby. A small coralloid speleothem (“cave popcorn”) that grew over the pig’s rear foot gave a uranium–series minimum age of 45,500 years. A second pig in another cave nearby is at least 32,000 years old. The authors called it the earliest known representational artwork.',
+      text: 'A Sulawesi warty pig painted in red pigment, part of a panel with at least two other pigs. A small calcite growth that formed over part of the painting gave a uranium–series minimum age of 45,500 years. A second pig in another cave nearby is at least 32,000 years old. The authors called it the earliest known representational artwork.',
       probes: [
         { id: 'what', question: 'What exactly was dated?', answer: 'A small calcite growth over part of the painting, not the pigment. So: a minimum age, by the same logic as at Ardales.' },
         { id: 'since', question: 'Is it still the oldest?', answer: 'No. In 2024 a painted scene at Leang Karampuang, in the same region, was dated to at least 51,200 years. “Firsts” last only until someone dates the next wall.' },

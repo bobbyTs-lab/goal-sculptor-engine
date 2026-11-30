@@ -82,7 +82,7 @@ const q: Investigation = {
     },
     {
       id: 'c-dem-later',
-      text: 'Protests recurred during year 29, including sit-ins at the temple of Ramesses II (the Ramesseum) and, by some accounts, at night with torches; rations were delivered late and in part, and the record does not show a final settlement.',
+      text: 'Protests recurred during year 29, including a sit-in at the temple of Ramesses II (the Ramesseum); rations were delivered late and in part, and the record does not show a final settlement.',
       status: 'strong',
       sources: [
         { author: 'William F. Edgerton', work: 'The Strikes in Ramses III’s Twenty-Ninth Year', year: 1951, locator: 'Journal of Near Eastern Studies 10: 137–145' },
@@ -118,6 +118,7 @@ const q: Investigation = {
       text: 'An ostracon in the British Museum (EA 5634), from year 40 of Ramesses II, records individual workmen’s absences with reasons such as illness, a scorpion sting, brewing beer and family matters.',
       status: 'strong',
       sources: [{ author: 'A. G. McDowell', work: 'Village Life in Ancient Egypt: Laundry Lists and Love Songs', year: 1999 }],
+      note: 'The ostracon’s date and contents are confirmed by the British Museum’s published description; whether McDowell’s sourcebook translates this particular ostracon was not independently verified in this build.',
     },
     {
       id: 'c-dem-harris',
@@ -136,10 +137,10 @@ const q: Investigation = {
     },
     {
       id: 'c-dem-late-libyans',
-      text: 'In the later Twentieth Dynasty, from the reign of Ramesses IX onward, necropolis records repeatedly note the crew idle because of “foreigners”, usually understood as Libyan groups, in western Thebes.',
+      text: 'In the later Twentieth Dynasty, from the reign of Ramesses IX onward, necropolis journals record work in the royal tombs suspended, at times because of “foreigners” or Libyan groups (Meshwesh) in western Thebes.',
       status: 'strong',
-      sources: [{ author: 'Jaroslav Černý', work: 'Egypt from the Death of Ramesses III to the End of the Twenty-First Dynasty', year: 1975, locator: 'The Cambridge Ancient History, 3rd edn, vol. II, part 2' }],
-      note: 'The journal extract in this investigation is a composite modelled on such entries, not a transcription of one.',
+      sources: [{ author: 'Jaroslav Černý', work: 'Egypt from the Death of Ramesses III to the End of the Twenty-First Dynasty', year: 1975, locator: 'The Cambridge Ancient History, 3rd edn, vol. II, part 2, chapter XXXV' }],
+      note: 'The journal extract in this investigation is a composite modelled on such entries, not a transcription of one. The pattern is confirmed by museum catalogues of Ramesses IX journals; the pages of Černý’s chapter were not independently checked in this build.',
     },
     {
       id: 'c-dem-elephantine',
@@ -149,7 +150,7 @@ const q: Investigation = {
     },
     {
       id: 'c-dem-vernus',
-      text: 'Vernus treated the scandals of the later Ramesside period (tomb robbery, the Elephantine affair, the harem conspiracy) and the workmen’s protests as signs of a crisis of values and administration.',
+      text: 'Vernus treated five scandals of the later Ramesside period (tomb robbery, the workmen’s strikes, the crimes of the foreman Paneb, the Elephantine indictment and the harem conspiracy) as signs of a crisis of values and administration.',
       status: 'strong',
       sources: [{ author: 'Pascal Vernus', work: 'Affaires et scandales sous les Ramsès. La crise des valeurs dans l’Égypte du Nouvel Empire', year: 1993 }],
     },
@@ -173,13 +174,14 @@ const q: Investigation = {
       text: 'A service staff (smdt) of water-carriers, woodcutters, fishermen, washermen and others supplied the village, which grew no food of its own.',
       status: 'strong',
       sources: [{ author: 'Jaroslav Černý', work: 'A Community of Workmen at Thebes in the Ramesside Period', year: 1973 }],
+      note: 'The service staff is widely described in the secondary literature; the relevant pages of Černý 1973 were not independently checked in this build.',
     },
     {
       id: 'c-dem-grinders',
-      text: 'The administration supplied women servants who ground grain for the workmen’s households in turn.',
+      text: 'The administration supplied women servants who ground grain for the workmen’s households, assigned to each household for set days of service.',
       status: 'strong',
       sources: [{ author: 'Jaroslav Černý', work: 'A Community of Workmen at Thebes in the Ramesside Period', year: 1973 }],
-      note: 'Their legal status (servants or enslaved) is debated; the game calls them dependent labourers.',
+      note: 'Their legal status (servants or enslaved) is debated; the game calls them dependent labourers. The arrangement is widely reported in the secondary literature; the relevant pages of Černý 1973 were not independently checked in this build.',
     },
     {
       id: 'c-dem-houses',
@@ -269,7 +271,7 @@ const q: Investigation = {
       purpose: 'To continue the record.',
       provenance: 'Same papyrus, Museo Egizio, Turin (Cat. 1880).',
       translation: 'Paraphrase, after Edgerton (1951) and later studies.',
-      text: 'The crew sat down again, now inside the precinct of the temple of Usermaatre-Setepenre (the Ramesseum). Officials came, heard them and had grain brought: the rations owed for an earlier month. Protests recurred during the year, by some accounts at night with torches. The record ends without a final settlement.',
+      text: 'The crew sat down again, now at the temple of Usermaatre-Setepenre (the Ramesseum). Officials came, heard them and had grain brought: the rations owed for an earlier month. Protests recurred during the year. The record ends without a final settlement.',
       probes: [
         { id: 'where', question: 'Why sit at the temple of Usermaatre-Setepenre?', answer: 'It was a great institution with storerooms and officials, a place where grain was held and decisions could be made. Protest went to where the grain was.', gives: ['k-dem-granaries'] },
         { id: 'partial', question: 'Was the problem solved?', answer: 'Payments came late and in part. The record shows a system that could pay but did not pay on time.' },
@@ -306,7 +308,7 @@ const q: Investigation = {
       place: 'Deir el-Medina',
       purpose: 'To record which workmen missed work, on which days, and why.',
       provenance: 'Limestone ostracon in the British Museum (EA 5634).',
-      translation: 'Paraphrase, after the translation in A. G. McDowell, Village Life in Ancient Egypt (1999).',
+      translation: 'Paraphrase of the ostracon’s published contents (British Museum description and secondary literature).',
       text: 'Name by name and day by day: absent, ill; absent, stung by a scorpion; absent, brewing beer; absent, embalming a relative; absent, his wife or daughter unwell.',
       probes: [
         { id: 'when', question: 'Does this document come from year 29?', answer: 'No: from year 40 of Ramesses II, about a century earlier. It shows how carefully the crew’s days were recorded, not what happened in year 29.', gives: ['k-dem-yr40', 'k-dem-r2'] },
@@ -453,7 +455,7 @@ const q: Investigation = {
       place: 'Affaires et scandales sous les Ramsès',
       purpose: 'To read the period’s scandals together.',
       provenance: 'Published book, paraphrased.',
-      text: 'The later Ramesside period produced a cluster of scandals: tomb robberies, the Elephantine affair, a conspiracy in the royal harem, and the workmen’s protests. Read together, they show an administration whose values and controls were fraying.',
+      text: 'The later Ramesside period produced a cluster of scandals: tomb robberies, the workmen’s strikes, the crimes of the foreman Paneb, the indictment of a priest at Elephantine, and a conspiracy in the royal harem. Read together, they show an administration whose values and controls were fraying.',
       probes: [
         { id: 'risk', question: 'What is the danger of reading scandals together?', answer: 'That a pattern across decades is used to explain a single month. A climate makes theft more likely; it does not show theft in year 29.' },
       ],
@@ -566,7 +568,7 @@ const q: Investigation = {
       composite: true,
       look: { skin: '#9a623a', robe: '#e8e0c8', trim: '#a08060', hair: '#1a1410', hat: 'none', prop: 'pick' },
       anchor: 'workman-bench',
-      brief: 'Cuts stone in the royal tomb; strong opinions, bad knees, a big family. Walked past the walls with the crew and sat down behind the temple. Suspects the scribes and the officials, loudly, without proof. Proud of the crew’s discipline. Withholds that he joined a later protest at night, by torchlight, until shown the later papyrus.',
+      brief: 'Cuts stone in the royal tomb; strong opinions, bad knees, a big family. Walked past the walls with the crew and sat down behind the temple. Suspects the scribes and the officials, loudly, without proof. Proud of the crew’s discipline. Withholds that he joined the later sit-in at the temple of Usermaatre-Setepenre, until shown the later papyrus.',
       greeting: [
         { who: 'p-dem-workman', text: 'Sit, sit. Not there, that is Penne’s bit of bench. Have you come to write down how hungry we are? We are very hungry. Write that twice.' },
       ],
@@ -593,7 +595,7 @@ const q: Investigation = {
         {
           source: 's-dem-papyrus-later',
           lines: [
-            { who: 'p-dem-workman', text: '(grinning) The night with the torches? I was there. You should have seen the guards’ faces. Fire in the dark makes officials remember what they owe.' },
+            { who: 'p-dem-workman', text: '(grinning) The sit-in at the great temple? I was there. You should have seen the officials’ faces. A crew sitting by a full storeroom makes officials remember what they owe.' },
           ],
         },
         {
@@ -1210,7 +1212,7 @@ const q: Investigation = {
     fictional: [
       'All seven characters are imagined composites; their names are common New Kingdom names, not those of known individuals.',
       'The ration list, Tamaket’s letter, the late journal extract, Vance’s chapter and the transfer letter are composite teaching documents.',
-      'The details of the scribe’s divided delivery, the official’s instructions and the night protest’s participants are invented.',
+      'The details of the scribe’s divided delivery, the official’s instructions and Pashed’s part in the later sit-in are invented.',
     ],
   },
 };

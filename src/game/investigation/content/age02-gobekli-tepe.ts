@@ -63,10 +63,10 @@ const q: Investigation = {
   claims: [
     {
       id: 'c-gob-survey',
-      text: 'A joint Istanbul–Chicago survey recorded the site in 1963, noting mounds of reddish soil and worked limestone slabs. The excavators’ history says the surveyor recognised it as Neolithic without grasping its importance; a widely read magazine account says the team took it for an abandoned medieval cemetery.',
+      text: 'A joint Istanbul–Chicago survey recorded the site in 1963, noting a cluster of mounds of reddish soil and limestone slabs. The excavators’ history says the surveyor dated it to the Neolithic without grasping its importance; a widely read magazine account says researchers had dismissed the hill as a medieval cemetery.',
       status: 'strong',
       sources: [
-        { author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'Part 1: A (Re-)Discovery (1994–1996)', year: 2016, locator: 'The Tepe Telegrams (project blog)' },
+        { author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'Part 1: A (Re-) Discovery (1994–1996)', year: 2016, locator: 'The Tepe Telegrams (project blog)' },
         { author: 'Andrew Curry', work: 'Gobekli Tepe: The World’s First Temple?', year: 2008, locator: 'Smithsonian Magazine, November 2008' },
       ],
       note: 'The two accounts disagree on what the surveyors thought the slabs were.',
@@ -76,7 +76,7 @@ const q: Investigation = {
       text: 'Klaus Schmidt visited the hill in 1994, recognised the slabs as T-shaped pillars of the kind he knew from Nevalı Çori, and began excavating in 1995 with the Şanlıurfa Museum.',
       status: 'strong',
       sources: [
-        { author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'Part 1: A (Re-)Discovery (1994–1996)', year: 2016, locator: 'The Tepe Telegrams (project blog)' },
+        { author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'Part 1: A (Re-) Discovery (1994–1996)', year: 2016, locator: 'The Tepe Telegrams (project blog)' },
         { author: 'Klaus Schmidt', work: 'Sie bauten die ersten Tempel. Das rätselhafte Heiligtum der Steinzeitjäger', year: 2006 },
       ],
     },
@@ -85,7 +85,7 @@ const q: Investigation = {
       text: 'Schmidt interpreted the round enclosures as a sanctuary built by hunter-gatherers, without domestic buildings on the hill, and the enclosures as deliberately backfilled.',
       status: 'consensus',
       sources: [
-        { author: 'Klaus Schmidt', work: 'Göbekli Tepe, Southeastern Turkey: A Preliminary Report on the 1995–1999 Excavations', year: 2000, locator: 'Paléorient 26 (1)' },
+        { author: 'Klaus Schmidt', work: 'Göbekli Tepe, Southeastern Turkey. A Preliminary Report on the 1995–1999 Excavations', year: 2000, locator: 'Paléorient 26 (1): 45–54' },
         { author: 'Klaus Schmidt', work: 'Sie bauten die ersten Tempel. Das rätselhafte Heiligtum der Steinzeitjäger', year: 2006 },
       ],
       note: 'That he held this view is not in doubt; the view itself has since been revised by the site’s current team.',
@@ -118,9 +118,9 @@ const q: Investigation = {
     },
     {
       id: 'c-gob-dates',
-      text: 'Plaster from the wall of Enclosure D gives a radiocarbon date of about 9675–9314 cal BC. Dates from the enclosure fills run in inverse order and serve only as a terminus ante quem for the filling; the site was abandoned around 8000 BC.',
+      text: 'Plaster from the wall of Enclosure D gives a radiocarbon date of about 9700–9300 cal BC (9745–9314 cal BC at 95.4% in the project’s summary; 9675–9314 cal BC in an earlier calibration). Dates from the enclosure fills can run in inverse order and serve at most as a terminus ante quem for the filling; the site was abandoned around 8000 BC.',
       status: 'strong',
-      sources: [{ author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'How old is it? Dating Göbekli Tepe', year: 2016, locator: 'The Tepe Telegrams (project blog), June 2016' }],
+      sources: [{ author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'How old is it? Dating Göbekli Tepe', year: 2016, locator: 'The Tepe Telegrams (project blog), 22 June 2016' }],
     },
     {
       id: 'c-gob-grinding',
@@ -130,11 +130,11 @@ const q: Investigation = {
     },
     {
       id: 'c-gob-feast',
-      text: 'Dietrich and colleagues (2012) argued that gatherings with feasting, and probably beer made from wild cereals, helped bind the builders; analyses of six large limestone vessels were partly positive for calcium oxalate, results the team itself later called preliminary and inconclusive.',
+      text: 'Dietrich and colleagues (2012) argued that gatherings with feasting, and probably beer made from wild cereals, helped bind the builders; a first set of residue analyses on large limestone vessels (six found in place, holding up to about 160 litres) was partly positive for calcium oxalate, results the team itself called only preliminary.',
       status: 'disputed',
       sources: [
         { author: 'O. Dietrich, M. Heun, J. Notroff, K. Schmidt and M. Zarnkow', work: 'The role of cult and feasting in the emergence of Neolithic communities. New evidence from Göbekli Tepe, south-eastern Turkey', year: 2012, locator: 'Antiquity 86: 674–695' },
-        { author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'Out for a beer at the dawn of agriculture', year: 2016, locator: 'The Tepe Telegrams (project blog), April 2016' },
+        { author: 'Göbekli Tepe Research Project (German Archaeological Institute)', work: 'Out for a beer at the dawn of agriculture', year: 2016, locator: 'The Tepe Telegrams (project blog), 24 April 2016' },
       ],
     },
     {
@@ -169,7 +169,7 @@ const q: Investigation = {
       status: 'strong',
       sources: [
         { author: 'Lee Clare', work: 'Göbekli Tepe, Turkey. A brief summary of research at a new World Heritage Site (2015–2019)', year: 2020, locator: 'e-Forschungsberichte des DAI 2020 (2)' },
-        { author: 'Moritz Kinzel, Lee Clare and Devrim Sönmez', work: 'Built on Rock – towards a Reconstruction of the “Neolithic” Topography of Göbekli Tepe', year: 2020, locator: 'Istanbuler Mitteilungen 70: 9–45' },
+        { author: 'Moritz Kinzel, Lee Clare and Devrim Sönmez', work: 'Built on Rock – Towards a Reconstruction of the ›Neolithic‹ Topography of Göbekli Tepe', year: 2020, locator: 'Istanbuler Mitteilungen 70 (volume dated 2020): 9–45' },
       ],
       note: 'Published capacity estimates vary; none is given here.',
     },
@@ -178,15 +178,17 @@ const q: Investigation = {
       text: 'Recent stratigraphic work identified periodic damage by slope slides, after which buildings were repaired and remodelled; this tells against a single deliberate “ritual backfilling”, which earlier excavators proposed and some still defend in modified form.',
       status: 'disputed',
       sources: [
-        { author: 'Moritz Kinzel, Lee Clare and Devrim Sönmez', work: 'Built on Rock – towards a Reconstruction of the “Neolithic” Topography of Göbekli Tepe', year: 2020, locator: 'Istanbuler Mitteilungen 70: 9–45' },
+        { author: 'Moritz Kinzel, Lee Clare and Devrim Sönmez', work: 'Built on Rock – Towards a Reconstruction of the ›Neolithic‹ Topography of Göbekli Tepe', year: 2020, locator: 'Istanbuler Mitteilungen 70 (volume dated 2020): 9–45' },
+        { author: 'Lee Clare', work: 'Göbekli Tepe, Turkey. A brief summary of research at a new World Heritage Site (2015–2019)', year: 2020, locator: 'e-Forschungsberichte des DAI 2020 (2)' },
         { author: 'Moritz Kinzel and Lee Clare', work: 'Monumental – compared to what? A perspective from Göbekli Tepe', year: 2020, locator: 'in Monumentalising Life in the Neolithic, Oxbow, pp. 29–48' },
       ],
     },
     {
       id: 'c-gob-geometry',
-      text: 'Haklay and Gopher argued that the centre points of Enclosures B, C and D form a near-equilateral triangle, implying they were planned as a single project; critics note the later enclosures could have been planned around an earlier one.',
+      text: 'Haklay and Gopher argued that the centre points of Enclosures B, C and D form a near-equilateral triangle, implying they were planned as a single project. A shared layout could also arise if later enclosures were laid out around an earlier one.',
       status: 'disputed',
-      sources: [{ author: 'Gil Haklay and Avi Gopher', work: 'Geometry and Architectural Planning at Göbekli Tepe, Turkey', year: 2020, locator: 'Cambridge Archaeological Journal 30 (2)' }],
+      sources: [{ author: 'Gil Haklay and Avi Gopher', work: 'Geometry and Architectural Planning at Göbekli Tepe, Turkey', year: 2020, locator: 'Cambridge Archaeological Journal 30 (2): 343–357' }],
+      note: 'The alternative (later enclosures laid out around an earlier one) is offered here as a methodological caution, not as a cited critique.',
     },
     {
       id: 'c-gob-skulls',
@@ -231,9 +233,9 @@ const q: Investigation = {
       purpose: 'To list sites seen on a regional survey.',
       provenance: 'Survey report; paraphrased from the excavators’ published history of the site.',
       translation: 'Paraphrase, after the Göbekli Tepe Research Project’s account (2016).',
-      text: 'A cluster of several mounds of reddish soil separated by depressions, with flint and cut, dressed limestone slabs on the surface, some apparently carved. Recorded as a Neolithic site.',
+      text: 'A cluster of several mounds of reddish soil separated by depressions, with flint and broken limestone slabs on the surface. Dated to the Neolithic.',
       probes: [
-        { id: 'versions', question: 'Do all later accounts agree on what the surveyors thought?', answer: 'No. The excavators’ history says the surveyor recognised a Neolithic site but not its importance. A popular magazine account says the team took the slabs for an abandoned medieval cemetery. Two retellings, one survey: go back to the report when you can.' },
+        { id: 'versions', question: 'Do all later accounts agree on what the surveyors thought?', answer: 'No. The excavators’ history says the surveyor dated the site to the Neolithic but did not see its importance. A popular magazine account says researchers had dismissed the hill as a medieval cemetery. Two retellings, one survey: go back to the report when you can.' },
         { id: 'missed', question: 'Why did nobody dig for thirty years?', answer: 'A surface scatter of broken slabs looked unremarkable without excavation. Surveys record what shows; they cannot see what lies a metre down.' },
       ],
       claims: ['c-gob-survey'],
@@ -321,7 +323,7 @@ const q: Investigation = {
       purpose: 'To date construction, use and filling.',
       provenance: 'Project summary of published dates, paraphrased.',
       translation: 'Paraphrase of the project’s published summary (2016).',
-      text: 'Plaster on the wall of Enclosure D: about 9675–9314 cal BC. Charcoal from fill in another area: about 9127–8763 cal BC. Dates from the fills come out in inverse order, younger material lying deeper than older, so the fill was moved and redeposited, and its dates give only a latest possible date for the filling. The site was abandoned around 8000 BC.',
+      text: 'Plaster on the wall of Enclosure D: about 9745–9314 cal BC. Charcoal and other organic remains from the fills: dates that can come out in inverse order, younger material lying deeper than older, so the fill was moved and redeposited, and its dates give at most a latest possible date for the filling. The site was abandoned around 8000 BC.',
       probes: [
         { id: 'inverse', question: 'Why would fill dates run backwards?', answer: 'If material is dug from older deposits and dumped, or slides downhill, the oldest stuff can end up on top. Normal order (oldest at the bottom) holds only for undisturbed layers.', gives: ['k-gob-normal'] },
         { id: 'plaster', question: 'Why trust the plaster more?', answer: 'Organic material mixed into wall plaster was laid when the wall was finished. It dates the building’s use, not later rubbish.' },
@@ -358,9 +360,9 @@ const q: Investigation = {
       place: 'Antiquity 86',
       purpose: 'To explain how foragers organised monumental building.',
       provenance: 'Published article, paraphrased; the beer evidence as later described by the team.',
-      text: 'Hunter-gatherers came together to carve and raise pillars, and held feasts, probably with beer brewed from wild cereals, which bound communities and fed the work. Six large limestone vessels were tested: the results were partly positive for calcium oxalate, a by-product of steeping and fermenting grain.',
+      text: 'Hunter-gatherers came together to carve and raise pillars, and held feasts, probably with beer brewed from wild cereals, which bound communities and fed the work. Residues from large limestone vessels were tested: a first set of results was partly positive for calcium oxalate, which forms when grain is soaked, mashed and fermented.',
       probes: [
-        { id: 'status', question: 'How firm was the beer evidence?', answer: 'The project’s own blog later called the vessel results preliminary and inconclusive. A good hypothesis, carried by a thin residue.' },
+        { id: 'status', question: 'How firm was the beer evidence?', answer: 'The project’s own blog called the vessel results only preliminary, and asked readers for patience while analysis went on. A good hypothesis, carried by a thin residue.' },
       ],
       claims: ['c-gob-feast'],
     },
@@ -423,9 +425,9 @@ const q: Investigation = {
       place: 'e-Forschungsberichte des DAI 2020 (2)',
       audience: 'Archaeologists and the institute',
       purpose: 'To report recent fieldwork and revise interpretations.',
-      provenance: 'Published report; one sentence quoted, the rest paraphrased.',
-      translation: 'Original English for the quoted sentence; paraphrase for the rest.',
-      text: '“This work is leading to a revision of former interpretations of the prehistoric site which still fuel the popular media image of Göbekli Tepe as home to the »World’s First Temples«.” New observations concern domestic buildings, found in a deep sounding, and the harvesting and distribution of rainwater on the hill.',
+      provenance: 'Published report, paraphrased.',
+      translation: 'Paraphrase of the published summary.',
+      text: 'Recent work is leading the team to revise earlier interpretations of the site, which still feed the popular image of Göbekli Tepe as home to the “World’s First Temples”. The latest observations concern domestic buildings, reached in a deep sounding, and the harvesting and distribution of rainwater on the hill.',
       probes: [
         { id: 'continuity', question: 'Is this the same team that proposed the temple?', answer: 'The same institute, a new coordinator after Schmidt’s death in 2014. Revising your own predecessor’s famous idea in print is a good sign of a working discipline.' },
         { id: 'media', question: 'Why mention the media?', answer: 'Because the slogan outlived the evidence. Popular images of a site can lag a decade behind its trenches.' },
@@ -451,17 +453,17 @@ const q: Investigation = {
     },
     {
       id: 's-gob-slopes',
-      title: '“Built on Rock”: slides and repairs',
+      title: '“Built on Rock”: the hill beneath the buildings',
       kind: 'scholarship',
       authenticity: 'scholarship',
       creator: 'Moritz Kinzel, Lee Clare and Devrim Sönmez',
-      date: '2020 (issued 2021)',
+      date: 'Volume dated 2020',
       place: 'Istanbuler Mitteilungen 70',
       purpose: 'To reconstruct the hill’s Neolithic topography.',
       provenance: 'Published article, paraphrased.',
-      text: 'Parts of the settlement were damaged again and again by slope slides. The inhabitants repaired and remodelled their buildings afterwards. The fill pattern is uneven, heaviest on the uphill side, which suits slides better than one uniform ritual burial.',
+      text: 'The hill’s relief follows the bedrock beneath it. Parts of the settlement were damaged again and again by slope slides, and the inhabitants repaired and remodelled their buildings afterwards. Material brought down by slides suits the fills better than one uniform ritual burial.',
       probes: [
-        { id: 'still', question: 'Has anyone defended deliberate filling since?', answer: 'Yes: the project has described a structured process including deliberate acts. The debate is now about how much was slide and how much was intention.' },
+        { id: 'still', question: 'Has anyone defended deliberate filling since?', answer: 'Some still argue for deliberate acts of filling in at least some buildings. The debate is now about how much was slide and how much was intention.' },
       ],
       claims: ['c-gob-slopes'],
     },
@@ -477,7 +479,7 @@ const q: Investigation = {
       provenance: 'Published article, paraphrased.',
       text: 'The centre points of Enclosures B, C and D form a near-equilateral triangle, which the authors judge unlikely to be chance. They argue the three were planned as a single project.',
       probes: [
-        { id: 'sequence', question: 'Does a planned pattern prove they were built at once?', answer: 'No. A critic noted that one enclosure could have been built first and the others placed around it later. Geometry shows design, not timing.' },
+        { id: 'sequence', question: 'Does a planned pattern prove they were built at once?', answer: 'No. One enclosure could have been built first and the others placed around it later. Geometry shows design, not timing.' },
       ],
       claims: ['c-gob-geometry'],
     },
@@ -675,7 +677,7 @@ const q: Investigation = {
         {
           source: 's-gob-feast',
           lines: [
-            { who: 'p-gob-zoo', text: 'Ah, the beer paper. Lovely idea. The residue tests were partly positive and the team itself later called them inconclusive. There is newer work on the troughs. Spoiler: porridge.' },
+            { who: 'p-gob-zoo', text: 'Ah, the beer paper. Lovely idea. The residue tests were partly positive and the team itself called them only preliminary. There is newer work on the troughs. Spoiler: porridge.' },
           ],
           gives: ['s-gob-troughs'],
         },
@@ -706,7 +708,7 @@ const q: Investigation = {
           label: 'How did the enclosures fill up?',
           requires: ['b-gob-fill'],
           lines: [
-            { who: 'p-gob-architect', text: 'Not in one neat ceremony. The uphill side is worst hit. Slides came down the slope again and again, and people repaired after each. It is all in our paper.' },
+            { who: 'p-gob-architect', text: 'Not in one neat ceremony. Slides came down the slope again and again, and people repaired after each. It is all in our paper.' },
           ],
           gives: ['s-gob-slopes'],
         },
@@ -809,7 +811,7 @@ const q: Investigation = {
         {
           source: 's-gob-troughs',
           lines: [
-            { who: 'p-gob-grinder', text: 'The big stone basins? Hot stones in, grain and water, stir. Food. You thought what? Beer every day? Ha!' },
+            { who: 'p-gob-grinder', text: 'The big stone basins? Grain and water, heat, stir. Food. You thought what? Beer every day? Ha!' },
           ],
         },
       ],
@@ -932,7 +934,7 @@ const q: Investigation = {
     { a: 's-gob-visit', b: 's-gob-survey', type: 'explains', why: 'Schmidt read the survey note and recognised the “gravestones” as T-pillars like those at Nevalı Çori.' },
     { a: 's-gob-fauna', b: 'h-gob-farmers', type: 'undermines', why: 'Every bone is from a wild animal and the plants are wild-type: no sign of farming among the builders.' },
     { a: 's-gob-fauna', b: 's-gob-schmidt', type: 'explains', why: 'Why Schmidt spoke of hunter-gatherers: the food remains show no domestication.' },
-    { a: 's-gob-dates', b: 's-gob-pillar18', type: 'dates', why: 'Plaster on Enclosure D’s wall dates its use to about 9675–9314 cal BC; the fill gives only a latest date for the filling.' },
+    { a: 's-gob-dates', b: 's-gob-pillar18', type: 'dates', why: 'Plaster on Enclosure D’s wall dates its use to about 9700–9300 cal BC; the fill gives at most a latest date for the filling.' },
     { a: 's-gob-grinding', b: 'h-gob-settlement', type: 'supports', why: 'Thousands of standardised grinding tools by the rectangular buildings show daily food processing on the hill.' },
     { a: 's-gob-grinding', b: 'h-gob-temple', type: 'undermines', why: 'A place nobody lived does not need seven thousand tools for everyday cooking.' },
     { a: 's-gob-clare', b: 'h-gob-settlement', type: 'supports', why: 'The current team reports domestic buildings and engineered rainwater supply.' },
@@ -941,7 +943,7 @@ const q: Investigation = {
     { a: 's-gob-slopes', b: 's-gob-schmidt', type: 'contradicts', why: 'Repeated slides and repairs, not one deliberate burial, explain much of the fill.' },
     { a: 's-gob-banning', b: 'h-gob-houses', type: 'supports', why: 'Banning’s argument: impressive, symbol-rich buildings can also be dwellings.' },
     { a: 's-gob-sanctuary', b: 'h-gob-houses', type: 'undermines', why: 'The excavators argue the enclosures’ scale, imagery and furnishings set them apart from any dwelling.' },
-    { a: 's-gob-feast', b: 'h-gob-beer', type: 'supports', why: 'The 2012 paper proposed brewing; six vessels were partly positive for calcium oxalate.' },
+    { a: 's-gob-feast', b: 'h-gob-beer', type: 'supports', why: 'The 2012 paper proposed brewing; a first set of vessel residues was partly positive for calcium oxalate.' },
     { a: 's-gob-troughs', b: 'h-gob-beer', type: 'undermines', why: 'The integrated study finds the troughs were used for cooking cereals, the better-supported explanation.' },
     { a: 's-gob-troughs', b: 's-gob-grinding', type: 'corroborates', why: 'Grinding and cooking equipment point the same way: large-scale, everyday cereal processing.' },
     { a: 's-gob-vance-tally', b: 'h-gob-settlement', type: 'supports', why: 'Vance’s strongest line is right: the tool count means daily cooking on the hill.' },
@@ -1034,7 +1036,7 @@ const q: Investigation = {
     { id: 'j-gob-wild', statement: 'The builders of Enclosure D ate wild, not domestic, animals.', accept: ['established', 'strong'], why: 'Tens of thousands of bones from all levels are of wild species.' },
     { id: 'j-gob-lived', statement: 'People lived on the hill for at least part of each year.', accept: ['strong'], why: 'Domestic buildings, rainwater cisterns and thousands of grinding tools by the rectangular buildings.' },
     { id: 'j-gob-ritual', statement: 'The great enclosures were special buildings for communal ritual, not ordinary houses.', accept: ['plausible'], why: 'Their scale and imagery support it and the excavators defend it, but Banning’s alternative has not been ruled out.' },
-    { id: 'j-gob-beer', statement: 'The builders brewed beer in the stone troughs.', accept: ['uncertain'], why: 'Residue tests were partly positive and called inconclusive; the troughs’ best-supported use is cooking cereals.' },
+    { id: 'j-gob-beer', statement: 'The builders brewed beer in the stone troughs.', accept: ['uncertain'], why: 'Residue tests were partly positive and called only preliminary; the troughs’ best-supported use is cooking cereals.' },
     { id: 'j-gob-buried', statement: 'The enclosures were buried in a single deliberate act.', accept: ['unsupported', 'uncertain'], why: 'Inverse dates, uneven fill and repairs after slope slides tell against a single act; some deliberate filling is still argued.' },
     { id: 'j-gob-yearround', statement: 'A permanent population lived on the hill all year round.', accept: ['uncertain'], why: 'Daily cooking is shown, but no large storage was found and seasonal work feasts are proposed. The evidence cannot yet separate year-round from seasonal living.' },
     { id: 'j-gob-plan', statement: 'Enclosures B, C and D were laid out to one plan.', accept: ['plausible'], why: 'The geometry is striking, but a plan can be followed over time, and the enclosures were rebuilt.' },
@@ -1115,7 +1117,7 @@ const q: Investigation = {
       { name: 'O. Dietrich, M. Heun, J. Notroff, K. Schmidt and M. Zarnkow', work: 'The role of cult and feasting in the emergence of Neolithic communities. New evidence from Göbekli Tepe, south-eastern Turkey', year: 2012, position: 'Feasting, probably with beer, helped foragers organise monumental work.' },
       { name: 'Oliver Dietrich and Jens Notroff', work: 'A sanctuary, or so fair a house? In defense of an archaeology of cult at Pre-Pottery Neolithic Göbekli Tepe', year: 2015, position: 'The enclosures are special-purpose structures of cult and ritual.' },
       { name: 'Lee Clare', work: 'Göbekli Tepe, Turkey. A brief summary of research at a new World Heritage Site (2015–2019)', year: 2020, position: 'Domestic buildings and rainwater harvesting require revising the “World’s First Temples” image.' },
-      { name: 'Moritz Kinzel, Lee Clare and Devrim Sönmez', work: 'Built on Rock – towards a Reconstruction of the “Neolithic” Topography of Göbekli Tepe', year: 2020, position: 'Slope slides repeatedly damaged the settlement, which was repaired and remodelled.' },
+      { name: 'Moritz Kinzel, Lee Clare and Devrim Sönmez', work: 'Built on Rock – Towards a Reconstruction of the ›Neolithic‹ Topography of Göbekli Tepe', year: 2020, position: 'Slope slides repeatedly damaged the settlement, which was repaired and remodelled.' },
       { name: 'Gil Haklay and Avi Gopher', work: 'Geometry and Architectural Planning at Göbekli Tepe, Turkey', year: 2020, position: 'The centres of Enclosures B, C and D form a near-equilateral triangle: a single planned project.' },
     ],
   },
