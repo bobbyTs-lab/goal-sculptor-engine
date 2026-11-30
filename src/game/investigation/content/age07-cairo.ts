@@ -212,7 +212,7 @@ const gold: Investigation = {
       provenance: 'The household’s accounts, kept by the steward.',
       translation: 'Composite teaching document modelled on gift-giving between rulers described in Mamluk sources and in al-ʿUmarī (Levtzion and Hopkins 1981).',
       text: 'Received from the king of Takrur for our master: gold, a load. For the household: gold dust, in bags. Given in return: robes of honour, horses, provisions for the camp. Note: the king asked for camels and stores for the road, paid in gold.',
-      claims: ['c-gold-visit'],
+      claims: ['c-gold-visit', 'c-gold-takrur'],
       probes: [
         { id: 'takrur', question: 'Why does it say “king of Takrur”?', answer: 'Cairenes often called West African kings “of Takrur”, after an older kingdom on the Senegal river. Outsiders’ names travel further than insiders’ corrections.' },
       ],
@@ -743,9 +743,9 @@ const gold: Investigation = {
         by: 'vance',
         objection: 'Al-Umari was a senior official in Cairo with the best informants in the city. He gives figures and a duration. Why not take his numbers?',
         responses: [
-          { move: 'distinguish', text: 'His position makes him a good witness to what Cairo remembered, not to twelve years of exchange rates. His figures are round and hedged: “generally above”, “22 or less”, “about twelve years”.', quality: 2, reply: 'Fair. I was reading his hedges as decimals. That is my habit, not his.' },
-          { move: 'concede', text: 'You are right that he was well placed, so we should probably accept his figures unless something contradicts them.', quality: 1, reply: 'Something does contradict them. You have stopped one step short of looking.' },
-          { move: 'dismiss', text: 'Medieval writers exaggerated everything for effect, so his numbers can simply be thrown out.', quality: 0, reply: 'Then you have no evidence left at all. Weigh the witness; do not shoot him.' },
+          { move: 'distinguish', text: 'He is a good witness to what Cairo remembered, not to twelve years of rates. His own figures are hedged: “generally above”, “or less”, “about”.', quality: 2, reply: 'Fair. I was reading his hedges as decimals. That is my habit, not his.' },
+          { move: 'concede', text: 'You are right that he was very well placed in Cairo, so we should probably accept all of his figures unless something clearly contradicts them.', quality: 1, reply: 'Something does contradict them. You have stopped one step short of looking.' },
+          { move: 'dismiss', text: 'Medieval writers routinely exaggerated numbers for effect; his figures for the mithqal and the twelve years can simply be thrown out.', quality: 0, reply: 'Then you have no evidence left at all. Weigh the witness; do not shoot him.' },
         ],
       },
       {
@@ -753,9 +753,9 @@ const gold: Investigation = {
         evidence: 's-gold-umari-merchants',
         objection: 'His informants were merchants boasting of fleecing the Malians and an emir who hosted the king. What did each have reason to remember?',
         responses: [
-          { move: 'qualify', text: 'The merchants remembered their profits and the emir his royal guest; both enlarge the gold. So I trust the fall during the visit and hold the twelve years as uncertain.', quality: 2, reply: 'Good. You have narrowed your claim to what the chain can carry, and moved your position to do it.', revise: 'pos-short' },
+          { move: 'qualify', text: 'Merchants remembered their profits and the emir his royal guest; both enlarge the gold. I trust the fall during the visit, and doubt the twelve years.', quality: 2, reply: 'Good. You have narrowed your claim to what the chain can carry, and moved your position to do it.', revise: 'pos-short' },
           { move: 'evidence', text: 'The borrowing on the way home shows the gold ran out within months, which makes a twelve-year flood harder to believe.', quality: 2, reply: 'Yes: evidence from inside the same source that strains its own conclusion. Well found.' },
-          { move: 'restate', text: 'Al-Umari says the effect lasted twelve years, and he was a senior official in Cairo who knew the city well.', quality: 0, reply: 'He wrote years later from what others told him. Restating his claim does not answer mine.' },
+          { move: 'restate', text: 'Al-Umari says the effect lasted twelve years, and he was a senior official in Cairo who knew the city and its markets very well.', quality: 0, reply: 'He wrote years later from what others told him. Restating his claim does not answer mine.' },
         ],
       },
       {
@@ -763,18 +763,18 @@ const gold: Investigation = {
         evidence: 's-gold-jacoby',
         objection: 'A mithqal priced in dirhams is a ratio. Silver came and went with Venetian ships. Could your twelve years be silver’s story, not Mali’s?',
         responses: [
-          { move: 'concede', text: 'It could. If silver became more plentiful, gold would stay cheap in dirhams without any Malian gold. Al-Umari’s single cause is the weakest part of his account.', quality: 2, reply: 'Exactly. Follow the grain, and the silver, before you blame the caravan.' },
-          { move: 'counterexample', text: 'Silver flows changed slowly, while the fall in 1324 was sudden, so silver cannot explain any of it.', quality: 1, reply: 'Silver may not explain the sudden fall, but it could explain why the rate stayed low, or did not. Keep the two periods apart.' },
-          { move: 'dismiss', text: 'Venetian silver is a European story and has no place in a question about Mali and Cairo.', quality: 0, reply: 'Cairo’s market did not care whose story it was. Money crossed seas; so must the historian.' },
+          { move: 'concede', text: 'It could. More silver would keep gold cheap in dirhams with no Malian gold at all, so his single cause is the weakest link in the account.', quality: 2, reply: 'Exactly. Follow the grain, and the silver, before you blame the caravan.' },
+          { move: 'counterexample', text: 'Silver flows changed only slowly, while the fall in 1324 was sudden and sharp, so silver cannot explain any part of what happened afterwards.', quality: 1, reply: 'Silver may not explain the sudden fall, but it could explain why the rate stayed low, or did not. Keep the two periods apart.' },
+          { move: 'dismiss', text: 'Venetian silver is a European story: it has no real place in a question about Mali’s king and the markets of Cairo.', quality: 0, reply: 'Cairo’s market did not care whose story it was. Money crossed seas; so must the historian.' },
         ],
       },
       {
         by: 'tavernier',
         objection: 'Al-Umari wrote an encyclopedia of the realms for the Mamluk court. How does the genre shape the anecdote?',
         responses: [
-          { move: 'clarify', text: 'An encyclopedia of realms wants each kingdom to have a memorable mark. For Mali, gold. The twelve years makes Mali’s wealth vivid for Cairene readers; vividness, not measurement, is its job.', quality: 2, reply: 'Well put. A historian of institutions thanks you: genres are institutions too.' },
-          { move: 'evidence', text: 'The Catalan Atlas shows the same golden image of Mali fifty years later, so the genre was simply reflecting a reality.', quality: 1, reply: 'It reflects a reputation, carried by traders. Two images of fame are not a measurement of exchange rates.' },
-          { move: 'restate', text: 'He was a careful official, and an official would not put inaccurate things in a book for the court.', quality: 0, reply: 'Officials write for audiences like anyone else. Careful is not the same as checked.' },
+          { move: 'clarify', text: 'An encyclopedia of realms gives each kingdom a memorable mark; for Mali, gold. The twelve years makes that wealth vivid. Vividness, not measurement, is its job.', quality: 2, reply: 'Well put. A historian of institutions thanks you: genres are institutions too.' },
+          { move: 'evidence', text: 'The Catalan Atlas shows the same golden image of Mali fifty years later, so the genre was simply reflecting a reality that everyone knew.', quality: 1, reply: 'It reflects a reputation, carried by traders. Two images of fame are not a measurement of exchange rates.' },
+          { move: 'restate', text: 'He was a careful senior official, and a careful official would not have put inaccurate figures into a book written for the court.', quality: 0, reply: 'Officials write for audiences like anyone else. Careful is not the same as checked.' },
         ],
       },
     ],
@@ -817,10 +817,10 @@ const gold: Investigation = {
       { id: 'tj-gold-silver', statement: 'The letter is evidence that merchants moved silver into Egypt to buy gold.', accept: ['strong', 'plausible'], why: 'He plans exactly that, in line with the flows Jacoby describes; whether he did it, the letter alone cannot show.' },
     ],
     nextStep: [
-      { text: 'Look for other merchants’ letters and price notes from Alexandria and Cairo over the following years, to see whether cheap gold persisted.', best: true, feedback: 'Yes. Independent, dated prices from several writers can test both the low price and how long it lasted.' },
-      { text: 'Treat this letter as confirming al-Umari’s twelve years, since a foreign merchant had no reason to repeat Cairene stories.', best: false, feedback: 'He wrote in 1325, so he cannot speak to the years after, and he is plainly repeating local talk.' },
-      { text: 'Calculate the profit the merchant would make from his plan, using the prices al-Umari gives for the mithqal.', best: false, feedback: 'That builds on unverified figures from another source. Test the prices before you do arithmetic with them.' },
-      { text: 'Set the letter aside, since a Venetian could not understand Egyptian money well enough to report on it.', best: false, feedback: 'Merchants understood the prices they traded at very well. Weigh him; do not dismiss him.' },
+      { text: 'Look for other merchants’ letters and price notes from Alexandria and Cairo in later years, to see whether cheap gold lasted.', best: true, feedback: 'Yes. Independent, dated prices from several writers can test both the low price and how long it lasted.' },
+      { text: 'Treat this letter as confirming al-Umari’s twelve years, since a foreign merchant had no reason to repeat Cairene stories about it.', best: false, feedback: 'He wrote in 1325, so he cannot speak to the years after, and he is plainly repeating local talk.' },
+      { text: 'Calculate the profit the merchant would make from his plan, using the prices al-Umari gives for the mithqal in those years.', best: false, feedback: 'That builds on unverified figures from another source. Test the prices before you do arithmetic with them.' },
+      { text: 'Set the letter aside, since a Venetian visitor could not understand Egyptian money well enough to report on its prices.', best: false, feedback: 'Merchants understood the prices they traded at very well. Weigh him; do not dismiss him.' },
     ],
   },
 

@@ -713,9 +713,9 @@ const khipu: Investigation = {
       'Meanwhile the Council wants one narrative of conquest, written from Spanish paper. Your village has shown what paper can drop.',
     ],
     positions: [
-      { id: 'pos-numbers', text: 'Khipu recorded numbers; anything else came from the keeper’s memory, so the Spanish record is the real text.', defensible: false, note: 'Once a respectable view, but categories in the cords are now well supported, and the Spanish record is itself a translation.' },
-      { id: 'pos-writing', text: 'Khipu were full writing; colonial records preserve their words.', defensible: false, note: 'Goes far beyond the evidence, and ignores what notaries and interpreters did to readings.' },
-      { id: 'pos-graded', text: 'Numbers are certain, categories well supported, names possible in some cases; colonial records are translations of readings and must be read as such.', defensible: true, note: 'Matches the current state of research and the lesson of your village.' },
+      { id: 'pos-numbers', text: 'Khipu recorded numbers, and anything else came from the keeper’s memory, so the Spanish record of a reading is the real text.', defensible: false, note: 'Once a respectable view, but categories in the cords are now well supported, and the Spanish record is itself a translation.' },
+      { id: 'pos-writing', text: 'Khipu were a full writing system, and colonial records preserve the words that the keepers read from them.', defensible: false, note: 'Goes far beyond the evidence, and ignores what notaries and interpreters did to readings.' },
+      { id: 'pos-graded', text: 'Numbers are certain, categories well supported, names possible in some cases; colonial records are translations of readings.', defensible: true, note: 'Matches the current state of research and the lesson of your village.' },
       { id: 'pos-lost', text: 'Since the reading conventions are lost, nothing reliable can be said about what khipu recorded.', defensible: false, note: 'Too sceptical: the arithmetic is checkable, and matched cases test the rest.' },
     ],
     rounds: [
@@ -723,9 +723,9 @@ const khipu: Investigation = {
         by: 'provost',
         objection: 'The public needs one account it can trust. The inspection is written, signed and sealed. Why complicate the Canon with cords nobody can read?',
         responses: [
-          { move: 'distinguish', text: 'The inspection is not one voice. It holds lords’ answers, households’ testimony and khipu read aloud. Trusting it well means showing those voices, not merging them into a single Spanish one.', quality: 2, reply: 'You make it sound as if trust and complexity could coexist. I am not yet persuaded, but I am listening.' },
-          { move: 'concede', text: 'You are right that the public needs simplicity, so perhaps the Canon should use the Spanish count and add a footnote.', quality: 1, reply: 'A footnote is where inconvenient people go to be forgotten. Is that what you want for Isabel?' },
-          { move: 'dismiss', text: 'The Council’s concerns about public trust are political and have nothing to do with history.', quality: 0, reply: 'Public trust is the reason history is funded at all. Dismissing it will not win you the Council, or the argument.' },
+          { move: 'distinguish', text: 'The inspection is not one voice: it holds lords’ answers, households’ testimony and khipu read aloud. Trust it by showing them, not merging them.', quality: 2, reply: 'You make it sound as if trust and complexity could coexist. I am not yet persuaded, but I am listening.' },
+          { move: 'concede', text: 'You are right that the public needs simplicity, so perhaps the Canon should use the Spanish count and add a careful footnote about the knotted cords.', quality: 1, reply: 'A footnote is where inconvenient people go to be forgotten. Is that what you want for Isabel?' },
+          { move: 'dismiss', text: 'The Council’s worries about public trust are political, and they have nothing whatever to do with the history of this valley.', quality: 0, reply: 'Public trust is the reason history is funded at all. Dismissing it will not win you the Council, or the argument.' },
         ],
       },
       {
@@ -733,9 +733,9 @@ const khipu: Investigation = {
         evidence: 's-khipu-puruchuco',
         objection: 'I said khipu were numbers. Then I saw cords sorted by colour, and accounts that add up across khipus. Fine: structure. But structure isn’t language. Where exactly do you draw the line?',
         responses: [
-          { move: 'clarify', text: 'At what can be checked. Sums and categories can be tested against arithmetic and matched records. Language would need cords that match known words. That is where the evidence thins.', quality: 2, reply: 'A line I can defend in public. I’ll redraft my view. Don’t tell anyone I said “redraft”.' },
-          { move: 'evidence', text: 'Hyland’s Collata khipus suggest names encoded in colour and fibre, so the line should be drawn past numbers and into names.', quality: 1, reply: 'Suggest, yes. One village’s two cords are a promising case, not a settled line.' },
-          { move: 'restate', text: 'Khipu were much more than numbers, and the Spanish failed to understand that, as we have seen today.', quality: 0, reply: 'That is a mood, not a line. Where would you stop claiming?' },
+          { move: 'clarify', text: 'At what can be checked. Sums and categories can be tested against arithmetic and matched records; language would need cords matching known words.', quality: 2, reply: 'A line I can defend in public. I’ll redraft my view. Don’t tell anyone I said “redraft”.' },
+          { move: 'evidence', text: 'Hyland’s Collata khipus suggest names encoded in colour and fibre, so the line should be drawn well past numbers: into names.', quality: 1, reply: 'Suggest, yes. One village’s two cords are a promising case, not a settled line.' },
+          { move: 'restate', text: 'Khipu were much more than numbers, and the Spanish failed to understand that, as everything we have seen today makes clear.', quality: 0, reply: 'That is a mood, not a line. Where would you stop claiming?' },
         ],
       },
       {
@@ -743,27 +743,27 @@ const khipu: Investigation = {
         evidence: 's-khipu-hyland',
         objection: 'Hyland’s case rests on two khipus and on what villagers today say they are. How much weight does it bear?',
         responses: [
-          { move: 'qualify', text: 'Enough to keep the question open, not enough to close it. I hold numbers as certain, categories as well supported and names as possible in some cases.', quality: 2, reply: 'Calibrated, and you have moved your position to say it. That is what I came to hear.', revise: 'pos-graded' },
-          { move: 'counterexample', text: 'Andrés himself said other keepers had ways he was not taught, so practices varied and some may have recorded names.', quality: 1, reply: 'A composite character is not evidence. But the point, that conventions varied locally, is one Salomon makes from real fieldwork.' },
-          { move: 'dismiss', text: 'Modern villagers’ testimony is unreliable, so the whole Collata case can be set aside.', quality: 0, reply: 'Community knowledge is evidence to be weighed, not discarded. Salomon built a book on it.' },
+          { move: 'qualify', text: 'Enough to keep the question open, not to close it: numbers certain, categories well supported, names possible in some cases.', quality: 2, reply: 'Calibrated, and you have moved your position to say it. That is what I came to hear.', revise: 'pos-graded' },
+          { move: 'counterexample', text: 'Andrés himself said other keepers had ways he was not taught, so practices varied, and some keepers may well have recorded names.', quality: 1, reply: 'A composite character is not evidence. But the point, that conventions varied locally, is one Salomon makes from real fieldwork.' },
+          { move: 'dismiss', text: 'Modern villagers’ testimony about old cords is unreliable; the whole Collata case can safely be set aside.', quality: 0, reply: 'Community knowledge is evidence to be weighed, not discarded. Salomon built a book on it.' },
         ],
       },
       {
         by: 'sato',
         objection: 'Most surviving khipus came out of graves and private collections with no record of where. What does that do to everything you have just argued?',
         responses: [
-          { move: 'qualify', text: 'It narrows it. Khipus without context can show arithmetic and structure, but not what was counted. That is why the rare cases matched to written records carry so much weight.', quality: 2, reply: 'Good. Context is the archaeologist’s footnote. Without it the object can only talk about itself.' },
-          { move: 'evidence', text: 'Puruchuco’s khipus came from one excavated site, which is why their accounting could be compared across khipus.', quality: 1, reply: 'Context helped there, yes. Now say what most museum khipus cannot tell us.' },
-          { move: 'restate', text: 'Khipus are still the best Andean records we have, whatever their condition and wherever they came from.', quality: 0, reply: 'Best is not the same as sufficient. Answer the question about context.' },
+          { move: 'qualify', text: 'It narrows it: without context a khipu shows arithmetic and structure, not what was counted. Hence the weight of the rare matched cases.', quality: 2, reply: 'Good. Context is the archaeologist’s footnote. Without it the object can only talk about itself.' },
+          { move: 'evidence', text: 'Puruchuco’s khipus came from one excavated site, which is exactly why their accounting could be compared across several khipus from it.', quality: 1, reply: 'Context helped there, yes. Now say what most museum khipus cannot tell us.' },
+          { move: 'restate', text: 'Khipus are still the best Andean records we have, whatever their condition and wherever they happen to have come from.', quality: 0, reply: 'Best is not the same as sufficient. Answer the question about context.' },
         ],
       },
       {
         by: 'tavernier',
         objection: 'Colonial courts accepted khipu testimony they could not read. Why would a Spanish court do such a thing, and what does that tell you about the record it produced?',
         responses: [
-          { move: 'distinguish', text: 'The court accepted the keeper’s sworn reading, not the cords. The record is legal testimony in Spanish form, shaped by the court’s needs and the interpreter’s choices.', quality: 2, reply: 'Precisely. An institution takes in what it can process and leaves the rest outside the door.' },
+          { move: 'distinguish', text: 'The court accepted the keeper’s sworn reading, not the cords. The record is Spanish legal testimony, shaped by the court’s needs and the interpreter.', quality: 2, reply: 'Precisely. An institution takes in what it can process and leaves the rest outside the door.' },
           { move: 'evidence', text: 'Colonial administration needed Andean counts to set tribute, and khipukamayuq were the people who had them, so courts had to listen.', quality: 1, reply: 'Plausible motive. Now follow it through: what did that need do to what got written down?' },
-          { move: 'restate', text: 'Courts accepted khipu because khipu were accurate records, and the judges recognised that.', quality: 0, reply: 'Judges recognised a sworn witness. Whether they recognised the cords is exactly what we doubt.' },
+          { move: 'restate', text: 'Courts accepted khipu because khipu were accurate records, and the Spanish judges who heard them were quick to recognise that fact.', quality: 0, reply: 'Judges recognised a sworn witness. Whether they recognised the cords is exactly what we doubt.' },
         ],
       },
     ],
@@ -807,10 +807,10 @@ const khipu: Investigation = {
       { id: 'tj-khipu-days', statement: 'The khipu recorded days of labour by category.', accept: ['plausible'], why: 'Recording labour and goods by category fits what khipu are known to do, but we have only the notary’s summary of the reading.' },
     ],
     nextStep: [
-      { text: 'Ask whether the two figures count the same things, and seek other records: other readings, the keeper’s other accounts, testimony from those who served.', best: true, feedback: 'Yes. As in the village, the gap may be in categories rather than honesty; independent records can test both.' },
-      { text: 'Prefer the keeper’s written book, since a Spanish written record is more reliable than cords read aloud.', best: false, feedback: 'That is the Council’s mistake. A written record is also interested, and also selective.' },
-      { text: 'Prefer the khipu reading, since khipukamayuq were trained specialists with no reason to inflate a count.', best: false, feedback: 'Trained, yes; disinterested, no. The lord wanted payment. Weigh both readings against other evidence.' },
-      { text: 'Split the difference at two hundred and seventy days, since the truth usually lies somewhere in the middle.', best: false, feedback: 'The middle is not a method. Find out what each figure counts before doing arithmetic.' },
+      { text: 'Ask whether the two figures count the same things, then seek other records: more readings, the keeper’s accounts, those who served.', best: true, feedback: 'Yes. As in the village, the gap may be in categories rather than honesty; independent records can test both.' },
+      { text: 'Prefer the keeper’s written book, since a Spanish written record is more reliable than cords read aloud in a court.', best: false, feedback: 'That is the Council’s mistake. A written record is also interested, and also selective.' },
+      { text: 'Prefer the khipu reading, since khipukamayuq were trained specialists with no reason at all to inflate a count.', best: false, feedback: 'Trained, yes; disinterested, no. The lord wanted payment. Weigh both readings against other evidence.' },
+      { text: 'Split the difference at two hundred and seventy days, since in disputes like this one the truth usually lies somewhere in the middle.', best: false, feedback: 'The middle is not a method. Find out what each figure counts before doing arithmetic.' },
     ],
   },
 

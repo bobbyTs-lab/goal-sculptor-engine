@@ -743,9 +743,9 @@ const salt: Investigation = {
       'Your town gives you a local case. Use it, and remember what it cannot represent.',
     ],
     positions: [
-      { id: 'pos-impoverish', text: 'The monopolies impoverished the people; the Literati were right.', defensible: false, note: 'Rests heavily on one side’s rhetoric, written up by its sympathiser, and ignores the fiscal case.' },
-      { id: 'pos-necessity', text: 'The monopolies were a fiscal necessity; complaints were scholarly prejudice.', defensible: false, note: 'Dismisses real grievances that your town documents, such as forced purchase of unsuitable tools.' },
-      { id: 'pos-both', text: 'They raised real revenue for real purposes, and their costs fell unevenly on households like Liang’s; the sources cannot measure the net effect.', defensible: true, note: 'Matches both the town’s evidence and the limits of the Discourses.' },
+      { id: 'pos-impoverish', text: 'The monopolies impoverished ordinary people, as the Literati said, and the revenue they raised did not justify that cost.', defensible: false, note: 'Rests heavily on one side’s rhetoric, written up by its sympathiser, and ignores the fiscal case.' },
+      { id: 'pos-necessity', text: 'The monopolies were a fiscal necessity for a state at war, and the complaints made against them were mostly scholarly prejudice.', defensible: false, note: 'Dismisses real grievances that your town documents, such as forced purchase of unsuitable tools.' },
+      { id: 'pos-both', text: 'They paid for real needs, while their costs fell unevenly on households like Liang’s; the sources cannot measure the net effect.', defensible: true, note: 'Matches both the town’s evidence and the limits of the Discourses.' },
       { id: 'pos-local', text: 'Their effects varied by place and season; in our town, logistics more than doctrine drove the spike.', defensible: true, note: 'Defensible for the town, but it must not quietly become a claim about the empire.' },
     ],
     rounds: [
@@ -753,9 +753,9 @@ const salt: Investigation = {
         by: 'okafor',
         objection: 'Who paid? A doubled salt price falls on every household. Does it matter to Mother Liang whether the profit went to the state or to a merchant?',
         responses: [
-          { move: 'distinguish', text: 'To her purse, little; to the explanation, a great deal. The first doubling came from lost carts, the second from an order. Different causes need different remedies.', quality: 2, reply: 'Yes. Incidence and cause are separate questions, and you kept them apart.' },
-          { move: 'concede', text: 'You are right that it makes no real difference to her, so the question of cause hardly matters in the end.', quality: 1, reply: 'It matters to anyone who wants to fix it. Concede the hardship, not the analysis.' },
-          { move: 'dismiss', text: 'Salt was a small part of a farming household’s spending, so the price of salt did not really hurt anyone.', quality: 0, reply: 'Ask Mother Liang. Salt is small until it is unaffordable, and the petition says it was.' },
+          { move: 'distinguish', text: 'To her purse, little. To the explanation, a lot: lost carts caused the first doubling and an order the second, and each needs its own remedy.', quality: 2, reply: 'Yes. Incidence and cause are separate questions, and you kept them apart.' },
+          { move: 'concede', text: 'You are right that it makes no real difference to her purse; for the people who paid, the question of cause hardly matters in the end.', quality: 1, reply: 'It matters to anyone who wants to fix it. Concede the hardship, not the analysis.' },
+          { move: 'dismiss', text: 'Salt was only a small part of what a farming household spent in a year, so even a doubled price cannot really have hurt anyone.', quality: 0, reply: 'Ask Mother Liang. Salt is small until it is unaffordable, and the petition says it was.' },
         ],
       },
       {
@@ -764,8 +764,8 @@ const salt: Investigation = {
         objection: 'Sima Qian, who disliked these policies, still shows the treasury empty after Emperor Wu’s wars. Without the monopolies, what pays for the frontier?',
         responses: [
           { move: 'concede', text: 'Granted: the revenue was real and so was the frontier. My point is narrower: the costs were real too, and they fell on people who were not asked.', quality: 2, reply: 'That is a concession that strengthens you. I will steal it for my Canon draft.' },
-          { move: 'counterexample', text: 'The liquor monopoly was abolished after the debate and the empire survived, so the monopolies were clearly not essential.', quality: 1, reply: 'Liquor went; salt and iron, the big earners, stayed. Your example cuts both ways.' },
-          { move: 'restate', text: 'The monopolies harmed the people, and that is the main thing the evidence shows us about them.', quality: 0, reply: 'Saying it again is not answering my question about who pays for the armies.' },
+          { move: 'counterexample', text: 'The liquor monopoly was abolished after the debate and the frontier still held, so the other monopolies were clearly not essential to its defence either.', quality: 1, reply: 'Liquor went; salt and iron, the big earners, stayed. Your example cuts both ways.' },
+          { move: 'restate', text: 'The monopolies harmed ordinary people: that remains the main thing the evidence shows, whatever the treasury needed.', quality: 0, reply: 'Saying it again is not answering my question about who pays for the armies.' },
         ],
       },
       {
@@ -773,18 +773,18 @@ const salt: Investigation = {
         evidence: 's-salt-ytl-opening',
         objection: 'Your evidence for the people’s suffering is largely a debate written up some thirty years later by a friend of the Literati. What is that evidence of?',
         responses: [
-          { move: 'qualify', text: 'Of what critics could argue at court, and plausibly of grievances they heard. For what actually happened, I lean on the town’s documents and say less about the empire.', quality: 2, reply: 'Good. You have narrowed your claim to what your sources can carry, and changed position to do it.', revise: 'pos-both' },
-          { move: 'evidence', text: 'The villagers’ petition says the same things as the Literati, so the Discourses are confirmed by an independent source.', quality: 1, reply: 'Similar complaints are welcome, but one composite county is not the empire, and petitions have their own scribes.' },
-          { move: 'dismiss', text: 'It is the only detailed source we have for the debate, so we have no choice but to take it at its word.', quality: 0, reply: 'Having only one source is a reason for more caution, not less.' },
+          { move: 'qualify', text: 'Of what critics could argue, and perhaps of grievances they heard. For what happened, I rely on the town’s records and claim less about the empire.', quality: 2, reply: 'Good. You have narrowed your claim to what your sources can carry, and changed position to do it.', revise: 'pos-both' },
+          { move: 'evidence', text: 'The villagers’ petition makes the same complaints as the Literati, so the Discourses are confirmed by an independent source from the countryside.', quality: 1, reply: 'Similar complaints are welcome, but one composite county is not the empire, and petitions have their own scribes.' },
+          { move: 'dismiss', text: 'It is the only detailed account of the debate that survives; historians have no real choice but to take it at its word on these points.', quality: 0, reply: 'Having only one source is a reason for more caution, not less.' },
         ],
       },
       {
         by: 'sato',
         objection: 'Texts say state tools were crude. Do you know the tools were worse, or only that critics said so? What would the ground have to show?',
         responses: [
-          { move: 'clarify', text: 'I know critics said so, and that the shares suited ox teams. Proving “worse” would need tools from before and after the monopoly, from the same region, tested for quality and wear.', quality: 2, reply: 'Now you are designing a study instead of quoting a speech. Good.' },
-          { move: 'evidence', text: 'Excavated monopoly works were large and standardised, which supports the complaint that the tools were made to quota.', quality: 1, reply: 'Standardised, yes. Worse is another claim. Large works can make good iron.' },
-          { move: 'restate', text: 'Both the Discourses and the petition say the tools were crude, and two sources agreeing should be enough.', quality: 0, reply: 'Two sources that share a viewpoint are an echo, not a measurement.' },
+          { move: 'clarify', text: 'Only that critics said so, and that the shares suited ox teams. Proving “worse” needs tools from before and after the monopoly, tested for wear.', quality: 2, reply: 'Now you are designing a study instead of quoting a speech. Good.' },
+          { move: 'evidence', text: 'Excavated monopoly works were large and standardised, which supports the complaint that tools were made to quota and so were worse than those made before.', quality: 1, reply: 'Standardised, yes. Worse is another claim. Large works can make good iron.' },
+          { move: 'restate', text: 'Both the Discourses and the villagers’ petition say the tools were crude, and two sources that agree with each other ought to be enough.', quality: 0, reply: 'Two sources that share a viewpoint are an echo, not a measurement.' },
         ],
       },
     ],
@@ -827,10 +827,10 @@ const salt: Investigation = {
       { id: 'tj-salt-need', statement: 'The frontier garrisons depended on grain carried from the interior.', accept: ['strong', 'established'], why: 'This is the premise of the equable transport and of both sides’ arguments in the debate.' },
     ],
     nextStep: [
-      { text: 'Look for the garrisons’ own grain-issue records and for prices noted in other documents from the same commandery.', best: true, feedback: 'Yes. Independent local records can test the figure and the blame, as the market board and ledger did in your town.' },
-      { text: 'Accept the figure, since an official reporting to the court would not risk inventing numbers.', best: false, feedback: 'Officials reporting upwards had every reason to shape numbers. Check before you accept.' },
-      { text: 'Read what the Literati said about merchants in the Discourses, and use that to decide who was to blame.', best: false, feedback: 'You would be answering one interested source with another. Neither was at the garrison.' },
-      { text: 'Calculate how many carts the frontier needed, using the soldiers’ rations listed in the report.', best: false, feedback: 'A useful exercise later, but it builds on the report’s own claims before you have tested them.' },
+      { text: 'Look for the garrisons’ own grain-issue records, and for prices noted in other documents from that commandery.', best: true, feedback: 'Yes. Independent local records can test the figure and the blame, as the market board and ledger did in your town.' },
+      { text: 'Accept the figure as it stands, since an official reporting to the court would not have risked inventing his numbers.', best: false, feedback: 'Officials reporting upwards had every reason to shape numbers. Check before you accept.' },
+      { text: 'Read what the Literati said about merchants in the Discourses, and use their account to decide who was really to blame.', best: false, feedback: 'You would be answering one interested source with another. Neither was at the garrison.' },
+      { text: 'Calculate how many carts the frontier really needed, using the soldiers’ rations and numbers given in the report itself.', best: false, feedback: 'A useful exercise later, but it builds on the report’s own claims before you have tested them.' },
     ],
   },
 

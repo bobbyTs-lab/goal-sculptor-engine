@@ -875,7 +875,7 @@ const pepper: Investigation = {
     ],
     positions: [
       { id: 'pos-coalition', text: 'A closed coalition of merchants enforced honesty by collective shunning; courts mattered little.', defensible: false, note: 'Greif’s model is a real position, but no document shows the coalition acting, and Barakat went to court first.' },
-      { id: 'pos-courts', text: 'Courts and law enforced honesty; reputation and gossip were incidental.', defensible: false, note: 'An overcorrection: the letters are full of reputation, and Barakat used gossip as a weapon too.' },
+      { id: 'pos-courts', text: 'Courts and law enforced honesty, and reputation and gossip were incidental to how these merchants managed agents.', defensible: false, note: 'An overcorrection: the letters are full of reputation, and Barakat used gossip as a weapon too.' },
       { id: 'pos-mixed', text: 'Merchants combined friendship, reputation and formal legal tools, choosing among them case by case.', defensible: true, note: 'Close to Goldberg’s reading, and to what this case shows.' },
       { id: 'pos-friendship', text: 'Trust rested chiefly on bilateral “formal friendship”, with gossip and courts as back-ups.', defensible: true, note: 'Defensible if it gives courts and reputation a real role; it describes practice better than enforcement.' },
     ],
@@ -884,9 +884,9 @@ const pepper: Investigation = {
         by: 'tavernier',
         objection: 'If merchants relied on courts, why do their letters spend so much ink on honour, rumour and shame? Greif read exactly that ink.',
         responses: [
-          { move: 'distinguish', text: 'Honour and courts were not rivals. Barakat petitioned the court and wrote to Aden in the same month: the deposition fixed a fact, and gossip carried it.', quality: 2, reply: 'Good. You separate what each instrument did, instead of crowning one of them.' },
-          { move: 'concede', text: 'That is fair; the letters are full of reputation, so perhaps courts mattered less to these merchants than I first claimed.', quality: 1, reply: 'You concede the ink, but not what the ink was for. Ask what the court gave Barakat that gossip could not.' },
-          { move: 'dismiss', text: 'Letters exaggerate everything, so what merchants wrote about honour and shame can safely be ignored by historians.', quality: 0, reply: 'Then you have thrown away most of your evidence. Exaggeration is something to read, not a reason to stop reading.' },
+          { move: 'distinguish', text: 'Honour and courts were not rivals. Barakat went to court and wrote to Aden in one month: the deposition fixed a fact, and gossip spread it.', quality: 2, reply: 'Good. You separate what each instrument did, instead of crowning one of them.' },
+          { move: 'concede', text: 'That is fair; the letters are full of reputation and honour, so perhaps courts mattered rather less to these merchants than I first claimed.', quality: 1, reply: 'You concede the ink, but not what the ink was for. Ask what the court gave Barakat that gossip could not.' },
+          { move: 'dismiss', text: 'Letters exaggerate everything, so what merchants wrote about honour, rumour and shame can safely be set aside by historians.', quality: 0, reply: 'Then you have thrown away most of your evidence. Exaggeration is something to read, not a reason to stop reading.' },
         ],
       },
       {
@@ -894,9 +894,9 @@ const pepper: Investigation = {
         evidence: 's-pepper-deposition',
         objection: 'Here is your court: one traveller’s deposition, months after the event. Did it enforce anything? Or did it simply give Barakat ammunition for gossip?',
         responses: [
-          { move: 'qualify', text: 'Both. The deposition enforced nothing by itself, yet it turned rumour into a record a judge could use. Courts and reputation worked together here.', quality: 2, reply: 'Yes. And notice you have moved your position. That is allowed, and in this room it is admired.', revise: 'pos-mixed' },
+          { move: 'qualify', text: 'Both. The deposition enforced nothing alone, but it turned rumour into a record a judge could use: courts and reputation worked together.', quality: 2, reply: 'Yes. And notice you have moved your position. That is allowed, and in this room it is admired.', revise: 'pos-mixed' },
           { move: 'evidence', text: 'It fixed the fact of the sale in a form any court could read later, which is the kind of testimony Goldberg finds merchants using with letters.', quality: 2, reply: 'Well grounded. You use the document for what it can do, not for what Barakat wanted it to do.' },
-          { move: 'restate', text: 'Courts enforced contracts in the medieval Mediterranean; that is simply what courts were for in this period.', quality: 0, reply: 'That is a definition, not an answer. What did this court actually do in this case?' },
+          { move: 'restate', text: 'Courts enforced contracts in the medieval Mediterranean; that is simply what courts were for, here as everywhere else in the period.', quality: 0, reply: 'That is a definition, not an answer. What did this court actually do in this case?' },
         ],
       },
       {
@@ -904,27 +904,27 @@ const pepper: Investigation = {
         evidence: 's-pepper-gossip',
         objection: 'Barakat asks the merchants of Aden to refuse the man “so much as a grain of salt”. That is a coalition sanction. Greif predicted exactly this.',
         responses: [
-          { move: 'distinguish', text: 'It is reputation, not yet a coalition. Greif needs a closed group that punishes collectively; this letter is one angry man’s request, and we never see anyone act on it.', quality: 2, reply: 'Fair hit. You conceded the mechanism and denied the institution. I may borrow that.' },
-          { move: 'concede', text: 'Yes, I accept that this letter is a coalition at work, and so Greif’s model fits the case better than I thought.', quality: 1, reply: 'Generous, but too quick. A threat is evidence of a hope, not of an institution that delivered.' },
-          { move: 'counterexample', text: 'Barakat also went to court and to the Muslim notaries by the mosque, so the coalition, if there was one, plainly was not enough.', quality: 1, reply: 'The court is real evidence. The notaries are your inference: we only saw them working, not working for Barakat.' },
+          { move: 'distinguish', text: 'Reputation, not yet a coalition. Greif needs a closed group that punishes together; this is one angry man’s request, and nobody is seen acting on it.', quality: 2, reply: 'Fair hit. You conceded the mechanism and denied the institution. I may borrow that.' },
+          { move: 'concede', text: 'Yes, I accept that this letter shows a coalition at work: Greif’s model fits the case rather better than I had first thought.', quality: 1, reply: 'Generous, but too quick. A threat is evidence of a hope, not of an institution that delivered.' },
+          { move: 'counterexample', text: 'Barakat also went to court and to the Muslim notaries by the mosque, so the coalition, if there was one, plainly was not enough by itself.', quality: 1, reply: 'The court is real evidence. The notaries are your inference: we only saw them working, not working for Barakat.' },
         ],
       },
       {
         by: 'wren',
         objection: 'Every letter you cite survived because someone threw it away in a synagogue storeroom. Can a discard pile tell you how trust was usually enforced?',
         responses: [
-          { move: 'qualify', text: 'Only with care. The geniza overrepresents Fustat households and letters that reached Fustat. It shows which tools were used, not how often each one settled a dispute.', quality: 2, reply: 'That is the right size of claim. Keep it that size when the Council asks you to make it bigger.' },
-          { move: 'dismiss', text: 'The geniza holds hundreds of thousands of fragments, so any bias in what survived will simply average itself out.', quality: 0, reply: 'Size does not cure bias. A very large biased sample is a very confident mistake.' },
-          { move: 'clarify', text: 'It depends what “usually” means. Among Fustat’s Jewish merchants, perhaps; for all traders on these routes, we cannot say.', quality: 1, reply: 'Good instinct to define terms. Now say why: who is missing from the storeroom?' },
+          { move: 'qualify', text: 'Only with care: it overrepresents Fustat households and letters that reached Fustat. It shows which tools were used, not how often each one worked.', quality: 2, reply: 'That is the right size of claim. Keep it that size when the Council asks you to make it bigger.' },
+          { move: 'dismiss', text: 'The geniza holds hundreds of thousands of fragments, so any bias in what happened to survive will simply average itself out across so large a collection.', quality: 0, reply: 'Size does not cure bias. A very large biased sample is a very confident mistake.' },
+          { move: 'clarify', text: 'It depends what “usually” means. Among Fustat’s Jewish merchants, perhaps it can; for all the traders on these routes, we cannot say.', quality: 1, reply: 'Good instinct to define terms. Now say why: who is missing from the storeroom?' },
         ],
       },
       {
         by: 'tavernier',
         objection: 'Greif studied eleventh-century Mediterranean traders. Your case is an India partnership of the 1140s. Are you entitled to use either as evidence about the other?',
         responses: [
-          { move: 'distinguish', text: 'Not directly. Period, route and partners differ. My case tests whether a coalition is needed to explain one dispute; it cannot overturn a model of another century alone.', quality: 2, reply: 'Precisely judged. A single case can embarrass a theory without refuting it.' },
-          { move: 'evidence', text: 'The same Geniza holds both groups of letters, and both groups show agents given discretion, so the comparison is safe enough.', quality: 1, reply: 'Shared archive, shared habits: that helps. But “safe enough” is doing a lot of quiet work there.' },
-          { move: 'restate', text: 'Medieval traders were medieval traders, and human nature does not change very much between one century and the next.', quality: 0, reply: 'Human nature is the historian’s least useful constant. Institutions change; that is the whole question.' },
+          { move: 'distinguish', text: 'Not directly: period, route and partners differ. One case can show a coalition was not needed here; it cannot overturn a model of another century.', quality: 2, reply: 'Precisely judged. A single case can embarrass a theory without refuting it.' },
+          { move: 'evidence', text: 'The same Geniza holds both groups of letters, and both show agents being given discretion; the comparison is safe enough for now.', quality: 1, reply: 'Shared archive, shared habits: that helps. But “safe enough” is doing a lot of quiet work there.' },
+          { move: 'restate', text: 'Medieval traders were medieval traders, and human nature does not change very much from one century to the next, so the comparison holds.', quality: 0, reply: 'Human nature is the historian’s least useful constant. Institutions change; that is the whole question.' },
         ],
       },
     ],
@@ -968,10 +968,10 @@ const pepper: Investigation = {
       { id: 'tj-pepper-route', statement: 'The letter shows goods for India moving by the Qus to ʿAydhāb road.', accept: ['strong', 'established'], why: 'Its geography matches the well-attested route, whatever happened to the copper.' },
     ],
     nextStep: [
-      { text: 'Look for other copies, for letters from others who used that caravan, and ask the brother-in-law to testify before a court.', best: true, feedback: 'Yes. Independent reports and a deposition from someone who travelled the road could test a single hearsay letter.' },
-      { text: 'Write the copper off as lost and send the fifty dinars at once, since agents report losses honestly as a rule.', best: false, feedback: 'You would be trusting one hearsay report from someone who wants your money. Check first; the season can wait a few days.' },
-      { text: 'Write to every merchant in Aden at once that the agent is a thief, so that nobody will trust him with goods.', best: false, feedback: 'That is Barakat’s mistake. Reputation is a weapon that wounds the innocent as easily as the guilty.' },
-      { text: 'Compare the price of copper in Fustat and Aden that year, to see whether the agent had a motive to sell it.', best: false, feedback: 'Prices can suggest a motive, but they cannot tell you whether the caravan was attacked. Start with witnesses.' },
+      { text: 'Look for other copies and for letters from others on that caravan, and ask the brother-in-law to testify before a court.', best: true, feedback: 'Yes. Independent reports and a deposition from someone who travelled the road could test a single hearsay letter.' },
+      { text: 'Write the copper off as lost and send the fifty dinars at once, since agents usually report their losses honestly.', best: false, feedback: 'You would be trusting one hearsay report from someone who wants your money. Check first; the season can wait a few days.' },
+      { text: 'Write to every merchant in Aden at once that the agent is a thief, so that nobody there will trust him with goods again.', best: false, feedback: 'That is Barakat’s mistake. Reputation is a weapon that wounds the innocent as easily as the guilty.' },
+      { text: 'Compare the price of copper in Fustat and in Aden that year, to see whether the agent had a motive to sell it secretly.', best: false, feedback: 'Prices can suggest a motive, but they cannot tell you whether the caravan was attacked. Start with witnesses.' },
     ],
   },
 
