@@ -67,6 +67,8 @@ export type Place = { kind: 'archive' } | { kind: 'investigation'; quest: string
 interface DirectorState {
   prologueSeen: boolean;
   scenesSeen: string[];
+  /** Maps whose establishing sequence has played. */
+  cinematicsSeen?: string[];
   /** Quest whose portal is open in the Archive. */
   current?: string;
 }
@@ -140,7 +142,7 @@ export class Director {
     if (!this.st.prologueSeen) {
       this.st.prologueSeen = true;
       this.game.persist();
-      this.playStory('prologue', () => maybeOfferDiagnostic(this.game));
+      this.establish('archive', () => this.playStory('prologue', () => maybeOfferDiagnostic(this.game)));
     }
     return true;
   }
@@ -159,9 +161,20 @@ export class Director {
     this.placeSound();
     if (first) music.sting('age');
     if (first) {
-      this.playStory(`before-age-${q.age}`, () => this.narrate(q.premise, q.title, () => offerRecollection(this.game, 'chapter-start', [`age:${q.age}`, q.title])));
+      this.establish(q.map, () =>
+        this.playStory(`before-age-${q.age}`, () => this.narrate(q.premise, q.title, () => offerRecollection(this.game, 'chapter-start', [`age:${q.age}`, q.title]))),
+      );
     }
     return true;
+  }
+
+  /** The map's establishing sequence, once per map; then continue. */
+  establish(mapId: string, then: () => void) {
+    const seen = (this.st.cinematicsSeen = this.st.cinematicsSeen || []);
+    if (!this.town || seen.includes(mapId)) return then();
+    seen.push(mapId);
+    this.game.persist();
+    if (!this.town.playCinematic(mapId, then)) then();
   }
 
   leaveTown() {

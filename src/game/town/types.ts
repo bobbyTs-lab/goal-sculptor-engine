@@ -67,6 +67,12 @@ export interface TownEngine {
   render(): void;
   /** Freeze movement (while an overlay is open). */
   setPaused(p: boolean): void;
+  /**
+   * Play the loaded map's establishing sequence; onDone fires when it ends or
+   * is skipped (at once if none, or under reduced motion). Returns whether it plays.
+   */
+  playCinematic(mapId: string, onDone?: () => void): boolean;
+  readonly cinematicPlaying: boolean;
   destroy(): void;
 }
 

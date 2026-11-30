@@ -21,6 +21,7 @@ import { compileMap, type Compiled, type Obj } from './compile';
 import { paintChar, paintAnimal, PLAYER_LOOK, CW, CH, FOOT, DIRS, type Dir } from './chars';
 import { getMap, MAPS } from './maps';
 import { h2 } from './kit/paint';
+import { cinematicFor, cinematicDuration, cinematicPose, letterbox, captionAlpha, lampTimes, BAR_H, LAMP_RAMP, type Cinematic, type CamKey } from './cinematics';
 
 /* ------------------------------- characters ------------------------------- */
 
@@ -220,8 +221,40 @@ export interface TownDebug {
   setTime(sec: number): void;
 }
 
-export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug } {
+/**
+ * Era-entry establishing sequences (see cinematics.ts). Not yet part of the
+ * TownEngine interface in types.ts; the integrator adds these two members.
+ */
+export interface TownCinematics {
+  /**
+   * Play the establishing sequence for mapId (which must be the loaded map).
+   * Calls onDone when it ends or is skipped (Z, Enter or Escape). Returns
+   * false and calls onDone at once when there is no sequence or map, the map
+   * is not the one loaded, or reduced motion is on.
+   */
+  playCinematic(mapId: string, onDone?: () => void): boolean;
+  /** True while a sequence is playing (input is reserved for skipping). */
+  readonly cinematicPlaying: boolean;
+}
+
+interface CineState {
+  id: string;
+  def: Cinematic;
+  shots: Cinematic['shots'];
+  keys: CamKey[];
+  total: number;
+  t: number;
+  onDone?: () => void;
+  /** Lights and objects → the second they come on (lamps lighting one by one). */
+  lamp: Map<object, number> | null;
+  crowd: Body[];
+  pose: CamKey;
+}
+
+export function createTown(cb: TownCallbacks): TownEngine & TownCinematics & { __debug: TownDebug } {
   const [canvas, ctx] = mk(TW, TH);
+  const [zoomC, zctx] = mk(TW, TH);
+  const captionCache = new Map<string, HTMLCanvasElement>();
   ctx.imageSmoothingEnabled = false;
   const [lightC, lctx] = mk(TW, TH);
   const [emisC, ectx] = mk(TW, TH);
@@ -341,6 +374,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
   let particles: Particle[] = [];
   let destroyed = false;
   let unlitActive = false;
+  let cine: CineState | null = null;
   const SWEEP = 1.9;
 
   function buildStatic() {
@@ -468,9 +502,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
   }
 
   function camTarget() {
-    const W = cur!.W;
-    const H = cur!.H;
-    let x = player.x - TW / 2;
+    const x = player.x - TW / 2;
     let y = player.y - elevationAt(cur!.grid, player.x, player.y - 2) - TH / 2 - 8;
     const bd = cur!.backdrop;
     if (bd) {
@@ -478,9 +510,203 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       const k = Math.max(0, Math.min(1, (bd.horizon + 260 - player.y) / 140));
       y -= k * k * (3 - 2 * k) * 96;
     }
+    return clampCam(x, y);
+  }
+
+  function clampCam(x: number, y: number) {
+    const W = cur!.W;
+    const H = cur!.H;
     x = W <= TW ? (W - TW) / 2 : Math.max(0, Math.min(W - TW, x));
     y = H <= TH ? (H - TH) / 2 : Math.max(0, Math.min(H - TH, y));
     return { x, y };
+  }
+
+  /* ------------------------------- cinematics ------------------------------ */
+
+  function playCinematic(mapId: string, onDone?: () => void): boolean {
+    if (cine) endCinematic(false);
+    const def = cinematicFor(mapId);
+    if (!cur || destroyed || reduce || !def || cur.map.id !== mapId) {
+      onDone?.();
+      return false;
+    }
+    const m = cur.map;
+    const shots = def.shots.filter((s) => !!m.anchors[s.anchor]);
+    if (!shots.length) {
+      onDone?.();
+      return false;
+    }
+    const keys: CamKey[] = shots.map((s) => {
+      const p = anchorPx(m.anchors[s.anchor]);
+      const c = clampCam(p.x + (s.dx ?? 0) * T - TW / 2, p.y + (s.dy ?? 0) * T - TH / 2 - 8);
+      return { x: c.x, y: c.y, zoom: s.zoom ?? 1 };
+    });
+    const total = cinematicDuration({ shots });
+    let lamp: Map<object, number> | null = null;
+    if (def.lamps && m.time !== 'day') {
+      lamp = new Map();
+      const start = anchorPx(m.anchors[shots[0].anchor]);
+      const objs = cur.objs.filter((o) => o.emis.some(Boolean));
+      const pts = [...cur.lights.map((l) => ({ x: l.x, y: l.y })), ...objs.map((o) => ({ x: o.wx + o.w / 2, y: o.wy + o.ay }))];
+      const times = lampTimes(pts, start, total);
+      cur.lights.forEach((l, i) => lamp!.set(l, times[i]));
+      objs.forEach((o, i) => lamp!.set(o, times[cur!.lights.length + i]));
+    }
+    const crowd: Body[] = [];
+    for (const c of def.crowd ?? []) {
+      const a = m.anchors[c.anchor];
+      if (!a || !c.looks.length) continue;
+      const p = anchorPx(a);
+      const r = (c.radius ?? 3) * T;
+      for (let k = 0; k < c.n; k++) {
+        for (let tries = 0; tries < 24; tries++) {
+          const x = p.x + (Math.random() * 2 - 1) * r;
+          const y = p.y + 4 + (Math.random() * 2 - 1) * r * 0.6;
+          if (!canStand(cur.grid, x, y)) continue;
+          crowd.push({
+            id: `cine-${c.anchor}-${k}`,
+            name: '',
+            kind: 'extra',
+            x,
+            y,
+            dir: k % 2 ? 'left' : 'right',
+            moving: false,
+            anim: k * 0.9,
+            sheet: lookSheet(c.looks[k % c.looks.length]),
+            home: { x, y },
+            wander: r,
+            wait: 0.2 + k * 0.35,
+            bubble: false,
+            speed: 20 + (k % 3) * 4,
+            lookKey: 'cine',
+            small: false,
+          });
+          break;
+        }
+      }
+    }
+    extras.push(...crowd);
+    cine = { id: mapId, def, shots, keys, total, t: 0, onDone, lamp, crowd, pose: { ...keys[0] } };
+    cam.x = keys[0].x;
+    cam.y = keys[0].y;
+    near = null;
+    if (lastLabel !== null) {
+      lastLabel = null;
+      cb.onNear?.(null);
+    }
+    return true;
+  }
+
+  /** Finish the sequence: drop its passers-by, hand the camera back, call onDone. */
+  function endCinematic(skipped: boolean) {
+    const c = cine;
+    if (!c) return;
+    cine = null;
+    if (c.crowd.length) extras = extras.filter((e) => !c.crowd.includes(e));
+    if (cur && !destroyed) {
+      if (skipped) snapCamera();
+      else {
+        cam.x = c.pose.x;
+        cam.y = c.pose.y;
+      }
+    }
+    c.onDone?.();
+  }
+
+  function updateCinematic(dt: number, input: Input) {
+    const c = cine!;
+    // skip keys belong to an open overlay while the town is paused
+    if (!paused && (input.hit('confirm') || input.hit('menu'))) {
+      endCinematic(true);
+      return;
+    }
+    if (!paused) c.t += dt;
+    const end = camTarget();
+    const pose = cinematicPose(c.shots, c.keys, { x: end.x, y: end.y, zoom: 1 }, c.t);
+    c.pose = pose;
+    cam.x = pose.x;
+    cam.y = pose.y;
+    player.moving = false;
+    player.anim += dt * 1.6;
+    for (const n of npcs.values()) {
+      if (!paused) think(n, dt);
+      n.anim += dt * (n.moving ? 7 : 1.4);
+    }
+    for (const e of extras) {
+      if (!paused) think(e, dt);
+      e.anim += dt * (e.moving ? 7 : 1.2);
+    }
+    for (const [r, t0] of sweeps) if (t - t0 > SWEEP) sweeps.delete(r);
+    updateParticles(dt);
+    if (pose.done) endCinematic(false);
+  }
+
+  /** How far a lamp or window has come on (0–1) while lamps are lighting. */
+  function lampK(key: object): number {
+    const on = cine?.lamp?.get(key);
+    if (on === undefined) return 1;
+    return Math.max(0, Math.min(1, (cine!.t - on) / LAMP_RAMP));
+  }
+
+  function captionSprite(text: string): HTMLCanvasElement {
+    let c = captionCache.get(text);
+    if (c) return c;
+    const [cv, g] = mk(measure(text) + 4, 13);
+    drawText(g, text, 2, 0, '#f6e2a8', { shadow: '#0a0814' });
+    captionCache.set(text, cv);
+    c = cv;
+    return c;
+  }
+
+  /** Push-in, letterbox, caption and the skip hint, over the finished frame. */
+  function drawCinematic() {
+    const c = cine!;
+    const z = Math.max(1, c.pose.zoom);
+    ctx.save();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    if (z > 1.001) {
+      zctx.clearRect(0, 0, TW, TH);
+      zctx.drawImage(canvas, 0, 0);
+      const sw = TW / z;
+      const sh = TH / z;
+      ctx.imageSmoothingEnabled = true;
+      ctx.drawImage(zoomC, (TW - sw) / 2, (TH - sh) / 2, sw, sh, 0, 0, TW, TH);
+      ctx.imageSmoothingEnabled = false;
+    }
+    const bar = Math.round(BAR_H * letterbox(c.t, c.total));
+    if (bar > 0) {
+      ctx.fillStyle = '#05040a';
+      ctx.fillRect(0, 0, TW, bar);
+      ctx.fillRect(0, TH - bar, TW, bar);
+      ctx.fillStyle = 'rgba(232,200,120,0.28)';
+      ctx.fillRect(0, bar - 1, TW, 1);
+      ctx.fillRect(0, TH - bar, TW, 1);
+    }
+    const a = captionAlpha(c.t, c.total);
+    if (a > 0.01 && bar > 12) {
+      const spr = captionSprite(c.def.caption);
+      const s = spr.width * 2 <= TW - 24 ? 2 : 1;
+      const w = spr.width * s;
+      const h = spr.height * s;
+      const x = Math.round((TW - w) / 2);
+      const y = Math.round(TH - bar + (bar - h) / 2) + s;
+      ctx.globalAlpha = a;
+      ctx.drawImage(spr, x, y, w, h);
+      // flanking rules
+      const ry = Math.round(TH - bar / 2);
+      const rule = Math.min(46, x - 10);
+      if (rule > 8) {
+        ctx.fillStyle = 'rgba(232,200,120,0.55)';
+        ctx.fillRect(x - rule - 6, ry, rule, 1);
+        ctx.fillRect(x + w + 6, ry, rule, 1);
+      }
+    }
+    if (bar > 12) {
+      ctx.globalAlpha = Math.min(1, bar / BAR_H) * 0.75;
+      drawText(ctx, 'Z  Skip', TW - 8, Math.round((bar - 11) / 2), '#b8ac90', { align: 'right' });
+    }
+    ctx.restore();
   }
 
   /* --------------------------------- setup --------------------------------- */
@@ -490,6 +716,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     if (!def) return;
     const changed = !cur || cur.map.id !== def.id;
     reduce = !!s.reduceMotion;
+    if (cine && (changed || reduce)) endCinematic(true);
     if (changed) {
       cur = compiled(def.id);
       if (!cur) return;
@@ -645,6 +872,10 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     if (!cur || destroyed) return;
     dt = Math.max(0, Math.min(dt || 0, 0.05));
     t += dt;
+    if (cine) {
+      updateCinematic(dt, input);
+      return;
+    }
     const g = cur.grid;
     if (!paused) {
       let dx = 0;
@@ -1063,7 +1294,15 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       uctx.globalCompositeOperation = 'source-over';
     }
     const em = o.emis[fi];
-    if (em) ectx.drawImage(em, sx, sy);
+    if (em) {
+      const k = cine?.lamp ? lampK(o) : 1;
+      if (k >= 1) ectx.drawImage(em, sx, sy);
+      else if (k > 0) {
+        ectx.globalAlpha = k;
+        ectx.drawImage(em, sx, sy);
+        ectx.globalAlpha = 1;
+      }
+    }
     if (st === 'sweep' && o.sketch) {
       drawSketchOver(uctx, o.region!, cx, cy, () => uctx.drawImage(o.sketch!, sx, sy));
       drawSketchOver(ectx, o.region!, cx, cy, () => {
@@ -1078,7 +1317,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     const pal = cur.pal;
     let cx = cam.x;
     let cy = cam.y;
-    if (!reduce && !player.moving) {
+    if (!reduce && !player.moving && !cine) {
       // a slow, tiny drift keeps the diorama alive
       cx += Math.sin(t * 0.21) * 0.8;
       cy += Math.sin(t * 0.17 + 1) * 0.6;
@@ -1168,6 +1407,10 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       let i = l.i * lm;
       if (l.flicker && !reduce) i *= 1 - l.flicker * (0.5 + 0.5 * Math.sin(t * 9 + l.phase) * Math.sin(t * 5.3 + l.phase * 1.7));
       if (st === 'sweep') i *= sweepFront(l.region!);
+      if (cine?.lamp) {
+        i *= lampK(l);
+        if (i <= 0.001) continue;
+      }
       const spr = lightSprite(l.color);
       lctx.globalAlpha = Math.min(1, i);
       lctx.drawImage(spr, sx - l.r, sy - l.r, l.r * 2, l.r * 2);
@@ -1304,7 +1547,8 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     ctx.drawImage(vigC, 0, 0);
 
     /* --------------------------- bubbles and prompt -------------------------- */
-    drawUI(cx, cy);
+    if (cine) drawCinematic();
+    else drawUI(cx, cy);
   }
 
   function drawParticles(cx: number, cy: number) {
@@ -1470,7 +1714,7 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
       snapCamera();
     },
     info() {
-      return { map: cur?.map.id ?? null, x: player.x, y: player.y, cam: { ...cam }, near: near?.label ?? null, lights: cur?.lights.length ?? 0, objs: cur?.objs.length ?? 0, filter: filterOK, particles: particles.length };
+      return { map: cur?.map.id ?? null, x: player.x, y: player.y, cam: { ...cam }, near: near?.label ?? null, lights: cur?.lights.length ?? 0, objs: cur?.objs.length ?? 0, filter: filterOK, particles: particles.length, cinematic: cine ? { id: cine.id, t: cine.t, total: cine.total, shot: (cine.pose as CamKey & { shot?: number }).shot ?? 0 } : null };
     },
     setTime(sec: number) {
       t = sec;
@@ -1486,8 +1730,13 @@ export function createTown(cb: TownCallbacks): TownEngine & { __debug: TownDebug
     setPaused(p: boolean) {
       paused = p;
     },
+    playCinematic,
+    get cinematicPlaying() {
+      return !!cine;
+    },
     destroy() {
       destroyed = true;
+      cine = null;
       npcs.clear();
       extras = [];
       particles = [];
