@@ -26,7 +26,7 @@ type Book =
 
 const SPINE_COLOURS = ['#6a2c2c', '#2c4a6a', '#3a5a32', '#5a3a6a', '#7a5228', '#2a5a5a', '#6a4a2a', '#4a2a3a', '#33405a', '#5a2a1e'];
 
-function Spine({ label, seed, onClick, wide, done }: { label: string; seed: string; onClick: () => void; wide?: boolean; done?: boolean }) {
+function Spine({ label, seed, onClick, wide, done, kind = 'book' }: { label: string; seed: string; onClick: () => void; wide?: boolean; done?: boolean; kind?: string }) {
   const h = hash(seed);
   const style = {
     ['--c' as string]: SPINE_COLOURS[h % SPINE_COLOURS.length],
@@ -34,7 +34,7 @@ function Spine({ label, seed, onClick, wide, done }: { label: string; seed: stri
     ['--w' as string]: `${(wide ? 58 : 44) + ((h >> 5) % 8)}px`,
   } as React.CSSProperties;
   return (
-    <button className={`cx-spine ${h % 11 === 0 ? 'lean' : ''}`} style={style} onClick={onClick} title={label} aria-label={`Open: ${label}`}>
+    <button className={`cx-spine ${h % 11 === 0 ? 'lean' : ''}`} style={style} onClick={onClick} title={label} aria-label={`Open the ${kind}: ${label}`}>
       {label}
       {done ? <span className="done"> ✓</span> : null}
     </button>
@@ -76,19 +76,19 @@ export function Shelves({ game, cat, visible, openRecord }: { game: Game; cat: C
           <Spine
             key={c.name}
             label={c.name.replace(/^Classic Archive: /, 'Classic Archive · ').replace(/^Case file: /, 'Case file · ')}
-            seed={c.name}
+            seed={c.name} kind="collection"
             onClick={() => setBook({ kind: 'collection', name: c.name })}
           />
         ))}
       </Shelf>
       <Shelf label="Chronologies">
         {cat.ages.map((a) => (
-          <Spine key={a.num} label={`${roman(a.num)} · ${a.title}`} seed={`chrono${a.num}`} onClick={() => setBook({ kind: 'chronology', age: a.num })} />
+          <Spine key={a.num} label={`${roman(a.num)} · ${a.title}`} seed={`chrono${a.num}`} kind="chronology" onClick={() => setBook({ kind: 'chronology', age: a.num })} />
         ))}
       </Shelf>
       <Shelf label="Historiographical essays">
         {cat.ages.map((a) => (
-          <Spine key={a.num} label={`${roman(a.num)} · ${a.title}`} seed={`essay${a.num}`} onClick={() => setBook({ kind: 'essay', age: a.num })} />
+          <Spine key={a.num} label={`${roman(a.num)} · ${a.title}`} seed={`essay${a.num}`} kind="essay" onClick={() => setBook({ kind: 'essay', age: a.num })} />
         ))}
       </Shelf>
       <Shelf label="Method, maps, lives and words">

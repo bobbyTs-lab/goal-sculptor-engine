@@ -67,7 +67,7 @@ export function RecordFolio({
   if (r.subjects.length) rows.push(['Subjects', r.subjects.join('; ')]);
   if (r.regions.length) rows.push(['Regions', r.regions.join('; ')]);
   if (r.ages.length) rows.push(['Age', r.ages.map((a) => `${ageLabel(a)}: ${cat.ages.find((x) => x.num === a)?.title || ''}`).join('; ')]);
-  if (r.status) rows.push(['Status', <span className={`cx-status ${r.status}`}>{r.status}</span>]);
+  if (r.status) rows.push(['Status', <span className={`cx-lstatus ${r.status}`}>{r.status}</span>]);
   const alt = r.alt
     .filter((k) => !QUIET_GROUPS.has(k))
     .map((k) => SYNONYMS.find((g) => g.key === k))
@@ -81,7 +81,7 @@ export function RecordFolio({
       </div>
       <h2>{r.title}</h2>
       {r.altTitles.length > 0 && <div className="byline">{r.altTitles.join(' · ')}</div>}
-      {actions && <div className="cx-desk-actions">{actions}</div>}
+      {actions && <div className="cx-ldesk-actions">{actions}</div>}
       <dl className="cx-entry">
         {rows.map(([k, v]) => (
           <div key={k} style={{ display: 'contents' }}>
@@ -91,7 +91,7 @@ export function RecordFolio({
         ))}
       </dl>
       {locked ? (
-        <p className="cx-notice">The catalogue card is open, but the document itself has not yet been consulted. Find it in the reconstruction.</p>
+        <p className="cx-lnotice">The catalogue card is open, but the document itself has not yet been consulted. Find it in the reconstruction.</p>
       ) : (
         r.sections.map((s, i) =>
           s.text ? (
@@ -145,7 +145,7 @@ export function RecordFolio({
           </div>
         </section>
       )}
-      <p className="cx-notice">
+      <p className="cx-lnotice">
         {r.type === 'source' && r.authenticity === 'composite'
           ? 'A composite teaching document, modelled on real ones: it is labelled so that it is never mistaken for a real source.'
           : 'Quoted only as the content quotes it, under the translation named above. Checked against published scholarship; historian review is pending.'}

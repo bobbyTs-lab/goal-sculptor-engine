@@ -124,7 +124,7 @@ describe('inv-board', () => {
   it('ties a recognised thread by keyboard-style selection and shows why', () => {
     getController(game, Q)!.learn(['s-fx-seal', 's-fx-tally']);
     const { container } = show('inv-board');
-    const main = (id: string) => container.querySelector(`[data-card="${id}"] .cx-card-main`) as HTMLElement;
+    const main = (id: string) => container.querySelector(`[data-card="${id}"] .cx-inv-card-main`) as HTMLElement;
     fireEvent.click(main('s-fx-seal'));
     fireEvent.click(main('h-fx-theft'));
     const picker = screen.getByRole('dialog', { name: /How are these two related/ });
@@ -136,7 +136,7 @@ describe('inv-board', () => {
   it('rejects an unrecognised thread gently and does not store it', () => {
     getController(game, Q)!.learn(['s-fx-seal']);
     const { container } = show('inv-board');
-    const main = (id: string) => container.querySelector(`[data-card="${id}"] .cx-card-main`) as HTMLElement;
+    const main = (id: string) => container.querySelector(`[data-card="${id}"] .cx-inv-card-main`) as HTMLElement;
     // choosing the hypothesis first still ties evidence → hypothesis
     fireEvent.click(main('h-fx-water'));
     fireEvent.click(main('s-fx-seal'));
@@ -165,7 +165,7 @@ describe('inv-board', () => {
   it('pins a card and keeps a note on its uncertainty', () => {
     getController(game, Q)!.learn(['s-fx-letter']);
     const { container } = show('inv-board');
-    fireEvent.click(container.querySelector('[data-card="s-fx-letter"] .cx-card-main') as HTMLElement);
+    fireEvent.click(container.querySelector('[data-card="s-fx-letter"] .cx-inv-card-main') as HTMLElement);
     fireEvent.click(screen.getByRole('button', { name: /^Pin The agent’s letter/ }));
     const ui = (game.save.ext!.investigationUi as Record<string, { pos: Record<string, { pinned?: boolean }>; notes: Record<string, string> }>)[Q];
     expect(ui.pos['s-fx-letter'].pinned).toBe(true);

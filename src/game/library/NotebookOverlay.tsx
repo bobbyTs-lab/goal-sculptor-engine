@@ -289,7 +289,7 @@ export function NotebookPane({
               </div>
             </div>
           ) : (
-            <div className="cx-desk-empty" style={{ color: '#e3d5b5' }}>
+            <div className="cx-ldesk-empty" style={{ color: '#e3d5b5' }}>
               <p style={{ maxWidth: 420 }}>Choose a note, or start a new one. Notes can be attached to any source, Age or investigation, tagged, and cited from the catalogue.</p>
             </div>
           )}

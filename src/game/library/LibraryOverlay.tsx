@@ -212,8 +212,8 @@ export function LibraryOverlay({ game, done, props }: ModuleOverlayProps) {
 
         {tab === 'catalogue' && (
           <>
-            <div className="cx-slip" role="search">
-              <span className="cx-slip-label" aria-hidden>
+            <div className="cx-lslip" role="search">
+              <span className="cx-lslip-label" aria-hidden>
                 CALL
                 <br />
                 SLIP
@@ -433,8 +433,8 @@ export function LibraryOverlay({ game, done, props }: ModuleOverlayProps) {
                 )}
               </section>
 
-              <section className="cx-cat-col cx-desk-col" ref={deskRef} aria-label="Reading desk">
-                <div className="cx-desk">
+              <section className="cx-cat-col cx-ldesk-col" ref={deskRef} aria-label="Reading desk">
+                <div className="cx-ldesk">
                   {rec ? (
                     <>
                       <button className="cx-brass quiet cx-back" onClick={() => setOpen(null)} style={{ marginBottom: 10 }}>
@@ -443,7 +443,7 @@ export function LibraryOverlay({ game, done, props }: ModuleOverlayProps) {
                       <RecordFolio cat={cat} r={rec} visible={visible} onOpen={openRecord} actions={deskActions} locked={!visible(rec)} />
                     </>
                   ) : (
-                    <div className="cx-desk-empty">
+                    <div className="cx-ldesk-empty">
                       <div>
                         <div className="owl">Minerva, keeper of the reading room</div>
                         <p style={{ maxWidth: 420 }}>

@@ -224,7 +224,7 @@ function Board({ inv }: { inv: Inv }) {
       cork.scrollLeft = card.offsetLeft - cork.clientWidth / 2 + card.offsetWidth / 2;
       cork.scrollTop = card.offsetTop - cork.clientHeight / 2 + card.offsetHeight / 2;
     }
-    card?.querySelector<HTMLElement>('.cx-card-main')?.focus({ preventScroll: true });
+    card?.querySelector<HTMLElement>('.cx-inv-card-main')?.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -296,7 +296,7 @@ function Board({ inv }: { inv: Inv }) {
       window.setTimeout(() => setGhost(null), 1100);
       setMsg({ kind: 'no', text: `No clear connection: nothing in the documents shows that ${A} ${LINK_META[type].verb} ${B}. The thread comes away.` });
     }
-    window.setTimeout(() => surface.current?.querySelector<HTMLElement>(`${cardSel(b)} .cx-card-main`)?.focus({ preventScroll: true }), 0);
+    window.setTimeout(() => surface.current?.querySelector<HTMLElement>(`${cardSel(b)} .cx-inv-card-main`)?.focus({ preventScroll: true }), 0);
   };
 
   /* ------------------------------ pointer ------------------------------ */
@@ -326,7 +326,7 @@ function Board({ inv }: { inv: Inv }) {
     window.setTimeout(() => (suppress.current = false), 0);
     if (!d.moved) {
       select(d.id);
-      surface.current?.querySelector<HTMLElement>(`${cardSel(d.id)} .cx-card-main`)?.focus({ preventScroll: true });
+      surface.current?.querySelector<HTMLElement>(`${cardSel(d.id)} .cx-inv-card-main`)?.focus({ preventScroll: true });
       return;
     }
     if (posOf(d.id).pinned) {
@@ -497,7 +497,7 @@ function Board({ inv }: { inv: Inv }) {
                       data-card={c.id}
                       role="group"
                       aria-label={`${c.kind === 'source' ? 'Source' : 'Hypothesis'}: ${c.title}${p.pinned ? ', pinned' : ''}`}
-                      className={`cx-card art-${art} ${p.pinned ? 'pinned' : ''} ${isA ? 'sel-a' : ''} ${isB ? 'sel-b' : ''} ${live[c.id] ? 'lifted' : ''} ${focusId === c.id ? 'focus' : ''}`}
+                      className={`cx-inv-card art-${art} ${p.pinned ? 'pinned' : ''} ${isA ? 'sel-a' : ''} ${isB ? 'sel-b' : ''} ${live[c.id] ? 'lifted' : ''} ${focusId === c.id ? 'focus' : ''}`}
                       style={{ left: `${p.x}em`, top: `${p.y}em`, ['--tilt' as string]: `${tilt}deg` }}
                       onPointerDown={(e) => onCardDown(e, c.id)}
                       onPointerMove={onCardMove}
@@ -507,7 +507,7 @@ function Board({ inv }: { inv: Inv }) {
                       {p.pinned ? <i className="cx-pinhead" aria-hidden /> : <i className="cx-tack" aria-hidden />}
                       {freshIds.has(c.id) && <span className="cx-ribbon">new</span>}
                       <button
-                        className="cx-card-main"
+                        className="cx-inv-card-main"
                         aria-pressed={isA || isB}
                         aria-describedby="cx-board-help"
                         onClick={() => {
@@ -517,18 +517,18 @@ function Board({ inv }: { inv: Inv }) {
                         onKeyDown={(e) => onCardKey(e, c.id)}
                         onFocus={() => setFocusId(c.id)}
                       >
-                        <span className="cx-card-kind">
+                        <span className="cx-inv-card-kind">
                           <PixelIcon name={c.src ? KIND_META[c.src.kind].icon : 'question'} /> {c.src ? KIND_META[c.src.kind].label : 'Hypothesis'}
                         </span>
-                        <span className="cx-card-title">{c.title}</span>
-                        <span className="cx-card-sub">{c.sub}</span>
+                        <span className="cx-inv-card-title">{c.title}</span>
+                        <span className="cx-inv-card-sub">{c.sub}</span>
                       </button>
                       {note && (
-                        <span className="cx-card-note" title={note}>
+                        <span className="cx-inv-card-note" title={note}>
                           <PixelIcon name="quill" /> {short(note, 54)}
                         </span>
                       )}
-                      <span className="cx-card-tools">
+                      <span className="cx-inv-card-tools">
                         <button
                           className="cx-tool"
                           aria-label={`Tie a thread from ${short(c.title, 40)}`}

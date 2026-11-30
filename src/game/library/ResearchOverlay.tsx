@@ -327,7 +327,7 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                       {FIELDS.map((f) => (
                         <button
                           key={f.id}
-                          className="cx-pick"
+                          className="cx-lpick"
                           aria-pressed={rs.field === f.id}
                           style={{
                             textAlign: 'left',
@@ -437,7 +437,7 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                         const sch = rs.scholarship.find((s) => s.id === r.id);
                         const on = step === 2 ? !!src : !!sch;
                         return (
-                          <div key={r.id} className={`cx-pick ${on ? 'on' : ''}`}>
+                          <div key={r.id} className={`cx-lpick ${on ? 'on' : ''}`}>
                             <div>
                               <div className="t">{r.title}</div>
                               <div className="m">
@@ -543,7 +543,7 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                       const v = rs.bibClass[r.id];
                       const right = isPrimary(r) ? 'primary' : 'secondary';
                       return (
-                        <div key={r.id} className="cx-pick">
+                        <div key={r.id} className="cx-lpick">
                           <div>
                             <div>{citation(r)}</div>
                             {checked && v && (
@@ -598,7 +598,7 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                     {explanationsFor(cat, field, (id) => !!investigationStates(game.save)[id]).map((e) => {
                       const v = rs.explanations[e.id];
                       return (
-                        <div key={e.id} className={`cx-pick ${v ? 'on' : ''}`} style={{ gridTemplateColumns: '1fr' }}>
+                        <div key={e.id} className={`cx-lpick ${v ? 'on' : ''}`} style={{ gridTemplateColumns: '1fr' }}>
                           <div>
                             <div className="t">
                               {e.scholar} ({e.year})
@@ -692,9 +692,9 @@ export function ResearchOverlay({ game, done, props }: ModuleOverlayProps) {
                           ))}
                       </div>
                     )}
-                    <div className="cx-board">
+                    <div className="cx-lboard">
                       {(['supports', 'complicates', 'context'] as Column[]).map((col) => (
-                        <div key={col} className="cx-board-col" aria-label={col}>
+                        <div key={col} className="cx-lboard-col" aria-label={col}>
                           <h4>{col === 'supports' ? 'Supports' : col === 'complicates' ? 'Complicates' : 'Context'}</h4>
                           {chosen
                             .filter((r) => rs.board[r.id] === col)
