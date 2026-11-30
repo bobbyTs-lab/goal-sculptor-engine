@@ -631,7 +631,11 @@ export class Game {
       this.toast(m ? 'Sound off' : 'Sound on', '#c8d0e0');
     }
     if (this.mode === 'town') {
+      // Escape / the touch menu button skip a cinematic (handled by the town);
+      // otherwise they open the menu, as on the globe.
+      const inCinematic = !!this.director.town?.cinematicPlaying;
       this.director.update(dt);
+      if (!inCinematic && !this.overlayOpen && this.input.hit('menu')) this.openOverlay({ kind: 'menu' });
       return;
     }
     if (this.overlayOpen) {

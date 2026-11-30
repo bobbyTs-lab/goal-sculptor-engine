@@ -1561,3 +1561,21 @@ button.cx-ev:focus-visible {
   height: 27px;
   border-radius: 10px;
 }
+
+/* The Archive hall and reconstructions: a visible way to the menu. */
+.cx-town-menu {
+  position: absolute;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(10px, env(safe-area-inset-right));
+  opacity: 0.72;
+  z-index: 3;
+}
+.cx-town-menu:hover,
+.cx-town-menu:focus-visible {
+  opacity: 1;
+}
+.cx-town-menu span {
+  opacity: 0.6;
+  margin-left: 4px;
+  font-size: 0.85em;
+}

@@ -74,7 +74,7 @@ export default function ChronicleApp() {
   useEffect(() => {
     const fit = () => {
       const s = Math.min(window.innerWidth / W, window.innerHeight / H);
-      setScale(s >= 2 ? Math.floor(s) : s);
+      setScale(s >= 2 && Math.floor(s) / s >= 0.88 ? Math.floor(s) : s);
       setPortrait(window.innerHeight > window.innerWidth);
     };
     fit();
@@ -211,7 +211,11 @@ function TownHost({ game }: { game: Game }) {
   useEffect(() => {
     const fit = () => {
       const s = Math.min(window.innerWidth / TW, window.innerHeight / TH);
-      setScale(s >= 2 ? Math.floor(s) : s);
+      const whole = Math.floor(s);
+      // Whole-number scaling keeps every pixel the same size; use it unless it
+      // would leave more than about an eighth of the screen empty (1280x720
+      // would otherwise show the town at 960x540 inside a wide black frame).
+      setScale(s >= 2 && whole / s >= 0.88 ? whole : s);
     };
     fit();
     window.addEventListener('resize', fit);
@@ -223,5 +227,12 @@ function TownHost({ game }: { game: Game }) {
       town.canvas.style.height = `${TH * scale}px`;
     }
   }, [town, scale]);
-  return <div ref={ref} className="cx-town-host" />;
+  return (
+    <>
+      <div ref={ref} className="cx-town-host" />
+      <button className="cx-btn small cx-town-menu" onClick={() => game.openOverlay({ kind: 'menu' })} aria-label="Open the menu (Escape)">
+        Menu <span aria-hidden="true">Esc</span>
+      </button>
+    </>
+  );
 }

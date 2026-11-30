@@ -182,10 +182,10 @@ export function DiagnosticOverlay({ game, done, props }: ModuleOverlayProps) {
             <button className="cx-btn" onClick={() => (saveConsent(), (st.diagnostic = { status: 'declined' }), game.persist(), close(false))}>
               No, thank you
             </button>
-            <button className="cx-btn" onClick={() => (saveConsent(), game.persist(), close(false))}>
+            <button className="cx-btn" onClick={() => (saveConsent(), game.persist(), close(false))} autoFocus>
               Later
             </button>
-            <button className="cx-btn primary" disabled={!items.length} onClick={() => (saveConsent(), game.persist(), setStage('run'))} autoFocus>
+            <button className="cx-btn primary" disabled={!items.length} onClick={() => (saveConsent(), game.persist(), setStage('run'))}>
               Begin the check
             </button>
           </>
