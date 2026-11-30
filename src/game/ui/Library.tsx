@@ -403,7 +403,7 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
     const n = { ...s, ...patch };
     setS(n);
     game.save.settings = n;
-    audio.setVolumes(n.music, n.sfx);
+    audio.setVolumes(n.music, n.sfx, n.ambience);
     game.persist();
   };
   const row = (label: string, el: React.ReactNode) => (
@@ -416,6 +416,7 @@ export function SettingsOverlay({ game, done }: { game: Game; done: Done }) {
     <Panel accent="#c8d0e0" kicker="Settings" title="The Archive's Lamps" onClose={() => done(true)}>
       {row('Music', <input type="range" min={0} max={1} step={0.05} value={s.music} onChange={(e) => upd({ music: +e.target.value })} />)}
       {row('Sound effects', <input type="range" min={0} max={1} step={0.05} value={s.sfx} onChange={(e) => upd({ sfx: +e.target.value })} />)}
+      {row('Ambience', <input type="range" min={0} max={1} step={0.05} value={s.ambience ?? s.music} onChange={(e) => upd({ ambience: +e.target.value })} aria-label="Ambience volume" />)}
       {row('Text speed', <input type="range" min={15} max={120} step={5} value={s.textSpeed} onChange={(e) => upd({ textSpeed: +e.target.value })} />)}
       {row('Readable serif font', <input type="checkbox" checked={s.readableFont} onChange={(e) => upd({ readableFont: e.target.checked })} />)}
       {row('CRT scanlines', <input type="checkbox" checked={s.scanlines} onChange={(e) => upd({ scanlines: e.target.checked })} />)}

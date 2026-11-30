@@ -15,6 +15,8 @@ export interface Settings {
   textScale: number;
   /** 'calm' hides academic detail during exploration; 'detailed' shows it. */
   density: 'calm' | 'detailed';
+  /** Ambience volume; undefined follows the music volume. */
+  ambience?: number;
 }
 
 export interface AnswerRecord {

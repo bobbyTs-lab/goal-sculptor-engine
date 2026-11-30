@@ -23,6 +23,10 @@ export interface TownCallbacks {
   onInteract(target: TownTarget): void;
   /** What the player is next to, for the prompt and screen readers (null when nothing). */
   onNear?(label: string | null): void;
+  /** A footstep landed on a surface (e.g. 'stone', 'sand', 'wood', 'grass', 'water'), for audio. */
+  onStep?(surface: string): void;
+  /** The player entered a named map region (or left all regions: null), for ambience. */
+  onRegion?(id: string | null): void;
 }
 
 export interface TownActor {

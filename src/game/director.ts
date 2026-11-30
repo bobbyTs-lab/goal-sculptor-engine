@@ -14,12 +14,45 @@ import type { DialogueLine } from './investigation/types';
 import { INVESTIGATIONS, investigationById } from './investigation';
 import { getExt } from './state/save';
 import { getOverlay } from './ui/registry';
+import { audio } from './engine/audio';
+import { music } from './engine/music';
+import { soundscape, type SoundscapeKind } from './engine/soundscape';
+
+/** Ambience for each Age's reconstruction: [kind, night]. */
+const SCAPE_BY_AGE: Record<number, [SoundscapeKind, boolean]> = {
+  1: ['cave', true],
+  2: ['countryside', false],
+  3: ['desert-night', true],
+  4: ['courtyard', false],
+  5: ['market', false],
+  6: ['market', true],
+  7: ['market', false],
+  8: ['countryside', false],
+  9: ['port', false],
+  10: ['library', false],
+  11: ['market', false],
+  12: ['archive-hall', false],
+};
+
+/** Music mood for each overlay (others keep the place's mood). */
+const OVERLAY_MOOD: Record<string, 'dialogue' | 'board' | 'seminar' | 'investigate'> = {
+  'inv-talk': 'dialogue',
+  narration: 'dialogue',
+  'story-scene': 'dialogue',
+  'inv-board': 'board',
+  'inv-deduce': 'board',
+  'inv-judge': 'board',
+  'inv-seminar': 'seminar',
+  'inv-source': 'investigate',
+  'inv-journal': 'investigate',
+  'inv-transfer': 'investigate',
+};
 import { maybeOfferDiagnostic, offerRecollection, offerPostChapterCheck } from './learning';
 
 type TownModule = { createTown: (cb: TownCallbacks) => TownEngine };
 type SessionModule = {
   getController: (g: Game, questId: string) => InvestigationController;
-  onInvestigationEvent?: (fn: (e: { type: string; quest: string }) => void) => () => void;
+  onInvestigationEvent?: (fn: (e: { type: string; quest: string; ok?: boolean; link?: string }) => void) => () => void;
 };
 type StoryModule = { sceneFor?: (trigger: string, game: Game) => string | { id: string } | null | undefined };
 
@@ -47,6 +80,9 @@ export class Director {
     this.game = game;
     // When a case closes: the after-chapter scene, then the optional post-chapter check.
     sessionMod?.onInvestigationEvent?.((e) => {
+      if (e.type === 'learned') music.sting('discovery');
+      if (e.type === 'breakthrough') music.sting('breakthrough');
+      if (e.type === 'link' && e.ok && e.link === 'contradicts') music.sting('contradiction');
       if (e.type !== 'finished') return;
       const q = investigationById(e.quest);
       if (!q) return;
@@ -84,6 +120,7 @@ export class Director {
           this.near = label;
           if (label) this.game.announce(`${label}. Press Z.`);
         },
+        onStep: (surface) => audio.footstep(surface, { gain: 0.5 }),
       });
     }
     return this.town;
@@ -97,6 +134,7 @@ export class Director {
     this.place = { kind: 'archive' };
     t.setup({ map: 'archive', actors: [], spots: this.archiveSpots(), resolved: [], reduceMotion: !!this.game.save.settings.reduceMotion, spawn });
     this.game.enterTownMode();
+    this.placeSound();
     if (!this.st.prologueSeen) {
       this.st.prologueSeen = true;
       this.game.persist();
@@ -116,6 +154,8 @@ export class Director {
     this.game.enterTownMode();
     const c = this.controller(questId);
     const first = c && c.s.known.length === 0 && c.s.topicsSeen.length === 0;
+    this.placeSound();
+    if (first) music.sting('age');
     if (first) {
       this.playStory(`before-age-${q.age}`, () => this.narrate(q.premise, q.title, () => offerRecollection(this.game, 'chapter-start', [`age:${q.age}`, q.title])));
     }
@@ -124,7 +164,31 @@ export class Director {
 
   leaveTown() {
     this.place = null;
+    soundscape.stop();
     this.game.leaveTownMode();
+  }
+
+  /** Music mood and ambience for the current place. */
+  placeSound() {
+    const p = this.place;
+    if (!p) return;
+    if (p.kind === 'archive') {
+      music.setMood('archive');
+      soundscape.set('archive-hall', { intensity: 0.4 });
+      return;
+    }
+    const q = investigationById(p.quest);
+    if (!q) return;
+    music.setMood('explore', { age: q.age });
+    const [kind, night] = SCAPE_BY_AGE[q.age] || ['courtyard', false];
+    soundscape.set(kind, { intensity: 0.5, night });
+  }
+
+  /** An overlay opened: shift the music to suit it. */
+  overlayOpened(id: string) {
+    if (!this.place) return;
+    const mood = OVERLAY_MOOD[id];
+    if (mood) music.setMood(mood, { age: this.place.kind === 'investigation' ? investigationById(this.place.quest)?.age : undefined });
   }
 
   /** Re-send actors, spots and resolved regions to the town (after any change). */

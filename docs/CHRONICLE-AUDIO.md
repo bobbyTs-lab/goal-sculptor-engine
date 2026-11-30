@@ -370,7 +370,7 @@ UI sounds and footsteps are skipped, so muting also saves CPU.
 
 ## Verification
 
-Unit tests (`npx vitest run src/game/engine/music`, 48 tests) cover the pure
+Unit tests (`npx vitest run src/game/engine/music`, 50 tests) cover the pure
 logic: degree and chord arithmetic, every motif transform keeping length and
 skeleton, the motif relationships (Breakthrough extends Discovery, the
 Archive ends on the second, the Final Examination joins Archive and
@@ -379,15 +379,14 @@ resolving only partly in five modes, voice-leading bounds, mood transitions
 landing on bar lines and crossfading over exactly `fadeBars`, segues,
 breakthrough timing and phrase restart, stem bounds over 60 mood changes,
 determinism, events staying inside their bars, intensity raising density,
-stop, every sting in every palette, the Viva-pass perfect cadence and the
+stop and revival after stop, every created stem being released, no drift into the future under rapid requests, every sting in every palette, the Viva-pass perfect cadence and the
 Viva-fail's missing third, the voice budget, DSP buffers (Karplus–Strong pitch
 accuracy and decay, finite and normalised output, footsteps for every
 surface, impulse-response energy), soundscape specs and scheduling (rates,
 night and day, intensity, slicing, distance and emitter maths).
 
-Browser verification:
-`scratchpad/v4/audio/verify.js` (Playwright, Chromium) loads the dev server
-and
+Browser verification: `verify.js` (Playwright with Chromium, kept in the
+session scratchpad under `v4/audio/`) loads the dev server and
 
 1. plays every mood and every soundscape on a real `AudioContext`, measuring
    the output with an `AnalyserNode` (RMS, peak, spectral centroid and its
@@ -403,7 +402,90 @@ and
    with `OfflineAudioContext` at 48 kHz, checks for clipping, level, spectral
    movement and determinism, and saves WAVs and spectrograms.
 
-MEASURED_RESULTS_PLACEHOLDER
+### Measured results (Chromium 158 headless, 30 November 2026)
+
+Default volumes (music 0.5, sound effects 0.6, ambience following music).
+Live figures are 4-second AnalyserNode windows on the real output after each
+crossfade had finished; offline figures are 16-second (moods) or 12-second
+renders at 48 kHz, skipping the fade-in. dBFS; "centroid" is the spectral
+centroid and its standard deviation over time (spectral movement).
+
+| Mood (Age VI where it applies) | Live RMS | Live peak | Offline RMS | Offline peak | Centroid (offline) |
+|---|---|---|---|---|---|
+| title | −23.5 | −10.0 | −24.2 | −9.9 | 897 ± 213 Hz |
+| archive | −23.1 | −11.4 | −23.6 | −9.4 | 791 ± 150 Hz |
+| explore | −22.9 | −5.9 | −22.3 | −2.9 | 1128 ± 606 Hz |
+| investigate | −26.1 | −13.0 | −26.3 | −9.0 | 683 ± 447 Hz |
+| dialogue | −28.7 | −15.1 | −28.4 | −14.3 | 509 ± 185 Hz |
+| board | −19.8 | −10.3 | −21.5 | −8.5 | 1100 ± 530 Hz |
+| breakthrough (sting window) | −20.2 | −2.9 | — | — | — |
+| seminar | −22.4 | −11.5 | −21.5 | −5.9 | 1033 ± 126 Hz |
+| viva | −19.5 | −7.7 | −21.1 | −6.6 | 855 ± 377 Hz |
+
+Explore in every Age, offline: RMS between −24.6 dB (Age III) and −20.2 dB
+(Age I); peaks −3.4 to −8.5 dB; centroids from 547 Hz (Age VIII) to
+1588 Hz (Age X). Dialogue sits about 6 dB under explore, so speech and text
+blips stay clear.
+
+| Soundscape | Live RMS | Offline RMS | Offline peak | Centroid (offline) |
+|---|---|---|---|---|
+| port | −29.5 | −26.8 | −12.0 | 2226 Hz |
+| market | −30.3 | −26.8 | −12.4 | 1922 Hz |
+| workshop | −32.7 | −29.3 | −13.8 | 886 Hz |
+| library | −37.4 | −34.4 | −20.9 | 999 Hz |
+| factory | −29.6 | −27.1 | −7.0 | 4092 Hz |
+| countryside | −33.7 | −30.1 | −15.2 | 4727 Hz |
+| temple | −38.0 | −35.1 | −21.3 | 3813 Hz |
+| courtyard | −32.8 | −29.9 | −16.1 | 4140 Hz |
+| desert-night | −37.2 | −34.5 | −20.3 | 4012 Hz |
+| cave | −37.0 | −33.8 | −20.6 | 502 Hz |
+| city-street | −29.3 | −26.9 | −13.8 | 1335 Hz |
+| archive-hall | −36.4 | −34.5 | −20.9 | 1163 Hz |
+
+Busy places sit 5–8 dB under the score, quiet ones 12–15 dB under it. (The
+live soundscape figures read about 3 dB lower because the AnalyserNode mixes
+to mono and the ambiences' two channels are decorrelated (correlation about
+0), which halves the measured power; the score's channels are 84–98%
+correlated, so its live and offline figures agree.) Night variants: port −27.0,
+countryside −30.4, market −26.8 dB.
+
+- **Clipping:** none in any render (0 samples at or above 0.999). Loudest
+  peak in any mood or Age: −2.9 dBFS. Stings over a quiet Archive bed peak
+  between −4.5 (breakthrough) and −10.4 dB (discovery), and rise 6–13 dB
+  over the bed while it ducks.
+- **Footsteps:** every surface peaks at about −20 dB; their centroids range
+  from 1159 Hz (carpet) and 1201 Hz (hollow boards) to 4456 Hz (marble) and
+  4713 Hz (gravel).
+- **UI sounds:** peaks from −44 dB (hover) and −39 dB (text blip) to −19 dB
+  (unlock) and −13 dB (stamp).
+- **Transitions (offline envelopes, 0.5 s windows):** explore → dialogue
+  requested at 8 s holds until the bar line at 10.1 s, then falls over one
+  bar from about −21 to −29 dB; board → breakthrough ducks the board, plays
+  the sting, and explore enters on the following bar line with no silent gap
+  (a dip of about 4 dB at the hand-over);
+  explore (Age IV) → archive segues over two old bars with the new section
+  entering a bar later.
+- **Positional:** a fountain emitter 6 m to the listener's left is 4.3 dB
+  louder in the left channel and 5.2 dB louder overall than at 40 m.
+- **Volume:** halving the music volume on identical offline content lowers
+  it by 6.02 dB; ambience volume 0 silences the ambience (−120 dB) while the
+  music plays on; live, the music bus reads exactly 0.1375 at volume 0.25.
+- **Mute:** −120 dB live; no notes are created while muted.
+- **Capture:** MediaRecorder (Opus/WebM) of explore plus market, decoded:
+  −21.8 dB RMS, −5.8 dB peak.
+- **Determinism:** the same seed renders the same signal to within 1.3e-7
+  (float rounding, about −137 dB); another seed differs.
+- **Leaks and load:** 40 rapid mood changes peaked at 11 stems and 32 live
+  notes and settled back to the 7 stems of one mood; after `stop()`, 0
+  stems, 0 sections and the scheduler timer off. Mean scheduler cost 0.14 ms
+  per 50 ms tick (including buffer synthesis). The buffer cache held at its
+  24 MB budget after visiting all twelve palettes.
+
+Artefacts (in the session scratchpad, `v4/audio/`): `report.json`,
+`verify-output.txt`, spectrogram PNGs, and `wav/` with 14-second renders of
+every mood, 12-second renders of every Age and soundscape (and night
+variants), the three transitions, four stings, all footsteps, all UI
+sounds over the Archive bed, and the live MediaRecorder capture.
 
 ## Integration
 

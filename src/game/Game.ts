@@ -7,6 +7,8 @@ import { SceneRuntime, motion } from './world/runtime';
 import { drawGlobe } from './world/globe';
 import { fromV3Answer, fromV3Review, offerRecollection, offerPostChapterCheck } from './learning';
 import { investigationById } from './investigation';
+import { music } from './engine/music';
+import { soundscape } from './engine/soundscape';
 import { Director } from './director';
 import { lightSprite, sceneLight, type SceneLight } from './engine/lighting';
 import { paintApprentice, paintNpc, paintPortrait, paintOwl, paintOwlPortrait, paintGate, paintRelic, paintPlinth } from './engine/sprites';
@@ -146,7 +148,7 @@ export class Game {
     this.ctx = canvas.getContext('2d', { willReadFrequently: true })!;
     this.ctx.imageSmoothingEnabled = false;
     this.save = loadSave();
-    audio.setVolumes(this.save.settings.music, this.save.settings.sfx);
+    audio.setVolumes(this.save.settings.music, this.save.settings.sfx, this.save.settings.ambience);
     const R = rng(77);
     for (let i = 0; i < 160; i++) this.stars.push({ x: R.next() * W, y: R.next() * H, b: R.range(0.2, 1), ph: R.range(0, 6.3) });
     const lastIdx = AGES.findIndex((a) => a.id === this.save.lastAge);
@@ -205,6 +207,7 @@ export class Game {
     this.canvas.removeEventListener('pointerdown', this.onPointerDown);
     this.canvas.removeEventListener('pointermove', this.onPointerMove);
     this.director.destroy();
+    soundscape.stop();
     audio.stop();
   }
 
@@ -252,6 +255,11 @@ export class Game {
 
   openOverlay(req: OverlayReq) {
     this.lastOverlay = req.kind === 'module' ? req.id : req.kind;
+    if (this.mode === 'town') this.director.overlayOpened(this.lastOverlay);
+    if (req.kind === 'viva') {
+      music.sting('final');
+      music.setMood('viva');
+    }
     this.overlayOpen = true;
     this.input.clear();
     this.input.enabled = false;
@@ -266,7 +274,10 @@ export class Game {
     const cb = this.afterOverlay;
     this.afterOverlay = null;
     if (cb) cb(!!result?.completed);
-    if (this.mode === 'town') this.director.refresh();
+    if (this.mode === 'town' && !this.overlayOpen) {
+      this.director.refresh();
+      this.director.placeSound();
+    }
     // At a natural pause, perhaps bring back something learned earlier (never after menus).
     if (!this.overlayOpen) {
       const n = this.mode === 'world' ? this.age?.num : this.director.place?.kind === 'investigation' ? investigationById(this.director.place.quest)?.age : undefined;
